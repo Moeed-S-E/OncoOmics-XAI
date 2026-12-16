@@ -1,0 +1,22 @@
+{
+  "model": "MultiModal_PyTorch_LateFusion",
+  "mean_roc_auc": 1.0,
+  "std_roc_auc": 0.0,
+  "mean_pr_auc": 1.0,
+  "mean_f1": 0.9963633358128771,
+  "mean_specificity": 1.0,
+  "mean_sens_at_95_spec": 1.0,
+  "oof_roc_auc": 1.0,
+  "oof_pr_auc": 1.0,
+  "oof_specificity": 1.0,
+  "oof_confusion_matrix": [
+    [
+      19,
+      0
+    ],
+    [
+      2,
+      276
+    ]
+  ]
+}
