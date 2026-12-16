@@ -1,0 +1,19 @@
+{
+  "mean_roc_auc": 1.0,
+  "std_roc_auc": 0.0,
+  "mean_pr_auc": 1.0,
+  "mean_f1": 0.9964590677634156,
+  "mean_sens_at_95_spec": 1.0,
+  "oof_roc_auc": 0.9998106777735706,
+  "oof_pr_auc": 0.9999871071077351,
+  "oof_confusion_matrix": [
+    [
+      17,
+      2
+    ],
+    [
+      0,
+      278
+    ]
+  ]
+}
