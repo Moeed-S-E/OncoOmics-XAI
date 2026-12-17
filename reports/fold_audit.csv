@@ -1,0 +1,6 @@
+fold,val_samples,val_unique_patients,val_tumor,val_normal,train_samples,train_unique_patients,patient_overlap
+1,59,56,56,3,238,225,0
+2,59,56,55,4,238,225,0
+3,59,56,55,4,238,225,0
+4,61,57,57,4,236,224,0
+5,59,56,55,4,238,225,0

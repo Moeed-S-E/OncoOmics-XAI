@@ -1,0 +1,5 @@
+task,model,n_pos,n_neg,oof_roc_auc,oof_pr_auc,oof_f1
+Early_Stage_vs_Normal,XGBoost,150,19,1.0,1.0,0.9966777408637874
+Early_Stage_vs_Normal,RandomForest,150,19,1.0,1.0,1.0
+Late_vs_Early_Stage_Tumor,XGBoost,116,150,0.702183908045977,0.6360848174724798,0.5752212389380531
+Late_vs_Early_Stage_Tumor,RandomForest,116,150,0.7225862068965516,0.6490317174465902,0.6302521008403361
