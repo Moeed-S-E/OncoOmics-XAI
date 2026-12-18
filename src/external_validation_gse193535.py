@@ -22,7 +22,7 @@ from xgboost import XGBClassifier
 
 MANIFEST_PATH = Path("data/interim/sample_manifest.parquet")
 METH_PATH = Path("data/interim/methylation_expression.parquet")
-EXT_MATRIX_PATH = Path("data/raw/external/GSE193535/GSE193535_series_matrix.txt.gz")
+EXT_MATRIX_PATH = Path("data/external/GSE193535/GSE193535_series_matrix.txt.gz")
 REPORTS_DIR = Path("reports")
 
 RANDOM_STATE = 42
