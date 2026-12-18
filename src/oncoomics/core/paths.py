@@ -7,6 +7,7 @@ from any working directory. The relative locations come from
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from oncoomics.core.config import (
@@ -15,6 +16,8 @@ from oncoomics.core.config import (
     datasets_config,
     project_config,
 )
+
+REPORT_OUTPUT_ENV_VAR = "ONCOOMICS_REPORT_OUTPUT_DIR"
 
 __all__ = [
     "PROJECT_ROOT",
@@ -84,14 +87,24 @@ def report_dir(engine: str, category: str) -> Path:
     """Return the report directory for an engine and category.
 
     Example: ``report_dir("tissue", "benchmarks")``.
+
+    If the ``ONCOOMICS_REPORT_OUTPUT_DIR`` environment variable is set, the
+    directory ``$ONCOOMICS_REPORT_OUTPUT_DIR/<engine>/<category>`` is returned
+    instead. Use it to re-run a workflow without overwriting published
+    results. Reading existing reports through :func:`find_report` is not
+    affected.
     """
     reports = project_config()["reports"]
     try:
-        return resolve(reports[engine][category])
+        configured = resolve(reports[engine][category])
     except KeyError as err:
         raise KeyError(
             f"Unknown report location {engine}/{category}; see configs/project.yaml"
         ) from err
+    override = os.environ.get(REPORT_OUTPUT_ENV_VAR)
+    if override:
+        return Path(override).expanduser().resolve() / engine / category
+    return configured
 
 
 def find_report(filename: str, engine: str = "tissue") -> Path:
