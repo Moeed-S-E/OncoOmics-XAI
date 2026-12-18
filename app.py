@@ -41,6 +41,71 @@ PATHWAY_FIGURES = {
     "By source": "gseapy_source_comparison.png",
     "Genes": "gseapy_gene_membership.png",
 }
+STRESS_FIGURES = {
+    "Metrics": "clinical_stress_test_metrics.png",
+    "ROC & PR": "clinical_stress_test_roc_pr.png",
+    "Confusion matrices": "clinical_stress_test_confusion_matrices.png",
+}
+AUDIT_FIGURES = {
+    "Fold coverage": "scientific_audit_fold_coverage.png",
+    "Summary": "scientific_audit_summary.png",
+}
+EXT_COHORTS = {
+    "GSE48684 (Meth · Adenoma & CRC)": {
+        "csv": "external_validation_gse48684.csv",
+        "script": "src/external_validation_gse48684.py",
+        "note": (
+            "147 samples (41 normal, 42 precancerous adenomas, 64 CRCs). "
+            "Random Forest caught 92.9% of adenomas at 97.6% specificity zero-shot."
+        ),
+        "figures": {"ROC & PR": "external_validation_gse48684_curves.png"},
+    },
+    "GSE42752 (Meth · CRC)": {
+        "csv": "external_validation_gse42752.csv",
+        "script": "src/external_validation.py",
+        "note": (
+            "63 samples (22 adenocarcinomas, 41 normals). "
+            "LightGBM led with 0.9922 ROC-AUC and 95.1% specificity."
+        ),
+        "figures": {},
+    },
+    "GSE193535 (Meth · Paired Adjacent)": {
+        "csv": "external_validation_gse193535.csv",
+        "script": "src/external_validation_gse193535.py",
+        "note": (
+            "108 paired samples (54 CRC, 54 adjacent normal). Exposes threshold shift at 0.5: "
+            "RF held 81.5% specificity (0.9172 AUC), while XGBoost dropped to 3.7% despite 0.8774 AUC."
+        ),
+        "figures": {},
+    },
+    "GSE44076 (RNA · Stage II & Healthy)": {
+        "csv": "external_validation_gse44076.csv",
+        "script": "src/external_validation_rna.py",
+        "note": (
+            "246 samples (98 Stage II tumors, 98 adjacent normals, 50 healthy). "
+            "Per-sample z-scored across 18,851 shared genes; RF achieved 0.9999 AUC "
+            "with 0 false positives across all 148 normals."
+        ),
+        "figures": {
+            "Metrics": "external_validation_gse44076_metrics.png",
+            "ROC & PR": "external_validation_gse44076_roc_pr.png",
+            "Confusion matrices": "external_validation_gse44076_confusion_matrices.png",
+        },
+    },
+    "GSE39582 (RNA · Large CIT Cohort)": {
+        "csv": "external_validation_gse39582.csv",
+        "script": "src/external_validation_gse39582.py",
+        "note": (
+            "585 samples (566 tumors incl. 297 Stage I–II, 19 normals). "
+            "Per-sample z-scored across 16,262 shared genes; RF hit 0.9996 AUC with 100% specificity."
+        ),
+        "figures": {
+            "Metrics": "external_validation_gse39582_metrics.png",
+            "ROC & PR": "external_validation_gse39582_roc_pr.png",
+            "Confusion matrices": "external_validation_gse39582_confusion_matrices.png",
+        },
+    },
+}
 
 CSS = """
 <style>
@@ -108,7 +173,7 @@ def render_normals(summary: dict) -> None:
     )
 
 
-def plot_comparison(table: pd.DataFrame, metric: str) -> plt.Figure: # type: ignore
+def plot_comparison(table: pd.DataFrame, metric: str) -> plt.Figure:  # type: ignore
     data = table.sort_values(metric, ascending=False)
     labels = data["model"] + ", " + data["modality"].str.replace("_", " ")
     colors = [ACCENT if m == "PyTorch_DualEncoder" else MUTED for m in data["model"]]
@@ -116,7 +181,7 @@ def plot_comparison(table: pd.DataFrame, metric: str) -> plt.Figure: # type: ign
     sns.barplot(x=data[metric].to_numpy(), y=labels.to_numpy(), ax=ax)
     for bar, color in zip(ax.patches, colors):
         bar.set_color(color)
-    ax.bar_label(ax.containers[0], labels=[f"{v:.3f}" for v in data[metric]], padding=4) # type: ignore
+    ax.bar_label(ax.containers[0], labels=[f"{v:.3f}" for v in data[metric]], padding=4)  # type: ignore
     ax.set_xlim(0, 1.08)
     ax.set_xlabel(f"{METRICS[metric]}, mean of 5 folds")
     sns.despine(ax=ax)
@@ -131,11 +196,13 @@ def render_performance() -> None:
     if summary is None:
         missing("multimodal_pytorch_summary.json", "train_multimodal.py")
     else:
-        render_normals(summary) # type: ignore
+        render_normals(summary)  # type: ignore
         row = {"modality": "Multiomic_LateFusion", "model": "PyTorch_DualEncoder"}
-        row.update({c: summary[c] for c in TABLE_LABELS if c in summary and c != "model"}) # type: ignore
-        table = pd.DataFrame([row]) if table is None else pd.concat(
-            [pd.DataFrame([row]), table], ignore_index=True
+        row.update({c: summary[c] for c in TABLE_LABELS if c in summary and c != "model"})  # type: ignore
+        table = (
+            pd.DataFrame([row])
+            if table is None
+            else pd.concat([pd.DataFrame([row]), table], ignore_index=True)
         )
 
     if table is None:
@@ -143,8 +210,8 @@ def render_performance() -> None:
         return
 
     st.subheader("Model comparison")
-    metric = st.selectbox("Metric", list(METRICS), format_func=METRICS.get) # type: ignore
-    fig = plot_comparison(table, metric) # type: ignore
+    metric = st.selectbox("Metric", list(METRICS), format_func=METRICS.get)  # type: ignore
+    fig = plot_comparison(table, metric)  # type: ignore
     st.pyplot(fig)
     plt.close(fig)
     if metric == "mean_pr_auc":
@@ -167,9 +234,56 @@ def render_performance() -> None:
             st.dataframe(folds, hide_index=True)
 
 
+# External validation
+
+def render_external_validation() -> None:
+    st.caption(
+        "Zero-shot transfer from TCGA-COAD to 5 independent GEO cohorts (1,149 unseen samples)."
+    )
+    cohort_name = st.selectbox("Cohort", list(EXT_COHORTS))
+    cfg = EXT_COHORTS[cohort_name]
+    st.info(cfg["note"])
+
+    df = load_report(cfg["csv"])
+    if df is None:
+        missing(cfg["csv"], cfg["script"])
+    else:
+        st.dataframe(df, hide_index=True)
+
+    if cfg["figures"]:
+        show_figures(cfg["figures"], cfg["script"])
+
+
+# Clinical stress test & audit
+
+def render_stress_and_audit() -> None:
+    st.subheader("Clinical stage stress test")
+    st.caption(
+        "Early-stage (I–II) vs. Normal holds at 1.0000 ROC-AUC; "
+        "Late (III–IV) vs. Early (I–II) drops to 0.7226."
+    )
+    stress_df = load_report("clinical_stress_test.csv")
+    if stress_df is None:
+        missing("clinical_stress_test.csv", "src/clinical_stress_test.py")
+    else:
+        st.dataframe(stress_df, hide_index=True)
+    show_figures(STRESS_FIGURES, "src/clinical_stress_test.py")
+
+    st.subheader("Patient-grouped cross-validation audit")
+    st.caption(
+        "297 samples across 281 unique patients (16 paired donors), "
+        "0 patient overlap across all 5 folds."
+    )
+    show_figures(AUDIT_FIGURES, "src/scientific_audit.py")
+    fold_df = load_report("fold_audit.csv")
+    if fold_df is not None:
+        with st.expander("Fold-by-fold audit table"):
+            st.dataframe(fold_df, hide_index=True)
+
+
 # Patient explanation
 
-def plot_patient(features: pd.DataFrame) -> plt.Figure: # type: ignore
+def plot_patient(features: pd.DataFrame) -> plt.Figure:  # type: ignore
     data = features.assign(
         label=features["feature"] + " (" + features["modality"] + ")",
         direction=features["shap_value"].gt(0).map({True: "Tumor", False: "Normal"}),
@@ -190,7 +304,7 @@ def plot_patient(features: pd.DataFrame) -> plt.Figure: # type: ignore
 
 def render_patient() -> None:
     examples = load_report("shap_patient_examples.json")
-    if not examples: # type: ignore
+    if not examples:  # type: ignore
         missing("shap_patient_examples.json", SHAP_SCRIPT)
         return
 
@@ -229,7 +343,7 @@ def render_biomarkers() -> None:
             if query:
                 rows = rankings[rankings["feature"].str.contains(query, case=False, regex=False)]
             else:
-                rows = rankings.head(25) # type: ignore
+                rows = rankings.head(25)  # type: ignore
             st.dataframe(rows, hide_index=True)
 
 
@@ -247,8 +361,10 @@ def render_pathways() -> None:
                 pathways = pathways[pathways["biomarker_source"] == source]
             if only_significant:
                 pathways = pathways[pathways["Adjusted P-value"] < 0.05]
-            columns = ["Term", "Adjusted P-value", "Overlap", "gene_set_library",
-                       "biomarker_source", "Genes"]
+            columns = [
+                "Term", "Adjusted P-value", "Overlap", "gene_set_library",
+                "biomarker_source", "Genes",
+            ]
             st.dataframe(pathways[columns].head(25), hide_index=True)
 
     mapping = load_report("cpg_to_gene_mapping.csv")
@@ -271,6 +387,8 @@ def main() -> None:
 
     pages = {
         "Performance": render_performance,
+        "External validation": render_external_validation,
+        "Stress test & audit": render_stress_and_audit,
         "Sample explanation": render_patient,
         "Biomarkers": render_biomarkers,
         "Pathways": render_pathways,
