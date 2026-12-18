@@ -1,0 +1,45 @@
+# Project-wide settings. All paths are relative to the repository root.
+
+project:
+  name: OncoOmics XAI
+  disease: colorectal_cancer
+  scope: research  # Research classification only. Not a clinical screening tool.
+
+# Default seed for new workflows. The tissue engine keeps its own
+# random_state in configs/tissue.yaml so published results stay reproducible.
+random_seed: 42
+
+logging:
+  level: INFO
+  format: "%(message)s"
+
+directories:
+  data: data
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifests: data/manifests
+  reference: data/reference
+  models: models
+  experiments: experiments
+  reports: reports
+  docs: docs
+
+# Report output directories, one per engine and category.
+reports:
+  tissue:
+    benchmarks: reports/tissue/benchmarks
+    external_validation: reports/tissue/external_validation
+    clinical_stress_tests: reports/tissue/clinical_stress_tests
+    biomarkers: reports/tissue/biomarkers
+    explainability: reports/tissue/explainability
+    audit: reports/tissue/audit
+  liquid_biopsy:
+    dataset_feasibility: reports/liquid_biopsy/dataset_feasibility
+    benchmarks: reports/liquid_biopsy/benchmarks
+    external_validation: reports/liquid_biopsy/external_validation
+    explainability: reports/liquid_biopsy/explainability
+  integration:
+    biomarker_evidence: reports/integration/biomarker_evidence
+    pathway_analysis: reports/integration/pathway_analysis
+    cross_pipeline_validation: reports/integration/cross_pipeline_validation

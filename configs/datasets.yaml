@@ -1,0 +1,101 @@
+# Dataset registry. Paths are relative to the repository root.
+# Only facts taken from the code, file headers or public GEO accession pages
+# are recorded here. Unknown values are null; do not fill them in by guessing.
+# docs/dataset_registry.md describes each entry.
+
+tissue:
+  tcga_coad:
+    description: TCGA colon adenocarcinoma, UCSC Xena TCGA legacy hub
+    source_url: https://xenabrowser.net/datapages/?cohort=TCGA%20Colon%20Cancer%20(COAD)
+    files:
+      clinical: data/raw/tissue/tcga_coad/clinical/COAD_clinicalMatrix
+      rna: data/raw/tissue/tcga_coad/rna/HiSeqV2
+      rna_gz: data/raw/tissue/tcga_coad/rna/HiSeqV2.gz
+      methylation: data/raw/tissue/tcga_coad/methylation/HumanMethylation450.gz
+    interim:
+      sample_manifest: data/interim/tissue/sample_manifest.parquet
+      rna: data/interim/tissue/rna_expression.parquet
+      methylation: data/interim/tissue/methylation_expression.parquet
+
+  # Independent GEO tissue cohorts, used only for zero-shot validation.
+  geo_validation:
+    GSE42752:
+      modality: tissue_methylation_450k
+      file: data/raw/tissue/geo/GSE42752/GSE42752_series_matrix.txt.gz
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42752/matrix/GSE42752_series_matrix.txt.gz
+    GSE48684:
+      modality: tissue_methylation_450k
+      file: data/raw/tissue/geo/GSE48684/GSE48684_family.soft.gz
+      url: null  # Downloaded manually (SOFT family file)
+    GSE193535:
+      modality: tissue_methylation_450k
+      file: data/raw/tissue/geo/GSE193535/GSE193535_series_matrix.txt.gz
+      url: null
+    GSE44076:
+      modality: tissue_rna_microarray
+      platform: GPL13667
+      file: data/raw/tissue/geo/GSE44076/GSE44076_series_matrix.txt.gz
+      url: null
+    GSE39582:
+      modality: tissue_rna_microarray
+      platform: GPL570
+      file: data/raw/tissue/geo/GSE39582/GSE39582_series_matrix.txt.gz
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE39nnn/GSE39582/matrix/GSE39582_series_matrix.txt.gz
+    GSE131013:
+      modality: unknown  # 13 KB file on disk; not used by any script
+      file: data/raw/tissue/geo/GSE131013/GSE131013_series_matrix.txt.gz
+      url: null
+
+reference:
+  platform_annotations_dir: data/reference/platform_annotations
+  gene_annotations_dir: data/reference/gene_annotations
+  genome_dir: data/reference/genome
+  gpl16304: data/reference/platform_annotations/illuminaMethyl450_hg19_GPL16304_TCGAlegacy
+  gpl16304_genome_build: hg19
+  gpl570_annot: data/reference/platform_annotations/GPL570.annot.gz
+  gpl570_urls:
+    - https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz
+    - https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/soft/GPL570_family.soft.gz
+  rna_gene_probemap: data/reference/gene_annotations/hugo_gencode_good_hg19_V24lift37_probemap
+
+# Planned blood-based datasets. None has been downloaded or inspected yet.
+# Sample counts, platforms and file layouts are deliberately left null until
+# each dataset is examined.
+liquid_biopsy:
+  GSE124600:
+    modality: cfdna_methylation
+    status: planned  # First liquid-biopsy experiment
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124600
+    raw_dir: data/raw/liquid_biopsy/gse124600
+    access: public
+  GSE263030:
+    modality: cfdna_5hmc
+    status: planned
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263030
+    raw_dir: data/raw/liquid_biopsy/gse263030
+    access: public
+  GSE186607:
+    modality: plasma_multiomics_superseries
+    status: planned
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186607
+    raw_dir: data/raw/liquid_biopsy/gse186607
+    access: public
+  GSE174302:
+    modality: cfrna
+    status: planned
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
+    raw_dir: data/raw/liquid_biopsy/gse174302
+    access: public
+  GSE83353:
+    modality: cfrna
+    status: planned  # Exploratory
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE83353
+    raw_dir: data/raw/liquid_biopsy/gse83353
+    access: public
+  EGA_FRAGMENTOMICS:
+    modality: fragmentomics
+    status: planned
+    accession: null  # Not yet chosen
+    source_url: null
+    raw_dir: data/raw/liquid_biopsy/ega_fragmentomics
+    access: controlled  # Requires an approved EGA data access agreement

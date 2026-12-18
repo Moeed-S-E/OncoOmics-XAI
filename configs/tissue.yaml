@@ -1,0 +1,95 @@
+# Tissue Omics Research Engine (TCGA-COAD development cohort).
+#
+# Every value below was copied from the pre-migration scripts (tag
+# pre-three-engine-migration). Changing any of them changes published
+# results. tests/test_tissue_config.py pins them to the original values.
+#
+# YAML note: write floats with a decimal point and signed exponent
+# (1.0e-4, not 1e-4). PyYAML reads "1e-4" as a string.
+
+target:
+  name: tumor_vs_normal
+  label_column: label
+  sample_types: [Primary Tumor, Solid Tissue Normal]
+  label_map:
+    Primary Tumor: 1
+    Solid Tissue Normal: 0
+
+# Seed for StratifiedGroupKFold and every model.
+random_state: 42
+
+cross_validation:
+  method: StratifiedGroupKFold
+  n_splits: 5
+  shuffle: true
+  group_column: bcr_patient_barcode
+  # When the barcode is missing, the first 12 characters of the TCGA
+  # sample ID identify the patient.
+  group_fallback_prefix_length: 12
+
+preprocessing:
+  methylation_max_missing: 0.20  # Drop probes with >20% NaN in the training fold
+  variance_threshold: 1.0e-4
+  k_rna: 200
+  k_methylation: 200
+  # Parquet footer limit for the 485,577-column methylation matrix.
+  methylation_thrift_string_size_limit: 1000000000
+
+evaluation:
+  decision_threshold: 0.5
+  target_specificity: 0.95
+
+# scale_pos_weight (XGBoost) is computed per training set as n_neg / n_pos.
+models:
+  xgboost:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_metric: logloss
+    n_jobs: -1
+  lightgbm:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    class_weight: balanced
+    n_jobs: -1
+    verbose: -1
+  random_forest:
+    n_estimators: 300
+    max_depth: 8
+    class_weight: balanced
+    n_jobs: -1
+
+# Dual-encoder late-fusion network (pipelines/tissue/models/multimodal.py).
+multimodal_pytorch:
+  epochs: 60
+  batch_size: 32
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  hidden_dim: 64
+  embedding_dim: 32
+  dropout: 0.3
+  head_hidden_dim: 32
+
+explainability:
+  n_example_features: 15
+  n_plot_features: 20
+
+pathways:
+  gene_sets: [KEGG_2021_Human, GO_Biological_Process_2023]
+  alpha: 0.05
+  min_genes: 5
+
+clinical_stress_test:
+  early_stage_group: Early_Stage_I_II
+  late_stage_group: Late_Stage_III_IV
+  stage_columns: [pathologic_stage, ajcc_pathologic_tumor_stage]
+
+external_validation:
+  # Per-sample z-score across shared genes aligns RNA-seq and microarray scales.
+  rna_row_zscore_min_std: 1.0e-6
+  gse39582_early_stages: ["1", "2"]

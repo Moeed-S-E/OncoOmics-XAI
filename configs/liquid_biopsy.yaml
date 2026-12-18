@@ -1,0 +1,45 @@
+# Liquid Biopsy Research Engine. Nothing here is implemented yet.
+#
+# Each modality has its own workflow. They are not interchangeable:
+# - 5mC (cfDNA methylation) and 5hmC (hydroxymethylation) are different
+#   marks measured by different assays and must never share a feature matrix.
+# - cfRNA and cfDNA come from different analytes.
+# - Fragmentomics uses fragment-length and end-motif features from WGS reads.
+#
+# Dataset identifiers refer to entries in configs/datasets.yaml.
+
+random_state: 42
+
+modalities:
+  cfdna_methylation:
+    datasets: [GSE124600]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation
+    status: planned
+  cfdna_5hmc:
+    datasets: [GSE263030]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_5hmc
+    status: planned
+  cfrna:
+    datasets: [GSE174302, GSE83353]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
+    status: planned
+  fragmentomics:
+    datasets: [EGA_FRAGMENTOMICS]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.fragmentomics
+    status: planned
+  multimodal_plasma:
+    # Only for samples with genuine matched measurements across modalities.
+    datasets: [GSE186607]
+    status: planned
+
+# Settings to fill in after each dataset has been examined.
+cross_validation:
+  method: StratifiedGroupKFold
+  n_splits: 5
+  group_column: null  # Patient/donor identifier, to be confirmed per dataset
+
+target:
+  name: crc_vs_control
+  # Label definitions depend on each dataset's phenotype annotations and
+  # are recorded here once inspected. Research classification only.
+  label_map: null
