@@ -8,7 +8,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 import streamlit as st
-
+from oncoomics.liquid_biopsy_ui import (
+    render_cross_compartment_tab,
+    render_liquid_biopsy_tab,
+)
 REPORTS_DIR = Path("reports")
 CLASS_NAMES = {1: "Primary tumor", 0: "Solid tissue normal"}
 ACCENT, MUTED = "#0062ce", "#aeaeb2"
@@ -392,7 +395,10 @@ def main() -> None:
         "Sample explanation": render_patient,
         "Biomarkers": render_biomarkers,
         "Pathways": render_pathways,
+        "Liquid Biopsy (cfRNA)": render_liquid_biopsy_tab,
+        "Tissue–Plasma Integration": render_cross_compartment_tab,
     }
+
     for tab, render in zip(st.tabs(list(pages)), pages.values()):
         with tab:
             render()

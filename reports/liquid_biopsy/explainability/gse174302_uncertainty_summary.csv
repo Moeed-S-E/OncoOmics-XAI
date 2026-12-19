@@ -1,0 +1,101 @@
+sample_id,disease,y_true,oof_fold,pred_prob,pred_label,entropy_bits,confidence_margin,outcome_group
+CRC-2280766,Colorectal Cancer patient,1,2,0.2813,0,0.8572,0.2187,FN
+CRC-2327118,Colorectal Cancer patient,1,5,0.9585,1,0.2492,0.4585,TP
+CRC-2334660,Colorectal Cancer patient,1,5,0.8113,1,0.6988,0.3113,TP
+CRC-2362297,Colorectal Cancer patient,1,2,0.943,1,0.3152,0.443,TP
+CRC-2372270,Colorectal Cancer patient,1,5,0.7209,1,0.8542,0.2209,TP
+CRC-2382513,Colorectal Cancer patient,1,1,0.9058,1,0.4503,0.4058,TP
+CRC-2383018,Colorectal Cancer patient,1,2,0.9815,1,0.1329,0.4815,TP
+CRC-2383387,Colorectal Cancer patient,1,5,0.9868,1,0.1015,0.4868,TP
+CRC-2383420,Colorectal Cancer patient,1,1,0.8911,1,0.4966,0.3911,TP
+CRC-2383555,Colorectal Cancer patient,1,3,0.9881,1,0.093,0.4881,TP
+CRC-2383730,Colorectal Cancer patient,1,2,0.8387,1,0.6373,0.3387,TP
+CRC-2384058,Colorectal Cancer patient,1,1,0.9902,1,0.0792,0.4902,TP
+CRC-2384108,Colorectal Cancer patient,1,3,0.9923,1,0.0652,0.4923,TP
+CRC-2384272,Colorectal Cancer patient,1,1,0.9968,1,0.0309,0.4968,TP
+CRC-2384377,Colorectal Cancer patient,1,4,0.7815,1,0.7575,0.2815,TP
+CRC-2384422,Colorectal Cancer patient,1,1,0.8439,1,0.625,0.3439,TP
+CRC-2384541,Colorectal Cancer patient,1,4,0.9396,1,0.3292,0.4396,TP
+CRC-2384548,Colorectal Cancer patient,1,3,0.2052,0,0.7322,0.2948,FN
+CRC-2384796,Colorectal Cancer patient,1,5,0.8019,1,0.7182,0.3019,TP
+CRC-2386412,Colorectal Cancer patient,1,4,0.9547,1,0.266,0.4547,TP
+CRC-2386612,Colorectal Cancer patient,1,5,0.9118,1,0.4304,0.4118,TP
+CRC-2387327,Colorectal Cancer patient,1,2,0.7288,1,0.8432,0.2288,TP
+CRC-2388859,Colorectal Cancer patient,1,1,0.7012,1,0.8798,0.2012,TP
+CRC-2388932,Colorectal Cancer patient,1,2,0.8093,1,0.7028,0.3093,TP
+CRC-2389212,Colorectal Cancer patient,1,3,0.9959,1,0.0388,0.4959,TP
+CRC-2390502,Colorectal Cancer patient,1,4,0.7356,1,0.8334,0.2356,TP
+CRC-2390539,Colorectal Cancer patient,1,3,0.8919,1,0.4942,0.3919,TP
+CRC-2390716,Colorectal Cancer patient,1,2,0.9693,1,0.1979,0.4693,TP
+CRC-2391097,Colorectal Cancer patient,1,1,0.8686,1,0.5614,0.3686,TP
+CRC-2393807,Colorectal Cancer patient,1,5,0.5122,1,0.9996,0.0122,TP
+CRC-2396217,Colorectal Cancer patient,1,3,0.8231,1,0.6733,0.3231,TP
+CRC-2396837,Colorectal Cancer patient,1,3,0.8164,1,0.6879,0.3164,TP
+CRC-2397180,Colorectal Cancer patient,1,4,0.9325,1,0.3565,0.4325,TP
+CRC-2398897,Colorectal Cancer patient,1,3,0.145,0,0.5973,0.355,FN
+CRC-2399129,Colorectal Cancer patient,1,5,0.9976,1,0.0247,0.4976,TP
+CRC-2405108,Colorectal Cancer patient,1,1,0.839,1,0.6366,0.339,TP
+CRC-2406345,Colorectal Cancer patient,1,2,0.6327,1,0.9485,0.1327,TP
+CRC-2406552,Colorectal Cancer patient,1,1,0.6803,1,0.904,0.1803,TP
+CRC-2407821,Colorectal Cancer patient,1,4,0.8886,1,0.504,0.3886,TP
+CRC-2408137,Colorectal Cancer patient,1,4,0.7972,1,0.7276,0.2972,TP
+CRC-2408162,Colorectal Cancer patient,1,4,0.5794,1,0.9817,0.0794,TP
+CRC-2408206,Colorectal Cancer patient,1,3,0.9295,1,0.3676,0.4295,TP
+CRC-2408346,Colorectal Cancer patient,1,4,0.5517,1,0.9923,0.0517,TP
+CRC-2408784,Colorectal Cancer patient,1,1,0.896,1,0.4816,0.396,TP
+CRC-2410759,Colorectal Cancer patient,1,3,0.3701,0,0.9507,0.1299,FN
+CRC-2410966,Colorectal Cancer patient,1,2,0.7579,1,0.7984,0.2579,TP
+CRC-2411883,Colorectal Cancer patient,1,5,0.5771,1,0.9828,0.0771,TP
+CRC-2411896,Colorectal Cancer patient,1,2,0.8352,1,0.6456,0.3352,TP
+CRC-2412048,Colorectal Cancer patient,1,1,0.6715,1,0.9134,0.1715,TP
+CRC-2412066,Colorectal Cancer patient,1,4,0.9391,1,0.3308,0.4391,TP
+CRC-9299429,Colorectal Cancer patient,1,2,0.7647,1,0.7872,0.2647,TP
+CRC-2380493,Colorectal Cancer patient,1,3,0.9976,1,0.0245,0.4976,TP
+CRC-2384076,Colorectal Cancer patient,1,5,0.9746,1,0.1709,0.4746,TP
+CRC-2384226,Colorectal Cancer patient,1,4,0.803,1,0.716,0.303,TP
+NC_ChQ-10,Healthy donor,0,5,0.0044,0,0.0409,0.4956,TN
+NC_ChQ-11,Healthy donor,0,5,0.0018,0,0.0188,0.4982,TN
+NC_ChQ-24,Healthy donor,0,1,0.006,0,0.0531,0.494,TN
+NC_ChQ-26,Healthy donor,0,3,0.0016,0,0.0169,0.4984,TN
+NC_ChQ-27,Healthy donor,0,4,0.1789,0,0.6778,0.3211,TN
+NC_ChQ-29,Healthy donor,0,5,0.0044,0,0.0404,0.4956,TN
+NC_ChQ-35,Healthy donor,0,3,0.0013,0,0.0146,0.4987,TN
+NC_ChQ-36,Healthy donor,0,5,0.0105,0,0.0838,0.4895,TN
+NC_ChQ-40,Healthy donor,0,2,0.0159,0,0.1175,0.4841,TN
+NC_ChQ-51,Healthy donor,0,1,0.0025,0,0.025,0.4975,TN
+NC_ChQ-52,Healthy donor,0,4,0.0006,0,0.0077,0.4994,TN
+NC_ChQ-61,Healthy donor,0,4,0.0221,0,0.153,0.4779,TN
+NC_ChQ-65,Healthy donor,0,1,0.0058,0,0.0512,0.4942,TN
+NC_ChQ-70,Healthy donor,0,3,0.0004,0,0.0048,0.4996,TN
+NC_ChQ-71,Healthy donor,0,5,0.0022,0,0.0225,0.4978,TN
+NC_HaiB-1,Healthy donor,0,1,0.0445,0,0.2626,0.4555,TN
+NC_HaiB-2,Healthy donor,0,3,0.0033,0,0.0318,0.4967,TN
+NC_HaiB-3,Healthy donor,0,2,0.0133,0,0.1018,0.4867,TN
+NC_PKU-2359973,Healthy donor,0,3,0.6317,1,0.9494,0.1317,FP
+NC_PKU-2392931,Healthy donor,0,3,0.7878,1,0.7456,0.2878,FP
+NC_PKU-2392932,Healthy donor,0,3,0.6414,1,0.9415,0.1414,FP
+NC_PKU-2392993,Healthy donor,0,5,0.475,0,0.9982,0.025,TN
+NC_PKU-2394780,Healthy donor,0,2,0.3632,0,0.9453,0.1368,TN
+NC_PKU-2396996,Healthy donor,0,2,0.5172,1,0.9991,0.0172,FP
+NC_PKU-2397878,Healthy donor,0,5,0.5053,1,0.9999,0.0053,FP
+NC_PKU-2399728,Healthy donor,0,4,0.299,0,0.8801,0.201,TN
+NC_PKU-28,Healthy donor,0,2,0.1335,0,0.5669,0.3665,TN
+NC_PKU-33,Healthy donor,0,5,0.6962,1,0.8859,0.1962,FP
+NC_PKU-37,Healthy donor,0,2,0.0543,0,0.3044,0.4457,TN
+NC_PKU-48,Healthy donor,0,3,0.4366,0,0.9884,0.0634,TN
+NC_PKU-56,Healthy donor,0,2,0.7834,1,0.7539,0.2834,FP
+NC_PKU-69,Healthy donor,0,4,0.3432,0,0.9278,0.1568,TN
+NC_PKU-8111237,Healthy donor,0,4,0.4928,0,0.9999,0.0072,TN
+NC_ShH-1903250135,Healthy donor,0,5,0.0162,0,0.1195,0.4838,TN
+NC_ShH-1903250204,Healthy donor,0,1,0.0795,0,0.4004,0.4205,TN
+NC_ShH-1903250374,Healthy donor,0,5,0.0175,0,0.1269,0.4825,TN
+NC_ChQ-21,Healthy donor,0,1,0.006,0,0.0532,0.494,TN
+NC_ChQ-23,Healthy donor,0,4,0.0028,0,0.0282,0.4972,TN
+NC_ChQ-25,Healthy donor,0,2,0.0018,0,0.019,0.4982,TN
+NC_ChQ-28,Healthy donor,0,2,0.0213,0,0.1488,0.4787,TN
+NC_ChQ-49,Healthy donor,0,4,0.0097,0,0.0788,0.4903,TN
+NC_ChQ-58,Healthy donor,0,1,0.0407,0,0.2455,0.4593,TN
+NC_PKU-2392860,Healthy donor,0,1,0.289,0,0.8674,0.211,TN
+NC_PKU-2397512,Healthy donor,0,4,0.5987,1,0.9717,0.0987,FP
+NC_PKU-34,Healthy donor,0,3,0.4281,0,0.985,0.0719,TN
+NC_PKU-50,Healthy donor,0,1,0.6858,1,0.898,0.1858,FP
