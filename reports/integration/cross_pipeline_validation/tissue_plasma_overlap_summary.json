@@ -1,0 +1,17 @@
+{
+  "tissue_shap_source": "reports/shap_biomarker_rankings.csv",
+  "measured_plasma_mrna_genes": 14681,
+  "tissue_biomarker_genes": 277,
+  "tissue_genes_in_plasma_background": 133,
+  "plasma_selected_mrna_any_fold": 374,
+  "plasma_selected_mrna_stable_4of5": 144,
+  "overlap_any_fold_count": 2,
+  "overlap_stable_4of5_count": 0,
+  "overlap_genes_any_fold": [
+    "CA1",
+    "HSP90AB1"
+  ],
+  "overlap_genes_stable_4of5": [],
+  "fisher_odds_ratio": 0.5817943035377164,
+  "fisher_p_value": 0.8565421272728838
+}
