@@ -1,0 +1,6 @@
+{
+  "threshold_90_spec": 0.6365,
+  "threshold_95_spec": 0.6936,
+  "crc_mean_age": 65.39,
+  "healthy_mean_age": 55.39
+}

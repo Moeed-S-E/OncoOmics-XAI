@@ -11,4 +11,7 @@ wheels/
 
 # Project datasets
 data/
-docs/
+docs/architecture.md
+docs/da*
+docs/p*
+docs/m*
