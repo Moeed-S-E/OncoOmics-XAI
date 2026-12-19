@@ -1,0 +1,6 @@
+dataset_id,modality,n_gsm_records,extra_files,matrix_shapes
+GSE124600,5mC_methylation,340,GSE124600_sumP_20181112CRC_uploadGEO_nodup1.5_6_12_C_umepm.txt.gz,"GSE124600_sumP_20181112CRC_uploadGEO_nodup1.5_6_12_C_umepm.txt.gz: 205250 rows x 8 cols (first 5 cols: ['#chr', 'str', 'end', 'CGI_num', 'cgcgcgg_num'])"
+GSE174302,cfRNA,230,,
+GSE186607,multiomics_superseries,404,,
+GSE263030,5hmC,602,GSE263030_ReadsCount.txt.gz,"GSE263030_ReadsCount.txt.gz: 19100 rows x 602 cols (first 5 cols: ['PLCO337', 'PLCO325', 'PLCO556', 'PLCO257', 'PLCO233'])"
+GSE83353,cfRNA,10,GSE83353_RAW.tar,
