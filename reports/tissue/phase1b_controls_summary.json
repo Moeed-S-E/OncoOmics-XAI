@@ -1,0 +1,12 @@
+{
+  "observed_roc_auc": 0.9992427110942826,
+  "null_roc_auc_mean": 0.7163290420295343,
+  "null_roc_auc_std": 0.0728863078748629,
+  "empirical_p_value": 0.047619047619047616,
+  "n_permutations": 20,
+  "calibration": {
+    "brier_score": 0.014587462345619395,
+    "ece": 0.09087642861737148,
+    "n_samples": 297
+  }
+}
