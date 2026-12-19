@@ -10,6 +10,16 @@
 
 **OncoOmics XAI** is an end-to-end, leakage-free multiomic machine learning pipeline for colorectal adenocarcinoma (**TCGA-COAD**) that integrates **RNA-seq gene expression** and **Illumina 450K DNA methylation** to distinguish tumor from normal colon tissue, explain predictions via out-of-fold **SHAP** attributions and **GSEApy** pathway enrichment, and validate generalization zero-shot across **5 independent NCBI GEO cohorts (1,149 unseen samples)**.
 
+The repository is organized as three engines inside one installable package, `oncoomics` (`src/oncoomics/`):
+
+| Engine | Status | Purpose |
+| :--- | :--- | :--- |
+| **Tissue** (`pipelines/tissue`) | Implemented | TCGA-COAD development cohort, benchmarks, SHAP, stress test, 5 GEO validation cohorts |
+| **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) implemented; cfDNA methylation, 5hmC, fragmentomics and multimodal fusion are empty stubs | Blood-based CRC classification |
+| **Integration** (`integration/`) | Tissue-to-plasma gene overlap and CpG-to-gene/pathway code implemented; evidence builder and scoring are empty stubs | Compares biomarkers across engines |
+
+See [`docs/`](docs/README.md) for architecture, run instructions, report layout and the dataset registry.
+
 ### Key Highlights
 * **Leakage-Free Patient-Grouped CV:** 5-fold `StratifiedGroupKFold` grouped by `bcr_patient_barcode` across **297 aligned TCGA-COAD samples** (**281 unique patients**, 16 paired tumor/normal donors, **0 patient overlap** across folds).
 * **Multi-Modal Deep Learning & Tabular Benchmark:** Compares **PyTorch Dual-Encoder Late Fusion**, **Random Forest**, **XGBoost**, and **LightGBM** across `RNA_only`, `Meth_only`, and `Multiomic_Fusion`.
@@ -18,7 +28,9 @@
 * **5-Cohort Zero-Shot External Validation (1,149 Unseen Samples):**
   * **450K Methylation (3 cohorts, 318 samples):** `GSE42752`, `GSE48684` (**92.9% sensitivity at 97.6% specificity on precancerous adenomas**), and `GSE193535` (paired adjacent normals exposing probability calibration shift).
   * **RNA Expression (2 cohorts, 831 samples):** `GSE44076` (**0 false positives across 148 healthy + adjacent normals**) and `GSE39582` (**0.9996 ROC-AUC**, 100% specificity).
-* **Interactive Streamlit Portal:** 6-tab dashboard (`app.py`) reading precomputed artifacts from `reports/` for zero-setup cloud deployment.
+* **Statistical Controls (Phase 1B):** Bootstrap 95% CIs, calibration (Brier, ECE) and patient-aware label-permutation test on RNA-only XGBoost (`src/oncoomics/evaluation/`).
+* **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features), and a tissue-to-plasma biomarker overlap check.
+* **Interactive Streamlit Portal:** 6-tab dashboard (`app.py`) reading precomputed tissue artifacts from `reports/` for zero-setup cloud deployment.
 
 ---
 
@@ -52,7 +64,7 @@ Raw UCSC Xena matrices (`COAD_clinicalMatrix`, `HiSeqV2`, `HumanMethylation450.g
 
 ---
 
-### 2. Clinical Stage Stress Test (`src/clinical_stress_test.py`)
+### 2. Clinical Stage Stress Test (`oncoomics.pipelines.tissue.evaluation.clinical_stress_test`)
 
 | Task | Samples | Best Model | OOF ROC-AUC | OOF PR-AUC | OOF F1 |
 | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -111,8 +123,8 @@ Models were trained strictly on **TCGA-COAD** and evaluated zero-shot without co
 
 ## Explainable AI & Biological Validation
 
-* **OOF SHAP Feature Attribution (`src/xai_shap.py`):** Among the top 50 SHAP features in Early-Fusion XGBoost, **41 are RNA genes** and **9 are CpG probes** (top CpG: `cg22098115` at #15). Core 5/5-fold stable RNA drivers include `DHRS11`, `OTOP2`, `KIAA1199`, `GLTP`, `CLEC3B`, and `GCG`.
-* **Biomarker Stability & Mapping (`src/pathway_enrichment.py`):** **`152` RNA genes** and **`130` CpG probes** (mapped via `GPL16304` to **`67` unique genes**, `216` combined) were selected across all 5 CV folds.
+* **OOF SHAP Feature Attribution (`oncoomics.explainability.shap_analysis`):** Among the top 50 SHAP features in Early-Fusion XGBoost, **41 are RNA genes** and **9 are CpG probes** (top CpG: `cg22098115` at #15). Core 5/5-fold stable RNA drivers include `DHRS11`, `OTOP2`, `KIAA1199`, `GLTP`, `CLEC3B`, and `GCG`.
+* **Biomarker Stability & Mapping (`oncoomics.integration.pathways.enrichment`):** **`152` RNA genes** and **`130` CpG probes** (mapped via `GPL16304` to **`67` unique genes**, `216` combined) were selected across all 5 CV folds.
 * **GSEApy Pathway Enrichment (`reports/gseapy_pathways.csv`):**
   * **`RNA_stable_5folds` (3 FDR-significant pathways, `Adj P < 0.05`):** *Neuroactive ligand-receptor interaction* (`0.0092`), *Nicotine addiction* (`0.0176`), and *Synaptic transmission, glutamatergic* (`0.0417`).
   * **`Meth_mapped_stable_5folds` & `Multiomic_combined`:** `0` pathways crossed `Adj P < 0.05`, though combined analysis surfaced biologically suggestive colorectal themes (`Adj P ≥ 0.0923`) including epithelial cell-cell adhesion (`CLDN1`, `CLDN8`, `CDH3`), TGF-β/Wnt signaling (`SMAD3`, `WNT2`), and gut hormones (`PYY`, `GCG`, `SST`).
@@ -132,34 +144,75 @@ Models were trained strictly on **TCGA-COAD** and evaluated zero-shot without co
 
 ---
 
+## Statistical Controls on TCGA-COAD (Phase 1B)
+
+Run by `oncoomics.evaluation.permutation_tests` on RNA-only XGBoost with the same 5-fold patient-grouped CV. Outputs are in `reports/tissue/`.
+
+| Metric | Value | 95% bootstrap CI |
+| :--- | :---: | :---: |
+| ROC-AUC | `0.9992` | `0.9970`–`1.0000` |
+| PR-AUC | `0.9999` | `0.9998`–`1.0000` |
+| Sensitivity | `0.9964` | `0.9892`–`1.0000` |
+| Specificity (`0.5` cutoff) | `0.7895` | `0.5789`–`0.9474` |
+
+* **Permutation test:** 20 patient-aware label permutations gave a null ROC-AUC of `0.716 ± 0.073`. With 20 permutations the smallest possible p-value is `1/21 = 0.0476`, which is what was observed, so the test is limited by the permutation count.
+* **Calibration:** Brier `0.0146`, ECE `0.0909`. The 19 normals again limit the specificity estimate.
+
+---
+
+## Liquid Biopsy: Plasma cfRNA (`GSE174302`)
+
+Phase 4 benchmark of 5-fold `StratifiedKFold` on intron-spanning cfRNA features (`log1p` CPM, top `200` features per fold). The cohort metadata used here contains no patient identifier, so the folds are not patient-grouped. Results are in `reports/liquid_biopsy/benchmarks/`.
+
+| Task | Samples | Best model / features | ROC-AUC (95% CI) | Sens. @ 95% spec. |
+| :--- | :--- | :--- | :---: | :---: |
+| CRC vs. Healthy | `54` vs `46` | Logistic regression, `mRNA_only` | `0.951` (`0.912`–`0.980`) | `0.796` |
+| CRC vs. Other Cancers | `54` vs `130` | XGBoost, `all_cfrna` | `0.784` (`0.714`–`0.846`) | `0.296` |
+
+circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `reports/liquid_biopsy/benchmarks/gse174302_cfrna_roc_pr_curves.png`.
+
+**Tissue-to-plasma overlap (`reports/integration/cross_pipeline_validation/`):** Of `277` tissue biomarker genes, `133` are measured in plasma. Only `CA1` and `HSP90AB1` appear among the `374` plasma-selected mRNAs in any fold, and none are stable in 4 of 5 folds (Fisher `p = 0.857`). The tissue biomarkers therefore do not transfer to plasma in this analysis.
+
+---
+
+## Documentation
+
+| File | Content |
+| :--- | :--- |
+| [`docs/README.md`](docs/README.md) | Index |
+| [`docs/architecture.md`](docs/architecture.md) | Package layout, configuration, path handling, design rules |
+| [`docs/pipelines.md`](docs/pipelines.md) | Ordered commands for every workflow, inputs and outputs |
+| [`docs/reports.md`](docs/reports.md) | Report directory layout and which files the portal reads |
+| [`docs/dataset_registry.md`](docs/dataset_registry.md) | Every dataset, its modality, location and use |
+| [`docs/migration_audit.md`](docs/migration_audit.md) | Record of the move from flat scripts to the package |
+
+---
+
 ## Repository Structure
 
 ```text
-├── app.py                              # 6-tab Streamlit XAI & Validation Portal
-├── pyproject.toml                      # uv-managed dependencies (Python 3.12+)
-├── reports/                            # Precomputed CSV/JSON metrics & PNG figures
-├── src/
-│   ├── dataset_inspection.py           # Raw cohort inspection
-│   ├── sample_alignment.py             # 3-way TCGA-COAD sample intersection
-│   ├── sample_manifest.py              # Deterministic 297-sample manifest
-│   ├── rna_preprocessing.py            # HiSeqV2 -> float32 parquet
-│   ├── methylation_preprocessing.py    # 450K -> float32 parquet
-│   ├── cross-modality-alignment.py     # Sample order & integrity verification
-│   ├── baseline_xgboost.py             # 5-fold StratifiedGroupKFold baseline
-│   ├── tabular_benchmark.py            # 3-model × 3-modality benchmark
-│   ├── multimodal_pytorch.py           # Dual-encoder PyTorch late fusion
-│   ├── xai_shap.py                     # OOF TreeExplainer SHAP analysis
-│   ├── pathway_enrichment.py           # GPL16304 CpG mapping + GSEApy enrichment
-│   ├── scientific_audit.py             # Patient overlap & fold-coverage audit
-│   ├── clinical_stress_test.py         # Early-vs-Normal & Late-vs-Early stress test
-│   ├── external_validation.py          # Zero-shot 450K validation (GSE42752)
-│   ├── external_validation_gse48684.py # Zero-shot 450K validation (GSE48684)
-│   ├── external_validation_gse193535.py# Zero-shot 450K validation (GSE193535)
-│   ├── external_validation_rna.py      # Zero-shot RNA validation (GSE44076)
-│   └── external_validation_gse39582.py # Zero-shot RNA validation (GSE39582)
-└── notebooks/
-    └── 01_sample_alignment.ipynb
+├── app.py                        # 6-tab Streamlit XAI & Validation Portal (reads reports/)
+├── pyproject.toml                # uv project, installs the `oncoomics` package (Python 3.12+)
+├── requirements.txt              # uv export for Streamlit Cloud deployment
+├── configs/                      # YAML: project paths, datasets, tissue and liquid-biopsy settings
+├── src/oncoomics/
+│   ├── core/                     # config loading, central paths, logging, seeds
+│   ├── data/                     # loaders (TCGA, GEO), manifest builders, validation stubs
+│   ├── pipelines/
+│   │   ├── tissue/               # preprocessing, models, evaluation (TCGA-COAD + 5 GEO cohorts)
+│   │   └── liquid_biopsy/        # cfRNA implemented, other modalities are stubs
+│   ├── explainability/           # OOF SHAP (shap_analysis.py)
+│   ├── evaluation/               # metrics, scientific audit, bootstrap CIs, calibration, permutation tests
+│   ├── integration/              # CpG-to-gene, pathway enrichment, tissue-plasma comparison
+│   └── reporting/                # empty stubs
+├── tests/                        # pytest: config, paths, manifest, patient groups
+├── reports/                      # precomputed CSV/JSON metrics and PNG figures
+├── data/                         # git-ignored raw, interim, reference and manifest data
+├── models/  experiments/  notebooks/   # reserved per-engine folders
+└── docs/                         # architecture, pipelines, reports, dataset registry
 ```
+
+Scripts that used to live in `src/*.py` are now modules of the package. The mapping is in [`docs/migration_audit.md`](docs/migration_audit.md).
 
 ---
 
@@ -173,21 +226,29 @@ uv sync
 uv run streamlit run app.py
 ```
 
-### 2. Reproduce the Full Pipeline
-Place TCGA-COAD raw files (`COAD_clinicalMatrix`, `HiSeqV2`, `HumanMethylation450.gz`, `illuminaMethyl450_hg19_GPL16304_TCGAlegacy`) in `data/raw/` and run from the repository root. The modeling scripts load the full RNA and methylation matrices and need a large amount of memory.
+### 2. Run the Tests
 
 ```bash
-uv run python src/sample_manifest.py
-uv run python src/rna_preprocessing.py
-uv run python src/methylation_preprocessing.py
-uv run python src/cross-modality-alignment.py
-uv run python src/tabular_benchmark.py
-uv run python src/multimodal_pytorch.py
-uv run python src/xai_shap.py
-uv run python src/pathway_enrichment.py
-uv run python src/scientific_audit.py
-uv run python src/clinical_stress_test.py
+uv run pytest
 ```
+
+### 3. Reproduce the Tissue Pipeline
+Place the TCGA-COAD raw files and GEO cohorts where `configs/datasets.yaml` expects them (see [`docs/dataset_registry.md`](docs/dataset_registry.md), which also lists the expected folder layout). Each step is a module run from the repository root. The modeling steps load the full RNA and methylation matrices and need a large amount of memory.
+
+```bash
+uv run python -m oncoomics.data.manifests.build_manifest
+uv run python -m oncoomics.pipelines.tissue.preprocessing.rna
+uv run python -m oncoomics.pipelines.tissue.preprocessing.methylation
+uv run python -m oncoomics.pipelines.tissue.preprocessing.alignment_check
+uv run python -m oncoomics.pipelines.tissue.models.tabular
+uv run python -m oncoomics.pipelines.tissue.models.multimodal
+uv run python -m oncoomics.explainability.shap_analysis
+uv run python -m oncoomics.integration.pathways.enrichment
+uv run python -m oncoomics.evaluation.scientific_audit
+uv run python -m oncoomics.pipelines.tissue.evaluation.clinical_stress_test
+```
+
+The liquid-biopsy, external-validation and Phase 1B commands are in [`docs/pipelines.md`](docs/pipelines.md). To re-run without overwriting published results, set `ONCOOMICS_REPORT_OUTPUT_DIR` to another directory.
 
 ---
 
@@ -195,5 +256,8 @@ uv run python src/clinical_stress_test.py
 
 1. **Scarce Internal Normals (`19` samples):** On TCGA-COAD, each misclassified normal sample changes specificity by `5.26%` (`1/19`), which motivated external validation against `300+` unseen normal/adjacent controls across GEO.
 2. **Domain Shift & Threshold Calibration (`GSE193535`):** On 100% paired adjacent-normal 450K tissue (`GSE193535`), XGBoost retained `0.8774` ROC-AUC but dropped to `3.7%` specificity (`52/54` false positives) at the uncalibrated `0.5` cutoff, highlighting adjacent-normal field effects and cross-cohort calibration drift.
-3. **Tissue Biopsy vs. Liquid Biopsy:** Both TCGA-COAD and all 5 GEO cohorts are **solid tissue** biopsies (fresh-frozen/FFPE), not cell-free DNA (cfDNA) blood draws.
+3. **Tissue Results Are Not Blood Results:** TCGA-COAD and all 5 GEO validation cohorts are **solid tissue** (fresh-frozen/FFPE). The only blood-based result is the small cfRNA benchmark (`100` samples for CRC vs. healthy), and tissue biomarkers did not overlap with plasma-selected genes.
 4. **Staging vs. Detection:** Models strongly separate tumor from normal tissue (`~1.00` AUC), but struggle to separate Late-Stage from Early-Stage tumors (`0.7226` AUC).
+5. **Plasma Folds Are Not Patient-Grouped:** The `GSE174302` metadata has no patient identifier, so repeated samples from one donor, if any, cannot be excluded from the cfRNA folds.
+6. **Permutation Test Resolution:** Phase 1B used 20 permutations, so the smallest possible p-value is `0.0476`.
+7. **Report Layout Is Mid-Migration:** The original tissue reports are still in the flat `reports/` directory, which `app.py` reads. New outputs go to `reports/<engine>/<category>/` (see [`docs/reports.md`](docs/reports.md)).

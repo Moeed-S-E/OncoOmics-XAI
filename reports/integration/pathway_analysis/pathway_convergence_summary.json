@@ -1,0 +1,8 @@
+{
+  "tissue_sig_pathways_fdr05": 3,
+  "plasma_sig_pathways_fdr05": 73,
+  "shared_sig_pathways_count": 0,
+  "shared_sig_pathways": [],
+  "pathway_fisher_odds_ratio": 0.0,
+  "pathway_fisher_p_value": 1.0
+}
