@@ -16,7 +16,7 @@ The repository is organized as three engines inside one installable package, `on
 | :--- | :--- | :--- |
 | **Tissue** (`pipelines/tissue`) | Implemented | TCGA-COAD development cohort, benchmarks, SHAP, stress test, 5 GEO validation cohorts |
 | **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) implemented; cfDNA methylation, 5hmC, fragmentomics and multimodal fusion are empty stubs | Blood-based CRC classification |
-| **Integration** (`integration/`) | Tissue-to-plasma gene overlap and CpG-to-gene/pathway code implemented; evidence builder and scoring are empty stubs | Compares biomarkers across engines |
+| **Integration** (`integration/`) | Tissue-to-plasma gene overlap, CpG-to-gene mapping, tissue and plasma pathway enrichment, and cross-compartment evidence scoring implemented | Compares biomarkers across engines |
 
 See [`docs/`](docs/README.md) for architecture, run instructions, report layout and the dataset registry.
 
@@ -29,8 +29,10 @@ See [`docs/`](docs/README.md) for architecture, run instructions, report layout 
   * **450K Methylation (3 cohorts, 318 samples):** `GSE42752`, `GSE48684` (**92.9% sensitivity at 97.6% specificity on precancerous adenomas**), and `GSE193535` (paired adjacent normals exposing probability calibration shift).
   * **RNA Expression (2 cohorts, 831 samples):** `GSE44076` (**0 false positives across 148 healthy + adjacent normals**) and `GSE39582` (**0.9996 ROC-AUC**, 100% specificity).
 * **Statistical Controls (Phase 1B):** Bootstrap 95% CIs, calibration (Brier, ECE) and patient-aware label-permutation test on RNA-only XGBoost (`src/oncoomics/evaluation/`).
-* **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features), and a tissue-to-plasma biomarker overlap check.
-* **Interactive Streamlit Portal:** 6-tab dashboard (`app.py`) reading precomputed tissue artifacts from `reports/` for zero-setup cloud deployment.
+* **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features), with per-sample explanations, calibration and uncertainty analysis.
+* **Tissue-Plasma Integration:** Gene-level overlap, pathway-level overlap and a 0-100 cross-compartment evidence score for `649` candidate biomarkers.
+* **Subgroup Audit:** Sex, age and collection-center breakdown of the plasma classifier, which exposes center confounding.
+* **Interactive Streamlit Portal:** 8-tab dashboard (`app.py`) reading precomputed artifacts from `reports/` for zero-setup cloud deployment.
 
 ---
 
@@ -171,7 +173,17 @@ Phase 4 benchmark of 5-fold `StratifiedKFold` on intron-spanning cfRNA features 
 
 circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `reports/liquid_biopsy/benchmarks/gse174302_cfrna_roc_pr_curves.png`.
 
-**Tissue-to-plasma overlap (`reports/integration/cross_pipeline_validation/`):** Of `277` tissue biomarker genes, `133` are measured in plasma. Only `CA1` and `HSP90AB1` appear among the `374` plasma-selected mRNAs in any fold, and none are stable in 4 of 5 folds (Fisher `p = 0.857`). The tissue biomarkers therefore do not transfer to plasma in this analysis.
+**Calibration and uncertainty (CRC vs. healthy, `n = 100`):** `TP = 50`, `TN = 37`, `FP = 9`, `FN = 4`. Brier `0.0957`, ECE `0.0906`. Misclassified samples have higher predictive entropy than correct ones (`0.868` vs. `0.436` bits). Per-sample log-odds contributions are in `reports/liquid_biopsy/explainability/`.
+
+**Tissue-to-plasma overlap (`reports/integration/cross_pipeline_validation/`):** Of `277` tissue biomarker genes, `133` are measured in plasma. Only `CA1` and `HSP90AB1` appear among the `374` plasma-selected mRNAs in any fold, and none are stable in 4 of 5 folds (Fisher `p = 0.857`). The tissue biomarkers therefore do not transfer to plasma in this analysis. `144` plasma mRNAs are stable in at least 4 of 5 folds.
+
+**Pathway overlap (`reports/integration/pathway_analysis/`):** `73` plasma pathways are FDR-significant (`Adj P < 0.05`), led by cytoplasmic translation and ribosome terms driven by downregulated `RPL`/`RPS` genes. None overlap with the `3` significant tissue pathways.
+
+**Evidence score (`reports/integration/biomarker_evidence/`):** `649` genes are scored 0-100 and placed in four tiers: `2` cross-compartment (`CA1`, `HSP90AB1`), `56` plasma CRC-specific, `164` tissue-anchored and `427` single-compartment candidates. The score is a transparent heuristic, not a validated predictor.
+
+**Subgroup and center audit (`reports/integration/final_validation/`):** All `54` CRC samples share one ID prefix, while healthy controls carry collection-center tags. Specificity at the `0.5` cutoff is `100%` for `ChQ` (`21/21`) but `52.6%` (`10/19`) for `PKU`, so part of the plasma signal may reflect center rather than disease. CRC patients are older than healthy controls (`65.4` vs. `55.4` mean years).
+
+The full liquid-biopsy and integration write-up is in [`docs/final_report.md`](docs/final_report.md).
 
 ---
 
@@ -183,6 +195,7 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 | [`docs/architecture.md`](docs/architecture.md) | Package layout, configuration, path handling, design rules |
 | [`docs/pipelines.md`](docs/pipelines.md) | Ordered commands for every workflow, inputs and outputs |
 | [`docs/reports.md`](docs/reports.md) | Report directory layout and which files the portal reads |
+| [`docs/final_report.md`](docs/final_report.md) | Research report for the liquid-biopsy, integration and audit work |
 | [`docs/dataset_registry.md`](docs/dataset_registry.md) | Every dataset, its modality, location and use |
 | [`docs/migration_audit.md`](docs/migration_audit.md) | Record of the move from flat scripts to the package |
 
@@ -191,7 +204,7 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 ## Repository Structure
 
 ```text
-├── app.py                        # 6-tab Streamlit XAI & Validation Portal (reads reports/)
+├── app.py                        # 8-tab Streamlit XAI & Validation Portal (reads reports/)
 ├── pyproject.toml                # uv project, installs the `oncoomics` package (Python 3.12+)
 ├── requirements.txt              # uv export for Streamlit Cloud deployment
 ├── configs/                      # YAML: project paths, datasets, tissue and liquid-biopsy settings
@@ -201,9 +214,10 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 │   ├── pipelines/
 │   │   ├── tissue/               # preprocessing, models, evaluation (TCGA-COAD + 5 GEO cohorts)
 │   │   └── liquid_biopsy/        # cfRNA implemented, other modalities are stubs
-│   ├── explainability/           # OOF SHAP (shap_analysis.py)
-│   ├── evaluation/               # metrics, scientific audit, bootstrap CIs, calibration, permutation tests
-│   ├── integration/              # CpG-to-gene, pathway enrichment, tissue-plasma comparison
+│   ├── explainability/           # OOF SHAP (shap_analysis.py), plasma explanations (plasma_explanations.py)
+│   ├── evaluation/               # metrics, scientific audit, bootstrap CIs, calibration, permutation tests, site audit
+│   ├── integration/              # CpG-to-gene, pathway enrichment, tissue-plasma comparison, evidence scoring
+│   ├── liquid_biopsy_ui.py       # Streamlit renderers for the liquid-biopsy and integration tabs
 │   └── reporting/                # empty stubs
 ├── tests/                        # pytest: config, paths, manifest, patient groups
 ├── reports/                      # precomputed CSV/JSON metrics and PNG figures
@@ -248,7 +262,7 @@ uv run python -m oncoomics.evaluation.scientific_audit
 uv run python -m oncoomics.pipelines.tissue.evaluation.clinical_stress_test
 ```
 
-The liquid-biopsy, external-validation and Phase 1B commands are in [`docs/pipelines.md`](docs/pipelines.md). To re-run without overwriting published results, set `ONCOOMICS_REPORT_OUTPUT_DIR` to another directory.
+The liquid-biopsy, integration, external-validation and Phase 1B commands are in [`docs/pipelines.md`](docs/pipelines.md). To re-run without overwriting published results, set `ONCOOMICS_REPORT_OUTPUT_DIR` to another directory.
 
 ---
 
@@ -259,5 +273,6 @@ The liquid-biopsy, external-validation and Phase 1B commands are in [`docs/pipel
 3. **Tissue Results Are Not Blood Results:** TCGA-COAD and all 5 GEO validation cohorts are **solid tissue** (fresh-frozen/FFPE). The only blood-based result is the small cfRNA benchmark (`100` samples for CRC vs. healthy), and tissue biomarkers did not overlap with plasma-selected genes.
 4. **Staging vs. Detection:** Models strongly separate tumor from normal tissue (`~1.00` AUC), but struggle to separate Late-Stage from Early-Stage tumors (`0.7226` AUC).
 5. **Plasma Folds Are Not Patient-Grouped:** The `GSE174302` metadata has no patient identifier, so repeated samples from one donor, if any, cannot be excluded from the cfRNA folds.
+   **Plasma Center Confounding:** CRC samples and healthy controls come from different collection centers (see the subgroup audit), and no second plasma cohort was usable for external validation (`GSE124600` and `GSE263030` are blocked).
 6. **Permutation Test Resolution:** Phase 1B used 20 permutations, so the smallest possible p-value is `0.0476`.
 7. **Report Layout Is Mid-Migration:** The original tissue reports are still in the flat `reports/` directory, which `app.py` reads. New outputs go to `reports/<engine>/<category>/` (see [`docs/reports.md`](docs/reports.md)).
