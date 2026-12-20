@@ -164,7 +164,7 @@ Run by `oncoomics.evaluation.permutation_tests` on RNA-only XGBoost with the sam
 | Specificity (`0.5` cutoff) | `0.7895` | `0.5789`–`0.9474` |
 
 * **Permutation test:** 20 patient-aware label permutations gave a null ROC-AUC of `0.716 ± 0.073`. With 20 permutations the smallest possible p-value is `1/21 = 0.0476`, which is what was observed, so the test is limited by the permutation count. *Phase 01 update:* with 200 permutations (selection and fitting repeated inside each) the donor-structured null is `0.715 ± 0.070` and a chance-level global null is `0.495 ± 0.096`. Neither null reached the observed AUC (`0.9998`), so `p = 1/201 = 0.005` is the floor. The donor-structured null is not centred on 0.5 because about half of the 16 paired normals keep their label.
-* **Confidence intervals:** the table above resamples samples, not donors. Donor-level CIs for the same models are in `reports/tissue/audit/model_evaluation_cluster_ci_phase01.csv` (for example RNA XGBoost specificity `0.8947`, donor CI `0.7368`–`1.0`).
+* **Confidence intervals:** the table above resamples samples, not donors. Donor-level CIs for the same models are in `reports/tissue/audit/model_evaluation_cluster_ci.csv` (for example RNA XGBoost specificity `0.8947`, donor CI `0.7368`–`1.0`).
 * **Calibration:** Brier `0.0146`, ECE `0.0909`. The 19 normals again limit the specificity estimate.
 
 ---

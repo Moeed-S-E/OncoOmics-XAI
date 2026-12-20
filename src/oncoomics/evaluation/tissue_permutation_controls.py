@@ -9,7 +9,7 @@ every permutation, with the same donor-grouped, seeded CV as the observed run:
 * ``global``: ``permute_labels_global``. Breaks the feature-label link
   completely (chance-level null). CV stays donor-grouped.
 
-Writes ``reports/tissue/audit/permutation_phase01.json`` and a CSV of null AUCs.
+Writes ``reports/tissue/audit/permutation_results.json`` and a CSV of null AUCs.
 """
 
 from __future__ import annotations
@@ -79,8 +79,8 @@ def main() -> None:  # pragma: no cover - needs raw data
             "min_possible_p": float(1 / (1 + len(a))),
         }
         print(name, out[name], flush=True)
-    pd.DataFrame(null_rows).to_csv(OUT_DIR / "permutation_null_phase01.csv", index=False)
-    (OUT_DIR / "permutation_phase01.json").write_text(json.dumps(out, indent=2))
+    pd.DataFrame(null_rows).to_csv(OUT_DIR / "permutation_null.csv", index=False)
+    (OUT_DIR / "permutation_results.json").write_text(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

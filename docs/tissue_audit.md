@@ -2,7 +2,7 @@
 
 This document has two layers. Part I is the Phase 01 scientific audit (2026-12-20, branch `phase-01/tissue-engine-audit`, start commit `213f16b`). Part II keeps the earlier Phase 1 robustness audit for traceability, with two inaccuracies corrected and marked.
 
-Structured outputs are in `reports/tissue/audit/`. The formal report is [`phase_reports/phase_01_tissue_engine_audit.md`](phase_reports/phase_01_tissue_engine_audit.md).
+Structured outputs are in `reports/tissue/audit/`. The formal report is [`phase_reports/tissue_engine_audit.md`](phase_reports/tissue_engine_audit.md).
 
 Verification levels used below: **reproduced** (experiment rerun, numbers compared), **artifact** (saved outputs recomputed or cross-checked), **source** (code read, behaviour tested on synthetic data), **metadata** (GEO headers inspected).
 
@@ -64,7 +64,7 @@ Operation timing for every model path: imputation, variance filter, `SelectKBest
 
 Split method for every tissue benchmark: `StratifiedGroupKFold`, 5 folds, shuffled, `random_state=42`, groups = donor, stratified on tumour/normal. Class balance per validation fold: 55 to 57 tumours and 3 to 4 normals.
 
-**Reproduction (full experimental).** `phase01_reproduction.py` repeated RF, XGBoost and logistic regression on RNA, methylation and early fusion for seeds 42, 43 and 44, saving every OOF probability. Seed 42 matches `reports/tabular_benchmark_summary.csv` (RF and XGBoost, all modalities) with 0.0000 absolute difference in OOF AUC and specificity.
+**Reproduction (full experimental).** `tissue_cv_reproduction.py` repeated RF, XGBoost and logistic regression on RNA, methylation and early fusion for seeds 42, 43 and 44, saving every OOF probability. Seed 42 matches `reports/tabular_benchmark_summary.csv` (RF and XGBoost, all modalities) with 0.0000 absolute difference in OOF AUC and specificity.
 
 Seed-42 OOF results at threshold 0.5 (TCGA-COAD, 278 tumours and 19 normals, 5-fold donor-grouped CV). Confusion counts are TN, FP, FN, TP.
 
@@ -80,7 +80,7 @@ Seed-42 OOF results at threshold 0.5 (TCGA-COAD, 278 tumours and 19 normals, 5-f
 | Fusion | XGBoost | 17/2/0/278 | 1.0000 | 0.8947 | 0.9929 | 0.9474 | 0.9998 | 1.0000 | 0.0100 |
 | Fusion | Logistic reg. | 19/0/0/278 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0002 |
 
-Recall equals sensitivity. LightGBM and the PyTorch model are in the historical tables (`tabular_benchmark_summary.csv`, `multimodal_pytorch_summary.json`: confusion `[[19,0],[2,276]]`); they were not rerun. Donor-level 95% CIs for every cell are in `model_evaluation_cluster_ci_phase01.csv` (for example XGBoost RNA specificity 0.8947, CI 0.7368 to 1.0; the RF and logistic-regression AUC CIs are 1.0 to 1.0).
+Recall equals sensitivity. LightGBM and the PyTorch model are in the historical tables (`tabular_benchmark_summary.csv`, `multimodal_pytorch_summary.json`: confusion `[[19,0],[2,276]]`); they were not rerun. Donor-level 95% CIs for every cell are in `model_evaluation_cluster_ci.csv` (for example XGBoost RNA specificity 0.8947, CI 0.7368 to 1.0; the RF and logistic-regression AUC CIs are 1.0 to 1.0).
 
 **The benchmark is saturated.** Several models reach AUC 1.0 with 19 normals. It confirms there is no leakage-driven inflation that disappears under fold isolation, but it cannot rank models or modalities, and one normal moves specificity by 5.3 points.
 
@@ -167,8 +167,8 @@ Low findings: unnamed model and wrong scaler statement in the old audit text (fi
 ## 12. Corrective actions
 
 * Added `cluster_bootstrap_metric_cis`, `compute_full_metrics`, `resample_clusters` (`evaluation/confidence_intervals.py`) and `permute_labels_global` (`evaluation/permutation_tests.py`). Old functions are unchanged.
-* Added audit tooling: `evaluation/tissue_sample_audit.py`, `external_cohort_audit.py`, `phase01_reproduction.py`, `phase01_permutation.py`, `phase01_analysis.py`, `phase01_audit_artifacts.py`.
-* Added 21 regression tests (`tests/test_tissue_phase01_audit.py`).
+* Added audit tooling: `evaluation/tissue_sample_audit.py`, `external_cohort_audit.py`, `tissue_cv_reproduction.py`, `tissue_permutation_controls.py`, `tissue_oof_analysis.py`, `tissue_audit_artifacts.py`.
+* Added 21 regression tests (`tests/test_tissue_audit.py`).
 * Corrected README and this document (see Part II annotations).
 
 ## 13. Remaining limitations

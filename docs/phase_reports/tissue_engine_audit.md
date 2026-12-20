@@ -51,9 +51,9 @@ Severity totals: Critical 0, High 0, Medium 8, Low 6. Full evidence is in `repor
 
 Code fix (`a98acec`): in `evaluation/confidence_intervals.py`, `compute_full_metrics`, `resample_clusters` and `cluster_bootstrap_metric_cis`; in `evaluation/permutation_tests.py`, `permute_labels_global`. Existing functions are untouched, so historical outputs remain reproducible.
 
-Audit tooling and docs (`ea5ad9d`): `evaluation/tissue_sample_audit.py`, `external_cohort_audit.py`, `phase01_reproduction.py`, `phase01_permutation.py`, `phase01_analysis.py`, `phase01_audit_artifacts.py`; `reports/tissue/audit/*` (new files only); `docs/tissue_audit.md` (extended, historical text kept with two marked corrections); `docs/status.md`; `README.md` (external table requalified, permutation and CI notes, fusion note, stress-test takeaway).
+Audit tooling and docs (`ea5ad9d`): `evaluation/tissue_sample_audit.py`, `external_cohort_audit.py`, `tissue_cv_reproduction.py`, `tissue_permutation_controls.py`, `tissue_oof_analysis.py`, `tissue_audit_artifacts.py`; `reports/tissue/audit/*` (new files only); `docs/tissue_audit.md` (extended, historical text kept with two marked corrections); `docs/status.md`; `README.md` (external table requalified, permutation and CI notes, fusion note, stress-test takeaway).
 
-Tests (`ae8fac8`): `tests/test_tissue_phase01_audit.py`, 21 tests.
+Tests (`ae8fac8`): `tests/test_tissue_audit.py`, 21 tests.
 
 No hyperparameter, model, threshold or cohort definition was changed.
 

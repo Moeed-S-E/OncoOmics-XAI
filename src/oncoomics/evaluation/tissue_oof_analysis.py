@@ -1,9 +1,9 @@
 """Phase 01 analysis of saved OOF predictions (cheap, no raw matrices).
 
-Reads ``reports/tissue/audit/oof_predictions_phase01.csv`` (from
-``phase01_reproduction``) and the historical stress-test OOF file, and writes
-``model_evaluation_phase01.csv``, ``fusion_vs_single_phase01.csv``,
-``stress_test_cluster_ci_phase01.csv`` and ``model_evaluation_audit.json``.
+Reads ``reports/tissue/audit/oof_predictions.csv`` (from
+``tissue_cv_reproduction``) and the historical stress-test OOF file, and writes
+``model_evaluation_metrics.csv``, ``fusion_vs_single.csv``,
+``stress_test_cluster_ci.csv`` and ``model_evaluation_audit.json``.
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ def feature_stability(feats: dict) -> dict:
 
 
 def main() -> None:  # pragma: no cover - needs OOF artifact
-    oof = pd.read_csv(OUT / "oof_predictions_phase01.csv")
+    oof = pd.read_csv(OUT / "oof_predictions.csv")
     rows, ci_rows, fusion_rows = [], [], []
 
     for (seed, mod, model), g in oof.groupby(["seed", "modality", "model"]):
@@ -90,8 +90,8 @@ def main() -> None:  # pragma: no cover - needs OOF artifact
             ci.insert(0, "modality", mod)
             ci_rows.append(ci)
     metrics = pd.DataFrame(rows)
-    metrics.to_csv(OUT / "model_evaluation_phase01.csv", index=False)
-    pd.concat(ci_rows).to_csv(OUT / "model_evaluation_cluster_ci_phase01.csv", index=False)
+    metrics.to_csv(OUT / "model_evaluation_metrics.csv", index=False)
+    pd.concat(ci_rows).to_csv(OUT / "model_evaluation_cluster_ci.csv", index=False)
 
     pub = pd.read_csv("reports/tabular_benchmark_summary.csv")
     cmp_rows = []
@@ -107,7 +107,7 @@ def main() -> None:  # pragma: no cover - needs OOF artifact
     cmp_df = pd.DataFrame(cmp_rows)
     cmp_df["abs_auc_diff"] = (cmp_df.published_oof_roc_auc - cmp_df.rerun_oof_roc_auc).abs()
     cmp_df["abs_spec_diff"] = (cmp_df.published_oof_specificity - cmp_df.rerun_oof_specificity).abs()
-    cmp_df.to_csv(OUT / "reproduction_vs_published_phase01.csv", index=False)
+    cmp_df.to_csv(OUT / "reproduction_vs_published.csv", index=False)
 
     for model in sorted(oof["model"].unique()):
         for seed in sorted(oof["seed"].unique()):
@@ -129,7 +129,7 @@ def main() -> None:  # pragma: no cover - needs OOF artifact
                 )
                 fusion_rows.append(rec)
     fusion = pd.DataFrame(fusion_rows)
-    fusion.to_csv(OUT / "fusion_vs_single_phase01.csv", index=False)
+    fusion.to_csv(OUT / "fusion_vs_single.csv", index=False)
 
     stability = (
         metrics.groupby(["modality", "model"])
@@ -139,9 +139,9 @@ def main() -> None:  # pragma: no cover - needs OOF artifact
              brier_mean=("brier", "mean"))
         .reset_index()
     )
-    stability.to_csv(OUT / "seed_stability_phase01.csv", index=False)
+    stability.to_csv(OUT / "seed_stability.csv", index=False)
 
-    feats = json.loads((OUT / "selected_features_phase01.json").read_text())
+    feats = json.loads((OUT / "selected_features.json").read_text())
     fs = feature_stability(feats)
     pubf = json.loads(Path("reports/selected_biomarkers_by_fold.json").read_text())
     pf = pubf.get("per_fold", pubf)
@@ -182,7 +182,7 @@ def main() -> None:  # pragma: no cover - needs OOF artifact
         full = compute_full_metrics(g["actual"].to_numpy(), g["probability"].to_numpy())
         ci["tn"], ci["fp"], ci["fn"], ci["tp"] = full["tn"], full["fp"], full["fn"], full["tp"]
         st_rows.append(ci)
-    pd.concat(st_rows).to_csv(OUT / "stress_test_cluster_ci_phase01.csv", index=False)
+    pd.concat(st_rows).to_csv(OUT / "stress_test_cluster_ci.csv", index=False)
     stage_counts = {
         "tumour_stage_groups_in_manifest": merged[merged.label == 1]["stage_group"].value_counts().to_dict(),
         "tumour_pathologic_stage_raw": merged[merged.label == 1]["pathologic_stage"].fillna("NA").value_counts().to_dict(),

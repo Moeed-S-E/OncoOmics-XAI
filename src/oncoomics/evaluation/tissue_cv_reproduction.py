@@ -10,7 +10,7 @@ Memory: the methylation matrix is loaded once as a float32 NumPy array in
 column chunks (about 0.6 GB for 297 x 485,577). No transposed pandas copies.
 
 Outputs (``reports/tissue/audit/``):
-  oof_predictions_phase01.csv, selected_features_phase01.json
+  oof_predictions.csv, selected_features.json
 Seed 42 uses the original split seed, so it can be compared with
 ``reports/tabular_benchmark_summary.csv``. Other seeds are new splits.
 """
@@ -148,8 +148,8 @@ def main() -> None:  # pragma: no cover - needs raw data
             print(f"seed {seed} fold {fold} done in {time.time() - t0:.0f}s", flush=True)
             del Rtr, Rva, Mtr, Mva, mods
             gc.collect()
-        pd.DataFrame(rows).to_csv(OUT_DIR / "oof_predictions_phase01.csv", index=False)
-        (OUT_DIR / "selected_features_phase01.json").write_text(json.dumps(feats))
+        pd.DataFrame(rows).to_csv(OUT_DIR / "oof_predictions.csv", index=False)
+        (OUT_DIR / "selected_features.json").write_text(json.dumps(feats))
         print(f"seed {seed} saved", flush=True)
 
 

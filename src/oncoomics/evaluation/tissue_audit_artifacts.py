@@ -194,7 +194,7 @@ def main() -> None:  # pragma: no cover - needs artifacts
     }
     (OUT / "external_validation_audit.json").write_text(json.dumps(ext, indent=2, default=str))
 
-    perm_path = OUT / "permutation_phase01.json"
+    perm_path = OUT / "permutation_results.json"
     summary = {
         "phase": "01", "engine": "tissue",
         "verification_levels": {
