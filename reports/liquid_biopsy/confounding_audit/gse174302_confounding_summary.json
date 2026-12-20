@@ -1,0 +1,47 @@
+[
+  {
+    "experiment": "CRC_vs_Healthy (mRNA_only baseline)",
+    "n": 100,
+    "roc_auc": 0.9513
+  },
+  {
+    "experiment": "Negative_Control: Prefix / has_center_tag only",
+    "n": 100,
+    "roc_auc": 1.0
+  },
+  {
+    "experiment": "Negative_Control: Age + Gender only",
+    "n": 100,
+    "roc_auc": 0.6983
+  },
+  {
+    "experiment": "Negative_Control: Technical summary (depth/sparsity)",
+    "n": 100,
+    "roc_auc": 0.6787
+  },
+  {
+    "experiment": "Healthy_Only_Center_Effect: NC_ChQ vs NC_PKU (mRNA)",
+    "n": 40,
+    "roc_auc": 1.0
+  },
+  {
+    "experiment": "Healthy_Only_Center_Effect: NC_ChQ vs NC_PKU (Tech)",
+    "n": 40,
+    "roc_auc": 0.8221
+  },
+  {
+    "experiment": "Centre_Split: CRC vs NC_ChQ only",
+    "n": 75,
+    "roc_auc": 1.0
+  },
+  {
+    "experiment": "Centre_Split: CRC vs NC_PKU only",
+    "n": 73,
+    "roc_auc": 0.809
+  },
+  {
+    "experiment": "Within_Centre_Check: HCC_ChQ vs NC_ChQ (mRNA)",
+    "n": 29,
+    "roc_auc": 0.5238
+  }
+]

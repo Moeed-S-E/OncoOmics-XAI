@@ -1,0 +1,10 @@
+experiment,n,roc_auc
+CRC_vs_Healthy (mRNA_only baseline),100,0.9513
+Negative_Control: Prefix / has_center_tag only,100,1.0
+Negative_Control: Age + Gender only,100,0.6983
+Negative_Control: Technical summary (depth/sparsity),100,0.6787
+Healthy_Only_Center_Effect: NC_ChQ vs NC_PKU (mRNA),40,1.0
+Healthy_Only_Center_Effect: NC_ChQ vs NC_PKU (Tech),40,0.8221
+Centre_Split: CRC vs NC_ChQ only,75,1.0
+Centre_Split: CRC vs NC_PKU only,73,0.809
+Within_Centre_Check: HCC_ChQ vs NC_ChQ (mRNA),29,0.5238
