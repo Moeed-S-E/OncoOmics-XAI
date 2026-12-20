@@ -1,0 +1,13 @@
+{
+  "n_unique_loci": 200680,
+  "chromosomes": 24,
+  "with_cgi_overlap": 200680,
+  "median_cg_count": 5.0,
+  "top_chromosomes": {
+    "chr1": 18813,
+    "chr2": 13900,
+    "chr19": 12739,
+    "chr7": 10735,
+    "chr17": 10685
+  }
+}

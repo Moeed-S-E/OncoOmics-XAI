@@ -1,0 +1,47 @@
+[
+  {
+    "scheme": "baseline_40_40_20",
+    "weights_tissue_plasma_integ": "40/40/20",
+    "spearman_rho": 1.0,
+    "kendall_tau": 1.0,
+    "top20_jaccard": 1.0,
+    "top50_jaccard": 1.0,
+    "top5_genes": "CA1, S100A8, HSP90AB1, ALB, HBA2"
+  },
+  {
+    "scheme": "tissue_heavy_60_25_15",
+    "weights_tissue_plasma_integ": "60/25/15",
+    "spearman_rho": 0.7809,
+    "kendall_tau": 0.6372,
+    "top20_jaccard": 0.0526,
+    "top50_jaccard": 0.0204,
+    "top5_genes": "CA1, HSP90AB1, P2RX2, GCG, SLC17A8"
+  },
+  {
+    "scheme": "plasma_heavy_25_60_15",
+    "weights_tissue_plasma_integ": "25/60/15",
+    "spearman_rho": 0.7343,
+    "kendall_tau": 0.6472,
+    "top20_jaccard": 0.8182,
+    "top50_jaccard": 0.9231,
+    "top5_genes": "S100A8, ALB, HBA2, HBA1, LIMS1"
+  },
+  {
+    "scheme": "equal_33_33_33",
+    "weights_tissue_plasma_integ": "33/33/33",
+    "spearman_rho": 1.0,
+    "kendall_tau": 0.9998,
+    "top20_jaccard": 1.0,
+    "top50_jaccard": 1.0,
+    "top5_genes": "CA1, S100A8, HSP90AB1, ALB, HBA2"
+  },
+  {
+    "scheme": "no_bonus_50_50_0",
+    "weights_tissue_plasma_integ": "50/50/0",
+    "spearman_rho": 0.9854,
+    "kendall_tau": 0.9581,
+    "top20_jaccard": 0.6667,
+    "top50_jaccard": 0.5873,
+    "top5_genes": "CA1, S100A8, HSP90AB1, ALB, HBA2"
+  }
+]

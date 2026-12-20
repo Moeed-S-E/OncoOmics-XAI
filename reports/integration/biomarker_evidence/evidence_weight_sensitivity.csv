@@ -1,0 +1,6 @@
+scheme,weights_tissue_plasma_integ,spearman_rho,kendall_tau,top20_jaccard,top50_jaccard,top5_genes
+baseline_40_40_20,40/40/20,1.0,1.0,1.0,1.0,"CA1, S100A8, HSP90AB1, ALB, HBA2"
+tissue_heavy_60_25_15,60/25/15,0.7809,0.6372,0.0526,0.0204,"CA1, HSP90AB1, P2RX2, GCG, SLC17A8"
+plasma_heavy_25_60_15,25/60/15,0.7343,0.6472,0.8182,0.9231,"S100A8, ALB, HBA2, HBA1, LIMS1"
+equal_33_33_33,33/33/33,1.0,0.9998,1.0,1.0,"CA1, S100A8, HSP90AB1, ALB, HBA2"
+no_bonus_50_50_0,50/50/0,0.9854,0.9581,0.6667,0.5873,"CA1, S100A8, HSP90AB1, ALB, HBA2"
