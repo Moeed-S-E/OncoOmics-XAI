@@ -69,6 +69,28 @@ def score_cross_compartment_evidence(df: pd.DataFrame) -> pd.DataFrame:
         ],
         default="Single-Compartment Candidate",
     )
+
+    out["plasma_centre_confounded"] = out["plasma_fold_count"].fillna(0) > 0
+    out["plasma_other_cancer_specific"] = (
+        (out["plasma_fold_count"].fillna(0) >= 4)
+        & (out["mwu_p_vs_other_cancers"].fillna(1.0) < 0.01)
+    )
+    out["evidence_qualification"] = np.select(
+        [
+            (out["tissue_folds_selected"].fillna(0) >= 4) & out["plasma_other_cancer_specific"],
+            out["tissue_folds_selected"].fillna(0) >= 4,
+            out["plasma_other_cancer_specific"],
+            out["plasma_fold_count"].fillna(0) > 0,
+        ],
+        [
+            "tissue_externally_validated + plasma_cfrna_confounded_internal",
+            "tissue_externally_validated",
+            "plasma_cfrna_confounded_internal_cancer_specific",
+            "plasma_cfrna_confounded_internal",
+        ],
+        default="exploratory_low_stability",
+    )
+
     return out.sort_values("total_evidence_score", ascending=False)
 
 

@@ -181,6 +181,10 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 
 **Pathway overlap (`reports/integration/pathway_analysis/`):** `73` plasma pathways are FDR-significant (`Adj P < 0.05`), led by cytoplasmic translation and ribosome terms driven by downregulated `RPL`/`RPS` genes. None overlap with the `3` significant tissue pathways.
 
+**Platform-matched background sensitivity (`reports/integration/pathway_analysis/`):** To verify that Enrichr over-representation hits were not inflated by assay coverage relative to a genome-wide denominator, enrichment was re-run against each modality's measured gene universe (`background_sensitivity.py`):
+- **Tissue (`RNA = 20,531`, `GPL16304 Methylation = 34,013`):** `3/3` original significant terms retained; `43` additional `Multiomic_combined` terms gained (including cell-cell adhesion `GO:0098742` and cell junction organization `GO:0034330`).
+- **Plasma cfRNA (`mRNA = 14,681`):** `115/132` (`87.1%`) original terms retained; `17` terms lost (including erythrocyte/blood-abundant `Oxygen Transport`, `Carbon Dioxide Transport`, and `Malaria`); `2` mucosal/bacterial defense terms gained (`GO:0002227`, `GO:0050829`).
+
 **Evidence score (`reports/integration/biomarker_evidence/`):** `649` genes are scored 0-100 and placed in four tiers: `2` cross-compartment (`CA1`, `HSP90AB1`), `56` plasma CRC-specific, `164` tissue-anchored and `427` single-compartment candidates. The score is a transparent heuristic, not a validated predictor.
 
 **Subgroup and center audit (`reports/integration/final_validation/`):** All `54` CRC samples share one ID prefix, while healthy controls carry collection-center tags. Specificity at the `0.5` cutoff is `100%` for `ChQ` (`21/21`) but `52.6%` (`10/19`) for `PKU`, so part of the plasma signal may reflect center rather than disease. CRC patients are older than healthy controls (`65.4` vs. `55.4` mean years).

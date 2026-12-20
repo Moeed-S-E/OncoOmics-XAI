@@ -17,6 +17,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
 from oncoomics.evaluation.calibration import compute_calibration_summary
+from oncoomics.explainability.uncertainty import gse174302_cohort_caveats
 
 INTERIM_LB = Path("data/interim/liquid_biopsy")
 OUT_DIR = Path("reports/liquid_biopsy/explainability")
@@ -196,7 +197,7 @@ def main() -> None:
     evidence_lookup: dict[str, dict] = {}
     if EVIDENCE_PATH.exists():
         ev_df = pd.read_csv(EVIDENCE_PATH).drop_duplicates("gene_symbol").set_index("gene_symbol")
-        evidence_lookup = ev_df[["evidence_tier", "total_evidence_score", "n_sig_pathways"]].to_dict("index")
+        evidence_lookup = ev_df[["evidence_tier", "total_evidence_score", "n_sig_pathways"]].to_dict("index") # type: ignore
 
     skf = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
     oof_probs = np.zeros(len(y), dtype=float)
@@ -222,7 +223,7 @@ def main() -> None:
         X_va_sc = scaler.transform(X_va_sel)
 
         clf = LogisticRegression(
-            alpha=10.0,  # = 1/C; same fit as the former C=0.1 (sklearn>=1.10)
+            alpha=10.0,  # = 1/C; same fit as the former C=0.1 (sklearn>=1.10) # type: ignore
             class_weight="balanced",
             max_iter=2000,
             random_state=RANDOM_STATE,
@@ -250,7 +251,7 @@ def main() -> None:
                     {
                         "gene_symbol": gene,
                         "log_odds_contribution": round(float(c_vec[j]), 4),
-                        "z_score": round(float(X_va_sc[row_i, j]), 3),
+                        "z_score": round(float(X_va_sc[row_i, j]), 3), # type: ignore
                         "evidence_tier": ev.get("evidence_tier", "Single-Compartment Candidate"),
                         "n_sig_pathways": int(ev.get("n_sig_pathways", 0)),
                     }
@@ -318,8 +319,13 @@ def main() -> None:
         }
     )
 
+    neg_mask = unc_df["y_true"] == 0
+    tn = int((unc_df.loc[neg_mask, "pred_label"] == 0).sum())
+    n_healthy = int(neg_mask.sum())
+
     payload = {
         "model": "LogisticRegression (mRNA_only, intron_spanning)",
+        "cohort_caveats": gse174302_cohort_caveats(tn, n_healthy),
         "calibration_summary": cal_summary,
         "outcome_counts": unc_df["outcome_group"].value_counts().to_dict(),
         "mean_entropy_correct": round(

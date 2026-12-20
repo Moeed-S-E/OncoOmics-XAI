@@ -1,5 +1,16 @@
 {
   "model": "LogisticRegression (mRNA_only, intron_spanning)",
+  "cohort_caveats": {
+    "evidence_status": "internal_cv_only_confounded",
+    "external_validation": "none (GSE83353 rejected in Phase 3)",
+    "confounding_warning": "All 54 CRC samples carry CRC-* prefixes while all 46 healthy controls carry centre tags (ChQ, PKU, HaiB, ShH). Healthy-only NC_ChQ vs NC_PKU AUC = 1.0000; within-centre HCC_ChQ vs NC_ChQ AUC = 0.5238.",
+    "specificity_tn_over_n": "37/46",
+    "specificity": 0.8043,
+    "specificity_wilson_95_ci": [
+      0.6683,
+      0.8935
+    ]
+  },
   "calibration_summary": {
     "brier_score": 0.09565836043955411,
     "ece": 0.0906320613823482,

@@ -1,0 +1,28 @@
+{
+  "universe_sizes": {
+    "tissue_rna": 20531,
+    "tissue_meth": 34013,
+    "plasma_mrna": 14681
+  },
+  "results": [
+    {
+      "cohort": "tissue",
+      "alpha": 0.05,
+      "term_status_counts": {
+        "not_significant": 2784,
+        "gained_with_matched_background": 43,
+        "retained": 3
+      }
+    },
+    {
+      "cohort": "plasma",
+      "alpha": 0.05,
+      "term_status_counts": {
+        "not_significant": 2009,
+        "retained": 115,
+        "lost_with_matched_background": 17,
+        "gained_with_matched_background": 2
+      }
+    }
+  ]
+}

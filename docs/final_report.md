@@ -89,6 +89,13 @@ Preprocessing (`src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfrna.py`) a
   - `164` **Tissue-Anchored (Stable >=4/5)**
   - `427` **Single-Compartment Candidate**
 
+### 5.1 Platform-Matched Pathway Background Sensitivity (Phase 6)
+
+To verify that Enrichr over-representation hits were not inflated by assay coverage relative to a genome-wide denominator, enrichment was re-run against each modality's measured gene universe (`background_sensitivity.py`):
+
+- **Tissue (`RNA = 20,531`, `GPL16304 Methylation = 34,013`):** `3/3` original significant terms retained; `43` additional `Multiomic_combined` terms gained (including cell-cell adhesion `GO:0098742` and cell junction organization `GO:0034330`).
+- **Plasma cfRNA (`mRNA = 14,681`):** `115/132` (`87.1%`) original terms retained; `17` terms lost (including erythrocyte/blood-abundant `Oxygen Transport`, `Carbon Dioxide Transport`, and `Malaria`); `2` mucosal/bacterial defense terms gained (`GO:0002227`, `GO:0050829`).
+
 ---
 
 ## 6. Phase 8 — Subgroup, Site & Limitations Audit
