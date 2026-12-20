@@ -1,45 +1,51 @@
-# Liquid Biopsy Research Engine. Nothing here is implemented yet.
+# Liquid Biopsy Research Engine.
 #
 # Each modality has its own workflow. They are not interchangeable:
 # - 5mC (cfDNA methylation) and 5hmC (hydroxymethylation) are different
 #   marks measured by different assays and must never share a feature matrix.
 # - cfRNA and cfDNA come from different analytes.
-# - Fragmentomics uses fragment-length and end-motif features from WGS reads.
+# - Fragmentomics is retained as a future research capability only (EGA dataset dropped).
 #
+# Status vocabulary: planned | metadata_audited | blocked | implemented | validated | dropped
 # Dataset identifiers refer to entries in configs/datasets.yaml.
 
 random_state: 42
 
 modalities:
+  cfrna:
+    datasets: [GSE174302]
+    exploratory_datasets: [GSE83353]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
+    model_module: oncoomics.pipelines.liquid_biopsy.models.cfrna_model
+    status: implemented  # Confounding audit pending in Phase 2
+
   cfdna_methylation:
     datasets: [GSE124600]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation
-    status: planned
+    status: blocked  # Usable per-sample plasma matrix unavailable
+
   cfdna_5hmc:
     datasets: [GSE263030]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_5hmc
-    status: planned
-  cfrna:
-    datasets: [GSE174302, GSE83353]
-    module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
-    status: planned
-  fragmentomics:
-    datasets: [EGA_FRAGMENTOMICS]
-    module: oncoomics.pipelines.liquid_biopsy.preprocessing.fragmentomics
-    status: planned
+    status: blocked  # Case/control and time-to-diagnosis labels unresolved
+
   multimodal_plasma:
     # Only for samples with genuine matched measurements across modalities.
     datasets: [GSE186607]
-    status: planned
+    status: metadata_audited  # Raw processing deferred
 
-# Settings to fill in after each dataset has been examined.
+  fragmentomics:
+    datasets: [EGA_FRAGMENTOMICS]
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.fragmentomics
+    status: dropped  # Stubs only; future capability without an active dataset
+
 cross_validation:
-  method: StratifiedGroupKFold
+  method: StratifiedKFold  # 1 sample per donor in GSE174302
   n_splits: 5
-  group_column: null  # Patient/donor identifier, to be confirmed per dataset
+  group_column: title
 
 target:
-  name: crc_vs_control
-  # Label definitions depend on each dataset's phenotype annotations and
-  # are recorded here once inspected. Research classification only.
-  label_map: null
+  name: crc_vs_healthy_and_other_cancers
+  tasks:
+    - CRC_vs_Healthy
+    - CRC_vs_OtherCancers

@@ -58,44 +58,53 @@ reference:
     - https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/soft/GPL570_family.soft.gz
   rna_gene_probemap: data/reference/gene_annotations/hugo_gencode_good_hg19_V24lift37_probemap
 
-# Planned blood-based datasets. None has been downloaded or inspected yet.
-# Sample counts, platforms and file layouts are deliberately left null until
-# each dataset is examined.
+# Liquid-biopsy datasets.
+# Status vocabulary: planned | metadata_audited | blocked | implemented | validated | dropped
 liquid_biopsy:
+  GSE174302:
+    modality: cfrna
+    status: implemented  # Benchmarked & explained; centre-confounding audit in Phase 2
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
+    raw_dir: data/raw/liquid_biopsy/gse174302
+    interim_dir: data/interim/liquid_biopsy
+    access: public
+    n_samples: 230  # 54 CRC, 46 Healthy, 130 Other Cancers
+
   GSE124600:
     modality: cfdna_methylation
-    status: planned  # First liquid-biopsy experiment
+    status: blocked  # GEO nodup matrix contains only 6 plasma samples; 274 GSMs lack per-sample files
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124600
     raw_dir: data/raw/liquid_biopsy/gse124600
     access: public
+
   GSE263030:
     modality: cfdna_5hmc
-    status: planned
+    status: blocked  # 19,100 x 602 matrix present, but case/control & time-to-diagnosis labels unresolved
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263030
     raw_dir: data/raw/liquid_biopsy/gse263030
     access: public
+
   GSE186607:
     modality: plasma_multiomics_superseries
-    status: planned
+    status: metadata_audited  # 404 GSMs audited; raw SRA processing deferred
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186607
     raw_dir: data/raw/liquid_biopsy/gse186607
     access: public
-  GSE174302:
-    modality: cfrna
-    status: planned
-    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
-    raw_dir: data/raw/liquid_biopsy/gse174302
-    access: public
+
   GSE83353:
     modality: cfrna
-    status: planned  # Exploratory
+    status: planned  # Exploratory; Phase 3 feasibility assessment pending
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE83353
     raw_dir: data/raw/liquid_biopsy/gse83353
     access: public
+
   EGA_FRAGMENTOMICS:
-    modality: fragmentomics
-    status: planned
-    accession: null  # Not yet chosen
-    source_url: null
-    raw_dir: data/raw/liquid_biopsy/ega_fragmentomics
-    access: controlled  # Requires an approved EGA data access agreement
+    modality: cfdna_wgs
+    accession: EGAD00001008999
+    status: dropped
+    source_url: https://ega-archive.org/datasets/EGAD00001008999
+    raw_dir: null
+    access: controlled
+    reason: >
+      Controlled access, ~109.9 GB of FASTQ data, stage-IV-only CRC cases,
+      and excluded from the active acquisition and implementation plan.
