@@ -1,3 +1,5 @@
+> **Correction note (Phase 03).** The two 'overlapping donors' (`CRC-2384058`, `CRC-2399129`) are tissue samples (`-T` and `-N`) of subseries `GSE211831`. They are not in the cfRNA subseries `GSE186587`, so no `GSE186587` sample had to be excluded for them. All 127 `GSE186587` samples come from the same hospital as the `GSE174302` CRC samples. See [`cfrna_external_validation.md`](cfrna_external_validation.md). The text below is the original Phase 5 audit.
+
 # Phase 5 — GSE186607 Plasma Multiomics Feasibility Audit
 
 ## 1. Cohort & SuperSeries Structure

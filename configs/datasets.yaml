@@ -96,9 +96,9 @@ liquid_biopsy:
     access: public
     n_samples: 404
     n_donors: 144
-    exclude_donors_for_external_validation: [CRC-2384058, CRC-2399129]  # also present in GSE174302
-    subseries:  # decisions are feasibility findings only; none is implemented or validated
-      GSE186587: {modality: plasma_cfrna, decision: go}
+    exclude_donors_for_external_validation: [CRC-2384058, CRC-2399129]  # in GSE174302 and in tissue subseries GSE211831; not in GSE186587 (Phase 03)
+    subseries:  # decisions are feasibility findings; only GSE186587 has been evaluated (Phase 03); none is externally_validated
+      GSE186587: {modality: plasma_cfrna, decision: go, status: implemented}  # Phase 03: one frozen-model evaluation; partial generalisation; not externally_validated
       GSE186575: {modality: plasma_medip_seq, decision: go}
       GSE186573: {modality: plasma_dna_cnv, decision: go_secondary}
       GSE186595: {modality: plasma_mirna, decision: deferred}

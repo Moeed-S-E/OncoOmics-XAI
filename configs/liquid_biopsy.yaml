@@ -34,7 +34,7 @@ modalities:
   multimodal_plasma:
     # Only for samples with genuine matched measurements across modalities.
     datasets: [GSE186607]
-    status: metadata_audited  # Feasibility only; no pipeline implemented. Exclude donors CRC-2384058 and CRC-2399129 from external validation
+    status: metadata_audited  # Parent series feasibility only. GSE186587 (cfRNA subseries) was evaluated in Phase 03; the two donors CRC-2384058 and CRC-2399129 are tissue samples of GSE211831, not GSE186587
 
   fragmentomics:
     datasets: []  # No active dataset

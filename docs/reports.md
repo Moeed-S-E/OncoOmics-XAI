@@ -17,6 +17,7 @@ The directory is **mid-migration**. Original tissue outputs are still flat in `r
 | `reports/liquid_biopsy/preprocessing/` | cfRNA QC plots | `preprocessing.cfrna` |
 | `reports/liquid_biopsy/benchmarks/` | `gse174302_cfrna_benchmark.csv`, per-task out-of-fold predictions, ROC/PR, Brier and sensitivity plots | `models.cfrna_model` |
 | `reports/liquid_biopsy/explainability/` | Plasma biomarker table and plots, per-sample explanations (`gse174302_patient_explanations.json`), calibration curve, uncertainty summary | `integration.cross_pipeline.tissue_plasma_comparison`, `explainability.plasma_explanations` |
+| `reports/liquid_biopsy/cfrna/external_validation/gse186587/` | `GSE186587` evaluation: readiness, independence, feature compatibility, frozen model manifest, domain shift, metrics, summary, per-sample predictions | `evaluation.cfrna_external_run` |
 | `reports/liquid_biopsy/cfrna/audit/` | `GSE174302` audit: `metadata_audit.json`, `leakage_audit.json`, `feature_confounding_audit.json`, `centre_validation_audit.json`, `cfrna_audit_summary.json`, `sample_metadata.csv`, `stable_features_confounding.csv` | `evaluation.cfrna_audit_run` |
 | `reports/liquid_biopsy/external_validation/` | Defined in config, currently empty | |
 | `reports/integration/cross_pipeline_validation/` | Tissue-to-plasma gene overlap table, summary JSON and plot | `integration.cross_pipeline.tissue_plasma_comparison` |
