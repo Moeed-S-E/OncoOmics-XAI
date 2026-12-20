@@ -1,0 +1,77 @@
+{
+  "dataset": "GSE174302",
+  "status_assigned": "internally_evaluated",
+  "status_basis": "Valid sample-level internal evaluation exists, with severe documented limitations: single-centre CRC, no donor identifier, no centre-held-out or external validation. Not externally_validated and not a validated biomarker.",
+  "samples": {
+    "total": 230,
+    "crc": 54,
+    "healthy": 46,
+    "centres": 6
+  },
+  "headline": {
+    "historical_roc_auc": 0.9512882447665056,
+    "reproduced_roc_auc": 0.9512882447665056,
+    "reproduced_exactly": true,
+    "crc_vs_healthy_same_centre_PKU1H_roc_auc_seed42": 0.8089668615984406,
+    "crc_vs_healthy_same_centre_PKU1H_over_seeds": {
+      "seeds": [
+        42,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mean": 0.8101187311713628,
+      "sd": 0.014203413014009472,
+      "min": 0.7836257309941521,
+      "max": 0.8333333333333334
+    },
+    "crc_vs_healthy_same_centre_PKU1H_ci95": [
+      0.671500365497076,
+      0.9320794457115212
+    ],
+    "within_centre_permutation": {
+      "observed_auc": 0.8089668615984406,
+      "null_mean": 0.5045711500974659,
+      "null_sd": 0.09766758396995859,
+      "null_max": 0.7046783625730993,
+      "n_permutations": 200,
+      "empirical_p": 0.004975124378109453,
+      "min_possible_p": 0.004975124378109453
+    },
+    "within_centre_metadata_only_auc": {
+      "D1_meta_age_only": 0.6832358674463939,
+      "D1_meta_age_sex": 0.6437621832358673,
+      "D1_meta_library_kit": 0.5399610136452242,
+      "D1_meta_identifier_digit_length": 0.6033138401559455,
+      "D1_meta_sequencing_depth": 0.5097465886939572,
+      "D1_meta_age_sex_library_idlen_depth": 0.6773879142300195
+    }
+  },
+  "confounding_evidence": {
+    "metadata_only_auc": {
+      "B1_title_has_tag (historical 'prefix/centre-tag')": 1.0,
+      "B2_title_prefix_one_hot": 1.0,
+      "B3_centre_provider_one_hot": 0.7604669887278583,
+      "B4_library_kit_standard": 0.5148953301127215,
+      "B5_age_sex": 0.698268921095008,
+      "B6_identifier_digit_length": 0.8597020933977455,
+      "B7_sequencing_depth": 0.6662640901771337,
+      "B8_centre+library+age+sex": 0.8635265700483092,
+      "B9_expression_technical_summary": 0.678743961352657
+    },
+    "healthy_centre_prediction_auc": {
+      "C1_healthy_ChQ_vs_PKU_title_tag (historical)": 1.0,
+      "C2_healthy_SWH_vs_PKU1H_provider": 1.0
+    },
+    "loco_feasible": false
+  },
+  "caveat": "All intervals are sample-level because no donor identifier exists. Permutation p-values assume exchangeable samples.",
+  "runtime_seconds": 578.4
+}

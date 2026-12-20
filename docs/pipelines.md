@@ -112,6 +112,7 @@ Run the rest in this order. They need the tissue-engine outputs in `reports/` an
 | 3 | `oncoomics.integration.evidence.evidence_builder` | Merges tissue SHAP, CpG-mapped genes, plasma stability and pathway counts, scores each gene 0-100 with `evidence_scoring.score_cross_compartment_evidence`, and assigns four tiers | `reports/integration/biomarker_evidence/` |
 | 4 | `oncoomics.evaluation.site_audit` | GSE174302 subgroup audit by sex, age group and collection-center tag at fixed healthy-control thresholds. Reads the uncertainty summary written by `plasma_explanations` | `reports/integration/final_validation/` |
 | 5 | `oncoomics.integration.pathways.background_sensitivity` | Re-runs tissue and plasma Enrichr enrichment with a platform-matched background (RNA matrix genes, `GPL16304`-mapped genes, plasma mRNA features) and compares each term with the genome-wide result. **Needs network access** | `reports/integration/pathway_analysis/` |
+| 6 | `oncoomics.evaluation.cfrna_audit_run` | `GSE174302` SOFT file, interim matrices and historical benchmark outputs. Runs in about 10 minutes and under 1 GB of memory | `reports/liquid_biopsy/cfrna/audit/*.json` (metadata, leakage, centre validation, feature confounding, summary) |
 
 `plasma_explanations` reads the evidence table, so re-run it after step 3 if you want the evidence columns in its output. The research summary of these results is in [`final_report.md`](final_report.md).
 

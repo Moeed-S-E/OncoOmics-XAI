@@ -59,11 +59,11 @@ reference:
   rna_gene_probemap: data/reference/gene_annotations/hugo_gencode_good_hg19_V24lift37_probemap
 
 # Liquid-biopsy datasets.
-# Status vocabulary: planned | metadata_audited | blocked | implemented | validated | dropped
+# Status vocabulary: planned | metadata_audited | blocked | implemented | internally_evaluated | externally_validated (older name: validated) | deferred | dropped
 liquid_biopsy:
   GSE174302:
     modality: cfrna
-    status: implemented  # Phase 2 complete: centre-confounded (NC_ChQ vs NC_PKU AUC=1.0); no external validation
+    status: internally_evaluated  # Phase 02 audit: baseline AUC 0.9513 is mostly centre-driven; CRC vs healthy within the one CRC centre AUC 0.81; centre-held-out impossible; no external validation
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
     raw_dir: data/raw/liquid_biopsy/gse174302
     interim_dir: data/interim/liquid_biopsy

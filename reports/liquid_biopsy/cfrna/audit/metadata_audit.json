@@ -1,0 +1,294 @@
+{
+  "verification_level": "source files parsed directly (GEO SOFT family file, interim manifest, matrices)",
+  "geo": {
+    "accession": "GSE174302",
+    "platform": "GPL20795",
+    "instrument": [
+      "HiSeq X Ten"
+    ],
+    "genome_build": "hg38, GENCODE v27 (from !Sample_data_processing)",
+    "n_samples": 230,
+    "pubmed": [
+      "35816095",
+      "37992683"
+    ],
+    "extraction_protocol_unique": 1,
+    "series_text": "230 plasma samples, five cancer types plus healthy, 6 clinical centres in China"
+  },
+  "fields_available_per_sample": [
+    "title",
+    "geo_accession",
+    "age",
+    "gender",
+    "disease (characteristics)",
+    "description text (provider, library kit, purpose)",
+    "BioSample",
+    "SRA experiment"
+  ],
+  "fields_absent": [
+    "donor or patient identifier",
+    "sequencing batch, lane or run date",
+    "collection date",
+    "tumour stage or treatment status",
+    "RNA integrity or plasma quality measures",
+    "an explicit centre field (centre exists only inside the free-text description)"
+  ],
+  "counts": {
+    "disease": {
+      "Colorectal Cancer patient": 54,
+      "Healthy donor": 46,
+      "Stomach Cancer patient": 37,
+      "Lung Cancer patient": 35,
+      "Esophagus Cancer patient": 31,
+      "Liver Cancer patient": 27
+    },
+    "disease_by_centre": {
+      "Colorectal Cancer patient": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 54,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "Esophagus Cancer patient": {
+        "CAMS_PUMC": 8,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 23,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "Healthy donor": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 19,
+        "SMMU": 3,
+        "SWH": 24
+      },
+      "Liver Cancer patient": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 3,
+        "NCLC": 16,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 8
+      },
+      "Lung Cancer patient": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 35,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "Stomach Cancer patient": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 37,
+        "SMMU": 0,
+        "SWH": 0
+      }
+    },
+    "title_tag_by_centre": {
+      "ChQ": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 29
+      },
+      "HaiB": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 3
+      },
+      "KZ": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 7,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "PKU": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 33,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "ShH": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 3,
+        "NCLC": 0,
+        "PKU1H": 0,
+        "SMMU": 3,
+        "SWH": 0
+      },
+      "ShHW": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 16,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "UnionH": {
+        "CAMS_PUMC": 6,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "XieH": {
+        "CAMS_PUMC": 2,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 0,
+        "SMMU": 0,
+        "SWH": 0
+      },
+      "none": {
+        "CAMS_PUMC": 0,
+        "EHBSH_SMMU": 0,
+        "NCLC": 0,
+        "PKU1H": 128,
+        "SMMU": 0,
+        "SWH": 0
+      }
+    },
+    "library_standard_by_disease_crc_vs_healthy": {
+      "Colorectal Cancer patient": {
+        "other": 3,
+        "standard": 51
+      },
+      "Healthy donor": {
+        "other": 10,
+        "standard": 36
+      }
+    },
+    "healthy_by_centre_and_library_standard": {
+      "PKU1H": {
+        "False": 4,
+        "True": 15
+      },
+      "SMMU": {
+        "False": 0,
+        "True": 3
+      },
+      "SWH": {
+        "False": 6,
+        "True": 18
+      }
+    },
+    "healthy_by_centre_and_id_length": {
+      "PKU1H": {
+        "1": 0,
+        "2": 8,
+        "7": 11,
+        "10": 0
+      },
+      "SMMU": {
+        "1": 0,
+        "2": 0,
+        "7": 0,
+        "10": 3
+      },
+      "SWH": {
+        "1": 3,
+        "2": 21,
+        "7": 0,
+        "10": 0
+      }
+    }
+  },
+  "centre_assignment": {
+    "source": "explicit 'Provided by <hospital>' phrase in each sample's GEO description",
+    "n_samples_with_provider": 230,
+    "title_tag_is_not_a_centre": "Title tags are a separate field. They are missing for 128 PKU1H samples including all 54 CRC, and the tag 'ShH' maps to two different providers.",
+    "ambiguous_title_tags": [
+      "ShH"
+    ],
+    "inferred_centres": 0,
+    "providers": {
+      "Peking University First Affiliated Hospital": 168,
+      "Southwest Hospital": 32,
+      "National Center for Liver Cancer": 16,
+      "Chinese Academy of Medical Sciences and Peking Union Medical College": 8,
+      "Eastern Hepatobiliary Surgery Hospital, Second Military Medical University": 3,
+      "Second Military Medical University": 3
+    }
+  },
+  "label_provenance": {
+    "n_samples": 230,
+    "characteristics_vs_description_agree": 230,
+    "characteristics_vs_title_prefix_agree": 230,
+    "all_three_agree": 230,
+    "n_missing_disease": 0,
+    "n_unmapped_title_prefix": 0,
+    "disagreements": []
+  },
+  "label_provenance_note": "Disease is stated in the sample characteristics, the free-text description and the title prefix. All three agree for every sample. This establishes internal consistency, not clinical correctness (no diagnosis dates, histology or screening status of controls are given).",
+  "age_sex": {
+    "age_mean_by_disease_crc_vs_healthy": {
+      "Colorectal Cancer patient": 65.39,
+      "Healthy donor": 55.39
+    },
+    "age_mannwhitney_p_crc_vs_healthy": 7.555763392225359e-05,
+    "age_mannwhitney_p_within_pku1h": 0.0051124277796783585,
+    "male_by_disease": {
+      "Colorectal Cancer patient": {
+        "female": 18,
+        "male": 36
+      },
+      "Healthy donor": {
+        "female": 20,
+        "male": 26
+      }
+    },
+    "sex_fisher_p_crc_vs_healthy": 0.3106007836017733
+  },
+  "duplicates_and_relatedness": {
+    "duplicate_titles": 0,
+    "duplicate_gsm": 0,
+    "duplicate_biosample": 0,
+    "duplicate_sra_experiment": 0,
+    "numeric_ids_shared_by_several_samples": 3,
+    "duplicate_prefix_tag_number_triples": 0,
+    "note": "Short serial numbers repeat across different prefix/tag groups (for example NC_ChQ-10 and ESCA_KZ-10), which is expected. No identifier repeats within a group. This cannot reveal one patient sampled under two identifiers.",
+    "donor_identifier_available": false,
+    "repeated_samples_from_one_patient": "cannot be excluded or confirmed; no donor identifier exists",
+    "cross_study_identifiers_in_titles": {
+      "checked": [
+        "CRC-2384058",
+        "CRC-2399129"
+      ],
+      "present_in_gse174302": [
+        "CRC-2384058",
+        "CRC-2399129"
+      ],
+      "meaning": "These two titles also occur in GSE186607, so CRC title numbers look like hospital patient identifiers shared across studies. They are not used to infer donors here."
+    }
+  },
+  "interim_files_consistent_with_source": {
+    "manifest_titles_equal_soft_titles": true,
+    "matrix_samples_equal_soft_samples": true,
+    "manifest_disease_equals_soft_disease": true
+  },
+  "missing_or_ambiguous": {
+    "missing_age": 0,
+    "missing_gender": 0,
+    "missing_provider": 0,
+    "ambiguous_disease_labels": 0
+  },
+  "donor_level_independence": "UNRESOLVED. No donor identifier, so all folds are sample-level and independence between samples is assumed, not shown."
+}

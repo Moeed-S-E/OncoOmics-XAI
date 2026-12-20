@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-20 (Phase 01, branch `phase-01/tissue-engine-audit`).
+Last updated: 2026-12-20 (Phase 02, branch `phase-02/cfrna-validation`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -11,13 +11,16 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 | `planned` | Not yet implemented or audited |
 | `metadata_audited` | Metadata inspected, no full pipeline implemented |
 | `blocked` | A material data or label blocker remains |
-| `implemented` | Code and workflow exist. Says nothing about external validation |
-| `validated` | Appropriate independent validation has been completed |
+| `implemented` | Code and workflow exist. Says nothing about evaluation quality |
+| `internally_evaluated` | A valid internal evaluation was completed and its limitations are documented. Says nothing about external validity |
+| `externally_validated` | Appropriate independent external validation was completed under a stated protocol. `validated` is the older name for this status |
+| `validated` | Older name for `externally_validated`, kept where it already appears |
+| `deferred` | Intentionally postponed |
 | `dropped` | Intentionally excluded |
 
 ## 1. Current milestone
 
-Phase 01, tissue engine scientific audit (complete, awaiting review). Next: Phase 02, cfRNA confounding and validation.
+Phase 02, `GSE174302` cfRNA confounding audit (complete, awaiting review). Phase 01 (tissue audit) is merged and tagged `v0.3.0-phase-01`.
 
 ## 2. Tissue engine
 
@@ -32,7 +35,7 @@ Phase 01, tissue engine scientific audit (complete, awaiting review). Next: Phas
 
 | Modality | Dataset | Status | Evaluation done | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| cfRNA | `GSE174302` | `implemented` | Internal 5-fold CV | Centre-confounded; prefix/centre-only AUC 1.0, within-centre 0.5238. Not patient-grouped. Not externally validated |
+| cfRNA | `GSE174302` | `internally_evaluated` | Internal 5-fold CV and a within-centre evaluation | Baseline AUC 0.9513 reproduced but mostly centre-driven. All 54 CRC samples are from one hospital (PKU1H); CRC vs healthy at that hospital gives AUC 0.81 (CI 0.67 to 0.93, 19 healthy). Centre-held-out validation is impossible, and no donor identifier exists. Not a validated biomarker ([`cfrna_audit.md`](cfrna_audit.md)) |
 | cfDNA 5mC (MCTA-Seq) | `GSE124600` | `implemented` | Internal 5-fold CV | 268 samples (139 CRC, 129 normal). CRC vs. normal AUC 0.8295, stage I-II vs. normal 0.8351. Sample-level folds, no donor identifier. Sparsity-only control AUC 0.7600. No external 5mC cohort |
 | cfDNA 5hmC | `GSE263030` | `blocked` | None | NCI CDAS withholds case/control labels |
 | Plasma multiomics | `GSE186607` | `metadata_audited` | None | 404 GSMs, 144 donors. Subseries are candidates only (below) |
@@ -53,7 +56,7 @@ Zero-byte placeholders (not pipelines): `cfdna_5hmc.py`, `fragmentomics.py` (pre
 | Accession | Status |
 | :--- | :--- |
 | TCGA-COAD, `GSE42752`, `GSE48684`, `GSE193535`, `GSE44076`, `GSE39582` | Tissue; see section 2 |
-| `GSE174302` | `implemented` |
+| `GSE174302` | `internally_evaluated` |
 | `GSE124600` | `implemented` |
 | `GSE263030` | `blocked` |
 | `GSE186607` | `metadata_audited` |
@@ -65,7 +68,7 @@ No plasma dataset is `validated`.
 ## 6. Known scientific limitations
 
 * Plasma results are retrospective case-control benchmarks. They are not screening validation, and no early-detection claim is supported.
-* `GSE174302` centre confounding means its classifier cannot establish a disease signal.
+* `GSE174302`: the headline AUC 0.9513 is mostly a centre effect (CRC vs healthy from the other hospital 0.999, from the same hospital 0.88, trained within that hospital 0.81). The within-centre result rests on 54 CRC and 19 healthy samples, is not adjusted for age (CRC are about 10 years older), and has sample-level intervals only.
 * `GSE124600` folds are sample-level, and global methylation load or depth contributes to the signal.
 * Tissue biomarkers are not assumed to be blood biomarkers.
 * 5mC and 5hmC matrices must not be combined.
@@ -83,9 +86,10 @@ Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; five GE
 * `GSE263030`: labels require approved NCI CDAS access.
 * No independent plasma cohort has been evaluated for cfRNA or cfDNA 5mC.
 * No donor identifier in `GSE174302` or `GSE124600` metadata.
+* `GSE174302` cannot be centre-held-out: all CRC samples share one centre. A cohort with CRC at several centres is needed.
 
 ## 9. Next recommended phase
 
-Phase 02: cfRNA confounding and validation (after Phase 01 review). Later: Phase 03 external cfRNA evaluation on `GSE186587` with the two overlapping donors excluded.
+Phase 03: external cfRNA evaluation (after Phase 02 review). Later: Phase 03 external cfRNA evaluation on `GSE186587` with the two overlapping donors excluded.
 
 Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) not in `main`. It is outside Phase 0 scope and was not merged here.

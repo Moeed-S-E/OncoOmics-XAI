@@ -71,6 +71,11 @@ def render_liquid_biopsy_tab() -> None:
 
     if PLASMA_BIOMARKERS_CSV.exists():
         st.subheader("Top Stable Plasma mRNA Biomarkers (≥4/5 Folds)")
+        st.caption(
+            "Features selected by a model trained where hospital and disease overlap. In the Phase 02 audit all "
+            "110 features stable in 5/5 folds differ between healthy samples from two hospitals. "
+            "These are predictive features, not validated CRC biomarkers (see docs/cfrna_audit.md)."
+        )
         bio = pd.read_csv(PLASMA_BIOMARKERS_CSV)
         fold_col = "plasma_fold_count" if "plasma_fold_count" in bio.columns else "fold_count"
         st.dataframe(bio[bio[fold_col] >= 4].head(25), use_container_width=True, hide_index=True)

@@ -1,0 +1,2879 @@
+{
+  "dataset": "GSE174302",
+  "features": "14,709 mRNA (intron-spanning, log1p CPM), the historical best feature set",
+  "environment": {
+    "seeds": [
+      42,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "n_permutations": 200,
+    "n_bootstrap": 1000
+  },
+  "A_baseline": {
+    "task": "A_baseline_CRC_vs_Healthy_mRNA_LR",
+    "note": "Reproduction of the historical benchmark (mRNA_only, LogisticRegression, intron-spanning)",
+    "n": 100,
+    "n_pos": 54,
+    "n_neg": 46,
+    "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+    "ci_resampling_unit": "sample (no donor identifier exists)",
+    "metrics_seed42": {
+      "n_pos": 54,
+      "n_neg": 46,
+      "tn": 37,
+      "fp": 9,
+      "fn": 4,
+      "tp": 50,
+      "sensitivity": 0.9259259259259259,
+      "specificity": 0.8043478260869565,
+      "precision": 0.847457627118644,
+      "recall": 0.9259259259259259,
+      "f1": 0.8849557522123894,
+      "balanced_accuracy": 0.8651368760064413,
+      "roc_auc": 0.9512882447665056,
+      "pr_auc": 0.9618650045846436,
+      "brier": 0.09565836043955411
+    },
+    "ci95_sample_level": {
+      "roc_auc": [
+        0.9102861719718892,
+        0.98157125
+      ],
+      "pr_auc": [
+        0.9272876201682526,
+        0.9857100220930728
+      ],
+      "sensitivity": [
+        0.8545359848484848,
+        0.9830508474576272
+      ],
+      "specificity": [
+        0.6756442489000628,
+        0.9130897317298796
+      ],
+      "precision": [
+        0.746017316017316,
+        0.9354838709677419
+      ],
+      "f1": [
+        0.8147984267453293,
+        0.9411764705882353
+      ],
+      "balanced_accuracy": [
+        0.7888022693384495,
+        0.9279712381239127
+      ],
+      "brier": [
+        0.06494573592888438,
+        0.1299295149433596
+      ]
+    },
+    "roc_auc_seed42": 0.9512882447665056,
+    "roc_auc_over_seeds": {
+      "seeds": [
+        42,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mean": 0.9312692138779094,
+      "sd": 0.009931637728995314,
+      "min": 0.9166666666666666,
+      "max": 0.9512882447665056
+    },
+    "sens_at_95_spec_strict": {
+      "sensitivity": 0.7962962962962963,
+      "specificity": 0.9565217391304348
+    },
+    "historical_reported_roc_auc": 0.9512882447665056,
+    "abs_diff_vs_historical": 0.0,
+    "reproduced_exactly": true,
+    "headline_selection": {
+      "n_configurations_compared_on_same_folds": 12,
+      "roc_auc_min": 0.7610708534621577,
+      "roc_auc_median": 0.895330112721417,
+      "roc_auc_max": 0.9512882447665056,
+      "note": "The headline 0.9513 is the maximum of these configurations, all scored on the same folds. It carries selection optimism."
+    },
+    "sens_at_spec_definition_check": [
+      {
+        "model": "LogisticRegression",
+        "target_spec": 0.9,
+        "historical_method": {
+          "sensitivity": 0.8333333333333334,
+          "specificity": 0.8913043478260869
+        },
+        "strict_method": {
+          "sensitivity": 0.8333333333333334,
+          "specificity": 0.9130434782608696
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "LogisticRegression",
+        "target_spec": 0.95,
+        "historical_method": {
+          "sensitivity": 0.7962962962962963,
+          "specificity": 0.9347826086956522
+        },
+        "strict_method": {
+          "sensitivity": 0.7962962962962963,
+          "specificity": 0.9565217391304348
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "RandomForest",
+        "target_spec": 0.9,
+        "historical_method": {
+          "sensitivity": 0.6481481481481481,
+          "specificity": 0.8913043478260869
+        },
+        "strict_method": {
+          "sensitivity": 0.6481481481481481,
+          "specificity": 0.9130434782608696
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "RandomForest",
+        "target_spec": 0.95,
+        "historical_method": {
+          "sensitivity": 0.48148148148148145,
+          "specificity": 0.9347826086956522
+        },
+        "strict_method": {
+          "sensitivity": 0.48148148148148145,
+          "specificity": 0.9565217391304348
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "XGBoost",
+        "target_spec": 0.9,
+        "historical_method": {
+          "sensitivity": 0.6666666666666666,
+          "specificity": 0.8913043478260869
+        },
+        "strict_method": {
+          "sensitivity": 0.5740740740740741,
+          "specificity": 0.9130434782608696
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "XGBoost",
+        "target_spec": 0.95,
+        "historical_method": {
+          "sensitivity": 0.5,
+          "specificity": 0.9347826086956522
+        },
+        "strict_method": {
+          "sensitivity": 0.5,
+          "specificity": 0.9565217391304348
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "LightGBM",
+        "target_spec": 0.9,
+        "historical_method": {
+          "sensitivity": 0.6111111111111112,
+          "specificity": 0.8913043478260869
+        },
+        "strict_method": {
+          "sensitivity": 0.6111111111111112,
+          "specificity": 0.9347826086956522
+        },
+        "historical_below_target": true
+      },
+      {
+        "model": "LightGBM",
+        "target_spec": 0.95,
+        "historical_method": {
+          "sensitivity": 0.5740740740740741,
+          "specificity": 0.9347826086956522
+        },
+        "strict_method": {
+          "sensitivity": 0.5185185185185185,
+          "specificity": 0.9782608695652174
+        },
+        "historical_below_target": true
+      }
+    ]
+  },
+  "B_metadata_only_controls": {
+    "task": "CRC vs healthy, n=100",
+    "controls": [
+      {
+        "task": "B1_title_has_tag (historical 'prefix/centre-tag')",
+        "note": "Healthy controls always carry a tag and CRC never does. This encodes the label in the identifier; it is not a centre.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 46,
+          "fp": 0,
+          "fn": 0,
+          "tp": 54,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.034041766684721836
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": [
+            1.0,
+            1.0
+          ],
+          "sensitivity": [
+            1.0,
+            1.0
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            1.0,
+            1.0
+          ],
+          "balanced_accuracy": [
+            1.0,
+            1.0
+          ],
+          "brier": [
+            0.03402899993204441,
+            0.034052887968721496
+          ]
+        },
+        "roc_auc_seed42": 1.0,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 1.0,
+          "specificity": 1.0
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B2_title_prefix_one_hot",
+        "note": "Title prefix CRC vs NC is the label itself.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 46,
+          "fp": 0,
+          "fn": 0,
+          "tp": 54,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.01497221162631273
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": [
+            1.0,
+            1.0
+          ],
+          "sensitivity": [
+            1.0,
+            1.0
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            1.0,
+            1.0
+          ],
+          "balanced_accuracy": [
+            1.0,
+            1.0
+          ],
+          "brier": [
+            0.014965513426072082,
+            0.014978072606855228
+          ]
+        },
+        "roc_auc_seed42": 1.0,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 1.0,
+          "specificity": 1.0
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B3_centre_provider_one_hot",
+        "note": "Explicit provider from the GEO description.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 27,
+          "fp": 19,
+          "fn": 0,
+          "tp": 54,
+          "sensitivity": 1.0,
+          "specificity": 0.5869565217391305,
+          "precision": 0.7397260273972602,
+          "recall": 1.0,
+          "f1": 0.8503937007874016,
+          "balanced_accuracy": 0.7934782608695652,
+          "roc_auc": 0.7604669887278583,
+          "pr_auc": 0.7065195782102903,
+          "brier": 0.1498980403182377
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.6549118953962704,
+            0.8567028743088646
+          ],
+          "pr_auc": [
+            0.5807418673213671,
+            0.836195053533298
+          ],
+          "sensitivity": [
+            1.0,
+            1.0
+          ],
+          "specificity": [
+            0.4375,
+            0.7255347593582887
+          ],
+          "precision": [
+            0.6285714285714286,
+            0.8421052631578947
+          ],
+          "f1": [
+            0.7719298245614035,
+            0.9142857142857143
+          ],
+          "balanced_accuracy": [
+            0.71875,
+            0.8627673796791444
+          ],
+          "brier": [
+            0.12206636542558404,
+            0.1808395431768957
+          ]
+        },
+        "roc_auc_seed42": 0.7604669887278583,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.7536963841311668,
+          "sd": 0.010075787744921433,
+          "min": 0.7334943639291466,
+          "max": 0.7685185185185186
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.0,
+          "specificity": 1.0
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B4_library_kit_standard",
+        "note": "RNA library construction method.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 10,
+          "fp": 36,
+          "fn": 3,
+          "tp": 51,
+          "sensitivity": 0.9444444444444444,
+          "specificity": 0.21739130434782608,
+          "precision": 0.5862068965517241,
+          "recall": 0.9444444444444444,
+          "f1": 0.723404255319149,
+          "balanced_accuracy": 0.5809178743961353,
+          "roc_auc": 0.5148953301127215,
+          "pr_auc": 0.5387371799707905,
+          "brier": 0.2415346930247112
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.38960945663531865,
+            0.6312550645258102
+          ],
+          "pr_auc": [
+            0.4297681479787101,
+            0.6758177384020249
+          ],
+          "sensitivity": [
+            0.8727272727272727,
+            1.0
+          ],
+          "specificity": [
+            0.10635498320268758,
+            0.34218899521531093
+          ],
+          "precision": [
+            0.4823423104181432,
+            0.6889080459770115
+          ],
+          "f1": [
+            0.6323335913312693,
+            0.8026315789473685
+          ],
+          "balanced_accuracy": [
+            0.516650641025641,
+            0.6490528110789583
+          ],
+          "brier": [
+            0.2278626912520882,
+            0.25670996982964717
+          ]
+        },
+        "roc_auc_seed42": 0.5148953301127215,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.550212267603572,
+          "sd": 0.019076638996224804,
+          "min": 0.5148953301127215,
+          "max": 0.5791062801932367
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.0,
+          "specificity": 1.0
+        },
+        "ci_excludes_0.5": false
+      },
+      {
+        "task": "B5_age_sex",
+        "note": "Demographics.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 31,
+          "fp": 15,
+          "fn": 16,
+          "tp": 38,
+          "sensitivity": 0.7037037037037037,
+          "specificity": 0.6739130434782609,
+          "precision": 0.7169811320754716,
+          "recall": 0.7037037037037037,
+          "f1": 0.7102803738317757,
+          "balanced_accuracy": 0.6888083735909822,
+          "roc_auc": 0.698268921095008,
+          "pr_auc": 0.7498152722552363,
+          "brier": 0.21952235929183458
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.5932930208751503,
+            0.7925929422905524
+          ],
+          "pr_auc": [
+            0.6270215435113046,
+            0.8552655790947227
+          ],
+          "sensitivity": [
+            0.5714285714285714,
+            0.8181818181818182
+          ],
+          "specificity": [
+            0.5332653061224489,
+            0.8085106382978723
+          ],
+          "precision": [
+            0.5849056603773585,
+            0.8334821428571427
+          ],
+          "f1": [
+            0.6017256637168142,
+            0.7963003933136676
+          ],
+          "balanced_accuracy": [
+            0.59589864571406,
+            0.7709755118426336
+          ],
+          "brier": [
+            0.19592655700864267,
+            0.2441705594088889
+          ]
+        },
+        "roc_auc_seed42": 0.698268921095008,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.7089006002049479,
+          "sd": 0.01156586847045901,
+          "min": 0.6930354267310789,
+          "max": 0.7252415458937198
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.16666666666666666,
+          "specificity": 0.9565217391304348
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B6_identifier_digit_length",
+        "note": "Length of the numeric part of the title.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 35,
+          "fp": 11,
+          "fn": 0,
+          "tp": 54,
+          "sensitivity": 1.0,
+          "specificity": 0.7608695652173914,
+          "precision": 0.8307692307692308,
+          "recall": 1.0,
+          "f1": 0.907563025210084,
+          "balanced_accuracy": 0.8804347826086957,
+          "roc_auc": 0.8597020933977455,
+          "pr_auc": 0.8035378131098333,
+          "brier": 0.10320282575988723
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.7655803327922078,
+            0.9374204584168061
+          ],
+          "pr_auc": [
+            0.6801057994217308,
+            0.9222361827783724
+          ],
+          "sensitivity": [
+            1.0,
+            1.0
+          ],
+          "specificity": [
+            0.625,
+            0.8800833333333332
+          ],
+          "precision": [
+            0.7285023041474654,
+            0.9219050480769231
+          ],
+          "f1": [
+            0.8429288638294585,
+            0.9593658536585365
+          ],
+          "balanced_accuracy": [
+            0.8125,
+            0.9400416666666666
+          ],
+          "brier": [
+            0.07427648626523738,
+            0.1385100542487389
+          ]
+        },
+        "roc_auc_seed42": 0.8597020933977455,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.8509918020787585,
+          "sd": 0.010663373113004141,
+          "min": 0.8260869565217391,
+          "max": 0.8603059581320451
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.0,
+          "specificity": 1.0
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B7_sequencing_depth",
+        "note": "Library size and mRNA fraction from the count matrix (technical, expression-derived).",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 28,
+          "fp": 18,
+          "fn": 17,
+          "tp": 37,
+          "sensitivity": 0.6851851851851852,
+          "specificity": 0.6086956521739131,
+          "precision": 0.6727272727272727,
+          "recall": 0.6851851851851852,
+          "f1": 0.6788990825688074,
+          "balanced_accuracy": 0.6469404186795491,
+          "roc_auc": 0.6662640901771337,
+          "pr_auc": 0.6152861295408869,
+          "brier": 0.23062009542237927
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.541402787076369,
+            0.7795988005050506
+          ],
+          "pr_auc": [
+            0.4962254081591149,
+            0.7703805058503542
+          ],
+          "sensitivity": [
+            0.5454146730462519,
+            0.8103987068965516
+          ],
+          "specificity": [
+            0.4583333333333333,
+            0.75
+          ],
+          "precision": [
+            0.5384615384615384,
+            0.7903561827956989
+          ],
+          "f1": [
+            0.5585369022869022,
+            0.7708538385826772
+          ],
+          "balanced_accuracy": [
+            0.5494672531769306,
+            0.7414742238726081
+          ],
+          "brier": [
+            0.2152260247699702,
+            0.24776774200193144
+          ]
+        },
+        "roc_auc_seed42": 0.6662640901771337,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.6804274630361586,
+          "sd": 0.011352111917194325,
+          "min": 0.6662640901771337,
+          "max": 0.7012882447665056
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.018518518518518517,
+          "specificity": 0.9782608695652174
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B8_centre+library+age+sex",
+        "note": "All non-expression metadata combined.",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 28,
+          "fp": 18,
+          "fn": 4,
+          "tp": 50,
+          "sensitivity": 0.9259259259259259,
+          "specificity": 0.6086956521739131,
+          "precision": 0.7352941176470589,
+          "recall": 0.9259259259259259,
+          "f1": 0.819672131147541,
+          "balanced_accuracy": 0.7673107890499196,
+          "roc_auc": 0.8635265700483092,
+          "pr_auc": 0.8473972918085321,
+          "brier": 0.14085856617395076
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.7825861382226014,
+            0.9274771544981629
+          ],
+          "pr_auc": [
+            0.719364848338706,
+            0.9456148113221813
+          ],
+          "sensitivity": [
+            0.8461206896551724,
+            0.9824637023593465
+          ],
+          "specificity": [
+            0.4615,
+            0.7436046511627907
+          ],
+          "precision": [
+            0.6190126050420168,
+            0.8405969634230503
+          ],
+          "f1": [
+            0.7289680025344527,
+            0.8870967741935484
+          ],
+          "balanced_accuracy": [
+            0.6848341154643676,
+            0.8423493664828436
+          ],
+          "brier": [
+            0.11295875239783527,
+            0.17277930660938456
+          ]
+        },
+        "roc_auc_seed42": 0.8635265700483092,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.867717025325721,
+          "sd": 0.010513267173659796,
+          "min": 0.8504428341384862,
+          "max": 0.8850644122383253
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.4444444444444444,
+          "specificity": 0.9565217391304348
+        },
+        "ci_excludes_0.5": true
+      },
+      {
+        "task": "B9_expression_technical_summary",
+        "note": "Detected-feature count, zero fraction, mean, sd of mRNA log-CPM (historical control)",
+        "n": 100,
+        "n_pos": 54,
+        "n_neg": 46,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 54,
+          "n_neg": 46,
+          "tn": 29,
+          "fp": 17,
+          "fn": 14,
+          "tp": 40,
+          "sensitivity": 0.7407407407407407,
+          "specificity": 0.6304347826086957,
+          "precision": 0.7017543859649122,
+          "recall": 0.7407407407407407,
+          "f1": 0.7207207207207207,
+          "balanced_accuracy": 0.6855877616747181,
+          "roc_auc": 0.678743961352657,
+          "pr_auc": 0.6319266923490297,
+          "brier": 0.23372759698789988
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.5525295068915759,
+            0.7950774031544107
+          ],
+          "pr_auc": [
+            0.5032718846078034,
+            0.8005701322647452
+          ],
+          "sensitivity": [
+            0.6140350877192983,
+            0.8545454545454545
+          ],
+          "specificity": [
+            0.4791193181818182,
+            0.7659945571499257
+          ],
+          "precision": [
+            0.5659777015437393,
+            0.8235552115583075
+          ],
+          "f1": [
+            0.6070805647840531,
+            0.8081168831168831
+          ],
+          "balanced_accuracy": [
+            0.5868502514642221,
+            0.7760219503181013
+          ],
+          "brier": [
+            0.2172891594618692,
+            0.2541662549876694
+          ]
+        },
+        "roc_auc_seed42": 0.678743961352657,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.6881862099253404,
+          "sd": 0.02171478600249737,
+          "min": 0.6489533011272142,
+          "max": 0.7117552334943639
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.037037037037037035,
+          "specificity": 0.9782608695652174
+        },
+        "ci_excludes_0.5": true
+      }
+    ],
+    "interpretation": "A high score from non-biological metadata is evidence of confounding, not biomarker performance."
+  },
+  "C_healthy_only_centre_prediction": [
+    {
+      "task": "C1_healthy_ChQ_vs_PKU_title_tag (historical)",
+      "note": "positive class = PKU. Title tags ChQ (21) vs PKU (19)",
+      "n": 40,
+      "n_pos": 19,
+      "n_neg": 21,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 19,
+        "n_neg": 21,
+        "tn": 21,
+        "fp": 0,
+        "fn": 0,
+        "tp": 19,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.00333012067618899
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.9999999999999999,
+          1.0
+        ],
+        "pr_auc": [
+          0.9999999999999999,
+          1.0000000000000002
+        ],
+        "sensitivity": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "balanced_accuracy": [
+          1.0,
+          1.0
+        ],
+        "brier": [
+          0.0003405963179422919,
+          0.009061999167494006
+        ]
+      },
+      "roc_auc_seed42": 1.0,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 1.0,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 1.0,
+        "null_mean": 0.49239348370927316,
+        "null_sd": 0.11891364703395295,
+        "null_max": 0.7243107769423559,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      },
+      "metadata_only_library_age_sex": {
+        "task": "C1_healthy_ChQ_vs_PKU_title_tag (historical)_meta",
+        "note": "library, age, sex",
+        "n": 40,
+        "n_pos": 19,
+        "n_neg": 21,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 19,
+          "n_neg": 21,
+          "tn": 9,
+          "fp": 12,
+          "fn": 10,
+          "tp": 9,
+          "sensitivity": 0.47368421052631576,
+          "specificity": 0.42857142857142855,
+          "precision": 0.42857142857142855,
+          "recall": 0.47368421052631576,
+          "f1": 0.45,
+          "balanced_accuracy": 0.45112781954887216,
+          "roc_auc": 0.41604010025062654,
+          "pr_auc": 0.43088010409164645,
+          "brier": 0.2615430500213877
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.23054536340852136,
+            0.6050284526854219
+          ],
+          "pr_auc": [
+            0.28289176866207044,
+            0.6461219498678733
+          ],
+          "sensitivity": [
+            0.25,
+            0.7
+          ],
+          "specificity": [
+            0.1904017857142857,
+            0.65
+          ],
+          "precision": [
+            0.22714646464646465,
+            0.631578947368421
+          ],
+          "f1": [
+            0.24984756097560976,
+            0.6190476190476191
+          ],
+          "balanced_accuracy": [
+            0.2999786324786325,
+            0.6015664160401002
+          ],
+          "brier": [
+            0.24240496467979086,
+            0.282648630726848
+          ]
+        },
+        "roc_auc_seed42": 0.41604010025062654,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.4734563681932103,
+          "sd": 0.03805819570679008,
+          "min": 0.399749373433584,
+          "max": 0.5200501253132832
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.05263157894736842,
+          "specificity": 0.9523809523809523
+        }
+      },
+      "library_standard_by_group": {
+        "0": {
+          "False": 6,
+          "True": 15
+        },
+        "1": {
+          "False": 4,
+          "True": 15
+        }
+      }
+    },
+    {
+      "task": "C2_healthy_SWH_vs_PKU1H_provider",
+      "note": "positive class = PKU1H. Provider SWH (24: ChQ 21 + HaiB 3) vs PKU1H (19)",
+      "n": 43,
+      "n_pos": 19,
+      "n_neg": 24,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 19,
+        "n_neg": 24,
+        "tn": 24,
+        "fp": 0,
+        "fn": 0,
+        "tp": 19,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9999999999999998,
+        "brier": 0.004222357109456793
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.9999999999999999,
+          1.0
+        ],
+        "pr_auc": [
+          0.9999999999999998,
+          1.0000000000000002
+        ],
+        "sensitivity": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "balanced_accuracy": [
+          1.0,
+          1.0
+        ],
+        "brier": [
+          0.00025011551473106373,
+          0.011941186310195548
+        ]
+      },
+      "roc_auc_seed42": 1.0,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 1.0,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 1.0,
+        "null_mean": 0.5115570175438596,
+        "null_sd": 0.10068096809422103,
+        "null_max": 0.7324561403508771,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      },
+      "metadata_only_library_age_sex": {
+        "task": "C2_healthy_SWH_vs_PKU1H_provider_meta",
+        "note": "library, age, sex",
+        "n": 43,
+        "n_pos": 19,
+        "n_neg": 24,
+        "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+        "ci_resampling_unit": "sample (no donor identifier exists)",
+        "metrics_seed42": {
+          "n_pos": 19,
+          "n_neg": 24,
+          "tn": 12,
+          "fp": 12,
+          "fn": 9,
+          "tp": 10,
+          "sensitivity": 0.5263157894736842,
+          "specificity": 0.5,
+          "precision": 0.45454545454545453,
+          "recall": 0.5263157894736842,
+          "f1": 0.4878048780487805,
+          "balanced_accuracy": 0.513157894736842,
+          "roc_auc": 0.47149122807017546,
+          "pr_auc": 0.42789143160481174,
+          "brier": 0.25806400819205916
+        },
+        "ci95_sample_level": {
+          "roc_auc": [
+            0.2959429824561403,
+            0.6548373015873015
+          ],
+          "pr_auc": [
+            0.2845945626500999,
+            0.6603150837236506
+          ],
+          "sensitivity": [
+            0.3,
+            0.75
+          ],
+          "specificity": [
+            0.30434782608695654,
+            0.7084821428571427
+          ],
+          "precision": [
+            0.25,
+            0.6666666666666666
+          ],
+          "f1": [
+            0.2857142857142857,
+            0.6541666666666663
+          ],
+          "balanced_accuracy": [
+            0.36820571856928674,
+            0.6611111111111111
+          ],
+          "brier": [
+            0.2395202623071891,
+            0.27741866867485676
+          ]
+        },
+        "roc_auc_seed42": 0.47149122807017546,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.46242025518341306,
+          "sd": 0.046893664615590566,
+          "min": 0.39473684210526316,
+          "max": 0.5493421052631579
+        },
+        "sens_at_95_spec_strict": {
+          "sensitivity": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "library_standard_by_group": {
+        "0": {
+          "False": 6,
+          "True": 18
+        },
+        "1": {
+          "False": 4,
+          "True": 15
+        }
+      }
+    }
+  ],
+  "D_within_centre_classification": [
+    {
+      "task": "D1_PKU1H_CRC_vs_healthy",
+      "note": "The only centre holding both CRC (54) and healthy (19) samples",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 12,
+        "fp": 7,
+        "fn": 6,
+        "tp": 48,
+        "sensitivity": 0.8888888888888888,
+        "specificity": 0.631578947368421,
+        "precision": 0.8727272727272727,
+        "recall": 0.8888888888888888,
+        "f1": 0.8807339449541285,
+        "balanced_accuracy": 0.7602339181286549,
+        "roc_auc": 0.8089668615984406,
+        "pr_auc": 0.9051779145329054,
+        "brier": 0.14590184021319186
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.671500365497076,
+          0.9320794457115212
+        ],
+        "pr_auc": [
+          0.8111608204750339,
+          0.9777755430155489
+        ],
+        "sensitivity": [
+          0.7930871828236825,
+          0.9629797979797979
+        ],
+        "specificity": [
+          0.4,
+          0.8571428571428571
+        ],
+        "precision": [
+          0.7708247950819672,
+          0.96
+        ],
+        "f1": [
+          0.8039128151260505,
+          0.9401960784313725
+        ],
+        "balanced_accuracy": [
+          0.6360892768124199,
+          0.8803654188948307
+        ],
+        "brier": [
+          0.0814156845096896,
+          0.2192409756625482
+        ]
+      },
+      "roc_auc_seed42": 0.8089668615984406,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8101187311713628,
+        "sd": 0.014203413014009472,
+        "min": 0.7836257309941521,
+        "max": 0.8333333333333334
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.09259259259259259,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.8089668615984406,
+        "null_mean": 0.5045711500974659,
+        "null_sd": 0.09766758396995859,
+        "null_max": 0.7046783625730993,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      },
+      "eligible_centres": {
+        "CAMS_PUMC": {
+          "crc": 0,
+          "healthy": 0
+        },
+        "EHBSH_SMMU": {
+          "crc": 0,
+          "healthy": 0
+        },
+        "NCLC": {
+          "crc": 0,
+          "healthy": 0
+        },
+        "PKU1H": {
+          "crc": 54,
+          "healthy": 19
+        },
+        "SMMU": {
+          "crc": 0,
+          "healthy": 3
+        },
+        "SWH": {
+          "crc": 0,
+          "healthy": 24
+        }
+      }
+    },
+    {
+      "task": "D2_PKU1H_CRC_vs_healthy_standard_library_only",
+      "note": "Sensitivity: only samples built with the standard SMARTer total-RNA kit",
+      "n": 66,
+      "n_pos": 51,
+      "n_neg": 15,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 51,
+        "n_neg": 15,
+        "tn": 10,
+        "fp": 5,
+        "fn": 8,
+        "tp": 43,
+        "sensitivity": 0.8431372549019608,
+        "specificity": 0.6666666666666666,
+        "precision": 0.8958333333333334,
+        "recall": 0.8431372549019608,
+        "f1": 0.8686868686868687,
+        "balanced_accuracy": 0.7549019607843137,
+        "roc_auc": 0.7843137254901961,
+        "pr_auc": 0.8906895335037782,
+        "brier": 0.15380258229571184
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.617283950617284,
+          0.924412403850429
+        ],
+        "pr_auc": [
+          0.7806829983989454,
+          0.9820861126623984
+        ],
+        "sensitivity": [
+          0.7357861635220125,
+          0.9387755102040817
+        ],
+        "specificity": [
+          0.384375,
+          0.9
+        ],
+        "precision": [
+          0.8038235294117647,
+          0.9767441860465116
+        ],
+        "f1": [
+          0.7911960132890365,
+          0.9345794392523364
+        ],
+        "balanced_accuracy": [
+          0.6062970480278711,
+          0.8775232843137254
+        ],
+        "brier": [
+          0.09011060853753021,
+          0.2312936868046964
+        ]
+      },
+      "roc_auc_seed42": 0.7843137254901961,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7795603089720736,
+        "sd": 0.015414560964960522,
+        "min": 0.7542483660130719,
+        "max": 0.8065359477124183
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.0196078431372549,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.7843137254901961,
+        "null_mean": 0.4877777777777778,
+        "null_sd": 0.1111709289734467,
+        "null_max": 0.7254901960784315,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      }
+    },
+    {
+      "task": "D3_PKU1H_CRC_vs_healthy_7digit_ids_only",
+      "note": "Sensitivity: healthy limited to the 11 NC_PKU samples whose ID has 7 digits, like all CRC IDs",
+      "n": 65,
+      "n_pos": 54,
+      "n_neg": 11,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 11,
+        "tn": 4,
+        "fp": 7,
+        "fn": 6,
+        "tp": 48,
+        "sensitivity": 0.8888888888888888,
+        "specificity": 0.36363636363636365,
+        "precision": 0.8727272727272727,
+        "recall": 0.8888888888888888,
+        "f1": 0.8807339449541285,
+        "balanced_accuracy": 0.6262626262626263,
+        "roc_auc": 0.7609427609427609,
+        "pr_auc": 0.9356600823344302,
+        "brier": 0.14718502192773236
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.5911629013571665,
+          0.9209159471271718
+        ],
+        "pr_auc": [
+          0.8670814577665932,
+          0.9894650277554888
+        ],
+        "sensitivity": [
+          0.8,
+          0.9642857142857143
+        ],
+        "specificity": [
+          0.09090909090909091,
+          0.6666666666666666
+        ],
+        "precision": [
+          0.7817727272727273,
+          0.9491525423728814
+        ],
+        "f1": [
+          0.8076834862385321,
+          0.939156447417317
+        ],
+        "balanced_accuracy": [
+          0.48063973063973064,
+          0.7862266958670261
+        ],
+        "brier": [
+          0.0825391396490588,
+          0.22194149995223203
+        ]
+      },
+      "roc_auc_seed42": 0.7609427609427609,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7532904805632078,
+        "sd": 0.027357432125029887,
+        "min": 0.7070707070707072,
+        "max": 0.8013468013468014
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.24074074074074073,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.7609427609427609,
+        "null_mean": 0.47773569023569024,
+        "null_sd": 0.1275550921915604,
+        "null_max": 0.7373737373737375,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      }
+    },
+    {
+      "task": "D4_PKU1H_healthy_7digit_vs_2digit_ids",
+      "note": "Healthy-vs-healthy at one centre: do identifier-format subgroups differ in expression? (batch not documented)",
+      "n": 19,
+      "n_pos": 11,
+      "n_neg": 8,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 11,
+        "n_neg": 8,
+        "tn": 5,
+        "fp": 3,
+        "fn": 1,
+        "tp": 10,
+        "sensitivity": 0.9090909090909091,
+        "specificity": 0.625,
+        "precision": 0.7692307692307693,
+        "recall": 0.9090909090909091,
+        "f1": 0.8333333333333334,
+        "balanced_accuracy": 0.7670454545454546,
+        "roc_auc": 0.75,
+        "pr_auc": 0.7796637705728614,
+        "brier": 0.18637658385403463
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.4997222222222222,
+          0.9891666666666664
+        ],
+        "pr_auc": [
+          0.5356418161806632,
+          0.9936274509803921
+        ],
+        "sensitivity": [
+          0.6998076923076922,
+          1.0
+        ],
+        "specificity": [
+          0.29964285714285716,
+          1.0
+        ],
+        "precision": [
+          0.5,
+          1.0
+        ],
+        "f1": [
+          0.631578947368421,
+          0.9629629629629629
+        ],
+        "balanced_accuracy": [
+          0.5713095238095238,
+          0.9545454545454546
+        ],
+        "brier": [
+          0.08036664338912503,
+          0.3053472829535364
+        ]
+      },
+      "roc_auc_seed42": 0.75,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7355371900826445,
+        "sd": 0.09736864815676957,
+        "min": 0.48863636363636365,
+        "max": 0.8409090909090909
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.09090909090909091,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.75,
+        "null_mean": 0.5034090909090909,
+        "null_sd": 0.16194496652637957,
+        "null_max": 0.9204545454545454,
+        "n_permutations": 200,
+        "empirical_p": 0.08955223880597014,
+        "min_possible_p": 0.004975124378109453
+      }
+    },
+    {
+      "task": "D5_historical_HCC_vs_healthy_ChQ_title_tag",
+      "note": "Historical 0.5238 check. This is LIVER cancer vs healthy, not CRC",
+      "n": 29,
+      "n_pos": 8,
+      "n_neg": 21,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 8,
+        "n_neg": 21,
+        "tn": 17,
+        "fp": 4,
+        "fn": 6,
+        "tp": 2,
+        "sensitivity": 0.25,
+        "specificity": 0.8095238095238095,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.2857142857142857,
+        "balanced_accuracy": 0.5297619047619048,
+        "roc_auc": 0.5238095238095238,
+        "pr_auc": 0.3406157454122442,
+        "brier": 0.24752076210242535
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.2577879481311976,
+          0.7798511904761906
+        ],
+        "pr_auc": [
+          0.14558375532513465,
+          0.6878698874622282
+        ],
+        "sensitivity": [
+          0.0,
+          0.6
+        ],
+        "specificity": [
+          0.6248511904761905,
+          0.9565217391304348
+        ],
+        "precision": [
+          0.0,
+          0.8004545454545451
+        ],
+        "f1": [
+          0.0,
+          0.5882352941176471
+        ],
+        "balanced_accuracy": [
+          0.36363636363636365,
+          0.7375689935064935
+        ],
+        "brier": [
+          0.13993954184014953,
+          0.3592902397971527
+        ]
+      },
+      "roc_auc_seed42": 0.5238095238095238,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.5405844155844156,
+        "sd": 0.09410856154687178,
+        "min": 0.3869047619047619,
+        "max": 0.6547619047619048
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.125,
+        "specificity": 0.9523809523809523
+      },
+      "permutation": {
+        "observed_auc": 0.5238095238095238,
+        "null_mean": 0.4749404761904762,
+        "null_sd": 0.15208771316292682,
+        "null_max": 0.8154761904761905,
+        "n_permutations": 200,
+        "empirical_p": 0.3781094527363184,
+        "min_possible_p": 0.004975124378109453
+      }
+    },
+    {
+      "task": "D6_HCC_vs_healthy_SWH_provider",
+      "note": "Same contrast defined by provider SWH (adds 3 HaiB healthy)",
+      "n": 32,
+      "n_pos": 8,
+      "n_neg": 24,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 8,
+        "n_neg": 24,
+        "tn": 19,
+        "fp": 5,
+        "fn": 7,
+        "tp": 1,
+        "sensitivity": 0.125,
+        "specificity": 0.7916666666666666,
+        "precision": 0.16666666666666666,
+        "recall": 0.125,
+        "f1": 0.14285714285714285,
+        "balanced_accuracy": 0.4583333333333333,
+        "roc_auc": 0.5625,
+        "pr_auc": 0.28907211209842787,
+        "brier": 0.2697255529717718
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.3333333333333333,
+          0.7709374999999999
+        ],
+        "pr_auc": [
+          0.14999385560675882,
+          0.5721428571428571
+        ],
+        "sensitivity": [
+          0.0,
+          0.4
+        ],
+        "specificity": [
+          0.6153846153846154,
+          0.9545454545454546
+        ],
+        "precision": [
+          0.0,
+          0.5
+        ],
+        "f1": [
+          0.0,
+          0.4
+        ],
+        "balanced_accuracy": [
+          0.3333333333333333,
+          0.6083766233766232
+        ],
+        "brier": [
+          0.15800884696245684,
+          0.3856491404187266
+        ]
+      },
+      "roc_auc_seed42": 0.5625,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.5146780303030304,
+        "sd": 0.053156556284339004,
+        "min": 0.421875,
+        "max": 0.609375
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.5625,
+        "null_mean": 0.494375,
+        "null_sd": 0.14370660015355602,
+        "null_max": 0.7604166666666666,
+        "n_permutations": 200,
+        "empirical_p": 0.373134328358209,
+        "min_possible_p": 0.004975124378109453
+      }
+    },
+    {
+      "task": "D7_PKU1H_ESCA_vs_healthy_context",
+      "note": "Context only: esophageal cancer vs healthy at PKU1H",
+      "n": 42,
+      "n_pos": 23,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 23,
+        "n_neg": 19,
+        "tn": 17,
+        "fp": 2,
+        "fn": 3,
+        "tp": 20,
+        "sensitivity": 0.8695652173913043,
+        "specificity": 0.8947368421052632,
+        "precision": 0.9090909090909091,
+        "recall": 0.8695652173913043,
+        "f1": 0.8888888888888888,
+        "balanced_accuracy": 0.8821510297482837,
+        "roc_auc": 0.8581235697940502,
+        "pr_auc": 0.831591134874244,
+        "brier": 0.13156245502183542
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7113442513368985,
+          0.9772853535353535
+        ],
+        "pr_auc": [
+          0.6627602589202933,
+          0.9887898758630917
+        ],
+        "sensitivity": [
+          0.7058278867102397,
+          1.0
+        ],
+        "specificity": [
+          0.7368421052631579,
+          1.0
+        ],
+        "precision": [
+          0.7777777777777778,
+          1.0
+        ],
+        "f1": [
+          0.7726398601398601,
+          0.973007623007623
+        ],
+        "balanced_accuracy": [
+          0.7708333333333334,
+          0.975
+        ],
+        "brier": [
+          0.057707767784822527,
+          0.2226444552477186
+        ]
+      },
+      "roc_auc_seed42": 0.8581235697940502,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8766382359059706,
+        "sd": 0.01085230692787381,
+        "min": 0.8581235697940502,
+        "max": 0.8947368421052632
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.043478260869565216,
+        "specificity": 1.0
+      },
+      "permutation": {
+        "observed_auc": 0.8581235697940502,
+        "null_mean": 0.48782608695652174,
+        "null_sd": 0.12224793744419891,
+        "null_max": 0.7574370709382151,
+        "n_permutations": 200,
+        "empirical_p": 0.004975124378109453,
+        "min_possible_p": 0.004975124378109453
+      }
+    }
+  ],
+  "D_within_centre_metadata_controls": [
+    {
+      "task": "D1_meta_age_only",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 13,
+        "fp": 6,
+        "fn": 18,
+        "tp": 36,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.6842105263157895,
+        "precision": 0.8571428571428571,
+        "recall": 0.6666666666666666,
+        "f1": 0.75,
+        "balanced_accuracy": 0.6754385964912281,
+        "roc_auc": 0.6832358674463939,
+        "pr_auc": 0.8411366823846121,
+        "brier": 0.22684880576010039
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.5399213075060533,
+          0.8213735909822865
+        ],
+        "pr_auc": [
+          0.7291470830887656,
+          0.946287756304003
+        ],
+        "sensitivity": [
+          0.5398928571428572,
+          0.7857435597189695
+        ],
+        "specificity": [
+          0.45454545454545453,
+          0.875
+        ],
+        "precision": [
+          0.7435897435897436,
+          0.9523809523809523
+        ],
+        "f1": [
+          0.6428350970017637,
+          0.8380952380952381
+        ],
+        "balanced_accuracy": [
+          0.5443262243421959,
+          0.7950763840018765
+        ],
+        "brier": [
+          0.20155928671765624,
+          0.25216440796292344
+        ]
+      },
+      "roc_auc_seed42": 0.6832358674463939,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.6978114478114478,
+        "sd": 0.008647741615481557,
+        "min": 0.6832358674463939,
+        "max": 0.7105263157894737
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.05555555555555555,
+        "specificity": 1.0
+      }
+    },
+    {
+      "task": "D1_meta_age_sex",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 13,
+        "fp": 6,
+        "fn": 22,
+        "tp": 32,
+        "sensitivity": 0.5925925925925926,
+        "specificity": 0.6842105263157895,
+        "precision": 0.8421052631578947,
+        "recall": 0.5925925925925926,
+        "f1": 0.6956521739130435,
+        "balanced_accuracy": 0.638401559454191,
+        "roc_auc": 0.6437621832358673,
+        "pr_auc": 0.8107513839404464,
+        "brier": 0.23726232491008822
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.4968494291656056,
+          0.784721956964604
+        ],
+        "pr_auc": [
+          0.694593413507327,
+          0.9347322272562995
+        ],
+        "sensitivity": [
+          0.4716403542549095,
+          0.7201034482758619
+        ],
+        "specificity": [
+          0.45454545454545453,
+          0.875
+        ],
+        "precision": [
+          0.7142857142857143,
+          0.945981507823613
+        ],
+        "f1": [
+          0.5822784810126582,
+          0.7959183673469388
+        ],
+        "balanced_accuracy": [
+          0.5072438672438673,
+          0.7622442210084961
+        ],
+        "brier": [
+          0.20894587164450978,
+          0.2660626894206599
+        ]
+      },
+      "roc_auc_seed42": 0.6437621832358673,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.67521708311182,
+        "sd": 0.014243637567003874,
+        "min": 0.6437621832358673,
+        "max": 0.692495126705653
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.018518518518518517,
+        "specificity": 1.0
+      }
+    },
+    {
+      "task": "D1_meta_library_kit",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 4,
+        "fp": 15,
+        "fn": 3,
+        "tp": 51,
+        "sensitivity": 0.9444444444444444,
+        "specificity": 0.21052631578947367,
+        "precision": 0.7727272727272727,
+        "recall": 0.9444444444444444,
+        "f1": 0.85,
+        "balanced_accuracy": 0.577485380116959,
+        "roc_auc": 0.5399610136452242,
+        "pr_auc": 0.747939532725842,
+        "brier": 0.23956702685532896
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.37727793040293045,
+          0.7051662666887345
+        ],
+        "pr_auc": [
+          0.6295634296573359,
+          0.8729674540802662
+        ],
+        "sensitivity": [
+          0.875,
+          1.0
+        ],
+        "specificity": [
+          0.04540513833992095,
+          0.42857142857142855
+        ],
+        "precision": [
+          0.6567164179104478,
+          0.873015873015873
+        ],
+        "f1": [
+          0.7719298245614035,
+          0.916030534351145
+        ],
+        "balanced_accuracy": [
+          0.48528325123152716,
+          0.6880461294687367
+        ],
+        "brier": [
+          0.22473916993825094,
+          0.25545041240208743
+        ]
+      },
+      "roc_auc_seed42": 0.5399610136452242,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.5065567960304802,
+        "sd": 0.028857444976770924,
+        "min": 0.4468810916179337,
+        "max": 0.5477582846003899
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      }
+    },
+    {
+      "task": "D1_meta_identifier_digit_length",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 8,
+        "fp": 11,
+        "fn": 0,
+        "tp": 54,
+        "sensitivity": 1.0,
+        "specificity": 0.42105263157894735,
+        "precision": 0.8307692307692308,
+        "recall": 1.0,
+        "f1": 0.907563025210084,
+        "balanced_accuracy": 0.7105263157894737,
+        "roc_auc": 0.6033138401559455,
+        "pr_auc": 0.7749137008396267,
+        "brier": 0.17496477938399566
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.430071881091618,
+          0.7758523913951546
+        ],
+        "pr_auc": [
+          0.6479535908359644,
+          0.8990729249065377
+        ],
+        "sensitivity": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          0.2,
+          0.6363636363636364
+        ],
+        "precision": [
+          0.7313136697465056,
+          0.9142857142857143
+        ],
+        "f1": [
+          0.8448078139829168,
+          0.9552238805970149
+        ],
+        "balanced_accuracy": [
+          0.6,
+          0.8181818181818181
+        ],
+        "brier": [
+          0.1524446748417933,
+          0.1990754581173545
+        ]
+      },
+      "roc_auc_seed42": 0.6033138401559455,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.634901648059543,
+        "sd": 0.03234474014035202,
+        "min": 0.6033138401559455,
+        "max": 0.6895711500974658
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      }
+    },
+    {
+      "task": "D1_meta_sequencing_depth",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 15,
+        "fp": 4,
+        "fn": 37,
+        "tp": 17,
+        "sensitivity": 0.3148148148148148,
+        "specificity": 0.7894736842105263,
+        "precision": 0.8095238095238095,
+        "recall": 0.3148148148148148,
+        "f1": 0.4533333333333333,
+        "balanced_accuracy": 0.5521442495126706,
+        "roc_auc": 0.5097465886939572,
+        "pr_auc": 0.7518243579195835,
+        "brier": 0.25359238998573896
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.3718341302038057,
+          0.6659694008037997
+        ],
+        "pr_auc": [
+          0.6167180335439332,
+          0.887291397493685
+        ],
+        "sensitivity": [
+          0.19607843137254902,
+          0.43109195402298844
+        ],
+        "specificity": [
+          0.5832236842105264,
+          0.95
+        ],
+        "precision": [
+          0.625,
+          0.9545454545454546
+        ],
+        "f1": [
+          0.3013698630136986,
+          0.5783132530120482
+        ],
+        "balanced_accuracy": [
+          0.43206593463243637,
+          0.6563659989858012
+        ],
+        "brier": [
+          0.23976075758701235,
+          0.26699539943783757
+        ]
+      },
+      "roc_auc_seed42": 0.5097465886939572,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.5518341307814992,
+        "sd": 0.02955264114783285,
+        "min": 0.5097465886939572,
+        "max": 0.5955165692007798
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      }
+    },
+    {
+      "task": "D1_meta_age_sex_library_idlen_depth",
+      "note": "Non-expression control inside PKU1H, same 73 samples as D1",
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 19,
+        "tn": 11,
+        "fp": 8,
+        "fn": 9,
+        "tp": 45,
+        "sensitivity": 0.8333333333333334,
+        "specificity": 0.5789473684210527,
+        "precision": 0.8490566037735849,
+        "recall": 0.8333333333333334,
+        "f1": 0.8411214953271028,
+        "balanced_accuracy": 0.7061403508771931,
+        "roc_auc": 0.6773879142300195,
+        "pr_auc": 0.8118378540008063,
+        "brier": 0.18214011286376783
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.519212962962963,
+          0.831555010293794
+        ],
+        "pr_auc": [
+          0.6859103692949211,
+          0.9312968707557658
+        ],
+        "sensitivity": [
+          0.7287750385208012,
+          0.9298245614035088
+        ],
+        "specificity": [
+          0.363474025974026,
+          0.7916666666666666
+        ],
+        "precision": [
+          0.7407222222222222,
+          0.9411764705882353
+        ],
+        "f1": [
+          0.7628865979381443,
+          0.9091314935064935
+        ],
+        "balanced_accuracy": [
+          0.5961019135915235,
+          0.8273179824561403
+        ],
+        "brier": [
+          0.14864902840541608,
+          0.21654764388810996
+        ]
+      },
+      "roc_auc_seed42": 0.6773879142300195,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7245259613680667,
+        "sd": 0.024796489082974403,
+        "min": 0.6773879142300195,
+        "max": 0.7621832358674464
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.018518518518518517,
+        "specificity": 1.0
+      }
+    }
+  ],
+  "E_leave_one_centre_out": {
+    "question": "Train on all other centres, test on one completely held-out centre, CRC vs healthy",
+    "centre_definition_primary": "explicit provider (GEO description)",
+    "primary": {
+      "n_centres": 3,
+      "n_feasible_folds": 0,
+      "feasible": false,
+      "folds": [
+        {
+          "held_out_centre": "PKU1H",
+          "n_test": 73,
+          "test_pos": 54,
+          "test_neg": 19,
+          "n_train": 27,
+          "train_pos": 0,
+          "train_neg": 27,
+          "feasible": false,
+          "infeasible_reasons": [
+            "training centres keep 0 positives (< 10)"
+          ]
+        },
+        {
+          "held_out_centre": "SMMU",
+          "n_test": 3,
+          "test_pos": 0,
+          "test_neg": 3,
+          "n_train": 97,
+          "train_pos": 54,
+          "train_neg": 43,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)",
+            "held-out centre has 3 negatives (< 5)"
+          ]
+        },
+        {
+          "held_out_centre": "SWH",
+          "n_test": 24,
+          "test_pos": 0,
+          "test_neg": 24,
+          "n_train": 76,
+          "train_pos": 54,
+          "train_neg": 22,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)"
+          ]
+        }
+      ]
+    },
+    "alternative_definition_title_tag": {
+      "n_centres": 5,
+      "n_feasible_folds": 0,
+      "feasible": false,
+      "folds": [
+        {
+          "held_out_centre": "ChQ",
+          "n_test": 21,
+          "test_pos": 0,
+          "test_neg": 21,
+          "n_train": 79,
+          "train_pos": 54,
+          "train_neg": 25,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)"
+          ]
+        },
+        {
+          "held_out_centre": "HaiB",
+          "n_test": 3,
+          "test_pos": 0,
+          "test_neg": 3,
+          "n_train": 97,
+          "train_pos": 54,
+          "train_neg": 43,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)",
+            "held-out centre has 3 negatives (< 5)"
+          ]
+        },
+        {
+          "held_out_centre": "PKU",
+          "n_test": 19,
+          "test_pos": 0,
+          "test_neg": 19,
+          "n_train": 81,
+          "train_pos": 54,
+          "train_neg": 27,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)"
+          ]
+        },
+        {
+          "held_out_centre": "ShH",
+          "n_test": 3,
+          "test_pos": 0,
+          "test_neg": 3,
+          "n_train": 97,
+          "train_pos": 54,
+          "train_neg": 43,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 positives (< 5)",
+            "held-out centre has 3 negatives (< 5)"
+          ]
+        },
+        {
+          "held_out_centre": "none",
+          "n_test": 54,
+          "test_pos": 54,
+          "test_neg": 0,
+          "n_train": 46,
+          "train_pos": 0,
+          "train_neg": 46,
+          "feasible": false,
+          "infeasible_reasons": [
+            "held-out centre has 0 negatives (< 5)",
+            "training centres keep 0 positives (< 10)"
+          ]
+        }
+      ]
+    },
+    "feasible": false,
+    "executed": false,
+    "reason": "All 54 CRC samples come from one centre (PKU1H). Holding PKU1H out leaves zero CRC samples to train on, and holding any other centre out leaves zero CRC samples to test on. Under the title-tag definition the 54 CRC samples all share the value 'none', so the same holds.",
+    "no_fallback": "No random or sample-level split was substituted for the centre-held-out experiment."
+  },
+  "F_centre_aware_evaluation": {
+    "designs": {
+      "random_stratified_sample_level (historical)": {
+        "roc_auc": 0.9512882447665056,
+        "donor_grouped": false,
+        "centre_independent": false,
+        "comment": "Sample-level StratifiedKFold on disease. Not donor-grouped, not centre-independent."
+      },
+      "stratified_on_disease_x_centre": {
+        "roc_auc": 0.9448470209339774,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.9363929146537842,
+          "sd": 0.008459855418076458,
+          "min": 0.9243156199677938,
+          "max": 0.9480676328502415
+        },
+        "donor_grouped": false,
+        "centre_independent": false,
+        "comment": "Folds keep the centre mix, so centre can still be learned."
+      },
+      "baseline_OOF_restricted_to_same_centre_healthy": {
+        "n_crc": 54,
+        "n_healthy": 19,
+        "roc_auc": 0.8830409356725146,
+        "ci95_sample_level": [
+          0.7962902046783625,
+          0.9517634520651762
+        ],
+        "healthy_from_same_centre_as_crc": true,
+        "donor_grouped": false,
+        "centre_independent": false,
+        "comment": "Model trained on all centres, scored only against healthy samples from the CRC centre."
+      },
+      "train_and_test_within_PKU1H": {
+        "roc_auc": 0.8089668615984406,
+        "roc_auc_over_seeds": {
+          "seeds": [
+            42,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.8101187311713628,
+          "sd": 0.014203413014009472,
+          "min": 0.7836257309941521,
+          "max": 0.8333333333333334
+        },
+        "donor_grouped": false,
+        "centre_independent": "single centre, so centre is held constant, not held out"
+      },
+      "patient_grouped": {
+        "available": false,
+        "reason": "no donor identifier"
+      },
+      "centre_held_out": {
+        "available": false,
+        "reason": "All 54 CRC samples come from one centre (PKU1H). Holding PKU1H out leaves zero CRC samples to train on, and holding any other centre out leaves zero CRC samples to test on. Under the title-tag definition the 54 CRC samples all share the value 'none', so the same holds."
+      }
+    },
+    "stratum_restricted_baseline_auc": {
+      "CRC(PKU1H) vs healthy(PKU1H)": {
+        "n_crc": 54,
+        "n_healthy": 19,
+        "roc_auc": 0.8830409356725146,
+        "ci95_sample_level": [
+          0.7962902046783625,
+          0.9517634520651762
+        ],
+        "healthy_from_same_centre_as_crc": true
+      },
+      "CRC(PKU1H) vs healthy(SWH)": {
+        "n_crc": 54,
+        "n_healthy": 24,
+        "roc_auc": 0.9992283950617284,
+        "ci95_sample_level": [
+          0.9951263100934153,
+          1.0
+        ],
+        "healthy_from_same_centre_as_crc": false
+      },
+      "CRC(PKU1H) vs healthy(SMMU)": {
+        "n_crc": 54,
+        "n_healthy": 3,
+        "roc_auc": 1.0,
+        "ci95_sample_level": [
+          1.0,
+          1.0
+        ],
+        "healthy_from_same_centre_as_crc": false
+      }
+    },
+    "disease_x_centre_stratified_full": {
+      "task": "F2_stratified_on_disease_x_centre",
+      "note": "Folds stratified on disease x provider (the SMMU healthy stratum has only 3 samples)",
+      "n": 100,
+      "n_pos": 54,
+      "n_neg": 46,
+      "validation": "5-fold sample-level StratifiedKFold, fold-isolated preprocessing, seed 42, threshold 0.5",
+      "ci_resampling_unit": "sample (no donor identifier exists)",
+      "metrics_seed42": {
+        "n_pos": 54,
+        "n_neg": 46,
+        "tn": 36,
+        "fp": 10,
+        "fn": 4,
+        "tp": 50,
+        "sensitivity": 0.9259259259259259,
+        "specificity": 0.782608695652174,
+        "precision": 0.8333333333333334,
+        "recall": 0.9259259259259259,
+        "f1": 0.8771929824561403,
+        "balanced_accuracy": 0.8542673107890499,
+        "roc_auc": 0.9448470209339774,
+        "pr_auc": 0.9559665973862067,
+        "brier": 0.10292411969016807
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.899917349726776,
+          0.9775669642857142
+        ],
+        "pr_auc": [
+          0.9157910367648979,
+          0.983688991319296
+        ],
+        "sensitivity": [
+          0.8545359848484848,
+          0.9830508474576272
+        ],
+        "specificity": [
+          0.6590909090909091,
+          0.8980711796913886
+        ],
+        "precision": [
+          0.7333333333333333,
+          0.9259259259259259
+        ],
+        "f1": [
+          0.8037383177570093,
+          0.9365186615186615
+        ],
+        "balanced_accuracy": [
+          0.7826098102830052,
+          0.922950487012987
+        ],
+        "brier": [
+          0.0688970487430562,
+          0.13915092924097316
+        ]
+      },
+      "roc_auc_seed42": 0.9448470209339774,
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.9363929146537842,
+        "sd": 0.008459855418076458,
+        "min": 0.9243156199677938,
+        "max": 0.9480676328502415
+      },
+      "sens_at_95_spec_strict": {
+        "sensitivity": 0.7592592592592593,
+        "specificity": 0.9565217391304348
+      }
+    }
+  }
+}

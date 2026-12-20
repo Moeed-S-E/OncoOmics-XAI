@@ -1,3 +1,5 @@
+> **Correction note (Phase 02).** This audit is kept as history. Three statements are superseded by [`cfrna_audit.md`](cfrna_audit.md): (1) the "prefix / `has_center_tag`" control is the disease label encoded in the sample title, not a centre; (2) the within-centre result of `0.5238` is **liver** cancer vs healthy (8 vs 21), not CRC; (3) centre and disease are not fully inseparable, because all 54 CRC samples and 19 healthy samples come from the same hospital (PKU1H, stated in the GEO description). CRC vs healthy within that hospital gives AUC 0.81.
+
 # Phase 2 — GSE174302 Plasma cfRNA Confounding & Negative-Control Audit
 
 ## 1. Summary Finding

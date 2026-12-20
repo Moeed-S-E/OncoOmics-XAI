@@ -6,7 +6,7 @@
 # - cfRNA and cfDNA come from different analytes.
 # - Fragmentomics is retained as a future research capability only (EGA dataset dropped).
 #
-# Status vocabulary: planned | metadata_audited | blocked | implemented | validated | dropped
+# Status vocabulary: planned | metadata_audited | blocked | implemented | internally_evaluated | externally_validated (older name: validated) | deferred | dropped
 # Dataset identifiers refer to entries in configs/datasets.yaml.
 
 random_state: 42
@@ -17,7 +17,7 @@ modalities:
     dropped_datasets: [GSE83353]  # Rejected in Phase 3 (n=10 GPL10739 CEL-only)
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
     model_module: oncoomics.pipelines.liquid_biopsy.models.cfrna_model
-    status: implemented  # Phase 2 complete: centre-confounded; no external validation
+    status: internally_evaluated  # Phase 02 audit: see docs/cfrna_audit.md; all CRC from one centre, no donor identifier, no external validation
 
 
   cfdna_methylation:

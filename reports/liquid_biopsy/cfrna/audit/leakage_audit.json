@@ -1,0 +1,89 @@
+{
+  "verification_level": "source code read in full for cfrna.py, cfrna_model.py, plasma_explanations.py, extract_plasma_mrna_biomarkers and cfrna_confounding_audit.py; baseline reproduced",
+  "checks": [
+    {
+      "component": "cfrna_model.run_cv_task",
+      "check": "variance filter, SelectKBest, scaler and model fitted before the split",
+      "evidence": "All four are fitted on X[tr_idx] inside the StratifiedKFold loop and only transform the validation rows. Rerun difference from the published AUC: 0.00e+00.",
+      "severity": "None detected",
+      "action": "Regression test added"
+    },
+    {
+      "component": "preprocessing.cfrna",
+      "check": "sparse-feature filter (>= 10% non-zero) uses all samples",
+      "evidence": "min_nonzero is computed across all 230 samples before any split. It is label-free, so it cannot carry label information, but it is a learned step that sees held-out samples.",
+      "severity": "Low",
+      "action": "Documented, not changed"
+    },
+    {
+      "component": "preprocessing.cfrna",
+      "check": "normalisation",
+      "evidence": "log1p CPM is per-sample (library size of that sample only). No cross-sample parameter is learned.",
+      "severity": "None detected",
+      "action": "None"
+    },
+    {
+      "component": "cfrna_model benchmark",
+      "check": "model and feature-set selection on test folds",
+      "evidence": "4 models x 3 feature sets were scored on the same folds and the maximum (0.9513) is the headline. CRC vs healthy AUCs range 0.761 to 0.951.",
+      "severity": "Medium",
+      "action": "Requalified in documentation; no tuning done"
+    },
+    {
+      "component": "cfrna_model.sensitivity_at_specificity",
+      "check": "metric definition",
+      "evidence": "Historical code thresholds at the 95th percentile of negative scores. With 46 negatives the achieved specificity can fall below the target. Per-model values are in centre_validation_audit.json A.sens_at_spec_definition_check.",
+      "severity": "Low",
+      "action": "Strict ROC-based function added; historical code and CSVs preserved"
+    },
+    {
+      "component": "hyperparameters",
+      "check": "tuning outside nested folds",
+      "evidence": "No search exists. Values are fixed in code.",
+      "severity": "None detected",
+      "action": "None"
+    },
+    {
+      "component": "metadata and identifiers",
+      "check": "identifier leaks disease label",
+      "evidence": "The sample title encodes the disease (CRC- vs NC_). A classifier on the has-tag flag reaches AUC 1.0000. The expression model never receives titles, prefixes or manifest columns (the feature matrix is indexed by title but its columns are expression features only).",
+      "severity": "None detected for the model; Medium for interpretation",
+      "action": "Control re-labelled as identifier leakage, not centre"
+    },
+    {
+      "component": "cfrna_confounding_audit",
+      "check": "negative controls correctly named",
+      "evidence": "'Prefix / has_center_tag' is label-by-construction. The 0.5238 'within-centre' result is HCC (liver) vs healthy at ChQ, not CRC. The centre information in the description was not used.",
+      "severity": "Medium",
+      "action": "Rebuilt with explicit provider; historical outputs kept"
+    },
+    {
+      "component": "extract_plasma_mrna_biomarkers",
+      "check": "differential statistics on all labels",
+      "evidence": "Mann-Whitney p-values in gse174302_plasma_mrna_biomarkers.csv use all samples, are unadjusted, and are computed only for features already selected by the CV folds, so they are post-selection and optimistic. The table feeds pathway and evidence-score work.",
+      "severity": "Medium",
+      "action": "Documented; centre-aware FDR tests added here"
+    },
+    {
+      "component": "plasma_explanations",
+      "check": "contributions computed on held-out data",
+      "evidence": "Contributions use each fold's validation rows and training-fitted scaler and coefficients. Evidence tiers shown beside them come from the all-sample biomarker table, so they are not independent.",
+      "severity": "Low",
+      "action": "Documented"
+    },
+    {
+      "component": "splits",
+      "check": "duplicate or related samples across folds",
+      "evidence": "No identifier repeats. No donor identifier exists, so repeated patients, if any, cannot be excluded. Folds are sample-level StratifiedKFold, never donor-grouped or centre-grouped.",
+      "severity": "Medium",
+      "action": "Donor independence marked unresolved"
+    },
+    {
+      "component": "batch correction",
+      "check": "batch correction fitted on held-out samples",
+      "evidence": "None is applied. Centre, library kit and age/sex are neither modelled nor adjusted.",
+      "severity": "Medium",
+      "action": "Documented as limitation"
+    }
+  ]
+}

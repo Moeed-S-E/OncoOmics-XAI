@@ -31,9 +31,9 @@ See [`docs/`](docs/README.md) for architecture, run instructions, report layout 
   * **450K Methylation (3 cohorts, 318 samples):** `GSE42752`, `GSE48684` (**92.9% sensitivity at 97.6% specificity on precancerous adenomas**), and `GSE193535` (paired adjacent normals exposing probability calibration shift).
   * **RNA Expression (2 cohorts, 831 samples):** `GSE44076` (**0 false positives across 148 healthy + adjacent normals**) and `GSE39582` (**0.9996 ROC-AUC**, 100% specificity).
 * **Statistical Controls (Phase 1B):** Bootstrap 95% CIs, calibration (Brier, ECE) and patient-aware label-permutation test on RNA-only XGBoost (`src/oncoomics/evaluation/`).
-* **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features), with per-sample explanations, calibration and uncertainty analysis.
+* **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features, best of 12 configurations), but this is mostly a collection-centre effect: against healthy samples from the CRC hospital the AUC is `0.81` (`19` healthy, CI `0.67`-`0.93`). Status `internally_evaluated`, not a validated biomarker. See [`docs/cfrna_audit.md`](docs/cfrna_audit.md).
 * **Tissue-Plasma Integration:** Gene-level overlap, pathway-level overlap and a 0-100 cross-compartment evidence score for `649` candidate biomarkers.
-* **Subgroup Audit:** Sex, age and collection-center breakdown of the plasma classifier, which exposes center confounding.
+* **Confounding Audit (Phase 02):** Metadata-only controls, healthy-only centre prediction (AUC `1.0`), within-centre evaluation and a leakage review of `GSE174302`. Leave-one-centre-out validation is impossible because all CRC samples come from one hospital.
 * **Interactive Streamlit Portal:** 8-tab dashboard (`app.py`) reading precomputed artifacts from `reports/` for zero-setup cloud deployment.
 
 ---
@@ -171,6 +171,8 @@ Run by `oncoomics.evaluation.permutation_tests` on RNA-only XGBoost with the sam
 
 ## Liquid Biopsy: Plasma cfRNA (`GSE174302`)
 
+> **Phase 02 audit (read first).** The `0.951` below reproduces exactly but is not evidence of a disease signal. All `54` CRC samples come from one hospital (Peking University First Affiliated Hospital, `PKU1H`, stated in the GEO description). The same model scores CRC against healthy samples from another hospital at AUC `0.999` and against the `19` same-hospital healthy samples at `0.883`; trained and tested inside that hospital it reaches `0.809` (CI `0.672`-`0.932`, permutation p = 0.005 at the floor of 200 permutations). Healthy-only expression predicts hospital with AUC `1.0`. Non-expression metadata alone gives AUC `0.86` (identifier format, hospital, age, sex). Age is not adjusted (CRC are about 10 years older). Leave-one-centre-out validation is impossible, and no donor identifier exists. The earlier `0.5238` "within-centre" figure is liver cancer vs healthy, not CRC. Status: `internally_evaluated`. Details: [`docs/cfrna_audit.md`](docs/cfrna_audit.md).
+
 Phase 4 benchmark of 5-fold `StratifiedKFold` on intron-spanning cfRNA features (`log1p` CPM, top `200` features per fold). The cohort metadata used here contains no patient identifier, so the folds are not patient-grouped. Results are in `reports/liquid_biopsy/benchmarks/`.
 
 | Task | Samples | Best model / features | ROC-AUC (95% CI) | Sens. @ 95% spec. |
@@ -192,7 +194,7 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 
 **Evidence score (`reports/integration/biomarker_evidence/`):** `649` genes are scored 0-100 and placed in four tiers: `2` cross-compartment (`CA1`, `HSP90AB1`), `56` plasma CRC-specific, `164` tissue-anchored and `427` single-compartment candidates. The score is a transparent heuristic, not a validated predictor.
 
-**Subgroup and center audit (`reports/integration/final_validation/`):** All `54` CRC samples share one ID prefix, while healthy controls carry collection-center tags. Specificity at the `0.5` cutoff is `100%` for `ChQ` (`21/21`) but `52.6%` (`10/19`) for `PKU`, so part of the plasma signal may reflect center rather than disease. CRC patients are older than healthy controls (`65.4` vs. `55.4` mean years).
+**Subgroup and center audit (`reports/integration/final_validation/`):** All `54` CRC samples share one ID prefix, while healthy controls carry collection-center tags (the title prefix encodes the disease, so it is not a centre; the hospital comes from the GEO description, see Phase 02 below). Specificity at the `0.5` cutoff is `100%` for `ChQ` (`21/21`) but `52.6%` (`10/19`) for `PKU`, so part of the plasma signal may reflect center rather than disease. CRC patients are older than healthy controls (`65.4` vs. `55.4` mean years).
 
 **Plasma cfDNA 5mC (`GSE124600`, MCTA-Seq):** `268` plasma samples (`139` CRC, `129` normal), `200,680` loci. Internal 5-fold `StratifiedKFold` gives ROC-AUC `0.8295` for CRC vs. normal and `0.8351` for stage I-II vs. normal (`93` vs. `129`). The folds are sample-level because the metadata has no donor identifier, so donor independence is not shown. A model on locus-detection/sparsity summaries alone reaches AUC `0.7600`, so global methylation load or depth contributes to the signal. This is a retrospective case-control benchmark with no external 5mC cohort. Details: [`docs/cfdna_blockers_audit.md`](docs/cfdna_blockers_audit.md).
 
@@ -288,6 +290,6 @@ The liquid-biopsy, integration, external-validation and Phase 1B commands are in
 3. **Tissue Results Are Not Blood Results:** TCGA-COAD and all 5 GEO validation cohorts are **solid tissue** (fresh-frozen/FFPE). The only blood-based result is the small cfRNA benchmark (`100` samples for CRC vs. healthy), and tissue biomarkers did not overlap with plasma-selected genes.
 4. **Staging vs. Detection:** Models strongly separate tumor from normal tissue (`~1.00` AUC), but struggle to separate Late-Stage from Early-Stage tumors (`0.7226` AUC).
 5. **Plasma Folds Are Not Patient-Grouped:** The `GSE174302` metadata has no patient identifier, so repeated samples from one donor, if any, cannot be excluded from the cfRNA folds.
-   **Plasma Center Confounding:** CRC samples and healthy controls come from different collection centers (see the subgroup audit), and no second plasma cohort was usable for external validation (`GSE124600` has an internal benchmark only, and `GSE263030` is blocked).
+   **Plasma Center Confounding:** All CRC samples come from one hospital (PKU1H) and only 19 of the 46 healthy controls come from it, so centre and disease overlap heavily but not completely (see the Phase 02 audit), and no second plasma cohort was usable for external validation (`GSE124600` has an internal benchmark only, and `GSE263030` is blocked).
 6. **Permutation Test Resolution:** Phase 1B used 20 permutations, so the smallest possible p-value is `0.0476`.
 7. **Report Layout Is Mid-Migration:** The original tissue reports are still in the flat `reports/` directory, which `app.py` reads. New outputs go to `reports/<engine>/<category>/` (see [`docs/reports.md`](docs/reports.md)).
