@@ -14,10 +14,11 @@ random_state: 42
 modalities:
   cfrna:
     datasets: [GSE174302]
-    exploratory_datasets: [GSE83353]
+    dropped_datasets: [GSE83353]  # Rejected in Phase 3 (n=10 GPL10739 CEL-only)
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
     model_module: oncoomics.pipelines.liquid_biopsy.models.cfrna_model
-    status: implemented  # Confounding audit pending in Phase 2
+    status: implemented  # Phase 2 complete: centre-confounded; no external validation
+
 
   cfdna_methylation:
     datasets: [GSE124600]

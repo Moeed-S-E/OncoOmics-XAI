@@ -63,7 +63,7 @@ reference:
 liquid_biopsy:
   GSE174302:
     modality: cfrna
-    status: implemented  # Benchmarked & explained; centre-confounding audit in Phase 2
+    status: implemented  # Phase 2 complete: centre-confounded (NC_ChQ vs NC_PKU AUC=1.0); no external validation
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
     raw_dir: data/raw/liquid_biopsy/gse174302
     interim_dir: data/interim/liquid_biopsy
@@ -93,10 +93,15 @@ liquid_biopsy:
 
   GSE83353:
     modality: cfrna
-    status: planned  # Exploratory; Phase 3 feasibility assessment pending
+    status: dropped  # Rejected in Phase 3 feasibility audit
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE83353
     raw_dir: data/raw/liquid_biopsy/gse83353
     access: public
+    reason: >
+      Rejected for external cfRNA validation: n=10 total (3 CRC vs 3 healthy,
+      4 advanced adenomas), empty series matrix (0 rows), GPL10739 Affymetrix
+      exon-level .CEL.gz files incompatible with stranded total RNA-seq, and
+      all 3 healthy controls are younger females (ages 50-56).
 
   EGA_FRAGMENTOMICS:
     modality: cfdna_wgs
