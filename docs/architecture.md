@@ -18,9 +18,10 @@ src/oncoomics/
 │   │   ├── models/          baseline, tabular, multimodal, params
 │   │   └── evaluation/      clinical_stress_test, external_gse42752 / 48684 / 193535 / 44076 / 39582
 │   └── liquid_biopsy/
-│       ├── preprocessing/   cfrna (implemented); cfdna_methylation, cfdna_5hmc, fragmentomics (empty)
-│       ├── models/          cfrna_model (implemented); methylation, hydroxymethylation,
-│       │                    fragmentomics, multimodal_fusion (empty)
+│       ├── preprocessing/   cfrna, cfdna_methylation (implemented); cfdna_5hmc, fragmentomics (empty)
+│       ├── models/          cfrna_model, cfdna_methylation_model (implemented);
+│       │                    methylation_model, hydroxymethylation_model, fragmentomics_model,
+│       │                    multimodal_fusion (empty)
 │       ├── features/        empty stubs
 │       └── evaluation/      empty stubs
 ├── explainability/   shap_analysis, plasma_explanations (implemented); feature_stability,
@@ -36,14 +37,14 @@ src/oncoomics/
 └── reporting/        empty stubs
 ```
 
-Files listed as empty are zero-byte placeholders that mark planned work. They contain no code.
+Files listed as empty are zero-byte placeholders that mark planned work. They contain no code and are not functional pipelines. "Implemented" means code and a workflow exist; it does not mean externally validated (see [`status.md`](status.md)).
 
 ## Three engines
 
 | Engine | Data | Status |
 | :--- | :--- | :--- |
 | Tissue | TCGA-COAD (RNA-seq + 450K methylation), 5 GEO tissue cohorts | Implemented |
-| Liquid biopsy | Plasma cohorts in `configs/datasets.yaml` | Only cfRNA on `GSE174302` is implemented |
+| Liquid biopsy | Plasma cohorts in `configs/datasets.yaml` | cfRNA (`GSE174302`) and cfDNA 5mC (`GSE124600`) are `implemented`; neither is `validated` |
 | Integration | Outputs of the other two engines | Tissue-to-plasma gene overlap, CpG-to-gene mapping, tissue and plasma pathway enrichment, and cross-compartment evidence scoring are implemented |
 
 The liquid-biopsy modalities are kept separate on purpose. 5mC methylation, 5hmC, cfRNA and fragmentomics are different assays and must not share a feature matrix (see the comments in `configs/liquid_biopsy.yaml`).

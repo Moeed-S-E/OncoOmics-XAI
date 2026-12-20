@@ -69,7 +69,7 @@ With 20 permutations the smallest possible p-value is `1/21 = 0.0476`. Raise `N_
 
 ## Liquid-biopsy engine
 
-Only the cfRNA workflow on `GSE174302` exists. All modules below use relative paths and run from the repository root.
+Two workflows exist: cfRNA on `GSE174302` and cfDNA 5mC (MCTA-Seq) on `GSE124600`. Both are `implemented`, neither is `validated`. All modules below use relative paths and run from the repository root.
 
 | Order | Module | Reads | Writes |
 | :--- | :--- | :--- | :--- |
@@ -82,6 +82,19 @@ The benchmark compares logistic regression, random forest, XGBoost and LightGBM 
 | Order | Module | Notes | Output directory |
 | :--- | :--- | :--- | :--- |
 | 4 | `oncoomics.explainability.plasma_explanations` | Linear log-odds contributions per sample, calibration curve, predictive entropy for CRC vs. healthy. Reads the evidence table if it exists | `reports/liquid_biopsy/explainability/` |
+
+### cfDNA 5mC (`GSE124600`)
+
+Inputs are `GSE124600_sumP_20181112CRC_uploadGEO_dup1.5_6_12_C_umepm.txt.gz` and `GSE124600_family.soft.gz` in `data/raw/liquid_biopsy/gse124600/`. These two modules were not re-run in Phase 0; the committed reports were checked against the interim manifest instead.
+
+| Order | Module | Reads | Writes |
+| :--- | :--- | :--- | :--- |
+| 1 | `oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation` | the two raw files above | `data/interim/liquid_biopsy/gse124600_*.parquet`, QC plot in `reports/liquid_biopsy/cfdna_methylation/` |
+| 2 | `oncoomics.pipelines.liquid_biopsy.models.cfdna_methylation_model` | the interim parquet files | `reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_*` |
+
+Labels come from the sample-title prefix (`Pcrc` = CRC) and agree with the SOFT `disease state` field (139 CRC, 129 healthy). The model uses 5-fold `StratifiedKFold` on samples. Variance filtering, top-200 `SelectKBest` and scaling are fitted inside each training fold. There is no donor identifier, so the folds are not donor-grouped and donor independence is not shown. Two negative controls are reported: the `_m_dup1.5` title tag (AUC `0.4947`) and locus-detection/sparsity summaries (AUC `0.7600`). The latter is a caveat on the signal. There is no external 5mC cohort.
+
+The 5hmC (`cfdna_5hmc`), fragmentomics, generic methylation and multimodal fusion modules are zero-byte placeholders and have no commands.
 
 ## Integration
 

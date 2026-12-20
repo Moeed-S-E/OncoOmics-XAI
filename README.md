@@ -15,7 +15,7 @@ The repository is organized as three engines inside one installable package, `on
 | Engine | Status | Purpose |
 | :--- | :--- | :--- |
 | **Tissue** (`pipelines/tissue`) | Implemented | TCGA-COAD development cohort, benchmarks, SHAP, stress test, 5 GEO validation cohorts |
-| **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) `implemented` (center-confounded). cfDNA methylation (`GSE124600`) and 5hmC (`GSE263030`) `blocked`; multimodal plasma (`GSE186607`) `metadata_audited`; `GSE83353` `planned`; fragmentomics (`EGAD00001008999`) `dropped`. The last four modules are empty stubs | Blood-based CRC classification |
+| **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) `implemented` (center-confounded, not externally validated). cfDNA 5mC (`GSE124600`, MCTA-Seq) `implemented` (internal 5-fold CV only, not `validated`). 5hmC (`GSE263030`) `blocked` on withheld labels. Multimodal plasma (`GSE186607`) `metadata_audited` (feasibility candidates only). `GSE83353` `dropped`. EGA plasma WGS (`EGAD00001008999`) `dropped`. Fragmentomics, 5hmC, multimodal fusion and generic methylation modules are zero-byte placeholders, not pipelines | Blood-based CRC classification |
 | **Integration** (`integration/`) | Tissue-to-plasma gene overlap, CpG-to-gene mapping, tissue and plasma pathway enrichment, and cross-compartment evidence scoring implemented | Compares biomarkers across engines |
 
 Dataset and module status, known issues and reproducibility details are kept in [`docs/status.md`](docs/status.md), the source of truth for this README.
@@ -189,6 +189,10 @@ circRNA-only features were weaker (best `0.826` for CRC vs. healthy). Plots: `re
 
 **Subgroup and center audit (`reports/integration/final_validation/`):** All `54` CRC samples share one ID prefix, while healthy controls carry collection-center tags. Specificity at the `0.5` cutoff is `100%` for `ChQ` (`21/21`) but `52.6%` (`10/19`) for `PKU`, so part of the plasma signal may reflect center rather than disease. CRC patients are older than healthy controls (`65.4` vs. `55.4` mean years).
 
+**Plasma cfDNA 5mC (`GSE124600`, MCTA-Seq):** `268` plasma samples (`139` CRC, `129` normal), `200,680` loci. Internal 5-fold `StratifiedKFold` gives ROC-AUC `0.8295` for CRC vs. normal and `0.8351` for stage I-II vs. normal (`93` vs. `129`). The folds are sample-level because the metadata has no donor identifier, so donor independence is not shown. A model on locus-detection/sparsity summaries alone reaches AUC `0.7600`, so global methylation load or depth contributes to the signal. This is a retrospective case-control benchmark with no external 5mC cohort. Details: [`docs/cfdna_blockers_audit.md`](docs/cfdna_blockers_audit.md).
+
+**Other plasma datasets:** `GSE186607` (`404` GSMs, `144` donors) is `metadata_audited`. Its subseries `GSE186587` (cfRNA) and `GSE186575` (MeDIP-seq, distinct from MCTA-Seq) are GO candidates, and `GSE186573` (DNA copy number) is a secondary candidate. These are candidates for future independent evaluation, not implemented pipelines. Donors `CRC-2384058` and `CRC-2399129` overlap `GSE174302` and must be excluded from such an evaluation. `GSE83353` (n=10, CEL-only) and EGA `EGAD00001008999` (controlled access, stage IV only) are `dropped`.
+
 The full liquid-biopsy and integration write-up is in [`docs/final_report.md`](docs/final_report.md).
 
 ---
@@ -219,7 +223,7 @@ The full liquid-biopsy and integration write-up is in [`docs/final_report.md`](d
 │   ├── data/                     # loaders (TCGA, GEO), manifest builders, validation stubs
 │   ├── pipelines/
 │   │   ├── tissue/               # preprocessing, models, evaluation (TCGA-COAD + 5 GEO cohorts)
-│   │   └── liquid_biopsy/        # cfRNA implemented, other modalities are stubs
+│   │   └── liquid_biopsy/        # cfRNA and cfDNA 5mC implemented; 5hmC, fragmentomics, fusion are empty placeholders
 │   ├── explainability/           # OOF SHAP (shap_analysis.py), plasma explanations (plasma_explanations.py)
 │   ├── evaluation/               # metrics, scientific audit, bootstrap CIs, calibration, permutation tests, site audit
 │   ├── integration/              # CpG-to-gene, pathway enrichment, tissue-plasma comparison, evidence scoring
@@ -279,6 +283,6 @@ The liquid-biopsy, integration, external-validation and Phase 1B commands are in
 3. **Tissue Results Are Not Blood Results:** TCGA-COAD and all 5 GEO validation cohorts are **solid tissue** (fresh-frozen/FFPE). The only blood-based result is the small cfRNA benchmark (`100` samples for CRC vs. healthy), and tissue biomarkers did not overlap with plasma-selected genes.
 4. **Staging vs. Detection:** Models strongly separate tumor from normal tissue (`~1.00` AUC), but struggle to separate Late-Stage from Early-Stage tumors (`0.7226` AUC).
 5. **Plasma Folds Are Not Patient-Grouped:** The `GSE174302` metadata has no patient identifier, so repeated samples from one donor, if any, cannot be excluded from the cfRNA folds.
-   **Plasma Center Confounding:** CRC samples and healthy controls come from different collection centers (see the subgroup audit), and no second plasma cohort was usable for external validation (`GSE124600` and `GSE263030` are blocked).
+   **Plasma Center Confounding:** CRC samples and healthy controls come from different collection centers (see the subgroup audit), and no second plasma cohort was usable for external validation (`GSE124600` has an internal benchmark only, and `GSE263030` is blocked).
 6. **Permutation Test Resolution:** Phase 1B used 20 permutations, so the smallest possible p-value is `0.0476`.
 7. **Report Layout Is Mid-Migration:** The original tissue reports are still in the flat `reports/` directory, which `app.py` reads. New outputs go to `reports/<engine>/<category>/` (see [`docs/reports.md`](docs/reports.md)).

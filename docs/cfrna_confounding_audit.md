@@ -12,4 +12,4 @@ The `GSE174302` `CRC_vs_Healthy` benchmark (`0.9513` ROC-AUC, `mRNA_only` + `Log
 ## 3. Interpretation & Guardrails
 - `GSE174302` results must be reported as **confounded retrospective case-control benchmarks**, not clinical screening performance.
 - Patient-level explanations and calibration outputs (`gse174302_patient_explanations.json`) remain valid for inspecting what the trained model relies on, but must carry this confounding qualification.
-- Independent cfRNA validation (`GSE83353`, Phase 3) is required before making any biological generalization claims.
+- Independent cfRNA validation is required before making any biological generalization claims. `GSE83353` was rejected in the Phase 3 feasibility audit (`dropped`); `GSE186587` is the current feasibility candidate and is not yet evaluated.

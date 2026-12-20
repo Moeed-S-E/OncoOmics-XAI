@@ -72,10 +72,14 @@ liquid_biopsy:
 
   GSE124600:
     modality: cfdna_methylation
-    status: blocked  # GEO nodup matrix contains only 6 plasma samples; 274 GSMs lack per-sample files
+    # Not validated: internal 5-fold CV only, sample-level folds (no donor identifier), no external 5mC cohort.
+    status: implemented  # Phase 4 (docs/cfdna_blockers_audit.md): dup1.5 matrix has 268 plasma samples (139 CRC, 129 Normal), 200,680 unique loci
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124600
     raw_dir: data/raw/liquid_biopsy/gse124600
+    interim_dir: data/interim/liquid_biopsy
     access: public
+    n_samples: 268  # 139 CRC, 129 Normal; the 6-sample nodup matrix is not used
+    assay: MCTA-Seq  # distinct from MeDIP-seq (GSE186575) and 5hmC-Seal (GSE263030)
 
   GSE263030:
     modality: cfdna_5hmc
@@ -86,10 +90,20 @@ liquid_biopsy:
 
   GSE186607:
     modality: plasma_multiomics_superseries
-    status: metadata_audited  # 404 GSMs audited; raw SRA processing deferred
+    status: metadata_audited  # 404 GSMs / 144 donors audited (docs/gse186607_feasibility.md); no pipeline implemented
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186607
     raw_dir: data/raw/liquid_biopsy/gse186607
     access: public
+    n_samples: 404
+    n_donors: 144
+    exclude_donors_for_external_validation: [CRC-2384058, CRC-2399129]  # also present in GSE174302
+    subseries:  # decisions are feasibility findings only; none is implemented or validated
+      GSE186587: {modality: plasma_cfrna, decision: go}
+      GSE186575: {modality: plasma_medip_seq, decision: go}
+      GSE186573: {modality: plasma_dna_cnv, decision: go_secondary}
+      GSE186595: {modality: plasma_mirna, decision: deferred}
+      GSE211831: {modality: tissue_rna, decision: deferred}
+      GSE218999: {modality: pbmc_rna, decision: deferred}
 
   GSE83353:
     modality: cfrna
@@ -104,7 +118,7 @@ liquid_biopsy:
       all 3 healthy controls are younger females (ages 50-56).
 
   EGA_FRAGMENTOMICS:
-    modality: cfdna_wgs
+    modality: cfdna_wgs  # plasma WGS, not a dedicated 5mC or 5hmC dataset
     accession: EGAD00001008999
     status: dropped
     source_url: https://ega-archive.org/datasets/EGAD00001008999

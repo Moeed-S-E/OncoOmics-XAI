@@ -39,18 +39,29 @@ The five used cohorts total 1,149 samples. GSE131013 is a 13 KB series matrix th
 
 ## Liquid-biopsy cohorts (plasma)
 
-Raw files are in `data/raw/liquid_biopsy/<accession>/`. The GSM counts come from `reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`.
+Raw files are in `data/raw/liquid_biopsy/<accession>/`. GSM counts come from `reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`. Status vocabulary and definitions: [`status.md`](status.md). `configs/datasets.yaml` carries the same values. No cohort is `validated`: no plasma cohort has passed independent external validation. A combined manifest of the inspected cohorts is in `data/manifests/dataset_manifest.csv`.
 
-| Accession | Modality | GSM records | Status |
-| :--- | :--- | :---: | :--- |
-| GSE174302 | cfRNA | 230 | `implemented`. Preprocessed, benchmarked, explained, compared with tissue and confounding-audited ([`cfrna_confounding_audit.md`](cfrna_confounding_audit.md)). Caveat: collection center is confounded with disease status (`NC_ChQ` vs. `NC_PKU` AUC = 1.0000; within-centre `HCC_ChQ` vs. `NC_ChQ` AUC = 0.5238), folds are not patient-grouped, and there is no external validation. 54 CRC, 46 healthy, 130 other cancers (37 stomach, 35 lung, 31 esophagus, 27 liver) |
-| GSE124600 | cfDNA 5mC methylation (MCTA-Seq) | 340 | `blocked`. Usable matrix unavailable: the plasma GSMs have no per-sample files and the `nodup` supplementary matrix has only 6 samples |
-| GSE263030 | cfDNA 5hmC (5hmC-Seal) | 602 | `blocked`. Phenotype labels unresolved: the GEO record has no case/control or time-to-diagnosis labels |
-| GSE186607 | Plasma multiomics superseries | 404 | `metadata_audited`. Raw SRA processing deferred |
-| GSE83353 | cfRNA (HuGene 1.0 ST) | 10 | `dropped`. Rejected in Phase 3 ([`gse83353_feasibility.md`](gse83353_feasibility.md)): only 3 CRC vs. 3 healthy (4 adenomas), empty series matrix (0 rows), GPL10739 exon-level `.CEL.gz` incompatible with stranded total RNA-seq, and female-only healthy controls |
-| EGA fragmentomics (`EGAD00001008999`) | Fragmentomics | | `dropped`. Controlled access and stage IV cases only |
+| Accession | Modality | Cohort size | Status | Availability | Implementation | Validation | Major limitations | Next action |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `GSE174302` | cfRNA (intron-spanning counts) | 230 (54 CRC, 46 healthy, 130 other cancers) | `implemented` | Public | Preprocessing, 5-fold benchmark, explanations, audit | Internal CV only; not externally validated | Collection centre is confounded with disease (`NC_ChQ` vs. `NC_PKU` AUC `1.0000`, prefix/centre-only AUC `1.0000`, within-centre `HCC_ChQ` vs. `NC_ChQ` AUC `0.5238`). Folds are not patient-grouped. The results do not establish an independent disease signal ([`cfrna_confounding_audit.md`](cfrna_confounding_audit.md)) | Evaluate on an independent cohort (candidate `GSE186587`) |
+| `GSE124600` | cfDNA 5mC (MCTA-Seq) | 340 GSM records; 268 plasma samples used (139 CRC, 129 normal), 200,680 unique loci | `implemented` | Public (`dup1.5` supplementary matrix) | `preprocessing/cfdna_methylation.py`, `models/cfdna_methylation_model.py` | Internal CV only; not externally validated | Sample-level `StratifiedKFold`; no donor identifier, so donor independence is not shown. Locus-detection/sparsity features alone reach AUC `0.7600`, so global methylation load or depth contributes. Reported CRC vs. normal AUC `0.8295`, stage I-II vs. normal AUC `0.8351`. The earlier `nodup` matrix (6 samples) is not used ([`cfdna_blockers_audit.md`](cfdna_blockers_audit.md)) | Find an independent 5mC cohort; identify donors before any grouped split |
+| `GSE263030` | cfDNA 5hmC (5hmC-Seal, PLCO) | 602 samples, 19,100 x 602 count matrix | `blocked` | Public counts; labels withheld by NCI CDAS | None (`cfdna_5hmc.py` is a zero-byte placeholder) | None | No case/control or time-to-diagnosis labels. Labels must not be inferred from sample IDs | Obtain approved NCI CDAS access |
+| `GSE186607` | Plasma multiomics superseries | 404 GSMs, 144 donors (47 CRC, 61 NC, 36 STAD) | `metadata_audited` | Public processed matrices (~58.6 MB) | None | None | Donors `CRC-2384058` and `CRC-2399129` also appear in `GSE174302` and must be excluded from any external validation. Subseries are feasibility candidates only | See subseries below |
+| `GSE83353` | cfRNA (HuGene 1.0 ST, GPL10739) | 10 (3 CRC, 3 healthy, 4 adenoma) | `dropped` | Public (`.CEL.gz`) | None | None | Empty series matrix, exon-level arrays incompatible with the stranded RNA-seq workflow, healthy controls all younger females ([`gse83353_feasibility.md`](gse83353_feasibility.md)) | None |
+| `EGAD00001008999` | cfDNA whole-genome sequencing (fragmentomics source) | ~109.9 GB | `dropped` | Controlled access (EGA) | None | None | Stage-IV-only CRC cases. A WGS dataset, not a dedicated 5mC or 5hmC dataset. Excluded from the active acquisition plan | None. Fragmentomics stays a future capability |
 
-Status vocabulary and the single source of truth for dataset and module status: [`status.md`](status.md). `configs/datasets.yaml` carries the same values. No cohort is `validated` yet: no plasma cohort has passed independent external validation. A combined manifest of the inspected cohorts is in `data/manifests/dataset_manifest.csv`.
+### GSE186607 subseries (feasibility findings only)
+
+Decisions come from [`gse186607_feasibility.md`](gse186607_feasibility.md). No subseries is `implemented` or `validated`; a processed matrix on GEO does not change that. `GSE186587` stays a candidate until an evaluation pipeline has been written and run.
+
+| Subseries | Assay | CRC / NC / STAD donors | Decision | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `GSE186587` | Plasma cfRNA | 41 / 50 / 36 | GO candidate | Primary candidate for independent cfRNA evaluation, after excluding the 2 overlapping donors |
+| `GSE186575` | Plasma MeDIP-seq | 32 / 31 / 35 | GO candidate | Different assay from MCTA-Seq (`GSE124600`); do not merge feature matrices |
+| `GSE186573` | Plasma DNA copy number (WGS) | 26 / 25 / 35 | Secondary GO candidate | Enables matched multimodal analysis only on donors with all assays |
+| `GSE186595` | Plasma miRNA | 16 / 20 / 13 | Deferred | Low sample count |
+| `GSE211831` | Tissue RNA | 15 / 0 / 0 | Deferred | Exploratory paired tissue-plasma comparison |
+| `GSE218999` | PBMC RNA | 8 / 6 / 0 | Deferred | Exploratory blood-background reference |
 
 ### GSE174302 files
 
