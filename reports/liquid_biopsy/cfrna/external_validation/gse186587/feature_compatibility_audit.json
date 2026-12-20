@@ -1,0 +1,56 @@
+{
+  "original_feature_spaces": {
+    "discovery_raw_rows": 122014,
+    "discovery_retained_after_10pct_filter": 38095,
+    "discovery_retained_mRNA": 14709,
+    "external_rows": 121351,
+    "external_ensembl_rows": 56407,
+    "external_custom_G_rows": 64944
+  },
+  "mapping_rule": "discovery mRNA features (the historical best feature set) are matched to external rows by versioned Ensembl gene ID",
+  "annotation": "both cohorts: hg38, STAR, GENCODE v27, featureCounts",
+  "mapping_results": {
+    "exact_versioned": 14709
+  },
+  "unmapped_features": 0,
+  "duplicated_external_ids_for_mapped": 0,
+  "features_lost_in_harmonisation": 0,
+  "features_excluded_by_design": {
+    "discovery_retained_non_mRNA": 23386,
+    "reason": "the model uses the mRNA feature set; circRNA, lncRNA and other classes are not used"
+  },
+  "final_shared_feature_count": 14709,
+  "length_field_comparison": {
+    "equal": 1390,
+    "of": 14709,
+    "external_over_discovery_ratio_quantiles": {
+      "0.01": 1.0,
+      "0.1": 1.002,
+      "0.5": 1.283,
+      "0.9": 1.947,
+      "0.99": 2.86
+    },
+    "spearman_between_lengths": 0.9127698906092646,
+    "reading": "Gene IDs and versions match, but the reported feature length is larger in the external matrix for most genes. The counted region is therefore not identical, so counts are not on an identical scale per gene. Identical gene IDs were not assumed to mean identical measurements."
+  },
+  "expression_scale_comparison": {
+    "median_total_counts_per_sample": {
+      "discovery": 1404990,
+      "external": 1977882
+    },
+    "median_mapped_mRNA_counts_per_sample": {
+      "discovery": 1327208,
+      "external": 1864474
+    },
+    "gene_mean_log_cpm_pearson_discovery_PKU1H_vs_external": 0.9978076286091931,
+    "gene_mean_log_cpm_mean_difference_external_minus_discovery": 0.12249232828617096
+  },
+  "normalisation": {
+    "discovery_historical": "log1p(CPM) with library size summed over all retained features (38,095)",
+    "harmonised_rule_used_for_both_cohorts": "log1p(CPM) with library size summed over the shared mRNA genes of that sample. No cohort statistic is used.",
+    "consequence": "The frozen models are trained on discovery data re-normalised under the harmonised rule. They are not the historical models and their discovery performance is reported separately."
+  },
+  "batch_correction": "none applied",
+  "transformations_fitted_on_combined_data": "none",
+  "decision": "Directly applying the frozen model is scientifically defensible but imperfect: all features map exactly, annotations match, and gene-level expression profiles correlate strongly, but the counted regions differ in length. Any gene-specific correction would be an unsupervised adaptation and is kept out of the primary evaluation."
+}

@@ -1,0 +1,118 @@
+{
+  "accession": "GSE186587",
+  "parent_series": "GSE186607 (SuperSeries, BioProject PRJNA774782)",
+  "verification_level": "series SOFT, parent SuperSeries SOFT (sample records) and the count matrix, all read directly",
+  "downloaded_files": {
+    "GSE186587_multi_omics_longRNA_featurecount_intron_spanning.txt.gz": "9d8703e208abcde0d572eb17682465b270833b4fbc85c9bc04ee8e970606b53b",
+    "GSE186587_family.soft.gz": "8e1d142c20ba597f963eb5fbdccbec1da8e05d7847e3e3145798f67f07d4ac58"
+  },
+  "modality": {
+    "verdict": "plasma cfRNA (long RNA-seq)",
+    "evidence": {
+      "molecule": [
+        "total RNA"
+      ],
+      "library_strategy": [
+        "RNA-Seq"
+      ],
+      "source": [
+        "plasma"
+      ],
+      "instrument": [
+        "HiSeq X Ten"
+      ],
+      "library_kit": [
+        "SMARTer Stranded Total RNA-Seq Kit - Pico Input Mammalian"
+      ],
+      "matrix": "featureCounts gene counts, intron-spanning, file name 'longRNA_featurecount_intron_spanning'"
+    },
+    "not_to_confuse_with": "sibling subseries of GSE186607 (MeDIP-seq GSE186575, DNA-CNV GSE186573, miRNA GSE186595, tissue GSE211831, PBMC GSE218999) are different assays and are not used"
+  },
+  "n_records": {
+    "samples_in_subseries": 127,
+    "matrix_columns": 127,
+    "matrix_rows": 121351
+  },
+  "disease_class_counts": {
+    "by_title_prefix": {
+      "NC": 50,
+      "CRC": 41,
+      "STAD": 36
+    },
+    "by_description": {
+      "healthy donor": 50,
+      "colorectal cancer patient": 41,
+      "stomach cancer patient": 36
+    }
+  },
+  "eligible_for_crc_vs_healthy": {
+    "crc": 41,
+    "healthy": 50,
+    "excluded_not_part_of_question": {
+      "stomach_cancer": 36
+    }
+  },
+  "series_summary_discrepancy": {
+    "geo_text": "44 colorectal cancer, 36 stomach cancer, 81 healthy individuals",
+    "matrix_and_sample_records": "41 CRC, 36 stomach, 50 healthy",
+    "reading": "The series text does not match the 127 sample records. The sample records and matrix are used. The difference is unexplained."
+  },
+  "label_provenance": {
+    "n_samples": 127,
+    "title_and_description_agree": 127,
+    "unparsed_titles": 0,
+    "disagreements": [],
+    "stage_values": {
+      "No stage (healthy donor)": 50,
+      "1": 16,
+      "3B": 13,
+      "1A": 12,
+      "2A": 10,
+      "2B": 6,
+      "3C": 6,
+      "4": 5,
+      "2C": 4,
+      "3": 2,
+      "1B": 2,
+      "3A": 1
+    },
+    "note": "Disease is stated in the sample title and the free-text description and they agree. There is no diagnosis date, histology or screening status for controls."
+  },
+  "donors": {
+    "donor_identifier_field": false,
+    "donor_key_from_title": "title without the '-pico' suffix; unique per sample",
+    "n_unique_titles": 127,
+    "n_unique_biosamples": 127,
+    "n_missing_donor_identifier": 127,
+    "limitation": "No separate patient identifier exists. Titles are serial numbers. Whether one patient contributed several samples cannot be shown."
+  },
+  "mix_titles": {
+    "n_crc": 3,
+    "n_healthy": 44,
+    "reading": "Titles containing 'mix' are undocumented. Each such sample has its own age and sex, so they are not treated as pooled samples. The label is unexplained and a sensitivity analysis excludes them."
+  },
+  "platform_and_features": {
+    "platform": "GPL20795 HiSeq X Ten",
+    "genome_build": "hg38, GENCODE v27 (from sample processing text)",
+    "n_features": 121351,
+    "feature_id_kinds": {
+      "ensembl_gene_ids": 56407,
+      "custom_G_ids": 64944
+    }
+  },
+  "centre": {
+    "provider": {
+      "Peking University First Affiliated Hospital": 127
+    },
+    "reading": "All 127 samples come from Peking University First Affiliated Hospital, the same hospital as the discovery CRC samples."
+  },
+  "availability": "complete: matrix, series record and sample records are all present",
+  "known_limitations": [
+    "single centre, same hospital, laboratory, library kit and processing pipeline as the discovery CRC samples",
+    "no patient identifier, so donor independence cannot be shown",
+    "series text conflicts with sample counts",
+    "undocumented 'mix' titles",
+    "no batch, date or quality fields"
+  ],
+  "readiness_decision": "READY for a frozen-model evaluation, with the limitations above. It cannot test generalisation across centres."
+}
