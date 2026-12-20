@@ -1,0 +1,19 @@
+{
+  "total_gsms": 404,
+  "unique_donors": 144,
+  "gse174302_overlapping_donors": [
+    "CRC-2384058",
+    "CRC-2399129"
+  ],
+  "total_subseries_matrix_bytes": 61465184,
+  "go_modalities": [
+    "pico (GSE186587)",
+    "me (GSE186575)",
+    "wgs (GSE186573)"
+  ],
+  "deferred_modalities": [
+    "qia (GSE186595)",
+    "T/N (GSE211831)",
+    "PBMC (GSE218999)"
+  ]
+}
