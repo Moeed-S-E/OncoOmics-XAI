@@ -23,7 +23,8 @@ modalities:
   cfdna_methylation:
     datasets: [GSE124600]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation
-    status: blocked  # Usable per-sample plasma matrix unavailable
+    model_module: oncoomics.pipelines.liquid_biopsy.models.cfdna_methylation_model
+    status: implemented  # GSE124600 (MCTA-Seq): internal 5-fold CV only, sample-level folds; not validated
 
   cfdna_5hmc:
     datasets: [GSE263030]
@@ -33,17 +34,18 @@ modalities:
   multimodal_plasma:
     # Only for samples with genuine matched measurements across modalities.
     datasets: [GSE186607]
-    status: metadata_audited  # Raw processing deferred
+    status: metadata_audited  # Feasibility only; no pipeline implemented. Exclude donors CRC-2384058 and CRC-2399129 from external validation
 
   fragmentomics:
-    datasets: [EGA_FRAGMENTOMICS]
-    module: oncoomics.pipelines.liquid_biopsy.preprocessing.fragmentomics
-    status: dropped  # Stubs only; future capability without an active dataset
+    datasets: []  # No active dataset
+    dropped_datasets: [EGA_FRAGMENTOMICS]  # EGAD00001008999: controlled access, stage-IV-only, ~109.9 GB
+    module: oncoomics.pipelines.liquid_biopsy.preprocessing.fragmentomics  # zero-byte placeholder
+    status: planned  # Future research capability; placeholder modules only, no implemented pipeline
 
 cross_validation:
-  method: StratifiedKFold  # 1 sample per donor in GSE174302
+  method: StratifiedKFold  # sample-level folds; no cfRNA or cfDNA model implements grouped splitting
   n_splits: 5
-  group_column: title
+  group_column: null  # GSE174302 and GSE124600 metadata have no donor identifier; grouping is not applied
 
 target:
   name: crc_vs_healthy_and_other_cancers

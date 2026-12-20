@@ -1,0 +1,84 @@
+# Project status
+
+Last updated: 2026-12-20 (Phase 0, branch `phase-00/repository-consistency`).
+
+OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
+
+## Status vocabulary
+
+| Status | Meaning |
+| :--- | :--- |
+| `planned` | Not yet implemented or audited |
+| `metadata_audited` | Metadata inspected, no full pipeline implemented |
+| `blocked` | A material data or label blocker remains |
+| `implemented` | Code and workflow exist. Says nothing about external validation |
+| `validated` | Appropriate independent validation has been completed |
+| `dropped` | Intentionally excluded |
+
+## 1. Current milestone
+
+Phase 0, repository and scientific consistency freeze. Next: Phase 01, tissue engine audit.
+
+## 2. Tissue engine
+
+`implemented`. TCGA-COAD development cohort (297 samples, 281 patients, patient-grouped 5-fold CV) with five GEO cohorts used zero-shot (1,149 samples). The GEO results are external evaluations of the tissue models, on tissue only. Only 19 normals exist in TCGA-COAD.
+
+## 3. Liquid-biopsy modalities
+
+| Modality | Dataset | Status | Evaluation done | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| cfRNA | `GSE174302` | `implemented` | Internal 5-fold CV | Centre-confounded; prefix/centre-only AUC 1.0, within-centre 0.5238. Not patient-grouped. Not externally validated |
+| cfDNA 5mC (MCTA-Seq) | `GSE124600` | `implemented` | Internal 5-fold CV | 268 samples (139 CRC, 129 normal). CRC vs. normal AUC 0.8295, stage I-II vs. normal 0.8351. Sample-level folds, no donor identifier. Sparsity-only control AUC 0.7600. No external 5mC cohort |
+| cfDNA 5hmC | `GSE263030` | `blocked` | None | NCI CDAS withholds case/control labels |
+| Plasma multiomics | `GSE186607` | `metadata_audited` | None | 404 GSMs, 144 donors. Subseries are candidates only (below) |
+| cfRNA | `GSE83353` | `dropped` | None | n=10, empty matrix, CEL-only |
+| Plasma WGS | `EGAD00001008999` | `dropped` | None | Controlled access, stage IV only, ~109.9 GB |
+| Fragmentomics | none | `planned` | None | Future capability. Modules are zero-byte placeholders |
+
+GSE186607 subseries: `GSE186587` cfRNA (GO candidate), `GSE186575` MeDIP-seq (GO candidate, distinct from MCTA-Seq), `GSE186573` DNA-CNV (secondary GO), `GSE186595` miRNA (deferred), `GSE211831` tissue RNA (deferred), `GSE218999` PBMC RNA (deferred). None is `implemented` or `validated`. Donors `CRC-2384058` and `CRC-2399129` overlap `GSE174302` and must be excluded from any external validation.
+
+Zero-byte placeholders (not pipelines): `cfdna_5hmc.py`, `fragmentomics.py` (preprocessing); `methylation_model.py`, `hydroxymethylation_model.py`, `fragmentomics_model.py`, `multimodal_fusion.py` (models); the `features/` and `evaluation/` modules of `liquid_biopsy`.
+
+## 4. Integration and XAI
+
+`implemented`: out-of-fold SHAP, CpG-to-gene mapping (`GPL16304`), tissue and plasma pathway enrichment, tissue-to-plasma gene overlap, and a 0-100 cross-compartment evidence score. The score is a heuristic. Tissue biomarkers did not transfer to plasma in this analysis (`CA1` and `HSP90AB1` overlap only). Measured, mapped and exploratory evidence stay separate. Tissue and plasma samples are not matched and are not fused.
+
+## 5. Dataset registry summary
+
+| Accession | Status |
+| :--- | :--- |
+| TCGA-COAD, `GSE42752`, `GSE48684`, `GSE193535`, `GSE44076`, `GSE39582` | Tissue; see section 2 |
+| `GSE174302` | `implemented` |
+| `GSE124600` | `implemented` |
+| `GSE263030` | `blocked` |
+| `GSE186607` | `metadata_audited` |
+| `GSE83353` | `dropped` |
+| `EGAD00001008999` | `dropped` |
+
+No plasma dataset is `validated`.
+
+## 6. Known scientific limitations
+
+* Plasma results are retrospective case-control benchmarks. They are not screening validation, and no early-detection claim is supported.
+* `GSE174302` centre confounding means its classifier cannot establish a disease signal.
+* `GSE124600` folds are sample-level, and global methylation load or depth contributes to the signal.
+* Tissue biomarkers are not assumed to be blood biomarkers.
+* 5mC and 5hmC matrices must not be combined.
+* TCGA-COAD has 19 normals, so specificity estimates are coarse.
+* The tissue permutation test used 20 permutations (minimum p = 0.0476).
+
+## 7. Completed work
+
+Tissue pipeline, benchmarks, SHAP and enrichment; five GEO external cohorts; bootstrap, calibration and permutation controls; cfRNA benchmark, explanations and confounding audit; cfDNA 5mC benchmark with negative controls; feasibility audits for `GSE83353`, `GSE263030`, `GSE186607`; tissue-plasma integration; Streamlit portal.
+
+## 8. Current blockers
+
+* `GSE263030`: labels require approved NCI CDAS access.
+* No independent plasma cohort has been evaluated for cfRNA or cfDNA 5mC.
+* No donor identifier in `GSE174302` or `GSE124600` metadata.
+
+## 9. Next recommended phase
+
+Phase 01 (`phase-01/tissue-engine-audit`), per the roadmap. Later: Phase 03 external cfRNA evaluation on `GSE186587` with the two overlapping donors excluded.
+
+Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) not in `main`. It is outside Phase 0 scope and was not merged here.

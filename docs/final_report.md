@@ -30,15 +30,15 @@
 
 ## 2. Phase 0 — Dataset Feasibility & Acquisition Audit
 
-A master manifest (`data/manifests/dataset_manifest.csv`, `1,586` records) and feasibility audit (`reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`) were completed across the liquid-biopsy cohorts (status vocabulary in [`status.md`](status.md)). `GSE83353` (`planned`, exploratory, feasibility pending) is also tracked:
+A master manifest (`data/manifests/dataset_manifest.csv`, `1,586` records) and feasibility audit (`reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`) were completed across the liquid-biopsy cohorts (status vocabulary in [`status.md`](status.md)). `GSE83353` was later audited and `dropped` ([`gse83353_feasibility.md`](gse83353_feasibility.md)). The table below keeps the Phase 0 findings; later changes are noted in the Status column:
 
 | Dataset | Modality | Status | Finding |
 | :--- | :--- | :--- | :--- |
 | **`GSE174302`** | Plasma cfRNA | **Implemented** (center-confounded, see section 6) | `230/230` samples matched to matrices (`54` CRC, `46` Healthy, `130` Other Cancers: `37` Stomach, `35` Lung, `31` Esophagus, `27` Liver). |
-| **`GSE186607`** | Plasma Multiomics | **`metadata_audited`** | `404` records (`127 pico`, `98 me`, `86 wgs`, `49 qia`, `15 T`, `15 N`, `14 PBMC`); raw SRA processing deferred. |
+| **`GSE186607`** | Plasma Multiomics | **`metadata_audited`** | `404` records (`127 pico`, `98 me`, `86 wgs`, `49 qia`, `15 T`, `15 N`, `14 PBMC`); feasibility audit completed ([`gse186607_feasibility.md`](gse186607_feasibility.md)); no pipeline implemented. |
 | **`GSE263030`** | Plasma 5hmC | **`blocked`** (labels unresolved) | `19,100 × 602` count matrix available, but GEO SOFT lacks case/control and time-to-diagnosis labels. |
-| **`GSE124600`** | Plasma 5mC | **`blocked`** (usable matrix unavailable) | `274` plasma GSMs lack per-sample files; GEO `nodup` supplementary matrix contained only `6` samples (`3` `Pcrc`, `3` `Pn`). |
-| **`EGAD00001008999`** | Plasma WGS | **`dropped`** | Excluded due to controlled-access restrictions and stage-IV-only cases. |
+| **`GSE124600`** | Plasma 5mC | **`blocked`** at Phase 0, now **`implemented`** (internal CV only, not `validated`) | At Phase 0 the `nodup` supplementary matrix contained only `6` samples (`3` `Pcrc`, `3` `Pn`). The later Phase 4 audit used the `dup1.5` matrix with `268` plasma samples (`139` CRC, `129` normal) and ran an internal 5-fold benchmark ([`cfdna_blockers_audit.md`](cfdna_blockers_audit.md)). |
+| **`EGAD00001008999`** | Plasma WGS (not a dedicated 5mC/5hmC dataset) | **`dropped`** | Excluded due to controlled-access restrictions and stage-IV-only cases. |
 
 ---
 
@@ -105,7 +105,7 @@ Subgroup evaluation (`reports/integration/final_validation/gse174302_subgroup_au
 1. **Collection-Center Confounding:** All `54` CRC cases carry `CRC-*` prefixes (`Standard_Prefix`), while healthy controls carry center tags (`ChQ`, `PKU`, `HaiB`, `ShH`). Specificity is `100%` on `ChQ` (`21/21`), `HaiB` (`3/3`), and `ShH` (`3/3`), but drops to **`52.6%` (`10/19`) on `PKU`**, indicating substantial inter-center variance.
 2. **Age Imbalance:** CRC patients are older than healthy controls (`65.39` vs. `55.39` mean years), though CRC sensitivity at `95%` specificity remains consistent across `Age < 60` (`86.7%`, `n = 15`) and `Age >= 60` (`76.9%`, `n = 39`).
 3. **Sex Subgroup:** Male (`n = 62`) achieves `91.9%` accuracy (`80.6%` sens @ 95% spec; `84.6%` spec @ 0.5); Female (`n = 38`) achieves `78.9%` accuracy (`77.8%` sens @ 95% spec; `75.0%` spec @ 0.5).
-4. **Generalizability:** Retrospective case-control enrichment does not reflect average-risk screening prevalence, and external liquid-biopsy validation remains open until `GSE124600` (matrix) or `GSE263030` (clinical labels) are resolved.
+4. **Generalizability:** Retrospective case-control enrichment does not reflect average-risk screening prevalence, and external liquid-biopsy validation remains open. `GSE124600` has only an internal 5-fold benchmark, `GSE263030` is `blocked` on clinical labels, and `GSE186587` (cfRNA) is a feasibility candidate whose evaluation pipeline has not been written.
 
 ---
 
