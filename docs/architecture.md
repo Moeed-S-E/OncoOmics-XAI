@@ -44,7 +44,7 @@ Files listed as empty are zero-byte placeholders that mark planned work. They co
 | Engine | Data | Status |
 | :--- | :--- | :--- |
 | Tissue | TCGA-COAD (RNA-seq + 450K methylation), 5 GEO tissue cohorts | Implemented |
-| Liquid biopsy | Plasma cohorts in `configs/datasets.yaml` | cfRNA (`GSE174302`) and cfDNA 5mC (`GSE124600`) are `implemented`; neither is `validated` |
+| Liquid biopsy | Plasma cohorts in `configs/datasets.yaml` | cfRNA (`GSE174302`) and cfDNA 5mC (`GSE124600`) are `internally_evaluated`; neither is externally validated; cfDNA 5hmC (`GSE263030`) is `blocked` |
 | Integration | Outputs of the other two engines | Tissue-to-plasma gene overlap, CpG-to-gene mapping, tissue and plasma pathway enrichment, and cross-compartment evidence scoring are implemented |
 
 The liquid-biopsy modalities are kept separate on purpose. 5mC methylation, 5hmC, cfRNA and fragmentomics are different assays and must not share a feature matrix (see the comments in `configs/liquid_biopsy.yaml`).

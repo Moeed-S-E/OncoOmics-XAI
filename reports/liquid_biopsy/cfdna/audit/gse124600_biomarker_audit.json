@@ -1,0 +1,124 @@
+{
+  "feature_definition": "anchored key chr:start-end:strand:a<CGCGCGG index>; 205,250 rows",
+  "genome_assembly": "hg19 (stated in the sample processing text; every position lies inside the hg19 chromosome lengths)",
+  "coordinate_validation": {
+    "n_rows": 205250,
+    "unknown_chromosome": 0,
+    "non_numeric_position": 0,
+    "start_not_positive": 0,
+    "interval_length_not_1": 0,
+    "position_beyond_chromosome_end": 0,
+    "bad_strand": 0,
+    "chromosomes": [
+      "chr1",
+      "chr10",
+      "chr11",
+      "chr12",
+      "chr13",
+      "chr14",
+      "chr15",
+      "chr16",
+      "chr17",
+      "chr18",
+      "chr19",
+      "chr2",
+      "chr20",
+      "chr21",
+      "chr22",
+      "chr3",
+      "chr4",
+      "chr5",
+      "chr6",
+      "chr7",
+      "chr8",
+      "chr9",
+      "chrX",
+      "chrY"
+    ],
+    "convention": "end = start + 1 for every row, which is BED-style (0-based start, half-open); the CpG's 1-based position would then be 'end'. The files do not state it, so it was not verified against a reference genome."
+  },
+  "duplicate_loci": {
+    "rows": 205250,
+    "unique_historical_keys": 200680,
+    "unique_anchored_keys": 205250,
+    "rows_dropped_by_keep_first": 4570,
+    "duplicate_groups": 4520,
+    "duplicate_groups_with_identical_values": 1651,
+    "duplicate_groups_with_differing_values": 2869,
+    "anchored_key_unique": true
+  },
+  "annotation": {
+    "resource": "Xena hugo_gencode_good_hg19_V24lift37_probemap (GENCODE V24 lifted to hg19), gene intervals; promoter = TSS -2000 to +500 bp",
+    "positions_annotated": 200680,
+    "gene_body_mapped_fraction": 0.6975732509467809,
+    "promoter_mapped_fraction": 0.605087701813833,
+    "either_mapped_fraction": 0.8934771775961731,
+    "unmapped_positions": 21377,
+    "stable_loci": 53,
+    "stable_loci_unmapped": 11,
+    "caveats": [
+      "positional overlap only, not a regulatory link",
+      "CGI_num and cg_num are indices (island ID and CpG ordinal after the anchor), not counts: the earlier 'overlap with CpG islands 100%' and 'median CpG count 5' statements are artifacts of that misreading",
+      "the BED-style position convention was not verified against a reference genome"
+    ]
+  },
+  "differential_methylation": {
+    "test": "Mann-Whitney U, CRC vs normal, all 268 samples, BH-FDR over 205,250 loci",
+    "scope": "descriptive; not fold-internal",
+    "n_tested": 205250,
+    "n_q_lt_0.05": 22162,
+    "n_q_lt_0.01": 15972,
+    "n_p_lt_0.05_uncorrected": 34522,
+    "bonferroni_threshold": 2.43605359317905e-07,
+    "n_bonferroni": 3817,
+    "correction_needed": "yes: 205,250 simultaneous tests, so uncorrected p-values are not interpretable"
+  },
+  "selection_stability": {
+    "n_seeds": 11,
+    "stable_5_of_5_folds_per_seed": [
+      53,
+      55,
+      53,
+      61,
+      55,
+      55,
+      39,
+      47,
+      55,
+      58,
+      46
+    ],
+    "stable_in_every_seed": 16,
+    "mean_pairwise_fold_jaccard_per_seed": [
+      0.3726061338914523,
+      0.3508076753775929,
+      0.36056792932147036,
+      0.3842337259421341,
+      0.3662993339956495,
+      0.34922650951792317,
+      0.33800477805243945,
+      0.338455672148927,
+      0.35198632361978976,
+      0.36106598153068703,
+      0.3499811502003472
+    ],
+    "seed42_stable_loci": 53
+  },
+  "technical_association": {
+    "fraction_all_loci_abs_spearman_with_detected_loci_gt_0.3": 0.10198781973203411,
+    "fraction_stable_loci_abs_spearman_gt_0.3": 1.0,
+    "median_abs_spearman_stable": 0.5359491087875753,
+    "median_abs_spearman_all": 0.0,
+    "share_of_absolute_contribution_from_depth_correlated_loci": {
+      "depth_correlated": 0.9954049587249756,
+      "not_depth_correlated": 0.0045950268395245075
+    }
+  },
+  "stable_loci_fraction_fdr_significant": 1.0,
+  "interpretation_limits": [
+    "model importance, differential association and gene overlap do not make a locus a CRC biomarker",
+    "no causal statement is supported",
+    "signal is entangled with the number of detected loci, which tracks sequencing depth and cfDNA input",
+    "no independent cohort"
+  ]
+}

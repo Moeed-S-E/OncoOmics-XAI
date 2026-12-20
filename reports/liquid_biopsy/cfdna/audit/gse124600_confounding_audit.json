@@ -1,0 +1,717 @@
+{
+  "question": "Does the classifier learn disease-associated methylation or technical detection patterns?",
+  "primary_historical": 0.8294573643410853,
+  "primary_historical_over_seeds": {
+    "seeds": [
+      42,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "mean": 0.8215178385832561,
+    "sd": 0.009992342577331096,
+    "min": 0.805922703697507,
+    "max": 0.8389939211421559
+  },
+  "technical_only_models": [
+    {
+      "task": "T1_historical_tech_summary_4",
+      "note": "detected loci, zero fraction, mean and sd of log1p values (the historical 0.76 control)",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 4,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 97,
+        "fp": 32,
+        "fn": 51,
+        "tp": 88,
+        "sensitivity": 0.6330935251798561,
+        "specificity": 0.751937984496124,
+        "precision": 0.7333333333333333,
+        "recall": 0.6330935251798561,
+        "f1": 0.6795366795366795,
+        "balanced_accuracy": 0.6925157548379901,
+        "roc_auc": 0.7600245385087279,
+        "pr_auc": 0.8061592522587797,
+        "brier": 0.20036466911690742
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7043279210080149,
+          0.8133965482652638
+        ],
+        "pr_auc": [
+          0.7440914191893664,
+          0.8593956951901983
+        ],
+        "sensitivity": [
+          0.5547248332720685,
+          0.7124357119897139
+        ],
+        "specificity": [
+          0.6821705426356589,
+          0.824
+        ],
+        "precision": [
+          0.6538385826771653,
+          0.8095443349753695
+        ],
+        "f1": [
+          0.6094323460322506,
+          0.7407550407550407
+        ],
+        "balanced_accuracy": [
+          0.638001129002302,
+          0.7425530223986632
+        ],
+        "brier": [
+          0.18216841518867433,
+          0.219527868676399
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7597913212770165,
+        "sd": 0.0027350659574056683,
+        "min": 0.7560091461714349,
+        "max": 0.7632033907757515
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.06943282583235744,
+        "ci95_paired_sample_bootstrap": [
+          0.02118182401701879,
+          0.12201217554883664
+        ]
+      }
+    },
+    {
+      "task": "T2_detected_loci_only",
+      "note": "number of loci with a non-zero value",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 1,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 99,
+        "fp": 30,
+        "fn": 51,
+        "tp": 88,
+        "sensitivity": 0.6330935251798561,
+        "specificity": 0.7674418604651163,
+        "precision": 0.7457627118644068,
+        "recall": 0.6330935251798561,
+        "f1": 0.6848249027237354,
+        "balanced_accuracy": 0.7002676928224862,
+        "roc_auc": 0.7552841447772015,
+        "pr_auc": 0.8076896110108105,
+        "brier": 0.2028428744872666
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.700048004667472,
+          0.8085399834340851
+        ],
+        "pr_auc": [
+          0.7473816441765068,
+          0.8584608873690539
+        ],
+        "sensitivity": [
+          0.5538257575757576,
+          0.712
+        ],
+        "specificity": [
+          0.6946408226045346,
+          0.8387096774193549
+        ],
+        "precision": [
+          0.6665983606557376,
+          0.817478354978355
+        ],
+        "f1": [
+          0.6153696498054475,
+          0.7434991209587588
+        ],
+        "balanced_accuracy": [
+          0.6447178878278388,
+          0.7473296066509842
+        ],
+        "brier": [
+          0.18728529356492543,
+          0.21951708188144042
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7581689405346759,
+        "sd": 0.0013714815083562932,
+        "min": 0.7552841447772015,
+        "max": 0.7600524231777368
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.07417321956388379,
+        "ci95_paired_sample_bootstrap": [
+          0.028779911240669226,
+          0.12490458459516852
+        ]
+      }
+    },
+    {
+      "task": "T3_total_umepm_only",
+      "note": "sum of uMePM over all loci",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 1,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 69,
+        "fp": 60,
+        "fn": 65,
+        "tp": 74,
+        "sensitivity": 0.5323741007194245,
+        "specificity": 0.5348837209302325,
+        "precision": 0.5522388059701493,
+        "recall": 0.5323741007194245,
+        "f1": 0.5421245421245421,
+        "balanced_accuracy": 0.5336289108248284,
+        "roc_auc": 0.5881155540683731,
+        "pr_auc": 0.6021889101050965,
+        "brier": 0.24408315576809916
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.5194178319362143,
+          0.6557388682521504
+        ],
+        "pr_auc": [
+          0.5254031033531202,
+          0.6951593185207957
+        ],
+        "sensitivity": [
+          0.4461301369863014,
+          0.6197363010177854
+        ],
+        "specificity": [
+          0.45078949040538824,
+          0.6222463768115942
+        ],
+        "precision": [
+          0.4701492537313433,
+          0.6438629144331943
+        ],
+        "f1": [
+          0.46837028193091473,
+          0.6142880485527544
+        ],
+        "balanced_accuracy": [
+          0.4722708254736754,
+          0.5962030340756246
+        ],
+        "brier": [
+          0.23607630144362673,
+          0.2519994435166808
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.5826856485213521,
+        "sd": 0.005032670469509986,
+        "min": 0.5749818749651442,
+        "max": 0.5893703641737773
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.24134181027271218,
+        "ci95_paired_sample_bootstrap": [
+          0.1449518248074094,
+          0.3299968038783828
+        ]
+      }
+    },
+    {
+      "task": "T4_serial_number_only",
+      "note": "numeric part of the sample title (possible processing-order proxy)",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 1,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 85,
+        "fp": 44,
+        "fn": 57,
+        "tp": 82,
+        "sensitivity": 0.5899280575539568,
+        "specificity": 0.6589147286821705,
+        "precision": 0.6507936507936508,
+        "recall": 0.5899280575539568,
+        "f1": 0.6188679245283019,
+        "balanced_accuracy": 0.6244213931180637,
+        "roc_auc": 0.7120907924822932,
+        "pr_auc": 0.7645247048909012,
+        "brier": 0.21448057699545628
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.6527860778324416,
+          0.7660171461402462
+        ],
+        "pr_auc": [
+          0.7000005219770895,
+          0.8235513315580703
+        ],
+        "sensitivity": [
+          0.510716895233813,
+          0.6666666666666666
+        ],
+        "specificity": [
+          0.5793650793650794,
+          0.7384782608695653
+        ],
+        "precision": [
+          0.5613971980310488,
+          0.7285814419225634
+        ],
+        "f1": [
+          0.5490037950664137,
+          0.6800212765957447
+        ],
+        "balanced_accuracy": [
+          0.5669311501228328,
+          0.6797798442300842
+        ],
+        "brier": [
+          0.1991104557616672,
+          0.23034702169407748
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.7090767132594136,
+        "sd": 0.0032090506390927355,
+        "min": 0.703084044392393,
+        "max": 0.7120907924822932
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.11736657185879207,
+        "ci95_paired_sample_bootstrap": [
+          0.03761737015529969,
+          0.20190694651078273
+        ]
+      }
+    },
+    {
+      "task": "T5_m_tag_only",
+      "note": "undocumented '_m' tag",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 1,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 94,
+        "fp": 35,
+        "fn": 102,
+        "tp": 37,
+        "sensitivity": 0.26618705035971224,
+        "specificity": 0.7286821705426356,
+        "precision": 0.5138888888888888,
+        "recall": 0.26618705035971224,
+        "f1": 0.35071090047393366,
+        "balanced_accuracy": 0.49743461045117393,
+        "roc_auc": 0.494729797557303,
+        "pr_auc": 0.5151477943816282,
+        "brier": 0.2500691315888935
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.43408486270114294,
+          0.5568421644909125
+        ],
+        "pr_auc": [
+          0.4469419450504618,
+          0.5957033804731208
+        ],
+        "sensitivity": [
+          0.19352449223416965,
+          0.33834875650665125
+        ],
+        "specificity": [
+          0.6484136128597122,
+          0.8048832162050434
+        ],
+        "precision": [
+          0.39676391683433937,
+          0.6290322580645161
+        ],
+        "f1": [
+          0.26262626262626265,
+          0.4292387647200192
+        ],
+        "balanced_accuracy": [
+          0.4474401299927076,
+          0.548395413225445
+        ],
+        "brier": [
+          0.24970737686792688,
+          0.25042005667584655
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.45967876861301654,
+        "sd": 0.018959803346726936,
+        "min": 0.4319335229490826,
+        "max": 0.494729797557303
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.3347275667837823,
+        "ci95_paired_sample_bootstrap": [
+          0.2567743335573476,
+          0.41283269058196276
+        ]
+      }
+    },
+    {
+      "task": "T6_all_technical",
+      "note": "T1 plus total uMePM, serial number and tag",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 7,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 97,
+        "fp": 32,
+        "fn": 41,
+        "tp": 98,
+        "sensitivity": 0.7050359712230215,
+        "specificity": 0.751937984496124,
+        "precision": 0.7538461538461538,
+        "recall": 0.7050359712230215,
+        "f1": 0.7286245353159851,
+        "balanced_accuracy": 0.7284869778595728,
+        "roc_auc": 0.8268362054542412,
+        "pr_auc": 0.8567691951383818,
+        "brier": 0.17042018923132218
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7801120888072647,
+          0.872888325950197
+        ],
+        "pr_auc": [
+          0.8065980934099453,
+          0.9019876234591413
+        ],
+        "sensitivity": [
+          0.6304273377010126,
+          0.7795429161780308
+        ],
+        "specificity": [
+          0.6796800453244275,
+          0.8211454703832752
+        ],
+        "precision": [
+          0.6793821920929702,
+          0.8250043706293706
+        ],
+        "f1": [
+          0.6691381495564005,
+          0.7889365937207068
+        ],
+        "balanced_accuracy": [
+          0.6778287310561307,
+          0.7827281712003035
+        ],
+        "brier": [
+          0.15170524994912016,
+          0.19020356922100304
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8249400479616306,
+        "sd": 0.004174214804549615,
+        "min": 0.8182477273994758,
+        "max": 0.8307958284535162
+      },
+      "paired_difference_primary_minus_this": {
+        "difference": 0.0026211588868441105,
+        "ci95_paired_sample_bootstrap": [
+          -0.052714409199540097,
+          0.05489439295265684
+        ]
+      }
+    }
+  ],
+  "incremental_value_of_loci_over_technical_covariates": {
+    "question": "Do the loci add information beyond the technical covariates (detected loci, zero fraction, mean, sd, total uMePM, serial number, tag)?",
+    "technical_only_auc": 0.8268362054542412,
+    "loci_only_auc": 0.8294573643410853,
+    "loci_plus_technical_auc": 0.8678824382354582,
+    "loci_plus_technical_over_seeds": {
+      "mean": 0.8648708939824885,
+      "min": 0.8523785622664659,
+      "max": 0.8842228542747198
+    },
+    "loci_plus_technical_minus_technical_only": {
+      "difference": 0.041046232781216996,
+      "ci95_paired_sample_bootstrap": [
+        -0.004239756520402943,
+        0.08517399759611438
+      ]
+    },
+    "loci_plus_technical_minus_loci_only": {
+      "difference": 0.038425073894372885,
+      "ci95_paired_sample_bootstrap": [
+        0.01832477977079123,
+        0.06022710740051263
+      ]
+    },
+    "reading": "If adding loci to the technical covariates does not raise AUC beyond what resampling noise allows, the loci carry no demonstrable information beyond the technical covariates in this cohort."
+  },
+  "processing_order_proxy": {
+    "serial_number_vs_detected_loci_within_class": {
+      "1": {
+        "spearman_serial_vs_detected_loci": 0.1079473032165909,
+        "n": 139
+      },
+      "0": {
+        "spearman_serial_vs_detected_loci": -0.20158234791828153,
+        "n": 129
+      },
+      "all_samples": -0.17529620799112458
+    },
+    "serial_tertile_analysis": [
+      {
+        "serial_tertile": "low",
+        "range": [
+          1.0,
+          90.0
+        ],
+        "n": 90,
+        "n_crc": 66,
+        "n_normal": 24,
+        "primary_oof_auc": 0.7859848484848484,
+        "detected_loci_only_auc": 0.7234848484848485
+      },
+      {
+        "serial_tertile": "mid",
+        "range": [
+          91.0,
+          141.0
+        ],
+        "n": 89,
+        "n_crc": 41,
+        "n_normal": 48,
+        "primary_oof_auc": 0.8180894308943091,
+        "detected_loci_only_auc": 0.6392276422764227
+      },
+      {
+        "serial_tertile": "high",
+        "range": [
+          142.0,
+          207.0
+        ],
+        "n": 89,
+        "n_crc": 32,
+        "n_normal": 57,
+        "primary_oof_auc": 0.9067982456140351,
+        "detected_loci_only_auc": 0.9172149122807017
+      }
+    ],
+    "reading": "Serial numbers differ between classes (CRC median 94, normal 134). If detected-loci counts drift with serial number inside a class, processing order is acting as a batch variable."
+  },
+  "technical_features_vs_disease": {
+    "n_detected_loci": {
+      "auc_as_score_for_crc": 0.7607495399029615,
+      "ci95": [
+        0.7047726719363173,
+        0.8142428207765315
+      ],
+      "median_crc": 20110.0,
+      "median_normal": 15717.0,
+      "mannwhitney_p": 1.657764681371078e-13
+    },
+    "total_umepm": {
+      "auc_as_score_for_crc": 0.41051809715018683,
+      "ci95": [
+        0.3431874655173348,
+        0.48072086757211363
+      ],
+      "median_crc": 492488.09903240204,
+      "median_normal": 513401.5391521454,
+      "mannwhitney_p": 0.011406996856848638
+    },
+    "zero_fraction": {
+      "auc_as_score_for_crc": 0.23925046009703865,
+      "ci95": [
+        0.18575717922346852,
+        0.29522732806368257
+      ],
+      "median_crc": 0.9020219244823386,
+      "median_normal": 0.9234250913520098,
+      "mannwhitney_p": 1.657764681371078e-13
+    },
+    "serial": {
+      "auc_as_score_for_crc": 0.2861803580391501,
+      "ci95": [
+        0.23317334759755748,
+        0.34507909669250497
+      ],
+      "median_crc": 94.0,
+      "median_normal": 134.0,
+      "mannwhitney_p": 1.4790620104305811e-09
+    }
+  },
+  "technical_vs_stage_spearman_among_crc": {
+    "n_detected_loci": 0.08795545581566647,
+    "total_umepm": 0.22182277867206024
+  },
+  "m_tag_by_label": {
+    "False": {
+      "0": 119,
+      "1": 128
+    },
+    "True": {
+      "0": 10,
+      "1": 11
+    }
+  },
+  "detected_loci_tertile_analysis": {
+    "strata": [
+      {
+        "detected_loci_tertile": "low",
+        "range": [
+          4241,
+          15219
+        ],
+        "n": 90,
+        "n_crc": 28,
+        "n_normal": 62,
+        "primary_oof_auc": 0.6342165898617511,
+        "tech_summary_oof_auc": 0.5282258064516129
+      },
+      {
+        "detected_loci_tertile": "mid",
+        "range": [
+          15222,
+          18934
+        ],
+        "n": 89,
+        "n_crc": 37,
+        "n_normal": 52,
+        "primary_oof_auc": 0.7687110187110187,
+        "tech_summary_oof_auc": 0.5857588357588358
+      },
+      {
+        "detected_loci_tertile": "high",
+        "range": [
+          19001,
+          41992
+        ],
+        "n": 89,
+        "n_crc": 74,
+        "n_normal": 15,
+        "primary_oof_auc": 0.8936936936936937,
+        "tech_summary_oof_auc": 0.7333333333333334
+      }
+    ],
+    "reading": "AUC of the primary classifier's out-of-fold predictions within strata of similar detection depth. If it stays well above the technical model's AUC within strata, locus information beyond depth is present."
+  },
+  "interpretation_rules": "Technical variables were not removed to raise AUC. They are modelled separately to measure how much of the result they can reproduce."
+}

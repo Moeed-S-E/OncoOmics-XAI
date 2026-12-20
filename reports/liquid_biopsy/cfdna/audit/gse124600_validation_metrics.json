@@ -1,0 +1,387 @@
+{
+  "dataset": "GSE124600",
+  "cohort": "268 plasma samples (139 CRC, 129 normal) of 274 in GEO",
+  "validation_method": "5-fold sample-level StratifiedKFold; not donor-grouped (no donor identifier)",
+  "historical_reproduction": {
+    "CRC_vs_Normal_auc": {
+      "stated": 0.8295,
+      "saved_artifact": 0.8295,
+      "rerun": 0.8295,
+      "match": true
+    },
+    "Early_Stage_I_II_vs_Normal_auc": {
+      "stated": 0.8351,
+      "saved_artifact": 0.8351,
+      "rerun": 0.8351,
+      "match": true
+    },
+    "sensitivity": {
+      "stated": 0.7338,
+      "rerun": 0.7338,
+      "match": true
+    },
+    "specificity": {
+      "stated": 0.7984,
+      "rerun": 0.7984,
+      "match": true
+    },
+    "auc_ci95": {
+      "stated": [
+        0.7766,
+        0.8827
+      ],
+      "rerun": [
+        0.7766,
+        0.8827
+      ],
+      "match": true
+    },
+    "brier": {
+      "stated": 0.1721,
+      "rerun": 0.1721,
+      "match": true
+    },
+    "technical_negative_control_auc": {
+      "stated": 0.76,
+      "saved_artifact": 0.76,
+      "rerun": 0.76,
+      "match": true
+    },
+    "has_m_tag_negative_control_auc": {
+      "saved_artifact": 0.4947,
+      "rerun": 0.4947,
+      "match": true
+    }
+  },
+  "all_reproduced_exactly": true,
+  "historical_feature_definition": {
+    "CRC_vs_Normal": {
+      "task": "historical_key_CRC_vs_Normal",
+      "note": "chr:start-end:strand key, first duplicate kept (historical)",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 200680,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 103,
+        "fp": 26,
+        "fn": 37,
+        "tp": 102,
+        "sensitivity": 0.7338129496402878,
+        "specificity": 0.7984496124031008,
+        "precision": 0.796875,
+        "recall": 0.7338129496402878,
+        "f1": 0.7640449438202247,
+        "balanced_accuracy": 0.7661312810216943,
+        "roc_auc": 0.8294573643410853,
+        "pr_auc": 0.8704921639622667,
+        "brier": 0.17213281164727465
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7768550392776341,
+          0.8774822537710737
+        ],
+        "pr_auc": [
+          0.8245564115317251,
+          0.9108723153143812
+        ],
+        "sensitivity": [
+          0.6618622025456558,
+          0.8064627363737485
+        ],
+        "specificity": [
+          0.7243319994836711,
+          0.8636363636363636
+        ],
+        "precision": [
+          0.7226774042950513,
+          0.8606610833927298
+        ],
+        "f1": [
+          0.7026923870435321,
+          0.8134328358208955
+        ],
+        "balanced_accuracy": [
+          0.7104976016504929,
+          0.8141583054626533
+        ],
+        "brier": [
+          0.14038535520011433,
+          0.20737972969921778
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8215178385832561,
+        "sd": 0.009992342577331096,
+        "min": 0.805922703697507,
+        "max": 0.8389939211421559
+      }
+    },
+    "Early_Stage_I_II_vs_Normal": {
+      "task": "historical_key_Early_vs_Normal",
+      "note": "same, stage I-II vs normal",
+      "n": 222,
+      "n_pos": 93,
+      "n_neg": 129,
+      "n_features": 200680,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 93,
+        "n_neg": 129,
+        "tn": 96,
+        "fp": 33,
+        "fn": 26,
+        "tp": 67,
+        "sensitivity": 0.7204301075268817,
+        "specificity": 0.7441860465116279,
+        "precision": 0.67,
+        "recall": 0.7204301075268817,
+        "f1": 0.694300518134715,
+        "balanced_accuracy": 0.7323080770192548,
+        "roc_auc": 0.8351254480286738,
+        "pr_auc": 0.8342852461462061,
+        "brier": 0.17201031903230268
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.778369640757407,
+          0.8898716396280734
+        ],
+        "pr_auc": [
+          0.7732873331446536,
+          0.8929086440247513
+        ],
+        "sensitivity": [
+          0.6310650716597319,
+          0.8061306780776827
+        ],
+        "specificity": [
+          0.6608293075684379,
+          0.8130219098801157
+        ],
+        "precision": [
+          0.5740480649188514,
+          0.7528524004085801
+        ],
+        "f1": [
+          0.6136079545454546,
+          0.7632850241545893
+        ],
+        "balanced_accuracy": [
+          0.6715833797165542,
+          0.7880267445906483
+        ],
+        "brier": [
+          0.13773244826863892,
+          0.20830467438678885
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8265172353694484,
+        "sd": 0.00843658625189702,
+        "min": 0.8055347170125865,
+        "max": 0.8351254480286738
+      }
+    }
+  },
+  "corrected_anchored_feature_definition": {
+    "CRC_vs_Normal": {
+      "task": "anchored_key_CRC_vs_Normal",
+      "note": "key adds the CGCGCGG anchor, keeping all 205,250 rows (corrected)",
+      "n": 268,
+      "n_pos": 139,
+      "n_neg": 129,
+      "n_features": 205250,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 139,
+        "n_neg": 129,
+        "tn": 103,
+        "fp": 26,
+        "fn": 37,
+        "tp": 102,
+        "sensitivity": 0.7338129496402878,
+        "specificity": 0.7984496124031008,
+        "precision": 0.796875,
+        "recall": 0.7338129496402878,
+        "f1": 0.7640449438202247,
+        "balanced_accuracy": 0.7661312810216943,
+        "roc_auc": 0.8294573643410853,
+        "pr_auc": 0.8704921639622667,
+        "brier": 0.17213281164727465
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7768550392776341,
+          0.8774822537710737
+        ],
+        "pr_auc": [
+          0.8245564115317251,
+          0.9108723153143812
+        ],
+        "sensitivity": [
+          0.6618622025456558,
+          0.8064627363737485
+        ],
+        "specificity": [
+          0.7243319994836711,
+          0.8636363636363636
+        ],
+        "precision": [
+          0.7226774042950513,
+          0.8606610833927298
+        ],
+        "f1": [
+          0.7026923870435321,
+          0.8134328358208955
+        ],
+        "balanced_accuracy": [
+          0.7104976016504929,
+          0.8141583054626533
+        ],
+        "brier": [
+          0.14038535520011433,
+          0.20737972969921778
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.821162942795869,
+        "sd": 0.010540584611887109,
+        "min": 0.8031900061346272,
+        "max": 0.8392169984942279
+      }
+    },
+    "Early_Stage_I_II_vs_Normal": {
+      "task": "anchored_key_Early_vs_Normal",
+      "note": "same, stage I-II vs normal",
+      "n": 222,
+      "n_pos": 93,
+      "n_neg": 129,
+      "n_features": 205250,
+      "validation": "5-fold sample-level StratifiedKFold (no donor identifier), fold-isolated preprocessing, threshold 0.5",
+      "metrics_seed42": {
+        "n_pos": 93,
+        "n_neg": 129,
+        "tn": 97,
+        "fp": 32,
+        "fn": 26,
+        "tp": 67,
+        "sensitivity": 0.7204301075268817,
+        "specificity": 0.751937984496124,
+        "precision": 0.6767676767676768,
+        "recall": 0.7204301075268817,
+        "f1": 0.6979166666666666,
+        "balanced_accuracy": 0.7361840460115029,
+        "roc_auc": 0.8366258231224473,
+        "pr_auc": 0.8363891309845867,
+        "brier": 0.17121994466671542
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7795919265615947,
+          0.8910510762380133
+        ],
+        "pr_auc": [
+          0.7747028972718406,
+          0.894683301070279
+        ],
+        "sensitivity": [
+          0.6310650716597319,
+          0.8061306780776827
+        ],
+        "specificity": [
+          0.6666666666666666,
+          0.8190601503759398
+        ],
+        "precision": [
+          0.5794269552385637,
+          0.7608695652173914
+        ],
+        "f1": [
+          0.6163488016318205,
+          0.7668431510639367
+        ],
+        "balanced_accuracy": [
+          0.6739875108968604,
+          0.794254586639019
+        ],
+        "brier": [
+          0.1371567934276493,
+          0.2077378779649037
+        ]
+      },
+      "roc_auc_over_seeds": {
+        "seeds": [
+          42,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mean": 0.8261004645100669,
+        "sd": 0.00875171894169788,
+        "min": 0.8047011752938235,
+        "max": 0.8366258231224473
+      }
+    }
+  },
+  "sample_alignment": {
+    "matrix_columns_all_in_soft": true,
+    "label_from_title_equals_geo_disease_state": true,
+    "interim_manifest_order_and_labels_match": true,
+    "interim_parquet_equals_rebuild_from_raw": true
+  },
+  "claims": {
+    "patient_independent_validation": false,
+    "external_validation": false
+  }
+}

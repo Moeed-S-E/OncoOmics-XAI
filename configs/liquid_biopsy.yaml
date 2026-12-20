@@ -24,12 +24,12 @@ modalities:
     datasets: [GSE124600]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation
     model_module: oncoomics.pipelines.liquid_biopsy.models.cfdna_methylation_model
-    status: implemented  # GSE124600 (MCTA-Seq): internal 5-fold CV only, sample-level folds; not validated
+    status: internally_evaluated  # GSE124600 (MCTA-Seq), Phase 04: internal CV reproduced; technical-only models match it; sample-level folds; not externally_validated
 
   cfdna_5hmc:
     datasets: [GSE263030]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_5hmc
-    status: blocked  # Case/control and time-to-diagnosis labels unresolved
+    status: blocked  # Phase 04: no outcome labels in GEO (NCI CDAS); no label inferred; no model trained
 
   multimodal_plasma:
     # Only for samples with genuine matched measurements across modalities.

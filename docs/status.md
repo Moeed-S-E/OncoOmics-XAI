@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-20 (Phase 03, branch `phase-03/cfrna-external-validation`).
+Last updated: 2026-12-20 (Phase 04, branch `phase-04/cfdna-methylation-audit`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -20,7 +20,7 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-Phase 03, `GSE186587` external evaluation of the `GSE174302` cfRNA pipeline (complete, awaiting review). Phase 01 and Phase 02 are merged and tagged `v0.3.0-phase-01` and `v0.4.0-phase-02`.
+Phase 04, cfDNA methylation audit of `GSE124600` (5mC) and `GSE263030` (5hmC) (complete, awaiting review). Phases 01 to 03 are merged and tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
 
 ## 2. Tissue engine
 
@@ -37,8 +37,8 @@ Phase 03, `GSE186587` external evaluation of the `GSE174302` cfRNA pipeline (com
 | :--- | :--- | :--- | :--- | :--- |
 | cfRNA | `GSE174302` | `internally_evaluated` | Internal 5-fold CV, a within-centre evaluation and one frozen-model evaluation on `GSE186587` | Baseline AUC 0.9513 reproduced but mostly centre-driven. All 54 CRC samples are from one hospital (PKU1H); CRC vs healthy at that hospital gives AUC 0.81 (CI 0.67 to 0.93, 19 healthy). Centre-held-out validation is impossible, and no donor identifier exists. Not a validated biomarker ([`cfrna_audit.md`](cfrna_audit.md)) |
 | cfRNA evaluation cohort | `GSE186587` | `implemented` | One frozen-model evaluation (Phase 03) | 127 samples from one hospital (41 CRC, 50 healthy, 36 stomach). Frozen-model evaluation on `GSE186587` (91 samples): primary within-centre model AUC 0.748 (CI 0.645 to 0.844); not clearly above age alone (AUC 0.699), cohort from the same hospital, label confounded with an undocumented title group. Partial generalisation only ([`cfrna_external_validation.md`](cfrna_external_validation.md)) |
-| cfDNA 5mC (MCTA-Seq) | `GSE124600` | `implemented` | Internal 5-fold CV | 268 samples (139 CRC, 129 normal). CRC vs. normal AUC 0.8295, stage I-II vs. normal 0.8351. Sample-level folds, no donor identifier. Sparsity-only control AUC 0.7600. No external 5mC cohort |
-| cfDNA 5hmC | `GSE263030` | `blocked` | None | NCI CDAS withholds case/control labels |
+| cfDNA 5mC (MCTA-Seq) | `GSE124600` | `internally_evaluated` | Internal 5-fold CV, reproduced exactly in Phase 04 | 268 of 274 plasma records (139 CRC, 129 normal). CRC vs. normal AUC 0.8295, stage I-II vs. normal 0.8351. Sample-level folds, no donor identifier. **Technical-only models reach AUC 0.827, equal to the loci model**, and all 53 stable loci track the number of detected loci, so the result is not evidence of disease-specific methylation. No external 5mC cohort ([`cfdna_methylation_audit.md`](cfdna_methylation_audit.md)) |
+| cfDNA 5hmC | `GSE263030` | `blocked` | Data and label audit only; no model trained | 602 samples, 19,100 genes, 5hmC-Seal gene-body counts. No case/control, timing or clinical fields in GEO; NCI CDAS withholds them. Phase 04 confirmed the blocker and inferred no labels |
 | Plasma multiomics | `GSE186607` | `metadata_audited` | None | 404 GSMs, 144 donors. Subseries are candidates only (below) |
 | cfRNA | `GSE83353` | `dropped` | None | n=10, empty matrix, CEL-only |
 | Plasma WGS | `EGAD00001008999` | `dropped` | None | Controlled access, stage IV only, ~109.9 GB |
@@ -58,7 +58,7 @@ Zero-byte placeholders (not pipelines): `cfdna_5hmc.py`, `fragmentomics.py` (pre
 | :--- | :--- |
 | TCGA-COAD, `GSE42752`, `GSE48684`, `GSE193535`, `GSE44076`, `GSE39582` | Tissue; see section 2 |
 | `GSE174302` | `internally_evaluated` |
-| `GSE124600` | `implemented` |
+| `GSE124600` | `internally_evaluated` |
 | `GSE263030` | `blocked` |
 | `GSE186607` | `metadata_audited` |
 | `GSE83353` | `dropped` |
@@ -70,7 +70,8 @@ No plasma dataset is `validated`.
 
 * Plasma results are retrospective case-control benchmarks. They are not screening validation, and no early-detection claim is supported.
 * `GSE174302`: the headline AUC 0.9513 is mostly a centre effect (CRC vs healthy from the other hospital 0.999, from the same hospital 0.88, trained within that hospital 0.81). The within-centre result rests on 54 CRC and 19 healthy samples, is not adjusted for age (CRC are about 10 years older), and has sample-level intervals only.
-* `GSE124600` folds are sample-level, and global methylation load or depth contributes to the signal.
+* `GSE124600` folds are sample-level, and technical variables (detected loci, depth, sample serial number) reproduce the whole internal AUC. Adding loci to them gives +0.041 AUC (paired CI -0.004 to +0.085). The result is not patient-independent and not disease-specific evidence.
+* `GSE124600` 'keep first' locus de-duplication dropped 4,570 distinct rows; it does not change the result.
 * Tissue biomarkers are not assumed to be blood biomarkers.
 * 5mC and 5hmC matrices must not be combined.
 * TCGA-COAD has 19 normals, so specificity estimates are coarse.
@@ -80,13 +81,14 @@ No plasma dataset is `validated`.
 
 ## 7. Completed work
 
-Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; five GEO external cohorts; bootstrap, calibration and permutation controls; cfRNA benchmark, explanations and confounding audit; cfDNA 5mC benchmark with negative controls; feasibility audits for `GSE83353`, `GSE263030`, `GSE186607`; tissue-plasma integration; Streamlit portal.
+Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; Phase 04 cfDNA 5mC and 5hmC audit; five GEO external cohorts; bootstrap, calibration and permutation controls; cfRNA benchmark, explanations and confounding audit; cfDNA 5mC benchmark with negative controls; feasibility audits for `GSE83353`, `GSE263030`, `GSE186607`; tissue-plasma integration; Streamlit portal.
 
 ## 8. Current blockers
 
 * `GSE263030`: labels require approved NCI CDAS access.
-* No independent plasma cohort has been evaluated for cfRNA or cfDNA 5mC.
+* No independent plasma cohort has been evaluated for cfDNA 5mC. cfRNA has one same-hospital evaluation cohort (Phase 03).
 * No donor identifier in `GSE174302` or `GSE124600` metadata.
+* `GSE263030` stays `blocked` until approved NCI CDAS labels, timing and matching sets are available.
 * `GSE174302` cannot be centre-held-out: all CRC samples share one centre. A cohort with CRC at several centres is needed.
 
 ## 9. Next recommended phase

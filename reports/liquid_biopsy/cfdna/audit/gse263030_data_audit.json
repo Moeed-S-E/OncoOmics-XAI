@@ -1,0 +1,84 @@
+{
+  "accession": "GSE263030",
+  "assay": "5hmC-Seal (selective chemical labelling and enrichment of 5-hydroxymethylcytosine), hg19, gene-body read counts",
+  "publication_pmid": "39393034",
+  "verification_level": "SOFT file and the supplementary matrix read directly",
+  "biological_material": {
+    "records": 602,
+    "source": [
+      "peripheral plasma"
+    ],
+    "dna_source": [
+      "dna source: cell-free DNA"
+    ],
+    "extraction": "QIAamp Circulating cfDNA kit, 3-8 ng cfDNA per assay",
+    "plasma_cfDNA_confirmed": true,
+    "archived_samples": "decades-old PLCO plasma (300 uL per subject) supplied by the NCI"
+  },
+  "measured_values": {
+    "quantity": "5hmC enrichment (reads over gene bodies), not a methylation fraction and not per-CpG",
+    "unit": "gene-level read counts. The SOFT text calls the file 'normalized reads counts (DESeq2)', but the values are all integers and sample totals span about nine-fold, which looks like raw counts. This conflict is unresolved, so no normalisation is assumed",
+    "data_state": "processed (aligned and counted); no raw reads in GEO; normalisation status unclear",
+    "n_genes": 19100,
+    "n_samples": 602,
+    "values_integer": true,
+    "library_total_max_over_min": 9.386454118193218,
+    "min": 0.0,
+    "max": 117112.0,
+    "zero_fraction": 0.12038962620236211
+  },
+  "label_fields_in_geo": {
+    "characteristic_keys": [
+      "dna source",
+      "tissue"
+    ],
+    "case_control_field": "none",
+    "stage_field": "none",
+    "age_sex_race_field": "none",
+    "time_to_diagnosis_field": "none"
+  },
+  "design_text": {
+    "cases": "diagnosed with CRC within 36 months of blood collection (n = 201 per the text)",
+    "controls": "cancer-free on follow-up (n = 402 per the text)",
+    "matching": "1:2 case:control matched on age, sex and race",
+    "access_statement": "case/control status and clinicodemographics must be requested from NCI CDAS",
+    "text_excerpt": "To develop our biomarkers and prediction algorithm, we used samples obtained from the PLCO Cancer Screening Trial. Samples were taken from the intervention arm of the colorectal cancer study. \"Cases\" were defined as individuals who received a colorectal cancer diagnosis within 36 months of sample collection. \"Controls\" were defined as individuals who remained cancer-free until lost to follow-up. Cases were matched to Controls in a 1:2 case:control ratio and matched by age, sex, and race. Samples were provided with a masked identifier that was later unmasked to the our study team. NCI's Cancer "
+  },
+  "counts": {
+    "text_cases": 201,
+    "text_controls": 402,
+    "text_total": 603,
+    "sample_records": 602,
+    "matrix_columns": 602,
+    "difference_records_vs_text": 1
+  },
+  "identifiers": {
+    "titles_with_masked_nci_plco_id": 602,
+    "unique_masked_nci_plco_ids": 602,
+    "unique_titles": 602,
+    "description_numbers_unique": 602,
+    "matrix_column_numbers_unique": 602,
+    "description_numbers_found_in_matrix_columns": 602,
+    "matrix_columns_unique_names": true,
+    "donor_level_identifier": "masked NCI PLCO ID in each title",
+    "reading": "Three identifier schemes exist (title ID, description label, matrix column). The title ID is a masked participant ID, so repeated participants could be checked, but nothing links any of them to an outcome without CDAS."
+  },
+  "quality_control": {
+    "library_size_quantiles_0_10_50_90_100": [
+      5510147.0,
+      13086764.0,
+      17438793.0,
+      27251079.0,
+      51720742.0
+    ],
+    "identical_columns": 0,
+    "all_zero_samples": 0,
+    "per_sample_qc_in_geo": "none"
+  },
+  "limitations": [
+    "no outcome labels in GEO",
+    "no age, sex, race, matching-set or follow-up variables",
+    "processed data only",
+    "one record fewer than the design text"
+  ]
+}

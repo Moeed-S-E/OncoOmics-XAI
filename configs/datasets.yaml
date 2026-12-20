@@ -72,8 +72,9 @@ liquid_biopsy:
 
   GSE124600:
     modality: cfdna_methylation
-    # Not validated: internal 5-fold CV only, sample-level folds (no donor identifier), no external 5mC cohort.
-    status: implemented  # Phase 4 (docs/cfdna_blockers_audit.md): dup1.5 matrix has 268 plasma samples (139 CRC, 129 Normal), 200,680 unique loci
+    # internally_evaluated (Phase 04): internal 5-fold CV reproduced exactly, sample-level folds (no donor identifier), no external 5mC cohort.
+    # Technical-only models match the loci model (AUC 0.827 vs 0.830); not evidence of disease-specific methylation; not externally_validated.
+    status: internally_evaluated  # Phase 4 (docs/cfdna_blockers_audit.md): dup1.5 matrix has 268 plasma samples (139 CRC, 129 Normal), 200,680 unique loci
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124600
     raw_dir: data/raw/liquid_biopsy/gse124600
     interim_dir: data/interim/liquid_biopsy
@@ -83,7 +84,7 @@ liquid_biopsy:
 
   GSE263030:
     modality: cfdna_5hmc
-    status: blocked  # 19,100 x 602 matrix present, but case/control & time-to-diagnosis labels unresolved
+    status: blocked  # Phase 04 audit: 19,100 x 602 matrix present, no outcome labels in GEO (NCI CDAS withholds them); no label inferred, no model trained
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263030
     raw_dir: data/raw/liquid_biopsy/gse263030
     access: public

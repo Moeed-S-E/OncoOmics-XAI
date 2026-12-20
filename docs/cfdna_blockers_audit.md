@@ -1,3 +1,5 @@
+> **Correction note (Phase 04).** Two statements in this audit are superseded by [`cfdna_methylation_audit.md`](cfdna_methylation_audit.md). (1) The `nodup1.5` matrix is not an unusable alternative: it holds the 6 plasma records (3 CRC, 3 normal) that the used `dup1.5` matrix lacks, so GEO has 274 plasma records and the pipeline uses 268 by file membership. (2) The technical negative control of 0.7600 is not a minor caveat: all technical variables together reach 0.827, equal to the locus classifier. The `GSE263030` blocker is confirmed. The text below is the original Phase 4 audit.
+
 # Phase 4 — cfDNA 5mC (GSE124600) & 5hmC (GSE263030) Blocker Audit
 
 ## 1. GSE124600 (cfDNA 5mC MCTA-Seq) — Unblocked & Implemented

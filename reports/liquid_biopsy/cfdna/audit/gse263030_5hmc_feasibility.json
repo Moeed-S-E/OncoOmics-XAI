@@ -1,0 +1,55 @@
+{
+  "accession": "GSE263030",
+  "decision_scope": "feasibility and label audit only; no 5hmC classifier was trained",
+  "dataset_readiness": {
+    "matrix_present": true,
+    "samples": 602,
+    "genes": 19100,
+    "metadata_complete_for_supervised_learning": false
+  },
+  "assay_confirmation": "5hmC-Seal on plasma cfDNA (not bisulfite-based 5mC, not MCTA-Seq). Values are gene-body enrichment counts. It is a different measurement from GSE124600.",
+  "label_provenance": {
+    "verified_labels_available": 0,
+    "verified_label_source": "none",
+    "required_source": "NCI Cancer Data Access System (CDAS) approved request",
+    "geo_statement": "case/control status and clinicodemographics are withheld by CDAS and must be requested from it"
+  },
+  "available_clinical_variables": [],
+  "available_non_clinical_variables": [
+    "masked PLCO participant ID",
+    "gene-level normalised counts",
+    "library size"
+  ],
+  "missing_information": [
+    "case/control status",
+    "time between blood draw and diagnosis",
+    "age, sex, race",
+    "case-control matching set",
+    "diagnosis date or follow-up end",
+    "stage",
+    "the training/validation split used by the authors"
+  ],
+  "forbidden_inferences_not_made": [
+    "labels from sample names, titles, IDs or column order",
+    "controls guessed from the 1:2 design",
+    "time-to-diagnosis values",
+    "sample order as clinical evidence"
+  ],
+  "experiments_not_run": {
+    "supervised_case_control_classification": "blocked: no verified labels",
+    "time_to_diagnosis_analysis": "blocked: no verified timing and no defined index date",
+    "label_free_unsupervised_QC": "only library-size QC was done; it is not a disease signal"
+  },
+  "potential_research_use_after_unmasking": [
+    "matched case-control analysis using the matching sets",
+    "time-to-diagnosis (0-12, 12-24, 24-36 months) analysis with the index date set to blood collection",
+    "leakage-free evaluation using the NCI participant IDs, which prevent repeated participants across folds"
+  ],
+  "blocking_issues": [
+    "outcome labels are access-controlled",
+    "timing and matching information are access-controlled"
+  ],
+  "modality_separation": "5hmC data must not be concatenated with GSE124600 5mC, nor share features or preprocessing without assay-specific justification",
+  "recommendation": "Keep `blocked`. A completed feasibility audit does not make a 5hmC model implemented. Revisit only with approved CDAS labels and timing.",
+  "status": "blocked"
+}

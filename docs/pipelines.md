@@ -69,7 +69,7 @@ With 20 permutations the smallest possible p-value is `1/21 = 0.0476`. Raise `N_
 
 ## Liquid-biopsy engine
 
-Two workflows exist: cfRNA on `GSE174302` and cfDNA 5mC (MCTA-Seq) on `GSE124600`. Both are `implemented`, neither is `validated`. All modules below use relative paths and run from the repository root.
+Two workflows exist: cfRNA on `GSE174302` and cfDNA 5mC (MCTA-Seq) on `GSE124600`. Both are `internally_evaluated`, neither is externally validated. The 5hmC dataset `GSE263030` is `blocked` and has no pipeline (Phase 04 audited it only). All modules below use relative paths and run from the repository root.
 
 | Order | Module | Reads | Writes |
 | :--- | :--- | :--- | :--- |
@@ -114,6 +114,7 @@ Run the rest in this order. They need the tissue-engine outputs in `reports/` an
 | 5 | `oncoomics.integration.pathways.background_sensitivity` | Re-runs tissue and plasma Enrichr enrichment with a platform-matched background (RNA matrix genes, `GPL16304`-mapped genes, plasma mRNA features) and compares each term with the genome-wide result. **Needs network access** | `reports/integration/pathway_analysis/` |
 | 6 | `oncoomics.evaluation.cfrna_audit_run` | `GSE174302` SOFT file, interim matrices and historical benchmark outputs. Runs in about 10 minutes and under 1 GB of memory | `reports/liquid_biopsy/cfrna/audit/*.json` (metadata, leakage, centre validation, feature confounding, summary) |
 | 7 | `oncoomics.evaluation.cfrna_external_run prepare`, then commit, then `evaluate` | `GSE186587` count matrix and series record (download from GEO into `data/raw/liquid_biopsy/gse186587/`), the `GSE186607` SOFT file, `GSE174302` raw counts and Phase 02 sample metadata. Runs in under a minute each | `reports/liquid_biopsy/cfrna/external_validation/gse186587/`, `models/liquid_biopsy/cfrna/gse174302_frozen_models.json`. `evaluate` stops unless the frozen files are committed and their checksums verify |
+| 8 | `oncoomics.evaluation.cfdna_audit_run 5mc`, then `5hmc`, then `summary` | `GSE124600` SOFT file and both supplementary matrices, the interim 5mC files, `GSE263030` SOFT file and count matrix, the Xena hg19 gene table. The 5mC step takes about 10 minutes and about 3 GB of memory; the 5hmC step reads labels nowhere and trains nothing | `reports/liquid_biopsy/cfdna/audit/*.json`, `gse124600_sample_table.csv`, `gse124600_stable_loci.csv` |
 
 `plasma_explanations` reads the evidence table, so re-run it after step 3 if you want the evidence columns in its output. The research summary of these results is in [`final_report.md`](final_report.md).
 

@@ -1,3 +1,5 @@
+> **Correction note (Phase 04).** The GSE124600 statements below are artifacts of misreading two columns. `CGI_num` is a CpG-island ID (4 to 27,417) and `cg_num` is a 1 to 10 ordinal of the CpG after a CGCGCGG anchor, so '100% overlap with annotated CpG islands (`CGI_num > 0`)' and 'median 5 CpGs per locus' are not valid findings. See [`cfdna_methylation_audit.md`](cfdna_methylation_audit.md). The rest of this audit is unchanged.
+
 # Phase 6 — Mapping, Provenance & Evidence-Score Sensitivity Audit
 
 ## 1. Platform & Genomic Mapping Provenance

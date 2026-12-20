@@ -12,6 +12,7 @@
 | [`phase_reports/`](phase_reports/) | Formal per-phase reports (Phase 00, Phase 01) |
 | [`cfrna_audit.md`](cfrna_audit.md) | `GSE174302` confounding and validation audit (Phase 02); corrects the earlier [`cfrna_confounding_audit.md`](cfrna_confounding_audit.md) |
 | [`cfrna_external_validation.md`](cfrna_external_validation.md) | Frozen-model evaluation of the `GSE174302` cfRNA pipeline on `GSE186587` (Phase 03) |
+| [`cfdna_methylation_audit.md`](cfdna_methylation_audit.md) | cfDNA methylation audit: `GSE124600` 5mC (reproduction, technical confounding, loci) and `GSE263030` 5hmC (label feasibility) (Phase 04) |
 | [`migration_audit.md`](migration_audit.md) | Record of the move from flat `src/*.py` scripts to the `oncoomics` package (written before the migration, so it describes the old layout) |
 
 The project root [`README.md`](../README.md) has the results and limitations.

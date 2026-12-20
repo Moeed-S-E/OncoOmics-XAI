@@ -1,0 +1,158 @@
+{
+  "accession": "GSE124600",
+  "assay": "MCTA-Seq (methylated CpG tandems amplification and sequencing), bisulfite-based, hg19",
+  "publication_pmid": "31010820",
+  "verification_level": "SOFT file, both supplementary matrices, interim files and saved results read directly",
+  "biological_material": {
+    "plasma_cfDNA_records": 274,
+    "tissue_records": 66,
+    "tissue_kinds": {
+      "Colorectal cancer tissue": 33,
+      "Adjacent mucosa": 33
+    },
+    "extraction": "QIAamp DNA Blood Midi Kit for plasma cfDNA; DNeasy Blood & Tissue Kit for tissue",
+    "plasma_confirmed": true
+  },
+  "measured_values": {
+    "unit": "uMePM = UMI-deduplicated fully methylated reads extending from a CGCGCGG anchor to a CpG, per million uniquely mapped reads",
+    "data_state": "processed (normalised per million mapped reads); no raw reads here; stored as log1p in the interim file",
+    "row_definition": "a CpG position reached from one CGCGCGG anchor. The same position reached from two anchors is two rows"
+  },
+  "disease_and_control_definitions": {
+    "cases": "'Colorectal cancer patient' (GEO characteristic)",
+    "controls": "'Healthy individual' (GEO characteristic); no screening or colonoscopy status is given",
+    "label_sources_agree": true,
+    "n_crc": 139,
+    "n_normal": 129
+  },
+  "stage": {
+    "available_for_crc": true,
+    "counts_in_matrix": {
+      "Stage_I": 30,
+      "Stage_II": 63,
+      "Stage_III": 41,
+      "Stage_IV": 5
+    },
+    "field": "crc grade (Stage_I to Stage_IV)"
+  },
+  "cohort_definition": {
+    "geo_plasma_records": 274,
+    "geo_crc": 142,
+    "geo_normal": 132,
+    "in_dup1.5_matrix": 268,
+    "in_nodup1.5_matrix": 6,
+    "matrices_overlap": 0,
+    "plasma_records_not_in_used_matrix": [
+      "Pcrc90",
+      "Pcrc88",
+      "Pcrc89",
+      "Pn43_m",
+      "Pn165",
+      "Pn167"
+    ],
+    "reading": "The two supplementary matrices are complementary, not alternatives: 268 + 6 = 274 plasma records, equal to the series text (147 - 5 and 134 - 2 after the authors' QC). The pipeline uses the 268-sample matrix and drops the 6 samples held in the other file. That selection follows file membership, not a clinical criterion, and the 6 were processed differently ('nodup1.5').",
+    "authors_qc": "5 CRC and 2 control samples failed the authors' QC and are not in GEO"
+  },
+  "donors": {
+    "donor_identifier_available": false,
+    "n_unique_base_ids": 268,
+    "n_samples": 268,
+    "repeated_base_ids": 0,
+    "m_tag_samples": 21,
+    "m_tag_meaning": "undocumented",
+    "tissue_plasma_numbering": "plasma 'Pcrc' serials and tissue 'Tcrc' serials share numbers, but the link is not stated and was not assumed",
+    "serial_ranges": {
+      "crc": [
+        1.0,
+        183.0
+      ],
+      "normal": [
+        40.0,
+        207.0
+      ]
+    },
+    "reading": "No identifier repeats and base IDs are unique, but no patient identifier exists, so repeated patients cannot be excluded. Donor-level independence is unresolved."
+  },
+  "repository_identifiers": {
+    "unique_gsm": 340,
+    "unique_biosample": 340,
+    "unique_sra": 340,
+    "records": 340
+  },
+  "missingness_and_quality": {
+    "nan_values": 0,
+    "negative_values": 0,
+    "zero_fraction": 0.9108360572290799,
+    "detected_loci_per_sample_quantiles_0_10_50_90_100": [
+      4338,
+      11943,
+      17421,
+      26222,
+      42905
+    ],
+    "total_umepm_per_sample_quantiles_0_50_100": [
+      239968.0,
+      505663.0,
+      807900.0
+    ],
+    "per_sample_qc_metrics_in_geo": "none beyond the authors' pass/fail"
+  },
+  "alignment_checks": {
+    "matrix_columns_all_in_soft": true,
+    "label_from_title_equals_geo_disease_state": true,
+    "interim_manifest_order_and_labels_match": true,
+    "interim_parquet_equals_rebuild_from_raw": true
+  },
+  "coordinates": {
+    "n_rows": 205250,
+    "unknown_chromosome": 0,
+    "non_numeric_position": 0,
+    "start_not_positive": 0,
+    "interval_length_not_1": 0,
+    "position_beyond_chromosome_end": 0,
+    "bad_strand": 0,
+    "chromosomes": [
+      "chr1",
+      "chr10",
+      "chr11",
+      "chr12",
+      "chr13",
+      "chr14",
+      "chr15",
+      "chr16",
+      "chr17",
+      "chr18",
+      "chr19",
+      "chr2",
+      "chr20",
+      "chr21",
+      "chr22",
+      "chr3",
+      "chr4",
+      "chr5",
+      "chr6",
+      "chr7",
+      "chr8",
+      "chr9",
+      "chrX",
+      "chrY"
+    ],
+    "convention": "end = start + 1 for every row, which is BED-style (0-based start, half-open); the CpG's 1-based position would then be 'end'. The files do not state it, so it was not verified against a reference genome."
+  },
+  "duplicate_loci": {
+    "rows": 205250,
+    "unique_historical_keys": 200680,
+    "unique_anchored_keys": 205250,
+    "rows_dropped_by_keep_first": 4570,
+    "duplicate_groups": 4520,
+    "duplicate_groups_with_identical_values": 1651,
+    "duplicate_groups_with_differing_values": 2869,
+    "anchored_key_unique": true
+  },
+  "limitations": [
+    "no donor identifier",
+    "6 plasma records excluded by file membership",
+    "controls defined only as 'healthy individual'",
+    "single study, no independent cohort"
+  ]
+}

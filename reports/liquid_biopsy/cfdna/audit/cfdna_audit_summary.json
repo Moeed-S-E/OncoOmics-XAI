@@ -1,0 +1,163 @@
+{
+  "leakage_audit": [
+    {
+      "step": "imputation",
+      "finding": "none performed; the matrix has no missing values",
+      "severity": "None detected"
+    },
+    {
+      "step": "scaling",
+      "finding": "StandardScaler is fitted on each training fold (run_loci_cv, run_tabular_cv)",
+      "severity": "None detected"
+    },
+    {
+      "step": "normalisation",
+      "finding": "uMePM is normalised per sample by the authors (per million mapped reads); log1p is a fixed transform with no learned parameter",
+      "severity": "None detected"
+    },
+    {
+      "step": "locus filtering",
+      "finding": "VarianceThreshold is fitted per training fold. The key-based 'keep first' de-duplication uses no labels but is a key collision (see findings)",
+      "severity": "None detected"
+    },
+    {
+      "step": "feature selection",
+      "finding": "SelectKBest(f_classif, 200) is fitted per training fold. The rerun reproduced all historical numbers exactly",
+      "severity": "None detected"
+    },
+    {
+      "step": "differential methylation",
+      "finding": "not used to build the model. The audit's Mann-Whitney tests use all samples and are descriptive only",
+      "severity": "None detected"
+    },
+    {
+      "step": "dimensionality reduction and batch correction",
+      "finding": "none applied",
+      "severity": "None detected"
+    },
+    {
+      "step": "hyperparameters and threshold",
+      "finding": "fixed (alpha 10, k 200, threshold 0.5); no search, so nested CV is not required. Their origin is undocumented",
+      "severity": "Low"
+    },
+    {
+      "step": "splits",
+      "finding": "sample-level StratifiedKFold; no donor identifier, so repeated patients cannot be excluded and the result is not patient-independent",
+      "severity": "Medium"
+    },
+    {
+      "step": "sample identifiers",
+      "finding": "the model uses loci only, but the title serial number alone gives AUC 0.71, so processing order is a possible batch proxy",
+      "severity": "Medium"
+    },
+    {
+      "step": "cohort definition",
+      "finding": "268 of 274 plasma records used, by supplementary-file membership",
+      "severity": "Low"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "High",
+      "finding": "Technical-only models (detected loci, depth, serial number, tag) reproduce the classifier's AUC (0.827 vs 0.830). The internal AUC cannot be read as disease-specific methylation."
+    },
+    {
+      "id": "F02",
+      "severity": "High",
+      "finding": "All 53 loci stable across folds correlate with the number of detected loci, which carries 99.5% of the absolute model contribution."
+    },
+    {
+      "id": "F03",
+      "severity": "Medium",
+      "finding": "No donor identifier: sample-level folds and sample-level intervals only; donor independence unresolved."
+    },
+    {
+      "id": "F04",
+      "severity": "Medium",
+      "finding": "Sample serial number alone separates the classes (AUC 0.71): CRC and normal samples were numbered in different ranges."
+    },
+    {
+      "id": "F05",
+      "severity": "Medium",
+      "finding": "Locus key chr:start-end:strand collides for 4,570 rows (2,869 groups with different values); 'keep first' discards them. The corrected anchored key leaves AUC unchanged."
+    },
+    {
+      "id": "F06",
+      "severity": "Medium",
+      "finding": "Earlier provenance statements misread CGI_num and cg_num (indices) as counts: '100% CpG-island overlap' and 'median CpG count 5' are artifacts."
+    },
+    {
+      "id": "F07",
+      "severity": "Low",
+      "finding": "268 of 274 plasma records are used by file membership; the 6 others sit in a differently processed file."
+    },
+    {
+      "id": "F08",
+      "severity": "Low",
+      "finding": "Bootstrap CI used 300 resamples and treats samples as independent."
+    },
+    {
+      "id": "F09",
+      "severity": "Low",
+      "finding": "The series 'sumP' definition of uMePM and the '_m' tag are not documented; the tag is unrelated to the label (AUC 0.49)."
+    }
+  ],
+  "severity_counts": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 4,
+    "Low": 3
+  },
+  "scope": "separate audits of GSE124600 (5mC, MCTA-Seq) and GSE263030 (5hmC-Seal); the two matrices were never combined",
+  "gse124600_5mc": {
+    "status": "internally_evaluated",
+    "status_basis": "The pipeline is leakage-free and every historical number reproduces exactly, sample and label alignment is verified, and the limitations are documented. The internal result is not evidence of disease-specific methylation: technical-only models match it, and the selected loci track the number of detected loci.",
+    "not_claimed": [
+      "externally_validated",
+      "patient-independent validation",
+      "validated CRC biomarker loci"
+    ],
+    "historical_reproduced_exactly": true,
+    "roc_auc": 0.8294573643410853,
+    "roc_auc_over_seeds_mean": 0.8215178385832561,
+    "technical_only_auc_all_covariates": 0.8268362054542412,
+    "detected_loci_only_auc": 0.7552841447772015,
+    "loci_plus_technical_minus_technical_only": {
+      "difference": 0.041046232781216996,
+      "ci95_paired_sample_bootstrap": [
+        -0.004239756520402943,
+        0.08517399759611438
+      ]
+    },
+    "stable_loci_depth_correlated_fraction": 1.0,
+    "donor_level_independence": "unresolved",
+    "duplicate_key_defect_changes_result": false
+  },
+  "gse263030_5hmc": {
+    "status": "blocked",
+    "verified_labels": 0,
+    "model_trained": false,
+    "blocking_issues": [
+      "outcome labels are access-controlled",
+      "timing and matching information are access-controlled"
+    ],
+    "samples": 602,
+    "assay": "5hmC-Seal gene-body counts"
+  },
+  "modality_separation": {
+    "matrices_combined": false,
+    "features_transferred": false,
+    "5mC_feature_space": "205,250 CpG-anchored MCTA-Seq loci (hg19)",
+    "5hmC_feature_space": "19,100 gene-body count features (hg19)"
+  },
+  "reports": [
+    "cfdna_audit_summary.json",
+    "gse124600_biomarker_audit.json",
+    "gse124600_confounding_audit.json",
+    "gse124600_data_audit.json",
+    "gse124600_validation_metrics.json",
+    "gse263030_5hmc_feasibility.json",
+    "gse263030_data_audit.json"
+  ]
+}
