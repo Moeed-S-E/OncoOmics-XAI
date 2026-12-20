@@ -1,0 +1,75 @@
+{
+  "scope": "Discovery PKU1H samples vs external samples on the union of the features the two frozen models selected. Class-wise parts use external labels descriptively; they were not used to alter any model or preprocessing.",
+  "unsupervised": {
+    "library_size_median_mapped_mRNA_counts": {
+      "discovery_PKU1H": 1897988.0,
+      "external": 1865221.0
+    },
+    "gene_mean_log_cpm_shift_vs_log_length_ratio_spearman": 0.12087377582249517,
+    "reading_length": "If the cohort difference in gene means tracks the difference in reported feature length, part of the shift is a measurement-definition effect, not biology.",
+    "n_selected_features_union": 391
+  },
+  "technical_shift_same_class": {
+    "healthy_vs_healthy_domain_classifier_auc": 0.8673684210526316,
+    "crc_vs_crc_domain_classifier_auc": 0.5957542908762422,
+    "healthy_feature_shift": {
+      "median_abs_standardised_mean_shift": 0.18105842173099518,
+      "fraction_features_abs_shift_gt_1": 0.0025575447570332483,
+      "mean_signed_shift": -0.008032052777707577
+    },
+    "crc_feature_shift": {
+      "median_abs_standardised_mean_shift": 0.14854080975055695,
+      "fraction_features_abs_shift_gt_1": 0.0,
+      "mean_signed_shift": 0.1093427762389183
+    },
+    "reading": "A domain classifier AUC near 1 means the cohorts are separable by their selected features within the same disease class, so the shift is not driven by disease."
+  },
+  "biological_and_population_differences": {
+    "age_means": {
+      "discovery_PKU1H_crc": 65.38888888888889,
+      "discovery_PKU1H_healthy": 57.05263157894737,
+      "external_crc": 62.0,
+      "external_healthy": 55.46
+    },
+    "male_fraction": {
+      "discovery_PKU1H_crc": 0.6666666666666666,
+      "external_crc": 0.5365853658536586,
+      "discovery_PKU1H_healthy": 0.631578947368421,
+      "external_healthy": 0.56
+    },
+    "stage_distribution_external_crc": {
+      "1": 16,
+      "2A": 9,
+      "3B": 6,
+      "2C": 4,
+      "3": 2,
+      "3C": 2,
+      "3A": 1,
+      "2B": 1
+    },
+    "class_balance": {
+      "discovery_primary_training_crc_fraction": 0.7397260273972602,
+      "external_crc_fraction": 0.45054945054945056
+    }
+  },
+  "prediction_drift": {
+    "all_centre_baseline": {
+      "external_healthy_median_prob": 0.36703915035929313,
+      "external_crc_median_prob": 0.8401894961627396,
+      "external_healthy_fraction_predicted_positive_at_0.5": 0.42
+    },
+    "within_centre_PKU1H": {
+      "external_healthy_median_prob": 0.21389303118084751,
+      "external_crc_median_prob": 0.8928714714601411,
+      "external_healthy_fraction_predicted_positive_at_0.5": 0.32
+    }
+  },
+  "measurement_incompatibility": "reported feature lengths differ while IDs match; see feature_compatibility_audit.json",
+  "label_definition_differences": "disease labels come from titles and descriptions in both cohorts; neither states diagnostic criteria. Healthy controls are not defined beyond the word 'healthy'.",
+  "centre_effects": "not testable: every external sample comes from PKU1H.",
+  "processing_differences": {
+    "shared": "same hospital, laboratory, kit, instrument, pipeline and annotation",
+    "unknown": "collection dates, batches, sequencing runs, storage times"
+  },
+  "adaptation_experiments": "see unsupervised_adaptation_secondary_not_validation in external_validation_metrics.json. They are not validation."
+}

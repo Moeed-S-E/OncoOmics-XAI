@@ -1,0 +1,63 @@
+{
+  "dataset": "GSE186587",
+  "discovery_cohort": "GSE174302",
+  "freeze_commit": "9bce5f88947bb35a2515a498c36a5161b2e645d1",
+  "freeze_verified": true,
+  "evaluated_once_with_frozen_models": true,
+  "primary_model": "within_centre_PKU1H",
+  "primary_threshold": 0.5,
+  "evaluation_set": {
+    "definition": "CRC and healthy samples of GSE186587 minus confirmed overlaps",
+    "n": 91,
+    "n_crc": 41,
+    "n_healthy": 50,
+    "excluded": {
+      "stomach_cancer": 36,
+      "confirmed_overlap": 0
+    }
+  },
+  "primary": {
+    "roc_auc": 0.7478048780487805,
+    "roc_auc_ci95": [
+      0.6447539169322212,
+      0.8441192423715048
+    ],
+    "sensitivity": 0.7317073170731707,
+    "specificity": 0.68,
+    "balanced_accuracy": 0.7058536585365853,
+    "discovery_internal_roc_auc": 0.8079922027290448
+  },
+  "secondary_pre_specified": {
+    "roc_auc": 0.826829268292683,
+    "roc_auc_ci95": [
+      0.745725740892186,
+      0.9112803646603709
+    ],
+    "sensitivity": 0.8292682926829268,
+    "specificity": 0.58,
+    "discovery_internal_roc_auc": 0.9512882447665056
+  },
+  "controls": {
+    "age_roc_auc": 0.6992682926829269,
+    "primary_minus_age_ci95": [
+      -0.10984068627450985,
+      0.208829443114455
+    ],
+    "mix_title_label_fisher_p": 8.911582363855624e-16
+  },
+  "outcome_category": "partial_generalisation",
+  "outcome_reading": "The pre-designated primary model keeps AUC above chance (interval excludes 0.5) and its interval contains the discovery estimate, but calibration is poor and specificity is about 0.68. The result does not clearly exceed age alone, the cohort comes from the same hospital as the discovery CRC samples, and disease label is almost fully confounded with an undocumented 'mix' title group. It is not established as independent validation.",
+  "qualifiers": [
+    "patient-level independence unresolved",
+    "same hospital, laboratory and pipeline as discovery CRC samples",
+    "label confounded with undocumented title group",
+    "age not excluded as explanation",
+    "sample-level intervals only"
+  ],
+  "gse174302_status_after_phase": "internally_evaluated (unchanged; not externally_validated)",
+  "claims_not_supported": [
+    "screening readiness",
+    "validated CRC biomarker",
+    "causal role of any feature"
+  ]
+}

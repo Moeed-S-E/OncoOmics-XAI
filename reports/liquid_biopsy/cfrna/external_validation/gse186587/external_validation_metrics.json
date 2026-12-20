@@ -1,0 +1,392 @@
+{
+  "status_of_this_file": "PRIMARY RESULTS. The primary result is the frozen primary model at the fixed 0.5 threshold. Everything else is secondary and labelled.",
+  "frozen_commit": "9bce5f88947bb35a2515a498c36a5161b2e645d1",
+  "freeze_verified": true,
+  "evaluation_set": {
+    "definition": "CRC and healthy samples of GSE186587 minus confirmed overlaps",
+    "n": 91,
+    "n_crc": 41,
+    "n_healthy": 50,
+    "excluded": {
+      "stomach_cancer": 36,
+      "confirmed_overlap": 0
+    }
+  },
+  "primary_model": "within_centre_PKU1H",
+  "primary_result": {
+    "model": "within_centre_PKU1H",
+    "threshold": 0.5,
+    "threshold_origin": "fixed 0.5 from discovery configuration",
+    "n": 91,
+    "n_pos": 41,
+    "n_neg": 50,
+    "metrics": {
+      "n_pos": 41,
+      "n_neg": 50,
+      "tn": 34,
+      "fp": 16,
+      "fn": 11,
+      "tp": 30,
+      "sensitivity": 0.7317073170731707,
+      "specificity": 0.68,
+      "precision": 0.6521739130434783,
+      "recall": 0.7317073170731707,
+      "f1": 0.6896551724137931,
+      "balanced_accuracy": 0.7058536585365853,
+      "roc_auc": 0.7478048780487805,
+      "pr_auc": 0.665838957231018,
+      "brier": 0.2344747973949087
+    },
+    "ci95_sample_level": {
+      "roc_auc": [
+        0.6447539169322212,
+        0.8441192423715048
+      ],
+      "pr_auc": [
+        0.524846269577125,
+        0.8215790390460659
+      ],
+      "sensitivity": [
+        0.5813953488372093,
+        0.8649099099099099
+      ],
+      "specificity": [
+        0.5555555555555556,
+        0.8077127659574468
+      ],
+      "precision": [
+        0.5217391304347826,
+        0.7872340425531915
+      ],
+      "f1": [
+        0.5714285714285714,
+        0.7878787878787878
+      ],
+      "balanced_accuracy": [
+        0.6126719761075161,
+        0.8019194966429214
+      ],
+      "brier": [
+        0.16649549247168,
+        0.30491807454193814
+      ]
+    },
+    "ci_note": "Sample-level percentile bootstrap. Each title is unique and no donor identifier exists, so each sample is its own cluster by assumption.",
+    "calibration": {
+      "brier_score": 0.2344747973949087,
+      "ece": 0.17611205553047227,
+      "n_samples": 91
+    },
+    "probability_summary": {
+      "median_pos": 0.8928714714601411,
+      "median_neg": 0.21389303118084751,
+      "fraction_predicted_positive": 0.5054945054945055
+    }
+  },
+  "secondary_model_pre_specified": {
+    "model": "all_centre_baseline",
+    "threshold": 0.5,
+    "threshold_origin": "fixed 0.5 from discovery configuration",
+    "n": 91,
+    "n_pos": 41,
+    "n_neg": 50,
+    "metrics": {
+      "n_pos": 41,
+      "n_neg": 50,
+      "tn": 29,
+      "fp": 21,
+      "fn": 7,
+      "tp": 34,
+      "sensitivity": 0.8292682926829268,
+      "specificity": 0.58,
+      "precision": 0.6181818181818182,
+      "recall": 0.8292682926829268,
+      "f1": 0.7083333333333334,
+      "balanced_accuracy": 0.7046341463414634,
+      "roc_auc": 0.826829268292683,
+      "pr_auc": 0.8021923355964958,
+      "brier": 0.188839289406613
+    },
+    "ci95_sample_level": {
+      "roc_auc": [
+        0.745725740892186,
+        0.9112803646603709
+      ],
+      "pr_auc": [
+        0.6843546340739484,
+        0.908064972710232
+      ],
+      "sensitivity": [
+        0.7105263157894737,
+        0.9428968253968253
+      ],
+      "specificity": [
+        0.4318181818181818,
+        0.7292067307692307
+      ],
+      "precision": [
+        0.49090051457975986,
+        0.75
+      ],
+      "f1": [
+        0.5979322194572817,
+        0.803921568627451
+      ],
+      "balanced_accuracy": [
+        0.6128621241484613,
+        0.7956301378157774
+      ],
+      "brier": [
+        0.13773776973012794,
+        0.23701570080759232
+      ]
+    },
+    "ci_note": "Sample-level percentile bootstrap. Each title is unique and no donor identifier exists, so each sample is its own cluster by assumption.",
+    "calibration": {
+      "brier_score": 0.188839289406613,
+      "ece": 0.17877487830090882,
+      "n_samples": 91
+    },
+    "probability_summary": {
+      "median_pos": 0.8401894961627396,
+      "median_neg": 0.36703915035929313,
+      "fraction_predicted_positive": 0.6043956043956044
+    }
+  },
+  "alternative_threshold_from_discovery_oof": {
+    "within_centre_PKU1H": {
+      "model": "within_centre_PKU1H",
+      "threshold": 0.9995819926261902,
+      "threshold_origin": "discovery out-of-fold predictions",
+      "n": 91,
+      "n_pos": 41,
+      "n_neg": 50,
+      "metrics": {
+        "n_pos": 41,
+        "n_neg": 50,
+        "tn": 50,
+        "fp": 0,
+        "fn": 41,
+        "tp": 0,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.7478048780487805,
+        "pr_auc": 0.665838957231018,
+        "brier": 0.2344747973949087
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.6447539169322212,
+          0.8441192423715048
+        ],
+        "pr_auc": [
+          0.524846269577125,
+          0.8215790390460659
+        ],
+        "sensitivity": [
+          0.0,
+          0.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "precision": [
+          null,
+          null
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "brier": [
+          0.16649549247168,
+          0.30491807454193814
+        ]
+      },
+      "ci_note": "Sample-level percentile bootstrap. Each title is unique and no donor identifier exists, so each sample is its own cluster by assumption.",
+      "calibration": {
+        "brier_score": 0.2344747973949087,
+        "ece": 0.17611205553047227,
+        "n_samples": 91
+      },
+      "probability_summary": {
+        "median_pos": 0.8928714714601411,
+        "median_neg": 0.21389303118084751,
+        "fraction_predicted_positive": 0.0
+      }
+    },
+    "all_centre_baseline": {
+      "model": "all_centre_baseline",
+      "threshold": 0.7030033469200134,
+      "threshold_origin": "discovery out-of-fold predictions",
+      "n": 91,
+      "n_pos": 41,
+      "n_neg": 50,
+      "metrics": {
+        "n_pos": 41,
+        "n_neg": 50,
+        "tn": 38,
+        "fp": 12,
+        "fn": 12,
+        "tp": 29,
+        "sensitivity": 0.7073170731707317,
+        "specificity": 0.76,
+        "precision": 0.7073170731707317,
+        "recall": 0.7073170731707317,
+        "f1": 0.7073170731707317,
+        "balanced_accuracy": 0.7336585365853658,
+        "roc_auc": 0.826829268292683,
+        "pr_auc": 0.8021923355964958,
+        "brier": 0.188839289406613
+      },
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.745725740892186,
+          0.9112803646603709
+        ],
+        "pr_auc": [
+          0.6843546340739484,
+          0.908064972710232
+        ],
+        "sensitivity": [
+          0.567508813160987,
+          0.8604812661498707
+        ],
+        "specificity": [
+          0.6414716981132075,
+          0.875
+        ],
+        "precision": [
+          0.5714285714285714,
+          0.8379856418918917
+        ],
+        "f1": [
+          0.5833333333333334,
+          0.813953488372093
+        ],
+        "balanced_accuracy": [
+          0.644185606060606,
+          0.8265458815104988
+        ],
+        "brier": [
+          0.13773776973012794,
+          0.23701570080759232
+        ]
+      },
+      "ci_note": "Sample-level percentile bootstrap. Each title is unique and no donor identifier exists, so each sample is its own cluster by assumption.",
+      "calibration": {
+        "brier_score": 0.188839289406613,
+        "ece": 0.17877487830090882,
+        "n_samples": 91
+      },
+      "probability_summary": {
+        "median_pos": 0.8401894961627396,
+        "median_neg": 0.36703915035929313,
+        "fraction_predicted_positive": 0.45054945054945056
+      }
+    }
+  },
+  "discovery_internal_estimate_for_comparison": {
+    "all_centre_baseline": {
+      "oof_roc_auc": 0.9512882447665056,
+      "n": 100,
+      "n_pos": 54,
+      "n_neg": 46,
+      "validation": "5-fold sample-level StratifiedKFold, seed 42, harmonised normalisation"
+    },
+    "within_centre_PKU1H": {
+      "oof_roc_auc": 0.8079922027290448,
+      "n": 73,
+      "n_pos": 54,
+      "n_neg": 19,
+      "validation": "5-fold sample-level StratifiedKFold, seed 42, harmonised normalisation"
+    }
+  },
+  "non_expression_control": {
+    "age_as_score_roc_auc": 0.6992682926829269,
+    "external_class_balance_crc_fraction": 0.45054945054945056,
+    "note": "Age used directly as a score, no fitting. Compares the expression result with what age alone gives in this cohort."
+  },
+  "descriptive_controls": {
+    "age_as_score": {
+      "roc_auc": 0.6992682926829269,
+      "ci95_sample_level": [
+        0.5803343658892128,
+        0.804298042574907
+      ]
+    },
+    "primary_minus_age_roc_auc": {
+      "difference": 0.04853658536585359,
+      "ci95_paired_sample_bootstrap": [
+        -0.10984068627450985,
+        0.208829443114455
+      ]
+    },
+    "mix_title_by_group": {
+      "CRC": {
+        "False": 38,
+        "True": 3
+      },
+      "NC": {
+        "False": 6,
+        "True": 44
+      }
+    },
+    "mix_title_label_association_fisher_p": 8.911582363855624e-16,
+    "reading": "'mix' titles are undocumented. If they mark a different batch or collection group, disease label and that group are almost fully confounded in this cohort, and the 6 healthy samples without a 'mix' title cannot test it."
+  },
+  "sensitivity_analyses_secondary": [
+    {
+      "label": "excluding probable and possible overlap",
+      "n": 90,
+      "n_pos": 40,
+      "n_neg": 50,
+      "within_centre_PKU1H": {
+        "roc_auc": 0.7455,
+        "sensitivity_at_0.5": 0.725,
+        "specificity_at_0.5": 0.68
+      },
+      "all_centre_baseline": {
+        "roc_auc": 0.825,
+        "sensitivity_at_0.5": 0.825,
+        "specificity_at_0.5": 0.58
+      }
+    },
+    {
+      "label": "excluding undocumented 'mix' titles",
+      "n": 44,
+      "n_pos": 38,
+      "n_neg": 6,
+      "within_centre_PKU1H": {
+        "roc_auc": 0.4956140350877193,
+        "sensitivity_at_0.5": 0.7368421052631579,
+        "specificity_at_0.5": 0.3333333333333333
+      },
+      "all_centre_baseline": {
+        "roc_auc": 0.5526315789473685,
+        "sensitivity_at_0.5": 0.868421052631579,
+        "specificity_at_0.5": 0.0
+      }
+    }
+  ],
+  "unsupervised_adaptation_secondary_not_validation": {
+    "all_centre_baseline": {
+      "roc_auc": 0.8195121951219512,
+      "note": "external features standardised with the external cohort's own mean and SD (no labels). Probabilities are not comparable to the frozen threshold."
+    },
+    "within_centre_PKU1H": {
+      "roc_auc": 0.7590243902439024,
+      "note": "external features standardised with the external cohort's own mean and SD (no labels). Probabilities are not comparable to the frozen threshold."
+    }
+  },
+  "interpretation_guard": "No metric here supports screening readiness or a validated biomarker."
+}

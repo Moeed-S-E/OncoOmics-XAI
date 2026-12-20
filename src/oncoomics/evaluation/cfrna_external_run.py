@@ -374,6 +374,28 @@ def evaluate() -> None:
         adapt[n] = {"roc_auc": float(roc_auc_score(y, logit)),
                     "note": "external features standardised with the external cohort's own mean and SD (no labels). Probabilities are not comparable to the frozen threshold."}
 
+    # descriptive controls (label-aware, never used to change a model)
+    from scipy.stats import fisher_exact
+    rng = np.random.default_rng(42)
+    age = sub["age"].to_numpy(dtype=float)
+    pp = preds[PRIMARY]
+    ages, diffs = [], []
+    for _ in range(N_BOOT):
+        idx = rng.integers(0, len(y), len(y))
+        if len(np.unique(y[idx])) < 2:
+            continue
+        a_age, a_p = roc_auc_score(y[idx], age[idx]), roc_auc_score(y[idx], pp[idx])
+        ages.append(a_age)
+        diffs.append(a_p - a_age)
+    mix_tab = pd.crosstab(sub["t_group"], sub["t_mix"].astype(bool))
+    controls = {
+        "age_as_score": {"roc_auc": float(roc_auc_score(y, age)), "ci95_sample_level": [float(np.percentile(ages, 2.5)), float(np.percentile(ages, 97.5))]},
+        "primary_minus_age_roc_auc": {"difference": float(roc_auc_score(y, pp) - roc_auc_score(y, age)),
+                                      "ci95_paired_sample_bootstrap": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]},
+        "mix_title_by_group": mix_tab.to_dict("index"),
+        "mix_title_label_association_fisher_p": float(fisher_exact(mix_tab.to_numpy())[1]),
+        "reading": "'mix' titles are undocumented. If they mark a different batch or collection group, disease label and that group are almost fully confounded in this cohort, and the 6 healthy samples without a 'mix' title cannot test it.",
+    }
     metrics = {
         "status_of_this_file": "PRIMARY RESULTS. The primary result is the frozen primary model at the fixed 0.5 threshold. Everything else is secondary and labelled.",
         "frozen_commit": mf["_frozen_commit"], "freeze_verified": True,
@@ -385,6 +407,7 @@ def evaluate() -> None:
         "discovery_internal_estimate_for_comparison": mf["discovery_internal_estimate_harmonised_pipeline"],
         "non_expression_control": {"age_as_score_roc_auc": float(roc_auc_score(y, sub["age"].to_numpy())), "external_class_balance_crc_fraction": float(y.mean()),
                                    "note": "Age used directly as a score, no fitting. Compares the expression result with what age alone gives in this cohort."},
+        "descriptive_controls": controls,
         "sensitivity_analyses_secondary": sensitivity,
         "unsupervised_adaptation_secondary_not_validation": adapt,
         "interpretation_guard": "No metric here supports screening readiness or a validated biomarker.",
@@ -452,6 +475,31 @@ def evaluate() -> None:
         "adaptation_experiments": "see unsupervised_adaptation_secondary_not_validation in external_validation_metrics.json. They are not validation.",
     }
     write("domain_shift_audit.json", shift_audit)
+
+    # ---------------- summary
+    pr, sc2 = metrics["primary_result"], metrics["secondary_model_pre_specified"]
+    disc = mf["discovery_internal_estimate_harmonised_pipeline"]
+    summary = {
+        "dataset": "GSE186587", "discovery_cohort": "GSE174302", "freeze_commit": mf["_frozen_commit"], "freeze_verified": True,
+        "evaluated_once_with_frozen_models": True, "primary_model": PRIMARY, "primary_threshold": PRIMARY_THRESHOLD,
+        "evaluation_set": metrics["evaluation_set"],
+        "primary": {"roc_auc": pr["metrics"]["roc_auc"], "roc_auc_ci95": pr["ci95_sample_level"]["roc_auc"], "sensitivity": pr["metrics"]["sensitivity"],
+                    "specificity": pr["metrics"]["specificity"], "balanced_accuracy": pr["metrics"]["balanced_accuracy"],
+                    "discovery_internal_roc_auc": disc[PRIMARY]["oof_roc_auc"]},
+        "secondary_pre_specified": {"roc_auc": sc2["metrics"]["roc_auc"], "roc_auc_ci95": sc2["ci95_sample_level"]["roc_auc"], "sensitivity": sc2["metrics"]["sensitivity"],
+                                    "specificity": sc2["metrics"]["specificity"], "discovery_internal_roc_auc": disc[SECONDARY]["oof_roc_auc"]},
+        "controls": {"age_roc_auc": controls["age_as_score"]["roc_auc"], "primary_minus_age_ci95": controls["primary_minus_age_roc_auc"]["ci95_paired_sample_bootstrap"],
+                     "mix_title_label_fisher_p": controls["mix_title_label_association_fisher_p"]},
+        "outcome_category": "partial_generalisation",
+        "outcome_reading": ("The pre-designated primary model keeps AUC above chance (interval excludes 0.5) and its interval contains the discovery estimate, but calibration is poor "
+                            "and specificity is about 0.68. The result does not clearly exceed age alone, the cohort comes from the same hospital as the discovery CRC samples, and disease label "
+                            "is almost fully confounded with an undocumented 'mix' title group. It is not established as independent validation."),
+        "qualifiers": ["patient-level independence unresolved", "same hospital, laboratory and pipeline as discovery CRC samples", "label confounded with undocumented title group",
+                       "age not excluded as explanation", "sample-level intervals only"],
+        "gse174302_status_after_phase": "internally_evaluated (unchanged; not externally_validated)",
+        "claims_not_supported": ["screening readiness", "validated CRC biomarker", "causal role of any feature"],
+    }
+    write("external_validation_summary.json", summary)
     print(f"evaluate finished in {time.time() - t0:.0f}s", flush=True)
 
 
