@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-20 (Phase 0, branch `phase-00/repository-consistency`).
+Last updated: 2026-12-20 (Phase 01, branch `phase-01/tissue-engine-audit`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -17,11 +17,16 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-Phase 0, repository and scientific consistency freeze. Next: Phase 01, tissue engine audit.
+Phase 01, tissue engine scientific audit (complete, awaiting review). Next: Phase 02, cfRNA confounding and validation.
 
 ## 2. Tissue engine
 
-`implemented`. TCGA-COAD development cohort (297 samples, 281 patients, patient-grouped 5-fold CV) with five GEO cohorts used zero-shot (1,149 samples). The GEO results are external evaluations of the tissue models, on tissue only. Only 19 normals exist in TCGA-COAD.
+`implemented`, audited in Phase 01, **not `validated`**. TCGA-COAD development cohort (297 samples, 281 donors, 16 paired, donor-grouped 5-fold CV) with five GEO cohorts evaluated with a frozen TCGA-fitted workflow (1,149 samples). Audit result (details in [`tissue_audit.md`](tissue_audit.md)):
+
+* No leakage, donor overlap or sample-level split was found. The seed-42 benchmark reproduced exactly; seeds 43 and 44 agree.
+* 0 Critical and 0 High findings; 8 Medium and 6 Low. The Medium findings concern reporting and interpretation: sample-level CIs, a non-chance permutation null, best-of-three external model choice, the GSE39582 extraction confound, a saturated 19-normal benchmark, no fusion gain, missing per-stage stress tests, and no donor-level external CIs.
+* The two RNA cohorts are zero-shot after unsupervised per-sample z-scoring, not plain zero-shot. External models and the PyTorch network were not rerun.
+* Results are retrospective bulk-tissue evaluations. They are not screening validation and say nothing about blood.
 
 ## 3. Liquid-biopsy modalities
 
@@ -65,11 +70,13 @@ No plasma dataset is `validated`.
 * Tissue biomarkers are not assumed to be blood biomarkers.
 * 5mC and 5hmC matrices must not be combined.
 * TCGA-COAD has 19 normals, so specificity estimates are coarse.
-* The tissue permutation test used 20 permutations (minimum p = 0.0476).
+* The Phase 1B tissue permutation test used 20 permutations (minimum p = 0.0476). Phase 01 reran it with 200 permutations (minimum p = 0.005); no null AUC reached the observed value under either a donor-structured or a global null.
+* Earlier tissue CIs resampled samples. Donor-level CIs are in `reports/tissue/audit/`.
+* Tissue stage analysis covers Stage I-II vs normal and Late vs Early only. Stage III-IV vs normal was never evaluated.
 
 ## 7. Completed work
 
-Tissue pipeline, benchmarks, SHAP and enrichment; five GEO external cohorts; bootstrap, calibration and permutation controls; cfRNA benchmark, explanations and confounding audit; cfDNA 5mC benchmark with negative controls; feasibility audits for `GSE83353`, `GSE263030`, `GSE186607`; tissue-plasma integration; Streamlit portal.
+Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; five GEO external cohorts; bootstrap, calibration and permutation controls; cfRNA benchmark, explanations and confounding audit; cfDNA 5mC benchmark with negative controls; feasibility audits for `GSE83353`, `GSE263030`, `GSE186607`; tissue-plasma integration; Streamlit portal.
 
 ## 8. Current blockers
 
@@ -79,6 +86,6 @@ Tissue pipeline, benchmarks, SHAP and enrichment; five GEO external cohorts; boo
 
 ## 9. Next recommended phase
 
-Phase 01 (`phase-01/tissue-engine-audit`), per the roadmap. Later: Phase 03 external cfRNA evaluation on `GSE186587` with the two overlapping donors excluded.
+Phase 02: cfRNA confounding and validation (after Phase 01 review). Later: Phase 03 external cfRNA evaluation on `GSE186587` with the two overlapping donors excluded.
 
 Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) not in `main`. It is outside Phase 0 scope and was not merged here.

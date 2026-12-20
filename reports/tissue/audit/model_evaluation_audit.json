@@ -1,0 +1,540 @@
+{
+  "evaluation_cohort": "TCGA-COAD 297 samples / 281 donors",
+  "validation_method": "StratifiedGroupKFold(5, shuffle, seeds 42/43/44), donor-grouped, fold-isolated preprocessing",
+  "reproduction_vs_published_seed42": [
+    {
+      "modality": "Meth_only",
+      "model": "RandomForest",
+      "published_oof_roc_auc": 1.0,
+      "rerun_oof_roc_auc": 1.0,
+      "published_oof_specificity": 1.0,
+      "rerun_oof_specificity": 1.0,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    },
+    {
+      "modality": "Multiomic_Fusion",
+      "model": "RandomForest",
+      "published_oof_roc_auc": 1.0,
+      "rerun_oof_roc_auc": 1.0,
+      "published_oof_specificity": 1.0,
+      "rerun_oof_specificity": 1.0,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    },
+    {
+      "modality": "RNA_only",
+      "model": "RandomForest",
+      "published_oof_roc_auc": 1.0,
+      "rerun_oof_roc_auc": 1.0,
+      "published_oof_specificity": 1.0,
+      "rerun_oof_specificity": 1.0,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    },
+    {
+      "modality": "RNA_only",
+      "model": "XGBoost",
+      "published_oof_roc_auc": 0.999811,
+      "rerun_oof_roc_auc": 0.999811,
+      "published_oof_specificity": 0.894737,
+      "rerun_oof_specificity": 0.894737,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    },
+    {
+      "modality": "Multiomic_Fusion",
+      "model": "XGBoost",
+      "published_oof_roc_auc": 0.999811,
+      "rerun_oof_roc_auc": 0.999811,
+      "published_oof_specificity": 0.894737,
+      "rerun_oof_specificity": 0.894737,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    },
+    {
+      "modality": "Meth_only",
+      "model": "XGBoost",
+      "published_oof_roc_auc": 0.998864,
+      "rerun_oof_roc_auc": 0.998864,
+      "published_oof_specificity": 0.947368,
+      "rerun_oof_specificity": 0.947368,
+      "abs_auc_diff": 0.0,
+      "abs_spec_diff": 0.0
+    }
+  ],
+  "max_abs_auc_diff_seed42": 0.0,
+  "max_abs_spec_diff_seed42": 0.0,
+  "seed_stability": [
+    {
+      "modality": "Meth_only",
+      "model": "LogisticRegression",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 0.996403,
+      "balacc_mean": 0.998201,
+      "brier_mean": 0.001339
+    },
+    {
+      "modality": "Meth_only",
+      "model": "RandomForest",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 1.0,
+      "balacc_mean": 1.0,
+      "brier_mean": 0.002439
+    },
+    {
+      "modality": "Meth_only",
+      "model": "XGBoost",
+      "auc_mean": 0.99918,
+      "auc_sd": 0.000394,
+      "auc_min": 0.998864,
+      "spec_mean": 0.947368,
+      "spec_min": 0.947368,
+      "sens_mean": 0.989209,
+      "balacc_mean": 0.968289,
+      "brier_mean": 0.013155
+    },
+    {
+      "modality": "Multiomic_Fusion",
+      "model": "LogisticRegression",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 1.0,
+      "balacc_mean": 1.0,
+      "brier_mean": 0.000143
+    },
+    {
+      "modality": "Multiomic_Fusion",
+      "model": "RandomForest",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 1.0,
+      "balacc_mean": 1.0,
+      "brier_mean": 0.001869
+    },
+    {
+      "modality": "Multiomic_Fusion",
+      "model": "XGBoost",
+      "auc_mean": 0.999306,
+      "auc_sd": 0.000717,
+      "auc_min": 0.998485,
+      "spec_mean": 0.894737,
+      "spec_min": 0.894737,
+      "sens_mean": 0.997602,
+      "balacc_mean": 0.946169,
+      "brier_mean": 0.011011
+    },
+    {
+      "modality": "RNA_only",
+      "model": "LogisticRegression",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 0.997602,
+      "balacc_mean": 0.998801,
+      "brier_mean": 0.001783
+    },
+    {
+      "modality": "RNA_only",
+      "model": "RandomForest",
+      "auc_mean": 1.0,
+      "auc_sd": 0.0,
+      "auc_min": 1.0,
+      "spec_mean": 1.0,
+      "spec_min": 1.0,
+      "sens_mean": 1.0,
+      "balacc_mean": 1.0,
+      "brier_mean": 0.001902
+    },
+    {
+      "modality": "RNA_only",
+      "model": "XGBoost",
+      "auc_mean": 0.999369,
+      "auc_sd": 0.000765,
+      "auc_min": 0.998485,
+      "spec_mean": 0.894737,
+      "spec_min": 0.894737,
+      "sens_mean": 0.997602,
+      "balacc_mean": 0.946169,
+      "brier_mean": 0.011459
+    }
+  ],
+  "fusion_vs_single": [
+    {
+      "model": "LogisticRegression",
+      "seed": 42,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": -0.0,
+      "ci_upper_95": 0.0,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.001799
+    },
+    {
+      "model": "LogisticRegression",
+      "seed": 42,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": -0.0,
+      "ci_upper_95": 0.0,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.001799
+    },
+    {
+      "model": "LogisticRegression",
+      "seed": 43,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.001799
+    },
+    {
+      "model": "LogisticRegression",
+      "seed": 43,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.001799
+    },
+    {
+      "model": "LogisticRegression",
+      "seed": 44,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "LogisticRegression",
+      "seed": 44,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.001799
+    },
+    {
+      "model": "RandomForest",
+      "seed": 42,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": -0.0,
+      "ci_upper_95": 0.0,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "RandomForest",
+      "seed": 42,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": -0.0,
+      "ci_upper_95": 0.0,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "RandomForest",
+      "seed": 43,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "RandomForest",
+      "seed": 43,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "RandomForest",
+      "seed": 44,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "RandomForest",
+      "seed": 44,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 1.0,
+      "single_auc": 1.0,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "seed": 42,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": -0.0,
+      "ci_lower_95": -0.0,
+      "ci_upper_95": 0.0,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 0.999811,
+      "single_auc": 0.999811,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "seed": 42,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.000947,
+      "ci_lower_95": -0.000654,
+      "ci_upper_95": 0.003774,
+      "n_valid_boot": 1000.0,
+      "fusion_auc": 0.999811,
+      "single_auc": 0.998864,
+      "delta_balanced_accuracy": -0.02092
+    },
+    {
+      "model": "XGBoost",
+      "seed": 43,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": -0.000189,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 0.999621,
+      "single_auc": 0.999811,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "seed": 43,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": 0.000568,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 0.999621,
+      "single_auc": 0.999053,
+      "delta_balanced_accuracy": -0.017323
+    },
+    {
+      "model": "XGBoost",
+      "seed": 44,
+      "comparison": "Fusion - RNA_only",
+      "delta_auc": 0.0,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 0.998485,
+      "single_auc": 0.998485,
+      "delta_balanced_accuracy": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "seed": 44,
+      "comparison": "Fusion - Meth_only",
+      "delta_auc": -0.001136,
+      "ci_lower_95": NaN,
+      "ci_upper_95": NaN,
+      "n_valid_boot": NaN,
+      "fusion_auc": 0.998485,
+      "single_auc": 0.999621,
+      "delta_balanced_accuracy": -0.028114
+    }
+  ],
+  "feature_stability": {
+    "42": {
+      "rna": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 152,
+        "n_in_at_least_4_folds": 166,
+        "n_in_any_fold": 277,
+        "mean_pairwise_fold_jaccard": 0.7372161648470669
+      },
+      "meth": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 130,
+        "n_in_at_least_4_folds": 163,
+        "n_in_any_fold": 303,
+        "mean_pairwise_fold_jaccard": 0.6636053741737724
+      }
+    },
+    "43": {
+      "rna": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 152,
+        "n_in_at_least_4_folds": 172,
+        "n_in_any_fold": 272,
+        "mean_pairwise_fold_jaccard": 0.7493647687757075
+      },
+      "meth": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 140,
+        "n_in_at_least_4_folds": 162,
+        "n_in_any_fold": 295,
+        "mean_pairwise_fold_jaccard": 0.6928496020514577
+      }
+    },
+    "44": {
+      "rna": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 151,
+        "n_in_at_least_4_folds": 172,
+        "n_in_any_fold": 267,
+        "mean_pairwise_fold_jaccard": 0.7562356855400529
+      },
+      "meth": {
+        "n_selected_per_fold": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "n_in_all_folds": 137,
+        "n_in_at_least_4_folds": 164,
+        "n_in_any_fold": 288,
+        "mean_pairwise_fold_jaccard": 0.695438689256458
+      }
+    },
+    "rna_stable_all_folds_in_every_seed": 141,
+    "rna_stable_all_folds_per_seed_sizes": [
+      152,
+      152,
+      151
+    ],
+    "meth_stable_all_folds_in_every_seed": 123,
+    "meth_stable_all_folds_per_seed_sizes": [
+      130,
+      140,
+      137
+    ],
+    "seed42_vs_published_selected_features": {
+      "fold_1": {
+        "rna_identical": true,
+        "meth_identical": true
+      },
+      "fold_2": {
+        "rna_identical": true,
+        "meth_identical": true
+      },
+      "fold_3": {
+        "rna_identical": true,
+        "meth_identical": true
+      },
+      "fold_4": {
+        "rna_identical": true,
+        "meth_identical": true
+      },
+      "fold_5": {
+        "rna_identical": true,
+        "meth_identical": true
+      }
+    }
+  },
+  "stress_test_stage_counts": {
+    "tumour_stage_groups_in_manifest": {
+      "Early_Stage_I_II": 150,
+      "Late_Stage_III_IV": 116,
+      "Unknown": 12
+    },
+    "tumour_pathologic_stage_raw": {
+      "Stage IIA": 89,
+      "Stage IIIB": 44,
+      "Stage I": 42,
+      "Stage IIIC": 25,
+      "Stage IV": 20,
+      "Stage IVA": 16,
+      "Stage II": 13,
+      "NA": 9,
+      "Stage III": 6,
+      "Stage IIB": 4,
+      "Stage IIIA": 3,
+      "[Discrepancy]": 3,
+      "Stage IVB": 2,
+      "Stage IIC": 1,
+      "Stage IA": 1
+    }
+  }
+}

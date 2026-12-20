@@ -1,0 +1,311 @@
+{
+  "GSE42752": {
+    "platform": [
+      "GPL13534"
+    ],
+    "pubmed": [
+      "23867710"
+    ],
+    "n_samples": 63,
+    "source_name_counts": {
+      "colon biopsy, from cancer patient, normal": 22,
+      "colon biopsy, adenocarcinoma": 22,
+      "colon biopsy, normal": 19
+    },
+    "characteristic_tissue": {
+      "normal colon": 41,
+      "colon adenocarcinoma": 22
+    },
+    "characteristic_cancer patient": {
+      "yes": 44,
+      "no": 19
+    },
+    "note_pairing": "22 tumours, 22 normals from the same cancer patients, 19 normals from cancer-free individuals"
+  },
+  "GSE44076": {
+    "platform": [
+      "GPL13667"
+    ],
+    "pubmed": [
+      "25215506",
+      "25253512",
+      "24597571",
+      "24760461",
+      "24839936",
+      "30283144",
+      "34419169",
+      "36182938"
+    ],
+    "n_samples": 246,
+    "source_name_counts": {
+      "Normal distant colon mucosa cells": 98,
+      "Primary colon adenocarcinoma cells": 98,
+      "Healthy colon mucosa cells": 50
+    },
+    "groups": {
+      "adjacent_normal": 98,
+      "tumor": 98,
+      "healthy": 50
+    },
+    "stage_by_group": {
+      "adjacent_normal": {
+        "--": 98
+      },
+      "healthy": {
+        "--": 50
+      },
+      "tumor": {
+        "IIA": 90,
+        "IIB": 8
+      }
+    },
+    "donor_structure": {
+      "n_tumor_donors": 98,
+      "n_adjacent_normal_donors": 98,
+      "n_tumor_donors_with_adjacent_normal": 98,
+      "n_healthy_donors": 50,
+      "healthy_donors_also_tumor_or_adjacent": 0
+    },
+    "age_by_group_mean": {
+      "adjacent_normal": 70.54081632653062,
+      "healthy": 62.5,
+      "tumor": 70.54081632653062
+    },
+    "sex_by_group": {
+      "adjacent_normal": {
+        "Male": 71,
+        "Female": 27
+      },
+      "healthy": {
+        "Male": 27,
+        "Female": 23
+      },
+      "tumor": {
+        "Male": 71,
+        "Female": 27
+      }
+    },
+    "location_by_group": {
+      "adjacent_normal": {
+        "Left": 60,
+        "Right": 38
+      },
+      "healthy": {
+        "Right": 27,
+        "Left": 23
+      },
+      "tumor": {
+        "Left": 60,
+        "Right": 38
+      }
+    }
+  },
+  "GSE39582": {
+    "platform": [
+      "GPL570"
+    ],
+    "pubmed": [
+      "23700391"
+    ],
+    "n_samples": 585,
+    "source_name_counts": {
+      "Frozen tissue of primary colorectal Adenocarcinoma (discovery)": 443,
+      "Frozen tissue of primary colorectal Adenocarcinoma (validation)": 123,
+      "Frozen tissue of non tumoral colorectal mucosa": 19
+    },
+    "tnm_stage_by_group": {
+      "tumor": {
+        "2": 264,
+        "3": 205,
+        "4": 60,
+        "1": 33,
+        "0": 4
+      },
+      "normal": {
+        "2": 7,
+        "1": 5,
+        "3": 5,
+        "N/A": 2
+      }
+    },
+    "rna_extraction_method_by_group": {
+      "tumor": {
+        "Manual-Rneasy Mini (Qiagen)": 156,
+        "Manual-Trizol": 147,
+        "TriReagent & Manual-Rneasy Mini (Qiagen)": 134,
+        "Manual-Rneasy Micro (Qiagen)": 96,
+        "RNA NOW": 19,
+        "Manual-Cesium Chloride": 14
+      },
+      "normal": {
+        "E3": 17,
+        "": 2
+      }
+    },
+    "dataset_split_by_group": {
+      "tumor": {
+        "discovery": 443,
+        "validation": 123
+      },
+      "normal": {
+        "Non Tumoral": 19
+      }
+    },
+    "age_by_group_mean": {
+      "tumor": 66.90601769911504,
+      "normal": 68.15789473684211
+    },
+    "sex_by_group": {
+      "tumor": {
+        "Male": 310,
+        "Female": 256
+      },
+      "normal": {
+        "Male": 12,
+        "Female": 7
+      }
+    }
+  },
+  "GSE193535": {
+    "platform": [
+      "GPL13534"
+    ],
+    "pubmed": [
+      "35054365"
+    ],
+    "n_samples": 108,
+    "source_name_counts": {
+      "CRC tissue": 54,
+      "Normal tissue": 54
+    },
+    "characteristic_gender": {
+      "F": 64,
+      "M": 44
+    },
+    "characteristic_disease state": {
+      "Normal": 54,
+      "Tumor": 52,
+      "Tumour": 2
+    },
+    "n_pair_ids": 54,
+    "n_pair_ids_with_two_samples": 54
+  },
+  "GSE48684": {
+    "platform": [
+      "GPL13534"
+    ],
+    "n_samples": 147,
+    "groups": {
+      "CRC": 64,
+      "Adenoma": 42,
+      "Normal": 41
+    },
+    "source_name_counts": {
+      "colorectal mucosa": 147
+    },
+    "characteristic_fields": [
+      "Stage",
+      "colon region",
+      "disease status",
+      "gender",
+      "tissue"
+    ],
+    "gender_by_group": {
+      "Adenoma": {
+        "Female": 20,
+        "female": 9,
+        "male": 7,
+        "Male": 6
+      },
+      "CRC": {
+        "Female": 41,
+        "Male": 23
+      },
+      "Normal": {
+        "Male": 22,
+        "Female": 19
+      }
+    },
+    "tissue_by_group": {
+      "Adenoma": {
+        "colorectal mucosa": 42
+      },
+      "CRC": {
+        "colorectal mucosa": 64
+      },
+      "Normal": {
+        "colorectal mucosa": 41
+      }
+    },
+    "Stage_by_group": {
+      "Adenoma": {
+        "nan": 42
+      },
+      "CRC": {
+        "IV": 24,
+        "III": 19,
+        "II": 18,
+        "I": 3
+      },
+      "Normal": {
+        "nan": 41
+      }
+    }
+  },
+  "_tcga_string_hits_in_geo_metadata": {
+    "GSE42752": 0,
+    "GSE44076": 0,
+    "GSE39582": 0,
+    "GSE193535": 0,
+    "GSE48684": 0
+  },
+  "_overlap_check": {
+    "n_probes_used": 5000,
+    "seed": 42,
+    "methylation_cohorts_compared": [
+      "TCGA-COAD",
+      "GSE42752",
+      "GSE193535",
+      "GSE48684"
+    ],
+    "threshold_mean_abs_beta_diff": 0.005,
+    "pairs": {
+      "TCGA-COAD__GSE42752": {
+        "n_pairs_compared": 18711,
+        "min_mean_abs_diff": 0.046648486884226445,
+        "n_pairs_below_threshold": 0
+      },
+      "TCGA-COAD__GSE193535": {
+        "n_pairs_compared": 32076,
+        "min_mean_abs_diff": 0.07116855160220639,
+        "n_pairs_below_threshold": 0
+      },
+      "TCGA-COAD__GSE48684": {
+        "n_pairs_compared": 43659,
+        "min_mean_abs_diff": 0.0439414401903221,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE42752__GSE193535": {
+        "n_pairs_compared": 6804,
+        "min_mean_abs_diff": 0.0852199284569939,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE42752__GSE48684": {
+        "n_pairs_compared": 9261,
+        "min_mean_abs_diff": 0.05004529676160536,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE193535__GSE48684": {
+        "n_pairs_compared": 15876,
+        "min_mean_abs_diff": 0.09940008348034274,
+        "n_pairs_below_threshold": 0
+      }
+    },
+    "within_cohort_min_mad": {
+      "TCGA-COAD": 0.02408026657727531,
+      "GSE42752": 0.02550764422207372,
+      "GSE193535": 0.031849620506740124,
+      "GSE48684": 0.021744048643303683
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "phase": "01",
+  "engine": "tissue",
+  "verification_levels": {
+    "sample alignment": "artifact + header inspection, full manifest rebuild",
+    "internal benchmark (RF/XGB/LR x 3 modalities, seeds 42-44)": "full experimental reproduction",
+    "stress test": "artifact verification with donor-level CIs (not rerun)",
+    "PyTorch model": "source code only",
+    "external cohorts": "source code + metadata + duplicate check (not rerun)",
+    "SHAP and pathways": "source code + artifact review (not rerun)"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "Medium",
+      "finding": "Bootstrap CIs in confidence_intervals.py and tissue_audit.py resample samples, not donors; the Phase 1 CI [1.0, 1.0] is degenerate.",
+      "action": "Fixed: cluster_bootstrap_metric_cis resamples donors. Old CSVs preserved."
+    },
+    {
+      "id": "F02",
+      "severity": "Medium",
+      "finding": "Donor-structured permutation null is not chance-level (mean null AUC about 0.715 because about half of paired normals keep their true label). 20-permutation run has minimum p 0.0476.",
+      "action": "Fixed: global-permutation null with 200 permutations added. Old results kept and requalified."
+    },
+    {
+      "id": "F03",
+      "severity": "Medium",
+      "finding": "README reports the best of three models per external cohort, chosen on external ROC-AUC.",
+      "action": "Docs requalified: all models and ranges shown."
+    },
+    {
+      "id": "F04",
+      "severity": "Medium",
+      "finding": "GSE39582: all 19 normals were extracted with a method used by no tumour (E3 or blank); 19/19 specificity is confounded and has Wilson lower bound 83.2%.",
+      "action": "Documented; no metric change."
+    },
+    {
+      "id": "F05",
+      "severity": "Medium",
+      "finding": "Internal benchmark is saturated (AUC 1.0 with 19 normals from 19 donors). It cannot rank models or modalities, and specificity resolution is 5.3% per normal.",
+      "action": "Documented; external cohorts and CIs used for interpretation."
+    },
+    {
+      "id": "F06",
+      "severity": "Medium",
+      "finding": "Multimodal fusion shows no gain over RNA-only or methylation-only (paired donor-bootstrap AUC differences span 0).",
+      "action": "Documented; fusion is not claimed to be better."
+    },
+    {
+      "id": "F07",
+      "severity": "Medium",
+      "finding": "Stress test omits Stage I, II, III and IV vs normal; Stage III-IV tumours were never compared with normals; no CIs.",
+      "action": "Donor-level CIs added; gap documented, no new experiment added."
+    },
+    {
+      "id": "F08",
+      "severity": "Medium",
+      "finding": "External paired designs (GSE44076 98 pairs, GSE193535 54 pairs, GSE42752 22 pairs) are summarised with sample-level counts; donor-level CIs cannot be formed because per-sample predictions were never saved.",
+      "action": "Documented; Wilson intervals labelled sample-level."
+    },
+    {
+      "id": "F09",
+      "severity": "Low",
+      "finding": "docs/tissue_audit.md names no model for the 1.0 AUC (it is RNA-only logistic regression) and wrongly says StandardScaler is fitted in baseline.py, tabular.py and clinical_stress_test.py (tree models are not scaled).",
+      "action": "Fixed in docs."
+    },
+    {
+      "id": "F10",
+      "severity": "Low",
+      "finding": "configs/datasets.yaml points at data/raw/tissue/tcga_coad/ (empty) while data sits in legacy folders; GSE42752 is under data/external/.",
+      "action": "Not moved (user data). Phase 01 audit modules fall back to legacy paths."
+    },
+    {
+      "id": "F11",
+      "severity": "Low",
+      "finding": "PyTorch model: single seed reused for every fold, no seed-variance estimate.",
+      "action": "Documented."
+    },
+    {
+      "id": "F12",
+      "severity": "Low",
+      "finding": "Phase 1B run_cv_oof uses unshuffled, unseeded CV and duplicated hyperparameters.",
+      "action": "Documented; old code unchanged."
+    },
+    {
+      "id": "F13",
+      "severity": "Low",
+      "finding": "No batch or site correction; GEO methylation cohorts have no harmonisation.",
+      "action": "Documented."
+    },
+    {
+      "id": "F14",
+      "severity": "Low",
+      "finding": "Participant-level independence of GEO cohorts from TCGA cannot be proven from sample IDs.",
+      "action": "Metadata and 5,000-probe duplicate check found no overlap."
+    }
+  ],
+  "severity_counts": {
+    "Medium": 8,
+    "Low": 6
+  },
+  "critical_or_high_defects": 0,
+  "permutation": {
+    "observed_oof_roc_auc": 0.9998106777735707,
+    "model": "XGBoost RNA_only",
+    "n_permutations": 200,
+    "cv": {
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42
+    },
+    "donor_structured": {
+      "null_mean": 0.7152352328663385,
+      "null_sd": 0.07034840527478387,
+      "null_max": 0.8669064748201439,
+      "n_null_ge_observed": 0,
+      "empirical_p": 0.004975124378109453,
+      "min_possible_p": 0.004975124378109453
+    },
+    "global": {
+      "null_mean": 0.4951396251419917,
+      "null_sd": 0.09649753964049362,
+      "null_max": 0.7854979174555092,
+      "n_null_ge_observed": 0,
+      "empirical_p": 0.004975124378109453,
+      "min_possible_p": 0.004975124378109453
+    }
+  },
+  "tissue_engine_status": "implemented_audited_not_validated"
+}

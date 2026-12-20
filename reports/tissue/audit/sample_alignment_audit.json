@@ -1,0 +1,150 @@
+{
+  "verification_level": "artifact + header inspection (no matrix loaded)",
+  "alignment": {
+    "n_clinical_records": 551,
+    "n_clinical_unique_sample_ids": 551,
+    "n_rna_samples": 329,
+    "n_rna_unique": 329,
+    "n_methylation_samples": 337,
+    "n_methylation_unique": 337,
+    "n_rna_and_methylation": 299,
+    "n_clinical_and_rna": 329,
+    "n_clinical_and_methylation": 337,
+    "n_all_three_modalities": 299,
+    "sample_type_counts_in_all_three": {
+      "Primary Tumor": 278,
+      "Solid Tissue Normal": 19,
+      "Recurrent Tumor": 1,
+      "Metastatic": 1
+    },
+    "n_manifest": 297,
+    "n_primary_tumor_in_manifest": 278,
+    "n_solid_tissue_normal_in_manifest": 19,
+    "excluded_from_manifest_after_alignment": {
+      "Recurrent Tumor": 1,
+      "Metastatic": 1
+    },
+    "manifest_sample_types_are_only_binary_classes": true
+  },
+  "donors": {
+    "n_samples": 297,
+    "n_unique_donors": 281,
+    "n_paired_tumor_normal_donors": 16,
+    "paired_donor_ids": [
+      "TCGA-A6-2675",
+      "TCGA-A6-2682",
+      "TCGA-A6-2684",
+      "TCGA-A6-2685",
+      "TCGA-A6-2686",
+      "TCGA-A6-5667",
+      "TCGA-AA-3655",
+      "TCGA-AA-3660",
+      "TCGA-AA-3663",
+      "TCGA-AA-3697",
+      "TCGA-AA-3712",
+      "TCGA-AA-3713",
+      "TCGA-AZ-6598",
+      "TCGA-AZ-6599",
+      "TCGA-AZ-6600",
+      "TCGA-AZ-6601"
+    ],
+    "n_donors_with_multiple_samples_same_label": 0,
+    "n_rows_without_bcr_patient_barcode": 3,
+    "sample_ids_without_bcr_patient_barcode": [
+      "TCGA-5M-AAT5-01",
+      "TCGA-5M-AATA-01",
+      "TCGA-F4-6857-01"
+    ],
+    "n_barcode_vs_sampleid_prefix_mismatches": 0,
+    "n_prefixes_mapped_to_multiple_groups": 0,
+    "donors_with_normal": 19,
+    "normal_samples_without_tumor_partner": 3
+  },
+  "duplicates": {
+    "duplicate_ids_clinical": 0,
+    "duplicate_ids_rna_header": 0,
+    "duplicate_ids_methylation_header": 0,
+    "duplicate_ids_manifest": 0,
+    "repeated_donor_and_sample_type_rows": 0,
+    "repeated_donor_and_sample_type_sample_ids": [],
+    "sample_id_lengths": {
+      "15": 297
+    },
+    "note": "Xena sample IDs are sample-level (e.g. TCGA-AA-3517-01). Vial/portion/analyte (A/B, -01A-11D) information is already collapsed, so duplicate aliquots can not be distinguished further from these files."
+  },
+  "cv_partition_integrity": {
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 238,
+        "n_validation": 59,
+        "n_validation_tumor": 56,
+        "n_validation_normal": 3,
+        "n_train_normal": 16,
+        "n_shared_donors": 0
+      },
+      {
+        "fold": 2,
+        "n_train": 238,
+        "n_validation": 59,
+        "n_validation_tumor": 55,
+        "n_validation_normal": 4,
+        "n_train_normal": 15,
+        "n_shared_donors": 0
+      },
+      {
+        "fold": 3,
+        "n_train": 238,
+        "n_validation": 59,
+        "n_validation_tumor": 55,
+        "n_validation_normal": 4,
+        "n_train_normal": 15,
+        "n_shared_donors": 0
+      },
+      {
+        "fold": 4,
+        "n_train": 236,
+        "n_validation": 61,
+        "n_validation_tumor": 57,
+        "n_validation_normal": 4,
+        "n_train_normal": 15,
+        "n_shared_donors": 0
+      },
+      {
+        "fold": 5,
+        "n_train": 238,
+        "n_validation": 59,
+        "n_validation_tumor": 55,
+        "n_validation_normal": 4,
+        "n_train_normal": 15,
+        "n_shared_donors": 0
+      }
+    ],
+    "total_donor_overlap_train_vs_validation": 0,
+    "every_sample_validated_exactly_once": true,
+    "n_paired_donors_split_across_validation_folds": 0
+  },
+  "manifest_rebuild_matches_saved_manifest": true,
+  "tumor_stage_counts_in_manifest": {
+    "Stage IIA": 92,
+    "Stage IIIB": 45,
+    "Stage I": 44,
+    "Stage IIIC": 25,
+    "Stage IV": 24,
+    "Stage II": 20,
+    "Stage IVA": 16,
+    "nan": 9,
+    "Stage III": 7,
+    "Stage IIB": 5,
+    "Stage IIIA": 3,
+    "[Discrepancy]": 3,
+    "Stage IVB": 2,
+    "Stage IIC": 1,
+    "Stage IA": 1
+  },
+  "cv_config": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  }
+}

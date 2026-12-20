@@ -1,0 +1,7 @@
+modality,model,published_oof_roc_auc,rerun_oof_roc_auc,published_oof_specificity,rerun_oof_specificity,abs_auc_diff,abs_spec_diff
+Meth_only,RandomForest,1.0,1.0,1.0,1.0,0.0,0.0
+Multiomic_Fusion,RandomForest,1.0,1.0,1.0,1.0,0.0,0.0
+RNA_only,RandomForest,1.0,1.0,1.0,1.0,0.0,0.0
+RNA_only,XGBoost,0.9998106777735707,0.9998106777735707,0.8947368421052632,0.8947368421052632,0.0,0.0
+Multiomic_Fusion,XGBoost,0.9998106777735706,0.9998106777735706,0.8947368421052632,0.8947368421052632,0.0,0.0
+Meth_only,XGBoost,0.9988640666414237,0.9988640666414237,0.9473684210526315,0.9473684210526315,0.0,0.0
