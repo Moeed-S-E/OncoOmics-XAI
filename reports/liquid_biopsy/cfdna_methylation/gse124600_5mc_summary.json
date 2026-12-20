@@ -1,0 +1,44 @@
+{
+  "benchmarks": [
+    {
+      "task": "CRC_vs_Normal (5mC MCTA-Seq)",
+      "n_pos": 139,
+      "n_neg": 129,
+      "roc_auc": 0.8295,
+      "roc_auc_95_ci": [
+        0.7766,
+        0.8827
+      ],
+      "sensitivity": 0.7338,
+      "specificity": 0.7984,
+      "specificity_tn_over_n": "103/129",
+      "specificity_wilson_95_ci": [
+        0.7211,
+        0.8586
+      ],
+      "brier_score": 0.1721
+    },
+    {
+      "task": "Early_Stage_I_II_vs_Normal (5mC MCTA-Seq)",
+      "n_pos": 93,
+      "n_neg": 129,
+      "roc_auc": 0.8351,
+      "roc_auc_95_ci": [
+        0.7787,
+        0.8897
+      ],
+      "sensitivity": 0.7204,
+      "specificity": 0.7442,
+      "specificity_tn_over_n": "96/129",
+      "specificity_wilson_95_ci": [
+        0.6626,
+        0.8117
+      ],
+      "brier_score": 0.172
+    }
+  ],
+  "negative_controls": {
+    "negative_control_has_m_tag_auc": 0.4947,
+    "negative_control_tech_summary_auc": 0.76
+  }
+}
