@@ -39,7 +39,7 @@ def get_models(n_pos: int, n_neg: int) -> dict[str, object]:
     scale_pos = n_neg / max(n_pos, 1)
     return {
         "LogisticRegression": LogisticRegression(
-            alpha=10.0,  # type: ignore
+            alpha=10.0,  # = 1/C; same fit as the former C=0.1 (sklearn>=1.10)
             class_weight="balanced",
             max_iter=2000,
             random_state=RANDOM_STATE,

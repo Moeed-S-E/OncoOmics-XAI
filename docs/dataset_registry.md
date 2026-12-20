@@ -43,14 +43,14 @@ Raw files are in `data/raw/liquid_biopsy/<accession>/`. The GSM counts come from
 
 | Accession | Modality | GSM records | Status |
 | :--- | :--- | :---: | :--- |
-| GSE174302 | cfRNA | 230 | **Used.** Preprocessed, benchmarked, explained, compared with tissue and subgroup-audited. 54 CRC, 46 healthy, 130 other cancers (37 stomach, 35 lung, 31 esophagus, 27 liver) |
-| GSE124600 | cfDNA 5mC methylation (MCTA-Seq) | 340 | Inspected only. Blocked: the plasma GSMs have no per-sample files and the `nodup` supplementary matrix has only 6 samples |
-| GSE263030 | cfDNA 5hmC (5hmC-Seal) | 602 | Inspected only. Blocked: the GEO record has no case/control or time-to-diagnosis labels |
-| GSE186607 | Plasma multiomics superseries | 404 | Inspected only. No model |
-| GSE83353 | cfRNA (HuGene 1.0 ST) | 10 | Inspected only. Exploratory |
-| EGA fragmentomics (`EGAD00001008999`) | Fragmentomics | | Dropped. Controlled access and stage IV cases only |
+| GSE174302 | cfRNA | 230 | `implemented`. Preprocessed, benchmarked, explained, compared with tissue and subgroup-audited. Caveat: collection center is confounded with disease status and folds are not patient-grouped. 54 CRC, 46 healthy, 130 other cancers (37 stomach, 35 lung, 31 esophagus, 27 liver) |
+| GSE124600 | cfDNA 5mC methylation (MCTA-Seq) | 340 | `blocked`. Usable matrix unavailable: the plasma GSMs have no per-sample files and the `nodup` supplementary matrix has only 6 samples |
+| GSE263030 | cfDNA 5hmC (5hmC-Seal) | 602 | `blocked`. Phenotype labels unresolved: the GEO record has no case/control or time-to-diagnosis labels |
+| GSE186607 | Plasma multiomics superseries | 404 | `metadata_audited`. Raw SRA processing deferred |
+| GSE83353 | cfRNA (HuGene 1.0 ST) | 10 | `planned`. Exploratory; feasibility assessment pending |
+| EGA fragmentomics (`EGAD00001008999`) | Fragmentomics | | `dropped`. Controlled access and stage IV cases only |
 
-`configs/datasets.yaml` still labels all of these `planned`, including GSE174302. A combined manifest of the inspected cohorts is in `data/manifests/dataset_manifest.csv`.
+Status vocabulary and the single source of truth for dataset and module status: [`status.md`](status.md). `configs/datasets.yaml` carries the same values. No cohort is `validated` yet: no plasma cohort has passed independent external validation. A combined manifest of the inspected cohorts is in `data/manifests/dataset_manifest.csv`.
 
 ### GSE174302 files
 

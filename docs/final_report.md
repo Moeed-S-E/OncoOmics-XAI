@@ -23,22 +23,22 @@
 
 ### Local Environment & Reproducibility Notes
 - **8 GB RAM Optimization:** All preprocessing, modeling, and explanation scripts enforce `float32` arrays, explicit deletion of intermediate matrices, and aggressive garbage collection (`gc.collect()`).
-- **Scikit-Learn 1.10+ Compatibility:** Replaced deprecated `LogisticRegression(C=0.1)` with `LogisticRegression(alpha=10.0)` across modeling and XAI modules to eliminate `FutureWarning` noise.
+- **Scikit-Learn 1.10+ Compatibility:** Replaced deprecated `LogisticRegression(C=0.1)` with `LogisticRegression(alpha=10.0)` (`alpha = 1/C`) across modeling and XAI modules. Verified to give identical coefficients, so results are unchanged.
 - **Bootstrap Runtime Optimization:** Lowered `n_boot` from `1000` to `300` inside `cfrna_model.py` to avoid `average_precision_score` array-API dispatch bottlenecks during 24-run CV benchmarking.
 
 ---
 
 ## 2. Phase 0 — Dataset Feasibility & Acquisition Audit
 
-A master manifest (`data/manifests/dataset_manifest.csv`, `1,586` records) and feasibility audit (`reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`) were completed across five liquid-biopsy cohorts:
+A master manifest (`data/manifests/dataset_manifest.csv`, `1,586` records) and feasibility audit (`reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv`) were completed across the liquid-biopsy cohorts (status vocabulary in [`status.md`](status.md)). `GSE83353` (`planned`, exploratory, feasibility pending) is also tracked:
 
 | Dataset | Modality | Status | Finding |
 | :--- | :--- | :--- | :--- |
-| **`GSE174302`** | Plasma cfRNA | **Ready & Modeled** | `230/230` samples matched to matrices (`54` CRC, `46` Healthy, `130` Other Cancers: `37` Stomach, `35` Lung, `31` Esophagus, `27` Liver). |
-| **`GSE186607`** | Plasma Multiomics | **Metadata Audited** | `404` records (`127 pico`, `98 me`, `86 wgs`, `49 qia`, `15 T`, `15 N`, `14 PBMC`); raw SRA processing deferred. |
-| **`GSE263030`** | Plasma 5hmC | **Blocked (Labels)** | `19,100 × 602` count matrix available, but GEO SOFT lacks case/control and time-to-diagnosis labels. |
-| **`GSE124600`** | Plasma 5mC | **Blocked (Matrix)** | `274` plasma GSMs lack per-sample files; GEO `nodup` supplementary matrix contained only `6` samples (`3` `Pcrc`, `3` `Pn`). |
-| **`EGAD00001008999`** | Plasma WGS | **Dropped** | Excluded due to controlled-access restrictions and stage-IV-only cases. |
+| **`GSE174302`** | Plasma cfRNA | **Implemented** (center-confounded, see section 6) | `230/230` samples matched to matrices (`54` CRC, `46` Healthy, `130` Other Cancers: `37` Stomach, `35` Lung, `31` Esophagus, `27` Liver). |
+| **`GSE186607`** | Plasma Multiomics | **`metadata_audited`** | `404` records (`127 pico`, `98 me`, `86 wgs`, `49 qia`, `15 T`, `15 N`, `14 PBMC`); raw SRA processing deferred. |
+| **`GSE263030`** | Plasma 5hmC | **`blocked`** (labels unresolved) | `19,100 × 602` count matrix available, but GEO SOFT lacks case/control and time-to-diagnosis labels. |
+| **`GSE124600`** | Plasma 5mC | **`blocked`** (usable matrix unavailable) | `274` plasma GSMs lack per-sample files; GEO `nodup` supplementary matrix contained only `6` samples (`3` `Pcrc`, `3` `Pn`). |
+| **`EGAD00001008999`** | Plasma WGS | **`dropped`** | Excluded due to controlled-access restrictions and stage-IV-only cases. |
 
 ---
 
@@ -118,5 +118,5 @@ Subgroup evaluation (`reports/integration/final_validation/gse174302_subgroup_au
 
 ## Notes added after review
 
-- Section 1 says `LogisticRegression(C=0.1)` was replaced with `LogisticRegression(alpha=10.0)`. scikit-learn's `LogisticRegression` has no documented `alpha` parameter (regularization is set by `C`), so it is unconfirmed that the replacement regularizes at all. See "Known issues" in [`architecture.md`](architecture.md). Treat the plasma logistic-regression numbers accordingly until this is checked.
+- The `LogisticRegression(alpha=10.0)` change was checked: in scikit-learn 1.10 `alpha` replaces the deprecated `C` (`alpha = 1/C`), and `alpha=10.0` reproduces `C=0.1` coefficients exactly. The plasma logistic-regression numbers stand. See [`architecture.md`](architecture.md).
 - The portal has 8 tabs. `docs/README.md` links this file as the research report, and [`reports.md`](reports.md) holds the report directory layout.

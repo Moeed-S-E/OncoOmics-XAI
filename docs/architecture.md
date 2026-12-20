@@ -55,7 +55,7 @@ The liquid-biopsy modalities are kept separate on purpose. 5mC methylation, 5hmC
 | `configs/project.yaml` | Directory names, default seed, logging, and the report directory for each engine and category |
 | `configs/datasets.yaml` | Location, modality and source URL of every dataset |
 | `configs/tissue.yaml` | Tissue settings: CV, preprocessing thresholds, model hyperparameters, PyTorch settings, pathway settings |
-| `configs/liquid_biopsy.yaml` | Liquid-biopsy modality plan. Its `status` fields are stale: `cfrna` is marked `planned` although the cfRNA code runs |
+| `configs/liquid_biopsy.yaml` | Liquid-biopsy modality plan with per-modality status (vocabulary in [`status.md`](status.md)) |
 | `configs/experiments/` | Reserved for per-experiment overrides. None exist yet |
 
 The tissue values were copied from the original scripts, so changing them changes the published results. The header of `configs/tissue.yaml` mentions a test that pins them, but no such test exists in `tests/` yet. Write floats in YAML as `1.0e-4`, not `1e-4`, because PyYAML reads the latter as a string.
@@ -93,5 +93,5 @@ Not every module uses these helpers yet. The cfRNA preprocessing and model, the 
 
 ## Known issues
 
-* `pipelines/liquid_biopsy/models/cfrna_model.py` builds `LogisticRegression(alpha=10.0)` with a `# type: ignore`. Regularization strength in scikit-learn's `LogisticRegression` is set by `C`, and `alpha` is not a documented parameter. With the installed scikit-learn (1.10.0) the call constructs and fits without error, but it has not been confirmed that `alpha` changes the model. Check this before treating the logistic-regression cfRNA results as regularized with strength 10.
+* Resolved: `LogisticRegression(alpha=10.0)` in `cfrna_model.py`, `tissue_plasma_comparison.py` and `plasma_explanations.py` is valid. In scikit-learn 1.10 `alpha` replaces `C` (`alpha = 1/C`, `C` is deprecated). Verified on 2026-12-20: `alpha=10.0` and `C=0.1` give identical coefficients, so no benchmark rerun is needed. `pyproject.toml` pins `scikit-learn>=1.10.0`; older versions reject `alpha`.
 * `pipelines/tissue/evaluation/external_validation.py` is an empty file. The GSE42752 validation is in `external_gse42752.py`.

@@ -1,0 +1,27 @@
+{
+  "group_column_used": "bcr_patient_barcode (sampleID prefix fallback)",
+  "n_samples": 297,
+  "n_tumor": 278,
+  "n_normal": 19,
+  "n_unique_donors": 281,
+  "n_paired_donors": 16,
+  "fold_donor_overlap_count": 0,
+  "oof_roc_auc": 1.0,
+  "oof_roc_auc_95_ci": [
+    1.0,
+    1.0
+  ],
+  "specificity_tn_over_n": "19/19",
+  "specificity_wilson_95_ci": [
+    0.8318,
+    1.0
+  ],
+  "calibration": {
+    "brier_score": 0.0023008029354722975,
+    "ece": 0.005017200246651669,
+    "n_samples": 297
+  },
+  "n_permutations": 200,
+  "perm_max_null_auc": 0.8537,
+  "perm_p_value": 0.00498
+}

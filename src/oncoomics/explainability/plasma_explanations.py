@@ -222,7 +222,7 @@ def main() -> None:
         X_va_sc = scaler.transform(X_va_sel)
 
         clf = LogisticRegression(
-            alpha=10.0,  # equivalent to C=0.1 (avoids sklearn 1.10+ deprecation warning)
+            alpha=10.0,  # = 1/C; same fit as the former C=0.1 (sklearn>=1.10)
             class_weight="balanced",
             max_iter=2000,
             random_state=RANDOM_STATE,

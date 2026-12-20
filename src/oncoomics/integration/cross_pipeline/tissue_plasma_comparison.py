@@ -76,7 +76,7 @@ def extract_plasma_mrna_biomarkers(
         X_tr_sc = scaler.fit_transform(X_tr_sel)
 
         clf = LogisticRegression(
-            alpha=10.0,  # type: ignore
+            alpha=10.0,  # = 1/C; same fit as the former C=0.1 (sklearn>=1.10)
             class_weight="balanced",
             max_iter=2000,
             random_state=RANDOM_STATE,

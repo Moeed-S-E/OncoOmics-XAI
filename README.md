@@ -15,8 +15,10 @@ The repository is organized as three engines inside one installable package, `on
 | Engine | Status | Purpose |
 | :--- | :--- | :--- |
 | **Tissue** (`pipelines/tissue`) | Implemented | TCGA-COAD development cohort, benchmarks, SHAP, stress test, 5 GEO validation cohorts |
-| **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) implemented; cfDNA methylation, 5hmC, fragmentomics and multimodal fusion are empty stubs | Blood-based CRC classification |
+| **Liquid biopsy** (`pipelines/liquid_biopsy`) | cfRNA (`GSE174302`) `implemented` (center-confounded). cfDNA methylation (`GSE124600`) and 5hmC (`GSE263030`) `blocked`; multimodal plasma (`GSE186607`) `metadata_audited`; `GSE83353` `planned`; fragmentomics (`EGAD00001008999`) `dropped`. The last four modules are empty stubs | Blood-based CRC classification |
 | **Integration** (`integration/`) | Tissue-to-plasma gene overlap, CpG-to-gene mapping, tissue and plasma pathway enrichment, and cross-compartment evidence scoring implemented | Compares biomarkers across engines |
+
+Dataset and module status, known issues and reproducibility details are kept in [`docs/status.md`](docs/status.md), the source of truth for this README.
 
 See [`docs/`](docs/README.md) for architecture, run instructions, report layout and the dataset registry.
 
