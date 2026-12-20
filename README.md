@@ -66,6 +66,8 @@ Raw UCSC Xena matrices (`COAD_clinicalMatrix`, `HiSeqV2`, `HumanMethylation450.g
 | **LightGBM** | `Meth_only` | — | 0.9981 | — | — | 0.9474 (`18/19`) |
 | **LightGBM** | `RNA_only` / `Multiomic_Fusion` | — | 0.9988 | — | — | 0.8947 (`17/19`) |
 
+*Phase 01 audit:* seed-42 results were reproduced exactly (RF and XGBoost, all three modalities) and repeated for seeds 43 and 44. The benchmark is saturated, with AUC `1.0` for several models and only 19 normals, so it cannot rank models. Multimodal fusion shows no gain over RNA-only or methylation-only (paired donor-bootstrap ΔAUC CIs include 0), and RNA-only is the simpler equal option. Details: [`docs/tissue_audit.md`](docs/tissue_audit.md).
+
 ---
 
 ### 2. Clinical Stage Stress Test (`oncoomics.pipelines.tissue.evaluation.clinical_stress_test`)
@@ -77,7 +79,7 @@ Raw UCSC Xena matrices (`COAD_clinicalMatrix`, `HiSeqV2`, `HumanMethylation450.g
 | **Late Stage (III–IV) vs. Early Stage (I–II)** | `116` vs. `150` | Random Forest | **0.7226** | — | 0.6303 |
 | **Late Stage (III–IV) vs. Early Stage (I–II)** | `116` vs. `150` | XGBoost | 0.7022 | — | 0.5752 |
 
-*Takeaway:* Tumor-vs-normal separation holds completely for Stage I–II tumors, whereas molecular differences between early and late invasive stages are substantially weaker (`0.7226` ROC-AUC).
+*Takeaway:* Tumor-vs-normal separation holds completely for Stage I–II tumors in this retrospective bulk-tissue comparison (19 normals), whereas molecular differences between early and late invasive stages are substantially weaker (`0.7226` ROC-AUC, donor-level 95% CI `0.657`–`0.777`). Stage I, II, III and IV were not compared with normals separately, and this is not population-screening validation.
 
 ![Clinical stress test ROC and PR curves](reports/clinical_stress_test_roc_pr.png)
 ![Clinical stress test metrics](reports/clinical_stress_test_metrics.png)
@@ -89,7 +91,7 @@ Raw UCSC Xena matrices (`COAD_clinicalMatrix`, `HiSeqV2`, `HumanMethylation450.g
 
 Models were trained strictly on **TCGA-COAD** and evaluated zero-shot without cohort-level retraining. For RNA expression microarrays (`GPL13667`, `GPL570`), per-sample z-score normalization was applied across shared genes to align RNA-seq and microarray scales.
 
-| Cohort | Modality | Task (`Pos` vs `Neg`) | Best Model | ROC-AUC | Sensitivity | Specificity |
+| Cohort | Modality | Task (`Pos` vs `Neg`) | Top model by external AUC* | ROC-AUC | Sensitivity | Specificity |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | **GSE42752** | `Meth_only` | CRC vs. Normal (`22` vs `41`) | **LightGBM** | **0.9922** | 95.5% (`21/22`) | **95.1%** (`39/41`) |
 | **GSE48684** | `Meth_only` | CRC vs. Normal (`64` vs `41`) | **Random Forest** | **0.9954** | 95.3% (`61/64`) | **97.6%** (`40/41`) |
@@ -100,6 +102,8 @@ Models were trained strictly on **TCGA-COAD** and evaluated zero-shot without co
 | **GSE44076** | `RNA_only` | Stage II vs. Adjacent Normal (`98` vs `98`) | **Random Forest** | **0.9999** | 99.0% (`97/98`) | **100.0%** (`98/98`) |
 | **GSE39582** | `RNA_only` | All Tumors vs. Normal (`566` vs `19`) | **Random Forest** | **0.9996** | 98.9% (`560/566`) | **100.0%** (`19/19`) |
 | **GSE39582** | `RNA_only` | Early Stage I–II vs. Normal (`297` vs `19`) | **Random Forest** | **0.9996** | 99.0% (`294/297`) | **100.0%** (`19/19`) |
+
+\* **Requalified in Phase 01.** The model shown per cohort is the best of three by *external* ROC-AUC, so these rows carry selection optimism (threshold fixed at 0.5, no tuning). Ranges over the three models: GSE42752 AUC 0.980 to 0.992 (specificity 82.9% to 95.1%); GSE48684 CRC 0.987 to 0.995, adenoma 0.975 to 0.987; GSE193535 AUC 0.877 to 0.917 (specificity 3.7% to 81.5%); GSE44076 0.998 to 1.000; GSE39582 0.998 to 0.9996 (specificity 94.7% to 100%). The two RNA cohorts are zero-shot *after* unsupervised per-sample z-scoring. GSE39582's 19 normals were all extracted with a method used by no tumour, and GSE44076 holds only stage II MSS tumours. GSE44076, GSE193535 and GSE42752 are paired designs, and the intervals here are sample-level. No TCGA overlap was found, but participant-level independence cannot be proven from IDs. See [`docs/tissue_audit.md`](docs/tissue_audit.md).
 
 **GSE48684 (450K, incl. precancerous adenomas)**
 
@@ -159,7 +163,8 @@ Run by `oncoomics.evaluation.permutation_tests` on RNA-only XGBoost with the sam
 | Sensitivity | `0.9964` | `0.9892`–`1.0000` |
 | Specificity (`0.5` cutoff) | `0.7895` | `0.5789`–`0.9474` |
 
-* **Permutation test:** 20 patient-aware label permutations gave a null ROC-AUC of `0.716 ± 0.073`. With 20 permutations the smallest possible p-value is `1/21 = 0.0476`, which is what was observed, so the test is limited by the permutation count.
+* **Permutation test:** 20 patient-aware label permutations gave a null ROC-AUC of `0.716 ± 0.073`. With 20 permutations the smallest possible p-value is `1/21 = 0.0476`, which is what was observed, so the test is limited by the permutation count. *Phase 01 update:* with 200 permutations (selection and fitting repeated inside each) the donor-structured null is `0.715 ± 0.070` and a chance-level global null is `0.495 ± 0.096`. Neither null reached the observed AUC (`0.9998`), so `p = 1/201 = 0.005` is the floor. The donor-structured null is not centred on 0.5 because about half of the 16 paired normals keep their label.
+* **Confidence intervals:** the table above resamples samples, not donors. Donor-level CIs for the same models are in `reports/tissue/audit/model_evaluation_cluster_ci.csv` (for example RNA XGBoost specificity `0.8947`, donor CI `0.7368`–`1.0`).
 * **Calibration:** Brier `0.0146`, ECE `0.0909`. The 19 normals again limit the specificity estimate.
 
 ---

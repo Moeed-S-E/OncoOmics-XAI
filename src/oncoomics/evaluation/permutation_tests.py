@@ -136,3 +136,15 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def permute_labels_global(y: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Class-count-preserving permutation of all labels (chance-level null).
+
+    Phase 01 addition. ``permute_labels_patient_aware`` only swaps labels inside
+    donor-structure strata, so about half of the 16 paired normals keep their
+    true label and the null AUC stays near 0.72 instead of 0.5. This helper
+    breaks the feature-label link completely. The caller must keep donor-grouped
+    cross-validation, so both samples of one donor stay in the same fold.
+    """
+    return rng.permutation(np.asarray(y))

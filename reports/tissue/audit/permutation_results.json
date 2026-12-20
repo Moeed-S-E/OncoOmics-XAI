@@ -1,0 +1,26 @@
+{
+  "observed_oof_roc_auc": 0.9998106777735707,
+  "model": "XGBoost RNA_only",
+  "n_permutations": 200,
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "donor_structured": {
+    "null_mean": 0.7152352328663385,
+    "null_sd": 0.07034840527478387,
+    "null_max": 0.8669064748201439,
+    "n_null_ge_observed": 0,
+    "empirical_p": 0.004975124378109453,
+    "min_possible_p": 0.004975124378109453
+  },
+  "global": {
+    "null_mean": 0.4951396251419917,
+    "null_sd": 0.09649753964049362,
+    "null_max": 0.7854979174555092,
+    "n_null_ge_observed": 0,
+    "empirical_p": 0.004975124378109453,
+    "min_possible_p": 0.004975124378109453
+  }
+}

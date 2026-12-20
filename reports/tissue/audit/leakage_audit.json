@@ -1,0 +1,92 @@
+{
+  "experiments": [
+    {
+      "experiment": "Tabular benchmark (XGBoost/LightGBM/RF x RNA/Meth/Fusion)",
+      "module": "pipelines/tissue/models/tabular.py",
+      "potential_leakage": "Feature selection, imputation or variance filter fitted before the CV split",
+      "evidence": "select_rna_features and select_meth_features are called inside the fold loop on train indices only; the probe missingness filter uses meth_df[train_ids]; validate_patient_split runs per fold. The Phase 01 seed-42 rerun reproduced published OOF AUC and specificity exactly, and per-fold selected RNA genes and CpGs were identical to reports/selected_biomarkers_by_fold.json.",
+      "severity": "None detected",
+      "action": "Regression test added (test_rna_feature_selection_ignores_validation_data)."
+    },
+    {
+      "experiment": "Baseline XGBoost early fusion",
+      "module": "pipelines/tissue/models/baseline.py",
+      "potential_leakage": "Same as above",
+      "evidence": "Same fold-internal selection; no tuning; threshold fixed at 0.5 from configs/tissue.yaml.",
+      "severity": "None detected",
+      "action": "None."
+    },
+    {
+      "experiment": "PyTorch dual-encoder late fusion",
+      "module": "pipelines/tissue/models/multimodal.py",
+      "potential_leakage": "Validation used for early stopping or checkpoint choice; scaler fitted on all data",
+      "evidence": "No validation split, early stopping or checkpoint selection: fixed 60 epochs, final weights predict the held-out fold once. select_and_scale fits VarianceThreshold, SelectKBest and StandardScaler on train rows only. set_seed(RANDOM_STATE) runs inside train_and_predict, so every fold reuses seed 42 and seed variance is not measured. Hyperparameters are fixed in config (no tuning).",
+      "severity": "None detected",
+      "action": "Test added (test_multimodal_scaler_fitted_on_training_only). Single-seed limitation documented. The network was not rerun in Phase 01."
+    },
+    {
+      "experiment": "Clinical stress test (Early vs Normal, Late vs Early)",
+      "module": "pipelines/tissue/evaluation/clinical_stress_test.py",
+      "potential_leakage": "Stage or sample-ID information used as a feature; donor overlap",
+      "evidence": "Features are RNA and CpG selected inside each fold; stage only defines cohort and label. Groups come from build_patient_groups. Rebuilding the task frames from the saved OOF file matched labels exactly (150+19 and 116+150 samples). 12 tumours with unknown stage are excluded.",
+      "severity": "None detected",
+      "action": "Donor-level CIs added from saved OOF predictions."
+    },
+    {
+      "experiment": "SHAP analysis",
+      "module": "explainability/shap_analysis.py",
+      "potential_leakage": "Explanations computed on training data or after model selection",
+      "evidence": "TreeExplainer is applied to X_val of each fold's model. Hyperparameters are fixed and no model selection precedes explanation.",
+      "severity": "None detected",
+      "action": "None. Interpretation limits documented."
+    },
+    {
+      "experiment": "Phase 1 audit (logistic regression, RNA only) and Phase 1B controls (XGBoost, RNA only)",
+      "module": "evaluation/tissue_audit.py, evaluation/permutation_tests.py",
+      "potential_leakage": "Selection before CV; permutation not repeating selection",
+      "evidence": "Variance filter, SelectKBest, scaler and model are fitted per fold and every permutation reruns them. Phase 1B run_cv_oof uses StratifiedGroupKFold without shuffle or seed, unlike the main CV, and hard-codes hyperparameters that duplicate config.",
+      "severity": "Low",
+      "action": "Phase 01 permutation reuses the main CV seed. Duplication documented; old code left unchanged to preserve provenance."
+    },
+    {
+      "experiment": "External validation, 450K cohorts (GSE42752, GSE48684, GSE193535)",
+      "module": "pipelines/tissue/evaluation/external_gse*.py",
+      "potential_leakage": "External labels or values used to choose features, imputation or threshold",
+      "evidence": "Probe missingness filter, median imputer, variance filter and SelectKBest are fitted on TCGA only; models are fitted on TCGA only; threshold fixed at 0.5. The probe set is restricted to probes present in the external file (label-free). No external harmonisation.",
+      "severity": "None detected",
+      "action": "Test added (test_external_preprocess_fitted_on_tcga_only)."
+    },
+    {
+      "experiment": "External validation, RNA cohorts (GSE44076, GSE39582)",
+      "module": "pipelines/tissue/evaluation/external_gse44076.py, external_gse39582.py",
+      "potential_leakage": "Cohort statistics in normalisation",
+      "evidence": "Per-sample z-score across shared genes uses no cohort-level statistic. The gene set is the TCGA/external intersection (label-free). Probes are collapsed to genes by median. Feature selection and models are fitted on TCGA only.",
+      "severity": "None detected",
+      "action": "Describe as zero-shot after unsupervised per-sample harmonisation, not plain zero-shot."
+    },
+    {
+      "experiment": "External validation, reported model choice",
+      "module": "README results table; reports/external_validation_*.csv",
+      "potential_leakage": "Best of three models chosen by external ROC-AUC and reported as the result",
+      "evidence": "Every external CSV is sorted by external roc_auc and the README lists the top model per cohort, which is selection on external labels. Threshold is fixed and there is no tuning, so this is reporting optimism, not training leakage.",
+      "severity": "Medium",
+      "action": "Docs requalified to show all three models and the range."
+    },
+    {
+      "experiment": "Hyperparameter tuning (all tissue experiments)",
+      "module": "configs/tissue.yaml",
+      "potential_leakage": "Tuning on test folds",
+      "evidence": "No search code exists. Hyperparameters are fixed in config and were copied from the pre-migration scripts, so nested CV is not required. Their origin is undocumented.",
+      "severity": "None detected",
+      "action": "Document that values are untuned defaults."
+    },
+    {
+      "experiment": "Batch correction (all tissue experiments)",
+      "module": "n/a",
+      "potential_leakage": "Uncorrected technical batch",
+      "evidence": "No batch correction in TCGA or external cohorts. TCGA plate, centre and tissue-source site are not modelled.",
+      "severity": "Low",
+      "action": "Listed under remaining limitations."
+    }
+  ]
+}

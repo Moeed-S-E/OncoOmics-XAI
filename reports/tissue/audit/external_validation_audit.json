@@ -1,0 +1,923 @@
+{
+  "principle": "Frozen TCGA-fitted preprocessing and models, fixed threshold 0.5, no external labels used for fitting or tuning (verified by reading every external module).",
+  "model_adaptation": "none",
+  "external_retraining": "none",
+  "reporting_issue": "Best model per cohort was chosen on external ROC-AUC. All three models are listed below.",
+  "cohort_audit": [
+    {
+      "cohort": "GSE42752",
+      "samples": 63,
+      "platform": "GPL13534 Illumina 450K (PMID 23867710)",
+      "label_quality": "Good. 22 adenocarcinoma, 41 normal (22 from the same patients, 19 from cancer-free people). Tumours and 22 normals are paired. No stage field.",
+      "overlap_audit": "No TCGA strings. No near-duplicate beta vectors against TCGA, GSE48684 or GSE193535.",
+      "validation_type": "Zero-shot (frozen TCGA pipeline, no harmonisation, threshold 0.5)",
+      "status": "Independent by checks performed; participant independence not provable from IDs. Not rerun."
+    },
+    {
+      "cohort": "GSE48684",
+      "samples": 147,
+      "platform": "GPL13534 Illumina 450K",
+      "label_quality": "Good. 64 CRC (stage I 3, II 18, III 19, IV 24), 42 adenoma, 41 normal.",
+      "overlap_audit": "No TCGA strings. No near-duplicates (min cross-cohort mean |diff| 0.044 to 0.099).",
+      "validation_type": "Zero-shot (no harmonisation, threshold 0.5)",
+      "status": "Independent by checks performed. Adenoma label is absent from training. Not rerun."
+    },
+    {
+      "cohort": "GSE193535",
+      "samples": 108,
+      "platform": "GPL13534 Illumina 450K (PMID 35054365)",
+      "label_quality": "Good. 54 CRC and 54 paired adjacent normals (54 pair IDs).",
+      "overlap_audit": "No TCGA strings. No near-duplicates.",
+      "validation_type": "Zero-shot (no harmonisation, threshold 0.5)",
+      "status": "Independent, but calibration does not transfer: specificity at 0.5 is 3.7% (XGBoost) to 81.5% (RF). Not rerun."
+    },
+    {
+      "cohort": "GSE44076",
+      "samples": 246,
+      "platform": "GPL13667 Affymetrix U219 (PMID 25215506)",
+      "label_quality": "Good. 98 tumour (IIA 90, IIB 8), 98 distant normal from the same donors, 50 healthy donors. Stage II, MSS, no neoadjuvant therapy by design. Healthy group younger (62.5 vs 70.5 y) and more female (46% vs 28%).",
+      "overlap_audit": "No TCGA strings. Healthy donors disjoint from tumour donors. Different platform, so a beta-vector check does not apply; independence rests on study provenance.",
+      "validation_type": "Zero-shot after unsupervised per-sample z-score harmonisation and probe-to-gene median collapse",
+      "status": "Independent but narrow spectrum. Not rerun."
+    },
+    {
+      "cohort": "GSE39582",
+      "samples": 585,
+      "platform": "GPL570 Affymetrix U133 Plus 2.0 (PMID 23700391)",
+      "label_quality": "Tumours good (566; stage 0:4, 1:33, 2:264, 3:205, 4:60). Only 19 non-tumoral mucosa, all extracted with 'E3' (17) or blank (2), a method used by no tumour.",
+      "overlap_audit": "No TCGA strings. Different platform and country; independence rests on study provenance.",
+      "validation_type": "Zero-shot after unsupervised per-sample z-score harmonisation and probe-to-gene median collapse",
+      "status": "Independent. Normal class is technically confounded and small. Not rerun."
+    }
+  ],
+  "per_model_range": {
+    "GSE42752": {
+      "roc_auc_min": 0.98,
+      "roc_auc_max": 0.9922,
+      "specificity_min": 0.8293,
+      "specificity_max": 0.9512
+    },
+    "GSE48684": {
+      "roc_auc_min": 0.9753,
+      "roc_auc_max": 0.9954,
+      "specificity_min": 0.9512,
+      "specificity_max": 0.9756
+    },
+    "GSE193535": {
+      "roc_auc_min": 0.8774,
+      "roc_auc_max": 0.9172,
+      "specificity_min": 0.037,
+      "specificity_max": 0.8148
+    },
+    "GSE44076": {
+      "roc_auc_min": 0.9984,
+      "roc_auc_max": 1.0,
+      "specificity_min": 1.0,
+      "specificity_max": 1.0
+    },
+    "GSE39582": {
+      "roc_auc_min": 0.9978,
+      "roc_auc_max": 0.9996,
+      "specificity_min": 0.9474,
+      "specificity_max": 1.0
+    }
+  },
+  "overlap_method": {
+    "n_probes_used": 5000,
+    "seed": 42,
+    "methylation_cohorts_compared": [
+      "TCGA-COAD",
+      "GSE42752",
+      "GSE193535",
+      "GSE48684"
+    ],
+    "threshold_mean_abs_beta_diff": 0.005,
+    "pairs": {
+      "TCGA-COAD__GSE42752": {
+        "n_pairs_compared": 18711,
+        "min_mean_abs_diff": 0.046648486884226445,
+        "n_pairs_below_threshold": 0
+      },
+      "TCGA-COAD__GSE193535": {
+        "n_pairs_compared": 32076,
+        "min_mean_abs_diff": 0.07116855160220639,
+        "n_pairs_below_threshold": 0
+      },
+      "TCGA-COAD__GSE48684": {
+        "n_pairs_compared": 43659,
+        "min_mean_abs_diff": 0.0439414401903221,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE42752__GSE193535": {
+        "n_pairs_compared": 6804,
+        "min_mean_abs_diff": 0.0852199284569939,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE42752__GSE48684": {
+        "n_pairs_compared": 9261,
+        "min_mean_abs_diff": 0.05004529676160536,
+        "n_pairs_below_threshold": 0
+      },
+      "GSE193535__GSE48684": {
+        "n_pairs_compared": 15876,
+        "min_mean_abs_diff": 0.09940008348034274,
+        "n_pairs_below_threshold": 0
+      }
+    },
+    "within_cohort_min_mad": {
+      "TCGA-COAD": 0.02408026657727531,
+      "GSE42752": 0.02550764422207372,
+      "GSE193535": 0.031849620506740124,
+      "GSE48684": 0.021744048643303683
+    }
+  },
+  "tcga_string_hits_in_geo_metadata": {
+    "GSE42752": 0,
+    "GSE44076": 0,
+    "GSE39582": 0,
+    "GSE193535": 0,
+    "GSE48684": 0
+  },
+  "published_results_with_sample_level_wilson_cis": {
+    "GSE42752": [
+      {
+        "task": "CRC_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9922,
+        "tp": 21,
+        "fn": 1,
+        "tn": 39,
+        "fp": 2,
+        "sensitivity": 0.9545,
+        "sensitivity_wilson95_sample_level": [
+          0.782,
+          0.9919
+        ],
+        "specificity": 0.9512,
+        "specificity_wilson95_sample_level": [
+          0.8386,
+          0.9865
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9911,
+        "tp": 21,
+        "fn": 1,
+        "tn": 34,
+        "fp": 7,
+        "sensitivity": 0.9545,
+        "sensitivity_wilson95_sample_level": [
+          0.782,
+          0.9919
+        ],
+        "specificity": 0.8293,
+        "specificity_wilson95_sample_level": [
+          0.6874,
+          0.9147
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.98,
+        "tp": 21,
+        "fn": 1,
+        "tn": 37,
+        "fp": 4,
+        "sensitivity": 0.9545,
+        "sensitivity_wilson95_sample_level": [
+          0.782,
+          0.9919
+        ],
+        "specificity": 0.9024,
+        "specificity_wilson95_sample_level": [
+          0.7745,
+          0.9614
+        ]
+      }
+    ],
+    "GSE48684": [
+      {
+        "task": "Adenoma_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.9866,
+        "tp": 38,
+        "fn": 4,
+        "tn": 40,
+        "fp": 1,
+        "sensitivity": 0.9048,
+        "sensitivity_wilson95_sample_level": [
+          0.7793,
+          0.9623
+        ],
+        "specificity": 0.9756,
+        "specificity_wilson95_sample_level": [
+          0.874,
+          0.9957
+        ]
+      },
+      {
+        "task": "Adenoma_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9785,
+        "tp": 39,
+        "fn": 3,
+        "tn": 39,
+        "fp": 2,
+        "sensitivity": 0.9286,
+        "sensitivity_wilson95_sample_level": [
+          0.8099,
+          0.9754
+        ],
+        "specificity": 0.9512,
+        "specificity_wilson95_sample_level": [
+          0.8386,
+          0.9865
+        ]
+      },
+      {
+        "task": "Adenoma_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9753,
+        "tp": 39,
+        "fn": 3,
+        "tn": 40,
+        "fp": 1,
+        "sensitivity": 0.9286,
+        "sensitivity_wilson95_sample_level": [
+          0.8099,
+          0.9754
+        ],
+        "specificity": 0.9756,
+        "specificity_wilson95_sample_level": [
+          0.874,
+          0.9957
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9954,
+        "tp": 61,
+        "fn": 3,
+        "tn": 40,
+        "fp": 1,
+        "sensitivity": 0.9531,
+        "sensitivity_wilson95_sample_level": [
+          0.871,
+          0.9839
+        ],
+        "specificity": 0.9756,
+        "specificity_wilson95_sample_level": [
+          0.874,
+          0.9957
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9928,
+        "tp": 60,
+        "fn": 4,
+        "tn": 39,
+        "fp": 2,
+        "sensitivity": 0.9375,
+        "sensitivity_wilson95_sample_level": [
+          0.85,
+          0.9754
+        ],
+        "specificity": 0.9512,
+        "specificity_wilson95_sample_level": [
+          0.8386,
+          0.9865
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.987,
+        "tp": 55,
+        "fn": 9,
+        "tn": 40,
+        "fp": 1,
+        "sensitivity": 0.8594,
+        "sensitivity_wilson95_sample_level": [
+          0.7538,
+          0.9242
+        ],
+        "specificity": 0.9756,
+        "specificity_wilson95_sample_level": [
+          0.874,
+          0.9957
+        ]
+      }
+    ],
+    "GSE193535": [
+      {
+        "task": "CRC_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9172,
+        "tp": 48,
+        "fn": 6,
+        "tn": 44,
+        "fp": 10,
+        "sensitivity": 0.8889,
+        "sensitivity_wilson95_sample_level": [
+          0.7781,
+          0.9481
+        ],
+        "specificity": 0.8148,
+        "specificity_wilson95_sample_level": [
+          0.6916,
+          0.8962
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9,
+        "tp": 49,
+        "fn": 5,
+        "tn": 32,
+        "fp": 22,
+        "sensitivity": 0.9074,
+        "sensitivity_wilson95_sample_level": [
+          0.8009,
+          0.9598
+        ],
+        "specificity": 0.5926,
+        "specificity_wilson95_sample_level": [
+          0.4597,
+          0.7132
+        ]
+      },
+      {
+        "task": "CRC_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.8774,
+        "tp": 54,
+        "fn": 0,
+        "tn": 2,
+        "fp": 52,
+        "sensitivity": 1.0,
+        "sensitivity_wilson95_sample_level": [
+          0.9336,
+          1.0
+        ],
+        "specificity": 0.037,
+        "specificity_wilson95_sample_level": [
+          0.0102,
+          0.1254
+        ]
+      }
+    ],
+    "GSE44076": [
+      {
+        "task": "Tumor_vs_AdjacentNormal",
+        "model": "RandomForest",
+        "roc_auc": 0.9999,
+        "tp": 97,
+        "fn": 1,
+        "tn": 98,
+        "fp": 0,
+        "sensitivity": 0.9898,
+        "sensitivity_wilson95_sample_level": [
+          0.9444,
+          0.9982
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9623,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_AdjacentNormal",
+        "model": "LightGBM",
+        "roc_auc": 0.9996,
+        "tp": 94,
+        "fn": 4,
+        "tn": 98,
+        "fp": 0,
+        "sensitivity": 0.9592,
+        "sensitivity_wilson95_sample_level": [
+          0.8997,
+          0.984
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9623,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_AdjacentNormal",
+        "model": "XGBoost",
+        "roc_auc": 0.9984,
+        "tp": 77,
+        "fn": 21,
+        "tn": 98,
+        "fp": 0,
+        "sensitivity": 0.7857,
+        "sensitivity_wilson95_sample_level": [
+          0.6945,
+          0.8554
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9623,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_AllNormal",
+        "model": "RandomForest",
+        "roc_auc": 0.9999,
+        "tp": 97,
+        "fn": 1,
+        "tn": 148,
+        "fp": 0,
+        "sensitivity": 0.9898,
+        "sensitivity_wilson95_sample_level": [
+          0.9444,
+          0.9982
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9747,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_AllNormal",
+        "model": "LightGBM",
+        "roc_auc": 0.9997,
+        "tp": 94,
+        "fn": 4,
+        "tn": 148,
+        "fp": 0,
+        "sensitivity": 0.9592,
+        "sensitivity_wilson95_sample_level": [
+          0.8997,
+          0.984
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9747,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_AllNormal",
+        "model": "XGBoost",
+        "roc_auc": 0.9988,
+        "tp": 77,
+        "fn": 21,
+        "tn": 148,
+        "fp": 0,
+        "sensitivity": 0.7857,
+        "sensitivity_wilson95_sample_level": [
+          0.6945,
+          0.8554
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9747,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_Healthy",
+        "model": "RandomForest",
+        "roc_auc": 1.0,
+        "tp": 97,
+        "fn": 1,
+        "tn": 50,
+        "fp": 0,
+        "sensitivity": 0.9898,
+        "sensitivity_wilson95_sample_level": [
+          0.9444,
+          0.9982
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9287,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_Healthy",
+        "model": "LightGBM",
+        "roc_auc": 1.0,
+        "tp": 94,
+        "fn": 4,
+        "tn": 50,
+        "fp": 0,
+        "sensitivity": 0.9592,
+        "sensitivity_wilson95_sample_level": [
+          0.8997,
+          0.984
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9287,
+          1.0
+        ]
+      },
+      {
+        "task": "Tumor_vs_Healthy",
+        "model": "XGBoost",
+        "roc_auc": 0.9994,
+        "tp": 77,
+        "fn": 21,
+        "tn": 50,
+        "fp": 0,
+        "sensitivity": 0.7857,
+        "sensitivity_wilson95_sample_level": [
+          0.6945,
+          0.8554
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.9287,
+          1.0
+        ]
+      }
+    ],
+    "GSE39582": [
+      {
+        "task": "All_Tumors_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9996,
+        "tp": 560,
+        "fn": 6,
+        "tn": 19,
+        "fp": 0,
+        "sensitivity": 0.9894,
+        "sensitivity_wilson95_sample_level": [
+          0.9771,
+          0.9951
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.8318,
+          1.0
+        ]
+      },
+      {
+        "task": "All_Tumors_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.9984,
+        "tp": 516,
+        "fn": 50,
+        "tn": 19,
+        "fp": 0,
+        "sensitivity": 0.9117,
+        "sensitivity_wilson95_sample_level": [
+          0.8854,
+          0.9324
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.8318,
+          1.0
+        ]
+      },
+      {
+        "task": "All_Tumors_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9978,
+        "tp": 554,
+        "fn": 12,
+        "tn": 18,
+        "fp": 1,
+        "sensitivity": 0.9788,
+        "sensitivity_wilson95_sample_level": [
+          0.9633,
+          0.9878
+        ],
+        "specificity": 0.9474,
+        "specificity_wilson95_sample_level": [
+          0.7536,
+          0.9906
+        ]
+      },
+      {
+        "task": "Early_Stage_I_II_vs_Normal",
+        "model": "RandomForest",
+        "roc_auc": 0.9996,
+        "tp": 294,
+        "fn": 3,
+        "tn": 19,
+        "fp": 0,
+        "sensitivity": 0.9899,
+        "sensitivity_wilson95_sample_level": [
+          0.9707,
+          0.9966
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.8318,
+          1.0
+        ]
+      },
+      {
+        "task": "Early_Stage_I_II_vs_Normal",
+        "model": "LightGBM",
+        "roc_auc": 0.9988,
+        "tp": 290,
+        "fn": 7,
+        "tn": 18,
+        "fp": 1,
+        "sensitivity": 0.9764,
+        "sensitivity_wilson95_sample_level": [
+          0.9522,
+          0.9885
+        ],
+        "specificity": 0.9474,
+        "specificity_wilson95_sample_level": [
+          0.7536,
+          0.9906
+        ]
+      },
+      {
+        "task": "Early_Stage_I_II_vs_Normal",
+        "model": "XGBoost",
+        "roc_auc": 0.9987,
+        "tp": 267,
+        "fn": 30,
+        "tn": 19,
+        "fp": 0,
+        "sensitivity": 0.899,
+        "sensitivity_wilson95_sample_level": [
+          0.8595,
+          0.9283
+        ],
+        "specificity": 1.0,
+        "specificity_wilson95_sample_level": [
+          0.8318,
+          1.0
+        ]
+      }
+    ]
+  },
+  "profiles": {
+    "GSE42752": {
+      "platform": [
+        "GPL13534"
+      ],
+      "pubmed": [
+        "23867710"
+      ],
+      "n_samples": 63,
+      "source_name_counts": {
+        "colon biopsy, from cancer patient, normal": 22,
+        "colon biopsy, adenocarcinoma": 22,
+        "colon biopsy, normal": 19
+      },
+      "characteristic_tissue": {
+        "normal colon": 41,
+        "colon adenocarcinoma": 22
+      },
+      "characteristic_cancer patient": {
+        "yes": 44,
+        "no": 19
+      },
+      "note_pairing": "22 tumours, 22 normals from the same cancer patients, 19 normals from cancer-free individuals"
+    },
+    "GSE44076": {
+      "platform": [
+        "GPL13667"
+      ],
+      "pubmed": [
+        "25215506",
+        "25253512",
+        "24597571",
+        "24760461",
+        "24839936",
+        "30283144",
+        "34419169",
+        "36182938"
+      ],
+      "n_samples": 246,
+      "source_name_counts": {
+        "Normal distant colon mucosa cells": 98,
+        "Primary colon adenocarcinoma cells": 98,
+        "Healthy colon mucosa cells": 50
+      },
+      "groups": {
+        "adjacent_normal": 98,
+        "tumor": 98,
+        "healthy": 50
+      },
+      "stage_by_group": {
+        "adjacent_normal": {
+          "--": 98
+        },
+        "healthy": {
+          "--": 50
+        },
+        "tumor": {
+          "IIA": 90,
+          "IIB": 8
+        }
+      },
+      "donor_structure": {
+        "n_tumor_donors": 98,
+        "n_adjacent_normal_donors": 98,
+        "n_tumor_donors_with_adjacent_normal": 98,
+        "n_healthy_donors": 50,
+        "healthy_donors_also_tumor_or_adjacent": 0
+      },
+      "age_by_group_mean": {
+        "adjacent_normal": 70.54081632653062,
+        "healthy": 62.5,
+        "tumor": 70.54081632653062
+      },
+      "sex_by_group": {
+        "adjacent_normal": {
+          "Male": 71,
+          "Female": 27
+        },
+        "healthy": {
+          "Male": 27,
+          "Female": 23
+        },
+        "tumor": {
+          "Male": 71,
+          "Female": 27
+        }
+      },
+      "location_by_group": {
+        "adjacent_normal": {
+          "Left": 60,
+          "Right": 38
+        },
+        "healthy": {
+          "Right": 27,
+          "Left": 23
+        },
+        "tumor": {
+          "Left": 60,
+          "Right": 38
+        }
+      }
+    },
+    "GSE39582": {
+      "platform": [
+        "GPL570"
+      ],
+      "pubmed": [
+        "23700391"
+      ],
+      "n_samples": 585,
+      "source_name_counts": {
+        "Frozen tissue of primary colorectal Adenocarcinoma (discovery)": 443,
+        "Frozen tissue of primary colorectal Adenocarcinoma (validation)": 123,
+        "Frozen tissue of non tumoral colorectal mucosa": 19
+      },
+      "tnm_stage_by_group": {
+        "tumor": {
+          "2": 264,
+          "3": 205,
+          "4": 60,
+          "1": 33,
+          "0": 4
+        },
+        "normal": {
+          "2": 7,
+          "1": 5,
+          "3": 5,
+          "N/A": 2
+        }
+      },
+      "rna_extraction_method_by_group": {
+        "tumor": {
+          "Manual-Rneasy Mini (Qiagen)": 156,
+          "Manual-Trizol": 147,
+          "TriReagent & Manual-Rneasy Mini (Qiagen)": 134,
+          "Manual-Rneasy Micro (Qiagen)": 96,
+          "RNA NOW": 19,
+          "Manual-Cesium Chloride": 14
+        },
+        "normal": {
+          "E3": 17,
+          "": 2
+        }
+      },
+      "dataset_split_by_group": {
+        "tumor": {
+          "discovery": 443,
+          "validation": 123
+        },
+        "normal": {
+          "Non Tumoral": 19
+        }
+      },
+      "age_by_group_mean": {
+        "tumor": 66.90601769911504,
+        "normal": 68.15789473684211
+      },
+      "sex_by_group": {
+        "tumor": {
+          "Male": 310,
+          "Female": 256
+        },
+        "normal": {
+          "Male": 12,
+          "Female": 7
+        }
+      }
+    },
+    "GSE193535": {
+      "platform": [
+        "GPL13534"
+      ],
+      "pubmed": [
+        "35054365"
+      ],
+      "n_samples": 108,
+      "source_name_counts": {
+        "CRC tissue": 54,
+        "Normal tissue": 54
+      },
+      "characteristic_gender": {
+        "F": 64,
+        "M": 44
+      },
+      "characteristic_disease state": {
+        "Normal": 54,
+        "Tumor": 52,
+        "Tumour": 2
+      },
+      "n_pair_ids": 54,
+      "n_pair_ids_with_two_samples": 54
+    },
+    "GSE48684": {
+      "platform": [
+        "GPL13534"
+      ],
+      "n_samples": 147,
+      "groups": {
+        "CRC": 64,
+        "Adenoma": 42,
+        "Normal": 41
+      },
+      "source_name_counts": {
+        "colorectal mucosa": 147
+      },
+      "characteristic_fields": [
+        "Stage",
+        "colon region",
+        "disease status",
+        "gender",
+        "tissue"
+      ],
+      "gender_by_group": {
+        "Adenoma": {
+          "Female": 20,
+          "female": 9,
+          "male": 7,
+          "Male": 6
+        },
+        "CRC": {
+          "Female": 41,
+          "Male": 23
+        },
+        "Normal": {
+          "Male": 22,
+          "Female": 19
+        }
+      },
+      "tissue_by_group": {
+        "Adenoma": {
+          "colorectal mucosa": 42
+        },
+        "CRC": {
+          "colorectal mucosa": 64
+        },
+        "Normal": {
+          "colorectal mucosa": 41
+        }
+      },
+      "Stage_by_group": {
+        "Adenoma": {
+          "nan": 42
+        },
+        "CRC": {
+          "IV": 24,
+          "III": 19,
+          "II": 18,
+          "I": 3
+        },
+        "Normal": {
+          "nan": 41
+        }
+      }
+    }
+  },
+  "verification_level": "source code, GEO metadata and a data-level duplicate check on 5,000 probes. External models were NOT rerun in Phase 01.",
+  "unusually_high_auc_assessment": "AUC 0.998 to 1.0 on GSE44076 and GSE39582 matches the large tumour-vs-mucosa transcriptional contrast in frozen bulk tissue. No leakage path was found. Residual explanations are the GSE39582 extraction confound, the narrow GSE44076 spectrum, and per-sample z-scoring. A high AUC here does not support a screening claim."
+}
