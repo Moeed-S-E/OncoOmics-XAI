@@ -1,0 +1,60 @@
+# OncoOmics XAI portal theme. Light only; see src/oncoomics/portal/theme.py for the
+# matching custom CSS and chart palette. Keep the two files in sync.
+
+[theme]
+base = "light"
+primaryColor = "#18206F"            # deep navy: primary actions, active controls
+backgroundColor = "#FCF6EE"         # warm ivory canvas
+secondaryBackgroundColor = "#FFFFFF" # white surfaces: inputs, sidebar
+textColor = "#252525"               # charcoal body text
+borderColor = "#E8E2DA"
+dataframeBorderColor = "#E8E2DA"
+dataframeHeaderBackgroundColor = "#F3EDE4"
+dataframeHeaderTextColor = "#18206F"
+linkColor = "#18206F"
+linkUnderline = true
+codeTextColor = "#18206F"
+codeBackgroundColor = "#F3EDE4"
+
+font = "sans-serif"
+headingFont = "sans-serif"
+baseFontSize = 15
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 700
+headingFontSizes = ["2.1rem", "1.55rem", "1.2rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 700, 650, 650, 600, 600]
+
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "2.5rem"
+
+# Status colours. Streamlit's alert boxes read these, so they are remapped to the
+# palette: warnings use muted coral, notes use navy, errors use deep red. Nothing
+# is green, so an unverified check can never look like a pass.
+redColor = "#BD1E1E"
+redTextColor = "#BD1E1E"
+redBackgroundColor = "#F7E3E1"
+orangeColor = "#D88373"
+orangeTextColor = "#8A3F30"
+orangeBackgroundColor = "#F8E8E3"
+yellowColor = "#D88373"
+yellowTextColor = "#8A3F30"
+yellowBackgroundColor = "#F8E8E3"
+blueColor = "#18206F"
+blueTextColor = "#18206F"
+blueBackgroundColor = "#ECEDF6"
+greenColor = "#18206F"
+greenTextColor = "#18206F"
+greenBackgroundColor = "#ECEDF6"
+violetColor = "#5D77D5"
+violetTextColor = "#18206F"
+violetBackgroundColor = "#ECEDF6"
+grayColor = "#77736E"
+grayTextColor = "#5C5853"
+grayBackgroundColor = "#F3EDE4"
+
+chartCategoricalColors = ["#18206F", "#D88373", "#77736E", "#5D77D5", "#BD1E1E", "#B9B2A8"]
+chartSequentialColors = ["#F3EDE4", "#DDDBEA", "#C2C6E0", "#A2A9D0", "#7F89BF", "#5D67A8", "#434C93", "#2D3580", "#18206F", "#10175A"]
+chartDivergingColors = ["#18206F", "#4A5499", "#8D94C4", "#C9CBE2", "#F3EDE4", "#F0CFC7", "#E5A89B", "#D88373", "#B8604F", "#8A3F30"]

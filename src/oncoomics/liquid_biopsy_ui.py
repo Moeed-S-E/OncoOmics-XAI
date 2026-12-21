@@ -6,6 +6,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from oncoomics.portal import theme
+
 BENCHMARK_CSV = Path("reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv")
 PLASMA_XAI_JSON = Path("reports/liquid_biopsy/explainability/gse174302_patient_explanations.json")
 PLASMA_UNC_CSV = Path("reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv")
@@ -18,11 +20,17 @@ PLASMA_PW_CSV = Path("reports/integration/pathway_analysis/gse174302_plasma_path
 
 
 def render_liquid_biopsy_tab() -> None:
+    theme.divider()
     st.header("Liquid Biopsy — GSE174302 Plasma cfRNA")
+    theme.notice(
+        "Internally evaluated only. All CRC samples come from one collection centre, so the scores below "
+        "partly reflect centre rather than disease. Not externally validated.",
+        lead="Read with caution.",
+    )
     st.caption("5-fold stratified CV on intron-spanning cfRNA (54 CRC, 46 Healthy, 130 Other Cancers).")
 
     if not BENCHMARK_CSV.exists():
-        st.warning(f"Missing benchmark file: {BENCHMARK_CSV}")
+        st.warning("The blood-test benchmark results are not available.")
         return
 
     bench = pd.read_csv(BENCHMARK_CSV)
@@ -37,15 +45,15 @@ def render_liquid_biopsy_tab() -> None:
     c4.metric("Brier Score", f"{best['brier_score']:.4f}")
 
     st.subheader("Benchmark Comparison (5-Fold CV)")
-    st.dataframe(sub, use_container_width=True, hide_index=True)
+    st.dataframe(sub, width="stretch", hide_index=True)
 
     col_a, col_b = st.columns(2)
     roc_img = Path("reports/liquid_biopsy/benchmarks/gse174302_cfrna_roc_pr_curves.png")
     cal_img = Path("reports/liquid_biopsy/explainability/gse174302_calibration_curve.png")
     if roc_img.exists():
-        col_a.image(str(roc_img), caption="ROC & PR Curves", use_container_width=True)
+        col_a.image(str(roc_img), caption="ROC & PR Curves", width="stretch")
     if cal_img.exists():
-        col_b.image(str(cal_img), caption="Calibration Curve (CRC vs. Healthy)", use_container_width=True)
+        col_b.image(str(cal_img), caption="Calibration Curve (CRC vs. Healthy)", width="stretch")
 
     if PLASMA_XAI_JSON.exists():
         st.subheader("Patient-Level Plasma cfRNA Explanations & Uncertainty")
@@ -71,21 +79,22 @@ def render_liquid_biopsy_tab() -> None:
                 f"**Disease:** {row['disease']} | **Pred CRC Prob:** `{row['pred_prob']:.1%}` "
                 f"| **Outcome:** `{row['outcome_group']}` | **Entropy:** `{row['entropy_bits']:.4f} bits`"
             )
-            st.dataframe(pd.DataFrame(all_patients[label]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(all_patients[label]), width="stretch", hide_index=True)
 
     if PLASMA_BIOMARKERS_CSV.exists():
         st.subheader("Top Stable Plasma mRNA Biomarkers (≥4/5 Folds)")
         st.caption(
             "Features selected by a model trained where hospital and disease overlap. In the Phase 02 audit all "
             "110 features stable in 5/5 folds differ between healthy samples from two hospitals. "
-            "These are predictive features, not validated CRC biomarkers (see docs/cfrna_audit.md)."
+            "These are predictive features, not validated CRC biomarkers."
         )
         bio = pd.read_csv(PLASMA_BIOMARKERS_CSV)
         fold_col = "plasma_fold_count" if "plasma_fold_count" in bio.columns else "fold_count"
-        st.dataframe(bio[bio[fold_col] >= 4].head(25), use_container_width=True, hide_index=True)
+        st.dataframe(bio[bio[fold_col] >= 4].head(25), width="stretch", hide_index=True)
 
 
 def render_cross_compartment_tab() -> None:
+    theme.divider()
     st.header("Tissue–Plasma Cross-Compartment Integration")
     st.caption("Comparison of TCGA-COAD tissue biomarkers against GSE174302 plasma cfRNA signatures.")
 
@@ -105,15 +114,15 @@ def render_cross_compartment_tab() -> None:
         tiers = ["All"] + ev["evidence_tier"].dropna().unique().tolist()
         sel_tier = st.selectbox("Filter by Evidence Tier", tiers, key="cc_tier")
         view = ev if sel_tier == "All" else ev[ev["evidence_tier"] == sel_tier]
-        st.dataframe(view.head(50), use_container_width=True, hide_index=True)
+        st.dataframe(view.head(50), width="stretch", hide_index=True)
 
     col_a, col_b = st.columns(2)
     tier_img = Path("reports/integration/biomarker_evidence/cross_compartment_tier_breakdown.png")
     top20_img = Path("reports/integration/biomarker_evidence/cross_compartment_top20_scores.png")
     if tier_img.exists():
-        col_a.image(str(tier_img), caption="Biomarker Evidence Tiers", use_container_width=True)
+        col_a.image(str(tier_img), caption="Biomarker Evidence Tiers", width="stretch")
     if top20_img.exists():
-        col_b.image(str(top20_img), caption="Top 20 Cross-Compartment Biomarkers", use_container_width=True)
+        col_b.image(str(top20_img), caption="Top 20 Cross-Compartment Biomarkers", width="stretch")
 
     if PLASMA_PW_CSV.exists():
         st.subheader("Top Enriched Plasma cfRNA Pathways (FDR < 0.05)")
@@ -121,6 +130,6 @@ def render_cross_compartment_tab() -> None:
         sig_pw = pw_df[pw_df["Adjusted P-value"] < 0.05].sort_values("Adjusted P-value")
         st.dataframe(
             sig_pw[["biomarker_source", "Gene_set", "Term", "Overlap", "Adjusted P-value", "Genes"]].head(25),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
