@@ -509,14 +509,40 @@
       "status": "passed"
     },
     {
-      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "detail": "No known identifiers found in presentation artifacts.",
+      "evidence": {
+        "patterns": [
+          "biosample_accession",
+          "geo_sample_accession",
+          "plasma_sample_key",
+          "sra_accession",
+          "tcga_sample_barcode"
+        ],
+        "presentation_files": [
+          "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+          "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+          "reports/shap_patient_examples.json"
+        ],
+        "scanned_files": 129
+      },
       "name": "presentation privacy scan",
-      "status": "warning"
+      "status": "passed"
     },
     {
-      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
-      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
-      "status": "not_run"
+      "detail": "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+      "evidence": {
+        "bytes": 1,
+        "key": "shared_sig_pathways_count",
+        "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "value": 0
+      },
+      "name": "empty artifact: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
+      "status": "passed"
+    },
+    {
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "name": "documentation and portal source identifier scan",
+      "status": "warning"
     },
     {
       "detail": "Installed distribution found.",
@@ -684,11 +710,15 @@
       "version": "3.4.1"
     },
     {
-      "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
-      "detail": "Git commit resolved; working tree has uncommitted changes.",
-      "evidence": null,
+      "commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+      "detail": "Git commit resolved; working tree is clean (audit output directory excluded).",
+      "evidence": {
+        "branch": "cleanup/phase-07-post-merge",
+        "commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+        "working_tree": "clean"
+      },
       "name": "git metadata",
-      "status": "warning"
+      "status": "passed"
     },
     {
       "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
@@ -805,6 +835,109 @@
       "path": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
       "recorded_sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545",
       "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/pipelines/tissue",
+          "tests/test_patient_groups.py",
+          "tests/test_manifest.py",
+          "docs/status.md"
+        ]
+      },
+      "name": "inventory references: TCGA-COAD tissue pipeline",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/tissue_audit.py",
+          "tests/test_tissue_audit.py",
+          "docs/tissue_audit.md"
+        ]
+      },
+      "name": "inventory references: tissue patient-grouped evaluation",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/external_cohort_audit.py",
+          "tests/test_tissue_audit.py",
+          "docs/status.md"
+        ]
+      },
+      "name": "inventory references: five external tissue GEO evaluations",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/cfrna_audit.py",
+          "tests/test_cfrna_audit.py",
+          "tests/test_cfrna_external.py",
+          "docs/cfrna_audit.md"
+        ]
+      },
+      "name": "inventory references: GSE174302 cfRNA audit and internal evaluation",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/cfdna_audit.py",
+          "tests/test_cfdna_audit.py",
+          "docs/cfdna_methylation_audit.md"
+        ]
+      },
+      "name": "inventory references: GSE124600 5mC audit",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/integration/plasma_multiomics",
+          "tests/test_plasma_multiomics.py",
+          "docs/plasma_multiomics_integration.md"
+        ]
+      },
+      "name": "inventory references: GSE186607 plasma evidence integration",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "tests/test_biomarker_intelligence.py",
+          "docs/biomarker_intelligence.md"
+        ]
+      },
+      "name": "inventory references: biomarker intelligence evidence schema",
+      "status": "passed"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "app.py",
+          "src/oncoomics/portal/pages.py",
+          "tests/test_portal.py",
+          "docs/portal_guide.md"
+        ]
+      },
+      "name": "inventory references: Streamlit report exploration",
+      "status": "passed"
+    },
+    {
+      "detail": "The audit generator does not run pytest; executed results are in the phase report.",
+      "name": "test execution",
+      "status": "not_run"
     }
   ],
   "leakage": "Previously reported tissue grouped-split audit remains unchanged; plasma CV is sample-level and centre-confounded.",
@@ -816,8 +949,8 @@
   ],
   "not_run": [
     {
-      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
-      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+      "detail": "The audit generator does not run pytest; executed results are in the phase report.",
+      "name": "test execution"
     },
     {
       "detail": "Raw data were not re-downloaded or reprocessed.",
@@ -1139,6 +1272,35 @@
       "name": "reports/tissue/audit/model_evaluation_metrics.csv"
     },
     {
+      "detail": "No known identifiers found in presentation artifacts.",
+      "evidence": {
+        "patterns": [
+          "biosample_accession",
+          "geo_sample_accession",
+          "plasma_sample_key",
+          "sra_accession",
+          "tcga_sample_barcode"
+        ],
+        "presentation_files": [
+          "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+          "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+          "reports/shap_patient_examples.json"
+        ],
+        "scanned_files": 129
+      },
+      "name": "presentation privacy scan"
+    },
+    {
+      "detail": "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+      "evidence": {
+        "bytes": 1,
+        "key": "shared_sig_pathways_count",
+        "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "value": 0
+      },
+      "name": "empty artifact: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    },
+    {
       "detail": "Installed distribution found.",
       "evidence": {
         "installed_version": "2026.11.0",
@@ -1259,6 +1421,15 @@
       "name": "xgboost-cpu"
     },
     {
+      "detail": "Git commit resolved; working tree is clean (audit output directory excluded).",
+      "evidence": {
+        "branch": "cleanup/phase-07-post-merge",
+        "commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+        "working_tree": "clean"
+      },
+      "name": "git metadata"
+    },
+    {
       "detail": "Recorded SHA-256 matches the current file.",
       "evidence": {
         "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee"
@@ -1327,6 +1498,96 @@
         "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545"
       },
       "name": "plasma_multiomics"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/pipelines/tissue",
+          "tests/test_patient_groups.py",
+          "tests/test_manifest.py",
+          "docs/status.md"
+        ]
+      },
+      "name": "inventory references: TCGA-COAD tissue pipeline"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/tissue_audit.py",
+          "tests/test_tissue_audit.py",
+          "docs/tissue_audit.md"
+        ]
+      },
+      "name": "inventory references: tissue patient-grouped evaluation"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/external_cohort_audit.py",
+          "tests/test_tissue_audit.py",
+          "docs/status.md"
+        ]
+      },
+      "name": "inventory references: five external tissue GEO evaluations"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/cfrna_audit.py",
+          "tests/test_cfrna_audit.py",
+          "tests/test_cfrna_external.py",
+          "docs/cfrna_audit.md"
+        ]
+      },
+      "name": "inventory references: GSE174302 cfRNA audit and internal evaluation"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/evaluation/cfdna_audit.py",
+          "tests/test_cfdna_audit.py",
+          "docs/cfdna_methylation_audit.md"
+        ]
+      },
+      "name": "inventory references: GSE124600 5mC audit"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "src/oncoomics/integration/plasma_multiomics",
+          "tests/test_plasma_multiomics.py",
+          "docs/plasma_multiomics_integration.md"
+        ]
+      },
+      "name": "inventory references: GSE186607 plasma evidence integration"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "tests/test_biomarker_intelligence.py",
+          "docs/biomarker_intelligence.md"
+        ]
+      },
+      "name": "inventory references: biomarker intelligence evidence schema"
+    },
+    {
+      "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+      "evidence": {
+        "verified_paths": [
+          "app.py",
+          "src/oncoomics/portal/pages.py",
+          "tests/test_portal.py",
+          "docs/portal_guide.md"
+        ]
+      },
+      "name": "inventory references: Streamlit report exploration"
     }
   ],
   "remaining_failures": [],
@@ -1376,12 +1637,8 @@
   "unsupported_claims": "No independent clinical validation, causal mechanism or treatment recommendation is asserted.",
   "warnings": [
     {
-      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
-      "name": "presentation privacy scan"
-    },
-    {
-      "detail": "Git commit resolved; working tree has uncommitted changes.",
-      "name": "git metadata"
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "name": "documentation and portal source identifier scan"
     },
     {
       "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",

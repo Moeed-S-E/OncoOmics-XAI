@@ -32,6 +32,7 @@ from oncoomics.portal.privacy import (
     redact_structured_reports,
     redact_text,
     scan_report_tree,
+    scan_text_tree,
 )
 
 HISTORICAL_ID_REPORTS = (
@@ -79,7 +80,12 @@ def test_privacy_scan_covers_presentation_artifacts():
     assert len(report["scanned_files"]) >= 100
     assert report["presentation_failures"] == []
     assert report["retained_identifiers_outside_presentation"] == []
-    assert len(report["unscannable_outside_presentation"]) == 1
+    assert report["unscannable_outside_presentation"] == []
+    empty = {item["path"]: item for item in report["empty_files"]}
+    shared = "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    assert empty[shared]["status"] == "empty"
+    assert empty[shared]["expected_empty_verified"] is True
+    assert report["unverified_empty_files"] == []
     assert {
         item["path"] for item in report["scanned_files"]
     } >= {str(path) for path in REDACTED_HISTORICAL_REPORTS}
@@ -92,7 +98,9 @@ def test_privacy_scan_covers_presentation_artifacts():
         if item["identifier_counts"] is not None
     )
     validation = portal_data_validation()
-    assert any(item["status"] == "not_run" for item in validation["checks"])
+    empty_check = next(c for c in validation["checks"] if c["name"] == f"empty artifact: {shared}")
+    assert empty_check["status"] == "passed"
+    assert empty_check["evidence"]["value"] == 0
 
 
 def test_privacy_scan_detects_tcga_barcodes_in_structured_presentation_data(tmp_path):
@@ -233,6 +241,7 @@ def test_missing_runtime_dependencies_come_from_dependency_checks():
     ]
     inventory = audit.repository_inventory(dependencies)
     assert inventory["missing_runtime_dependencies"] == ["missing-package"]
+    assert inventory["automatically_verified"]["missing_runtime_dependencies"] == ["missing-package"]
 
 
 def test_model_provenance_reports_real_paths_and_hashes(tmp_path):
@@ -393,7 +402,8 @@ def test_reproducibility_manifest_separates_execution_metadata():
     manifest = reproducibility_manifest()
     assert "execution_metadata" in manifest
     provenance = manifest["deterministic_provenance"]
-    assert provenance["repository"]["python_version"]
+    assert "python_version" not in provenance["repository"]
+    assert manifest["execution_metadata"]["python_version"]
     assert "generated_at_utc" not in provenance
     assert "generated_at_utc" in manifest["execution_metadata"]
     assert provenance["available_model_artifacts"]["status"] in {"passed", "warning"}
@@ -411,3 +421,169 @@ def test_portal_source_does_not_select_raw_sample_ids():
     assert examples is not None
     assert examples["all_patients"]
     assert all(label.startswith("Redacted sample ") for label in examples["all_patients"])
+
+
+def test_empty_report_is_distinct_from_clean_and_unverified_is_a_warning(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "unexplained.csv").write_text("\n")
+    (reports / "clean.csv").write_text("a,b\n1,2\n")
+    report = scan_report_tree(reports)
+    by_path = {item["path"]: item["status"] for item in report["scanned_files"]}
+    assert by_path["reports/unexplained.csv"] == "empty"
+    assert by_path["reports/clean.csv"] == "passed"
+    assert report["unverified_empty_files"] == ["reports/unexplained.csv"]
+    assert report["status"] == "warning"
+
+
+def test_empty_file_is_verified_only_when_summary_confirms(tmp_path):
+    target = tmp_path / "reports/integration/pathway_analysis"
+    target.mkdir(parents=True)
+    (target / "tissue_plasma_shared_pathways.csv").write_text("\n")
+    summary = target / "pathway_convergence_summary.json"
+    summary.write_text(json.dumps({"shared_sig_pathways_count": 3}))
+    report = scan_report_tree(tmp_path / "reports")
+    assert report["empty_files"][0]["expected_empty_verified"] is False
+    summary.write_text(json.dumps({"shared_sig_pathways_count": 0}))
+    report = scan_report_tree(tmp_path / "reports")
+    assert report["empty_files"][0]["expected_empty_verified"] is True
+    summary.unlink()
+    report = scan_report_tree(tmp_path / "reports")
+    assert report["empty_files"][0]["expected_empty_verified"] is False
+
+
+def test_unparseable_report_is_not_scanned_and_never_clean(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "broken.json").write_text("{not json")
+    report = scan_report_tree(reports)
+    assert report["scanned_files"][0]["status"] == "not_scanned"
+    assert report["status"] == "warning"
+    validation = portal_data_validation(tmp_path, report)
+    assert any(
+        c["name"] == "identifier scan: reports/broken.json" and c["status"] == "not_run"
+        for c in validation["checks"]
+    )
+    assert validation["status"] != "passed"
+
+
+def test_empty_presentation_artifact_fails(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "shap_patient_examples.json").write_text("")
+    assert scan_report_tree(reports)["status"] == "failed"
+
+
+def test_text_scan_reports_counts_without_echoing_identifiers(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "note.md").write_text("example GSM1234567 here")
+    (docs / "ok.md").write_text("nothing here")
+    result = scan_text_tree(tmp_path)
+    assert result["status"] == "warning"
+    assert result["files_with_identifiers"] == [
+        {"path": "docs/note.md", "identifier_counts": {"geo_sample_accession": 1}}
+    ]
+    assert "GSM1234567" not in json.dumps(result)
+
+
+def _git_repo(path):
+    for cmd in (
+        ["git", "init", "-q"],
+        ["git", "config", "user.email", "t@example.org"],
+        ["git", "config", "user.name", "t"],
+    ):
+        subprocess.run(cmd, cwd=path, check=True)
+    (path / "f.txt").write_text("x")
+    subprocess.run(["git", "add", "."], cwd=path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=path, check=True)
+
+
+def test_git_metadata_distinguishes_clean_and_dirty(tmp_path):
+    _git_repo(tmp_path)
+    clean = git_metadata(tmp_path)
+    assert clean["working_tree"] == "clean"
+    assert clean["status"] == "passed"
+    assert clean["reproducible_from_clean_checkout"] is True
+    assert clean["branch"]
+    (tmp_path / "f.txt").write_text("changed")
+    dirty = git_metadata(tmp_path)
+    assert dirty["working_tree"] == "dirty"
+    assert dirty["status"] == "warning"
+    assert dirty["dirty_paths"] == ["f.txt"]
+    assert dirty["reproducible_from_clean_checkout"] is False
+    assert "not a clean-checkout" in dirty["detail"]
+
+
+def test_audit_output_directory_does_not_make_tree_dirty(tmp_path):
+    _git_repo(tmp_path)
+    out = tmp_path / "reports/final_audit"
+    out.mkdir(parents=True)
+    (out / "x.json").write_text("{}")
+    result = git_metadata(tmp_path, Path("reports/final_audit"))
+    assert result["working_tree"] == "clean"
+    assert result["excluded_from_dirty_check"] == "reports/final_audit"
+
+
+def test_manifest_keeps_environment_details_out_of_deterministic_provenance():
+    manifest = reproducibility_manifest()
+    deterministic = manifest["deterministic_provenance"]
+    assert "python_version" not in deterministic["repository"]
+    assert "python_version" in manifest["execution_metadata"]
+    assert "generated_at_utc" not in json.dumps(deterministic)
+    assert "reproducible_from_clean_checkout" in deterministic["repository"]
+
+
+def test_inventory_separates_manual_assessments_from_verified_checks():
+    inventory = audit.repository_inventory([])
+    manual = inventory["manually_assessed"]["components"]
+    assert manual
+    assert all(item["status"] == "manually_assessed" for item in manual)
+    assert all(item["source_document"] for item in manual)
+    assert not any(item["status"] == "passed" for item in manual)
+    assert any(item["name"] == "test execution" for item in inventory["not_run"])
+    checks = inventory["automatically_verified"]["inventory_reference_checks"]
+    assert checks and all(c["status"] == "passed" and c["evidence"] for c in checks)
+
+
+def test_inventory_reference_check_fails_for_missing_paths(tmp_path):
+    results = audit.automated_inventory_checks(tmp_path)
+    assert results and all(c["status"] == "failed" for c in results)
+    assert "Missing" in results[0]["detail"]
+
+
+def test_manual_assessments_reference_existing_documents():
+    for item in audit.MANUAL_ASSESSMENTS:
+        assert Path(item["source"].split("#")[0]).is_file(), item["name"]
+
+
+def test_audit_provenance_records_two_commit_model(tmp_path):
+    _git_repo(tmp_path)
+    result = git_metadata(tmp_path)
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert result["source_commit"] == head
+    assert result["source_working_tree_clean"] is True
+    assert result["audit_artifacts_generated_after_source_commit"] is True
+    assert result["audit_artifacts_committed"] is False
+    assert result["audit_artifact_commit"] is None
+    (tmp_path / "f.txt").write_text("changed")
+    assert git_metadata(tmp_path)["source_working_tree_clean"] is False
+    assert git_metadata(tmp_path / "nonexistent-dir-xyz")["source_working_tree_clean"] is None
+
+
+def test_every_manual_judgement_has_status_source_and_assessed_value():
+    manual = audit.repository_inventory([])["manually_assessed"]
+    entries = list(manual["components"]) + list(manual["dataset_states"])
+    for key, value in manual.items():
+        if isinstance(value, dict):
+            entries.append(value)
+        else:
+            assert key in {"components", "dataset_states"}, f"{key} is not a structured judgement"
+    for entry in entries:
+        assert entry["status"] == "manually_assessed"
+        assert entry["source_document"]
+        assert entry.get("assessed_status") or entry.get("datasets")
+        assert Path(entry["source_document"].split("#")[0]).is_file()
+    assert manual["scientific_status"]["assessed_status"]

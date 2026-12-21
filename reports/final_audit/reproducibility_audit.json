@@ -176,7 +176,7 @@
         "status": "passed"
       }
     ],
-    "privacy": "No raw patient-level identifiers or personal metadata are included.",
+    "privacy": "See reports/final_audit/portal_data_validation.json (privacy_scan) for the derived scan result.",
     "random_seeds": {
       "configs/liquid_biopsy.yaml.random_state": 42,
       "configs/project.yaml.random_seed": 42,
@@ -1065,16 +1065,24 @@
       }
     ],
     "repository": {
-      "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
-      "python_version": "3.12.12",
-      "status": "warning",
-      "working_tree": "dirty"
+      "audit_artifact_commit": null,
+      "audit_artifacts_committed": false,
+      "audit_artifacts_generated_after_source_commit": true,
+      "branch": "cleanup/phase-07-post-merge",
+      "commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+      "dirty_paths": [],
+      "reproducible_from_clean_checkout": true,
+      "source_commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+      "source_working_tree_clean": true,
+      "status": "passed",
+      "working_tree": "clean"
     },
     "schema_version": "1.1"
   },
   "execution_metadata": {
-    "generated_at_utc": "2026-12-21T14:15:00.909059+00:00",
+    "generated_at_utc": "2026-12-21T15:07:05.114299+00:00",
     "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
-    "python_executable": "/home/moeed/Projects/bravo/.venv/bin/python3"
+    "python_executable": "/home/moeed/Projects/bravo/.venv/bin/python3",
+    "python_version": "3.12.12"
   }
 }

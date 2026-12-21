@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 from packaging.requirements import Requirement
 
-from .privacy import scan_report_tree
+from .privacy import scan_report_tree, scan_text_tree
 
 OUT = Path("reports/final_audit")
 ROOT = Path(".")
@@ -134,56 +134,86 @@ def sha256(path: Path) -> str | None:
     return digest.hexdigest()
 
 
-def git_metadata(root: Path = ROOT) -> dict[str, Any]:
+def _git(root: Path, *args: str) -> str | None:
     try:
         result = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-    except OSError as exc:
-        return {
-            "status": "warning",
-            "commit": None,
-            "working_tree": "unavailable",
-            "detail": f"Git metadata unavailable: {type(exc).__name__}",
-        }
-    if result.returncode != 0 or not result.stdout.strip():
-        return {
-            "status": "warning",
-            "commit": None,
-            "working_tree": "unavailable",
-            "detail": "Git commit could not be resolved from this working directory.",
-        }
-    try:
-        working_tree_result = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
+            ["git", *args], cwd=root, check=False, capture_output=True, text=True
         )
     except OSError:
-        working_tree_result = None
-    if working_tree_result is None or working_tree_result.returncode != 0:
-        working_tree = "unavailable"
-        status = "warning"
-        detail = "Git commit resolved, but working-tree state could not be checked."
-    else:
-        working_tree = "dirty" if working_tree_result.stdout.strip() else "clean"
-        status = "warning" if working_tree == "dirty" else "passed"
-        detail = (
-            "Git commit resolved; working tree has uncommitted changes."
-            if working_tree == "dirty"
-            else "Git commit resolved; working tree is clean."
-        )
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def git_metadata(root: Path = ROOT, output_dir: Path = OUT) -> dict[str, Any]:
+    """Git state plus the two-commit provenance fields. See `_git_state`."""
+    state = _git_state(root, output_dir)
+    clean = {"clean": True, "dirty": False}.get(state["working_tree"])
     return {
-        "status": status,
-        "commit": result.stdout.strip(),
-        "working_tree": working_tree,
-        "detail": detail,
+        **state,
+        "source_commit": state["commit"],
+        "source_working_tree_clean": clean,
+        "audit_artifacts_generated_after_source_commit": True,
+        # A report cannot know the commit that will later contain it. Resolve with
+        # `git log -1 --format=%H -- reports/final_audit` after committing.
+        "audit_artifacts_committed": False,
+        "audit_artifact_commit": None,
+        "audit_artifact_commit_note": (
+            "Not knowable at generation time. The source commit is the code and documentation "
+            "commit the audit ran on. Reports committed later do not change it."
+        ),
+    }
+
+
+def _git_state(root: Path = ROOT, output_dir: Path = OUT) -> dict[str, Any]:
+    """Resolve the commit, branch and working-tree state the audit runs against.
+
+    The audit output directory is excluded from the dirty check, because
+    regenerating the audit always rewrites it. The exclusion is recorded.
+    """
+    commit = (_git(root, "rev-parse", "HEAD") or "").strip()
+    try:
+        output_dir = (root / output_dir).resolve().relative_to(root.resolve())
+    except ValueError:
+        pass  # output outside the repository cannot dirty it
+    if not commit:
+        return {
+            "status": "warning",
+            "commit": None,
+            "branch": None,
+            "working_tree": "unavailable",
+            "dirty_paths": None,
+            "excluded_from_dirty_check": str(output_dir),
+            "reproducible_from_clean_checkout": False,
+            "detail": "Git commit could not be resolved from this working directory.",
+        }
+    branch = (_git(root, "rev-parse", "--abbrev-ref", "HEAD") or "").strip() or None
+    pathspec = ["."] if output_dir.is_absolute() else [".", f":(exclude){output_dir.as_posix()}"]
+    porcelain = _git(root, "status", "--porcelain", "--", *pathspec)
+    base = {
+        "commit": commit,
+        "branch": branch,
+        "excluded_from_dirty_check": str(output_dir),
+    }
+    if porcelain is None:
+        return {
+            **base, "status": "warning", "working_tree": "unavailable",
+            "dirty_paths": None, "reproducible_from_clean_checkout": False,
+            "detail": "Git commit resolved, but working-tree state could not be checked.",
+        }
+    dirty = [line[3:] for line in porcelain.splitlines() if line.strip()]
+    if dirty:
+        return {
+            **base, "status": "warning", "working_tree": "dirty",
+            "dirty_paths": dirty, "reproducible_from_clean_checkout": False,
+            "detail": (
+                f"Git commit resolved; {len(dirty)} path(s) differ from that commit. "
+                "This is not a clean-checkout result. Commit or stash, then regenerate."
+            ),
+        }
+    return {
+        **base, "status": "passed", "working_tree": "clean", "dirty_paths": [],
+        "reproducible_from_clean_checkout": True,
+        "detail": "Git commit resolved; working tree is clean (audit output directory excluded).",
     }
 
 
@@ -367,9 +397,57 @@ def model_artifacts(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+# Project-status classifications that cannot be inferred from code. Each entry
+# is a human judgement recorded with its source document. The audit does not
+# execute anything to confirm it, so it is never reported as `passed`.
+MANUAL_ASSESSMENTS: tuple[dict[str, Any], ...] = (
+    {"name": "TCGA-COAD tissue pipeline", "assessed": "implemented", "source": "docs/status.md#2-tissue-engine",
+     "paths": ("src/oncoomics/pipelines/tissue",), "tests": ("tests/test_patient_groups.py", "tests/test_manifest.py")},
+    {"name": "tissue patient-grouped evaluation", "assessed": "implemented", "source": "docs/tissue_audit.md",
+     "paths": ("src/oncoomics/evaluation/tissue_audit.py",), "tests": ("tests/test_tissue_audit.py",)},
+    {"name": "five external tissue GEO evaluations", "assessed": "implemented", "source": "docs/status.md#2-tissue-engine",
+     "paths": ("src/oncoomics/evaluation/external_cohort_audit.py",), "tests": ("tests/test_tissue_audit.py",)},
+    {"name": "GSE174302 cfRNA audit and internal evaluation", "assessed": "internally_evaluated", "source": "docs/cfrna_audit.md",
+     "paths": ("src/oncoomics/evaluation/cfrna_audit.py",), "tests": ("tests/test_cfrna_audit.py", "tests/test_cfrna_external.py")},
+    {"name": "GSE124600 5mC audit", "assessed": "internally_evaluated", "source": "docs/cfdna_methylation_audit.md",
+     "paths": ("src/oncoomics/evaluation/cfdna_audit.py",), "tests": ("tests/test_cfdna_audit.py",)},
+    {"name": "GSE186607 plasma evidence integration", "assessed": "implemented", "source": "docs/plasma_multiomics_integration.md",
+     "paths": ("src/oncoomics/integration/plasma_multiomics",), "tests": ("tests/test_plasma_multiomics.py",)},
+    {"name": "biomarker intelligence evidence schema", "assessed": "implemented", "source": "docs/biomarker_intelligence.md",
+     "paths": (), "tests": ("tests/test_biomarker_intelligence.py",)},
+    {"name": "Streamlit report exploration", "assessed": "implemented", "source": "docs/portal_guide.md",
+     "paths": ("app.py", "src/oncoomics/portal/pages.py"), "tests": ("tests/test_portal.py",)},
+)
+MANUAL_DATASET_STATES: dict[str, tuple[tuple[str, ...], str]] = {
+    "internally_evaluated": (("GSE174302", "GSE124600", "TCGA-COAD"), "docs/status.md"),
+    "blocked": (("GSE263030",), "docs/status.md"),
+    "deferred": (("GSE186595", "GSE211831", "GSE218999"), "docs/status.md"),
+}
+
+
+def automated_inventory_checks(root: Path = ROOT) -> list[dict[str, Any]]:
+    """Existence checks for the files behind each manual assessment.
+
+    These confirm that referenced source paths and test files exist. They do not
+    execute the tests or establish that the assessed status is correct.
+    """
+    results = []
+    for item in MANUAL_ASSESSMENTS:
+        referenced = [*item["paths"], *item["tests"], item["source"].split("#")[0]]
+        missing = [rel for rel in referenced if not (root / rel).exists()]
+        results.append(check(
+            f"inventory references: {item['name']}",
+            "failed" if missing else "passed",
+            f"Missing: {missing}" if missing else "All referenced source, test and document paths exist. Tests were not executed by this check.",
+            **({} if missing else {"evidence": {"verified_paths": referenced}}),
+        ))
+    return results
+
+
 def repository_inventory(
     dependencies: list[dict[str, Any]] | None = None,
     root: Path = ROOT,
+    git: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     dependencies = dependencies if dependencies is not None else declared_dependencies(root / "pyproject.toml")
     zero_byte_modules = sorted(
@@ -377,30 +455,60 @@ def repository_inventory(
         for path in (root / "src/oncoomics").rglob("*.py")
         if path.is_file() and path.stat().st_size == 0
     )
-    git = git_metadata(root)
+    git = git if git is not None else git_metadata(root)
+    manual = [
+        {
+            "name": item["name"],
+            "assessed_status": item["assessed"],
+            "status": "manually_assessed",
+            "source_document": item["source"],
+            "referenced_paths": [*item["paths"]],
+            "referenced_tests": [*item["tests"]],
+        }
+        for item in MANUAL_ASSESSMENTS
+    ]
     return {
         "git": git,
-        "implemented": [
-            "TCGA-COAD tissue pipeline",
-            "tissue patient-grouped evaluation",
-            "five external tissue GEO evaluations",
-            "GSE174302 cfRNA audit and internal evaluation",
-            "GSE124600 5mC audit",
-            "GSE186607 plasma evidence integration",
-            "biomarker intelligence evidence schema",
-            "Streamlit report exploration",
+        "classification_note": (
+            "'automatically_verified' entries come from checks run by this audit. "
+            "'manually_assessed' entries are recorded judgements with a source document. "
+            "The audit does not execute pytest, so test execution is 'not_run' here; "
+            "see the phase report for executed test commands."
+        ),
+        "automatically_verified": {
+            "inventory_reference_checks": automated_inventory_checks(root),
+            "placeholders": zero_byte_modules,
+            "runtime_dependencies": dependencies,
+            "missing_runtime_dependencies": [
+                item["name"] for item in dependencies if item["status"] == "failed"
+            ],
+        },
+        "manually_assessed": {
+            "components": manual,
+            "dataset_states": [
+                {"state": state, "datasets": list(ids), "status": "manually_assessed", "source_document": src}
+                for state, (ids, src) in MANUAL_DATASET_STATES.items()
+            ],
+            "independently_externally_validated": {
+                "status": "manually_assessed",
+                "assessed_status": "none",
+                "value": "No plasma model is independently externally validated.",
+                "source_document": "docs/limitations.md",
+            },
+            "scientific_status": {
+                "status": "manually_assessed",
+                "assessed_status": "research_prototype_not_clinically_validated",
+                "value": "research prototype; not clinically validated",
+                "source_document": "docs/limitations.md",
+            },
+        },
+        "not_run": [
+            {"name": "test execution", "detail": "The audit generator does not run pytest. Executed results are recorded in docs/phase_reports/phase_07_post_merge_cleanup.md."},
         ],
-        "tested": [
-            "configuration", "dataset manifests", "patient grouping", "tissue audit",
-            "cfRNA external validation", "cfDNA audit", "plasma multiomics",
-            "biomarker intelligence", "portal and reproducibility audit",
-        ],
-        "internally_evaluated": ["GSE174302", "GSE124600", "TCGA-COAD"],
-        "independently_externally_validated": [
-            "No plasma model is independently externally validated."
-        ],
-        "blocked": ["GSE263030"],
-        "deferred": ["GSE186595", "GSE211831", "GSE218999"],
+        # Retained so existing consumers of these keys keep working. These legacy
+        # keys are plain copies of manually assessed values, not verified checks.
+        "blocked": list(MANUAL_DATASET_STATES["blocked"][0]),
+        "deferred": list(MANUAL_DATASET_STATES["deferred"][0]),
         "placeholders": zero_byte_modules,
         "runtime_dependencies": dependencies,
         "missing_runtime_dependencies": [
@@ -509,8 +617,15 @@ def reproducibility_manifest(root: Path = ROOT) -> dict[str, Any]:
         "repository": {
             "status": git["status"],
             "commit": git["commit"],
+            "branch": git["branch"],
             "working_tree": git["working_tree"],
-            "python_version": platform.python_version(),
+            "dirty_paths": git["dirty_paths"],
+            "reproducible_from_clean_checkout": git["reproducible_from_clean_checkout"],
+            "source_commit": git["source_commit"],
+            "source_working_tree_clean": git["source_working_tree_clean"],
+            "audit_artifacts_generated_after_source_commit": git["audit_artifacts_generated_after_source_commit"],
+            "audit_artifacts_committed": git["audit_artifacts_committed"],
+            "audit_artifact_commit": git["audit_artifact_commit"],
         },
         "dependencies": deps,
         "configuration_hashes": config_hashes,
@@ -522,12 +637,13 @@ def reproducibility_manifest(root: Path = ROOT) -> dict[str, Any]:
         "available_model_artifacts": model_info,
         "preprocessing_artifacts": preprocessing,
         "report_references": reports,
-        "privacy": "No raw patient-level identifiers or personal metadata are included.",
+        "privacy": "See reports/final_audit/portal_data_validation.json (privacy_scan) for the derived scan result.",
     }
     return {
         "deterministic_provenance": deterministic,
         "execution_metadata": {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "python_version": platform.python_version(),
             "python_executable": sys.executable,
             "platform": platform.platform(),
         },
@@ -645,6 +761,7 @@ def _readiness(checks: list[dict[str, Any]]) -> dict[str, Any]:
 def portal_data_validation(
     root: Path = ROOT,
     privacy: dict[str, Any] | None = None,
+    text_scan: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     artifact_checks = artifact_validation_checks(root)
     privacy = privacy if privacy is not None else scan_report_tree(root / "reports")
@@ -674,15 +791,42 @@ def portal_data_validation(
         check(
             f"identifier scan: {item['path']}",
             "not_run",
-            f"Structured artifact could not be parsed: {item['error']}",
+            f"Structured artifact could not be parsed (not_scanned): {item['error']}",
         )
         for item in privacy["unscannable_outside_presentation"]
     )
+    for item in privacy.get("empty_files", []):
+        if item["expected_empty_verified"]:
+            checks.append(check(
+                f"empty artifact: {item['path']}",
+                "passed",
+                "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+                evidence={"bytes": item["bytes"], **item["expected_empty_evidence"]},
+            ))
+        else:
+            checks.append(check(
+                f"empty artifact: {item['path']}",
+                "warning",
+                "File is empty and no upstream summary confirms that an empty result is expected.",
+            ))
+    text_scan = text_scan if text_scan is not None else scan_text_tree(root)
+    if text_scan["status"] == "passed":
+        checks.append(check(
+            "documentation and portal source identifier scan", "passed",
+            "No known identifiers found in scanned text.",
+            evidence={"scanned_files": text_scan["scanned_files"]},
+        ))
+    else:
+        checks.append(check(
+            "documentation and portal source identifier scan", "warning",
+            f"{len(text_scan['files_with_identifiers'])} text file(s) cite known public identifiers; {len(text_scan['not_scanned'])} could not be read. Not rendered by the portal.",
+        ))
     return {
         **_readiness(checks),
         "checks": checks,
         "required_artifacts": artifact_checks,
         "privacy_scan": privacy,
+        "text_scan": text_scan,
         "metric_provenance": {
             "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv",
             "liquid_biopsy_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
@@ -785,8 +929,11 @@ def write_json(name: str, value: dict[str, Any], out: Path = OUT) -> None:
 def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
     out = OUT if out is None else out
     deps = declared_dependencies(root / "pyproject.toml")
-    git = git_metadata(root)
-    inventory = repository_inventory(deps, root)
+    git = git_metadata(root, out)
+    inventory = repository_inventory(deps, root, git)
+    inventory_checks = inventory["automatically_verified"]["inventory_reference_checks"] + [
+        check("test execution", "not_run", "The audit generator does not run pytest; executed results are in the phase report.")
+    ]
     manifest = reproducibility_manifest(root)
     provenance = artifact_provenance(root)
     checksum_checks = verify_provenance_checksums(provenance, root)
@@ -810,7 +957,7 @@ def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
         "git metadata",
         git["status"],
         git["detail"],
-        evidence={"commit": git["commit"], "working_tree": git["working_tree"]} if git["status"] == "passed" else None,
+        evidence={"commit": git["commit"], "branch": git["branch"], "working_tree": git["working_tree"]} if git["status"] == "passed" else None,
         commit=git["commit"],
     )
     model_info = model_artifacts(root)
@@ -820,7 +967,7 @@ def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
         model_info["detail"],
         evidence={"artifacts": model_info["artifacts"]} if model_info["status"] == "passed" else None,
     )
-    checksums = checksum_checks
+    checksums = checksum_checks + inventory_checks
     end_to_end = end_to_end_audit(
         validation, dependency_checks + [git_check, model_check], checksums
     )

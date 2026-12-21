@@ -49,6 +49,17 @@ REDACTED_HISTORICAL_REPORTS = (
     Path("reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv"),
     Path("reports/liquid_biopsy/multiomics/cohort_alignment_audit.json"),
 )
+# Files that are written empty when an upstream step legitimately finds nothing.
+# Each entry names a JSON summary and the key that must confirm the empty result.
+EXPECTED_EMPTY_ARTIFACTS = {
+    "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv": (
+        "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "shared_sig_pathways_count",
+    ),
+}
+# Non-report text surfaces that are scanned separately from structured reports.
+TEXT_SCAN_ROOTS = ("docs", "README.md", "app.py", "src")
+TEXT_SCAN_SUFFIXES = {".md", ".py", ".txt", ".yaml", ".yml"}
 PSEUDONYM_PREFIXES = {
     "tcga_sample_barcode": "TCGA",
     "geo_sample_accession": "GEO",
@@ -176,6 +187,57 @@ def _scan_text(values) -> dict[str, int]:
     return found
 
 
+def _verify_expected_empty(rel: str, root: Path) -> tuple[bool, dict[str, Any] | None]:
+    """Confirm an empty file against the summary that explains it. Never assumes."""
+    expected = EXPECTED_EMPTY_ARTIFACTS.get(rel)
+    if expected is None:
+        return False, None
+    summary_rel, key = expected
+    try:
+        value = json.loads((root / summary_rel).read_text())[key]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False, {"summary": summary_rel, "key": key, "error": "summary unreadable"}
+    return value == 0, {"summary": summary_rel, "key": key, "value": value}
+
+
+def scan_text_tree(root: Path = Path(".")) -> dict[str, Any]:
+    """Count known identifier patterns in documentation and portal source text.
+
+    Matched strings are never echoed, only per-file counts.
+    """
+    files: list[Path] = []
+    for entry in TEXT_SCAN_ROOTS:
+        base = root / entry
+        if base.is_file():
+            files.append(base)
+        elif base.is_dir():
+            files.extend(
+                p for p in base.rglob("*")
+                if p.is_file() and p.suffix.lower() in TEXT_SCAN_SUFFIXES
+                and "__pycache__" not in p.parts
+            )
+    scanned, retained, failed = [], [], []
+    for path in sorted(set(files)):
+        rel = str(path.relative_to(root))
+        try:
+            counts = _scan_text([path.read_text()])
+        except (OSError, UnicodeError) as exc:
+            failed.append({"path": rel, "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        nonzero = {name: n for name, n in counts.items() if n}
+        scanned.append({"path": rel, "status": "warning" if nonzero else "passed"})
+        if nonzero:
+            retained.append({"path": rel, "identifier_counts": nonzero})
+    return {
+        "status": "warning" if retained or failed else "passed",
+        "coverage": "Text files under " + ", ".join(TEXT_SCAN_ROOTS) + f" with suffixes {sorted(TEXT_SCAN_SUFFIXES)}.",
+        "scanned_files": len(scanned),
+        "files_with_identifiers": retained,
+        "not_scanned": failed,
+        "note": "Documentation and source cite public cohort identifiers as audit evidence. They are not rendered by the portal. Matches are not redacted automatically.",
+    }
+
+
 def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
     """Scan all structured reports, while separately enforcing presentation scope."""
     presentation = {str(p) for p in PRESENTATION_FILES}
@@ -187,12 +249,28 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
     presentation_failures = []
     retained_outside_presentation = []
     unscannable_outside_presentation = []
+    empty_files = []
     sample_fields = []
     for path in files:
         rel = str(Path("reports") / path.relative_to(reports_dir))
         try:
+            raw = path.read_text()
+            if not raw.strip():
+                verified, evidence = _verify_expected_empty(rel, reports_dir.parent)
+                scanned.append({
+                    "path": rel,
+                    "status": "empty",
+                    "identifier_counts": _scan_text([raw]),
+                    "bytes": path.stat().st_size,
+                    "expected_empty_verified": verified,
+                    "expected_empty_evidence": evidence,
+                })
+                empty_files.append(scanned[-1])
+                if rel in presentation:
+                    presentation_failures.append({"path": rel, "error": "presentation artifact is empty"})
+                continue
             if path.suffix.lower() == ".json":
-                structured = json.loads(path.read_text())
+                structured = json.loads(raw)
                 counts = _scan_text(_strings(structured))
                 keys = set(structured.keys()) if isinstance(structured, dict) else set()
             else:
@@ -205,8 +283,7 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
             all_fields = keys if path.suffix.lower() == ".csv" else set(_dict_keys(structured))
             sample_columns = sorted(
                 field for field in all_fields
-                if re.search(r"(?:sample|patient|donor|gsm|biosample|sra).*?(?:id|barcode|accession)?", field, re.I)
-                and re.search(r"(?:sample|patient|donor|gsm|biosample|sra)", field, re.I)
+                if re.search(r"(?:sample|patient|donor|gsm|biosample|sra)", field, re.I)
             )
             if sample_columns:
                 sample_fields.append({"path": rel, "fields": sample_columns})
@@ -225,7 +302,7 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
         except (OSError, UnicodeError, json.JSONDecodeError, pd.errors.ParserError, ValueError) as exc:
             scanned.append({
                 "path": rel,
-                "status": "failed",
+                "status": "not_scanned",
                 "identifier_counts": None,
                 "error": f"{type(exc).__name__}: {exc}",
             })
@@ -235,10 +312,16 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
                 unscannable_outside_presentation.append(
                     {"path": rel, "error": f"{type(exc).__name__}: {exc}"}
                 )
+    unverified_empty = [item for item in empty_files if not item["expected_empty_verified"]]
+    status_counts: dict[str, int] = {}
+    for item in scanned:
+        status_counts[item["status"]] = status_counts.get(item["status"], 0) + 1
     return {
         "status": (
             "failed" if presentation_failures
-            else "warning" if retained_outside_presentation or unscannable_outside_presentation
+            else "warning" if (
+                retained_outside_presentation or unscannable_outside_presentation or unverified_empty
+            )
             else "passed"
         ),
         "coverage": "All JSON and CSV files recursively under reports/; exact identifier patterns documented in docs/reproducibility.md.",
@@ -253,6 +336,9 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
         "presentation_failures": presentation_failures,
         "retained_identifiers_outside_presentation": retained_outside_presentation,
         "unscannable_outside_presentation": unscannable_outside_presentation,
+        "empty_files": empty_files,
+        "unverified_empty_files": [item["path"] for item in unverified_empty],
+        "status_counts": status_counts,
         "sample_identifier_fields": sample_fields,
         "scanned_files": scanned,
         "excluded": [

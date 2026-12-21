@@ -509,14 +509,40 @@
       "status": "passed"
     },
     {
-      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "detail": "No known identifiers found in presentation artifacts.",
+      "evidence": {
+        "patterns": [
+          "biosample_accession",
+          "geo_sample_accession",
+          "plasma_sample_key",
+          "sra_accession",
+          "tcga_sample_barcode"
+        ],
+        "presentation_files": [
+          "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+          "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+          "reports/shap_patient_examples.json"
+        ],
+        "scanned_files": 129
+      },
       "name": "presentation privacy scan",
-      "status": "warning"
+      "status": "passed"
     },
     {
-      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
-      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
-      "status": "not_run"
+      "detail": "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+      "evidence": {
+        "bytes": 1,
+        "key": "shared_sig_pathways_count",
+        "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "value": 0
+      },
+      "name": "empty artifact: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
+      "status": "passed"
+    },
+    {
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "name": "documentation and portal source identifier scan",
+      "status": "warning"
     }
   ],
   "metric_provenance": {
@@ -525,12 +551,7 @@
     "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv"
   },
   "not_applicable": [],
-  "not_run": [
-    {
-      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
-      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
-    }
-  ],
+  "not_run": [],
   "passed_checks": [
     {
       "detail": "Required structure and fields are present.",
@@ -820,10 +841,59 @@
         "row_count": 27
       },
       "name": "reports/tissue/audit/model_evaluation_metrics.csv"
+    },
+    {
+      "detail": "No known identifiers found in presentation artifacts.",
+      "evidence": {
+        "patterns": [
+          "biosample_accession",
+          "geo_sample_accession",
+          "plasma_sample_key",
+          "sra_accession",
+          "tcga_sample_barcode"
+        ],
+        "presentation_files": [
+          "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+          "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+          "reports/shap_patient_examples.json"
+        ],
+        "scanned_files": 129
+      },
+      "name": "presentation privacy scan"
+    },
+    {
+      "detail": "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+      "evidence": {
+        "bytes": 1,
+        "key": "shared_sig_pathways_count",
+        "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "value": 0
+      },
+      "name": "empty artifact: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
     }
   ],
   "privacy_scan": {
     "coverage": "All JSON and CSV files recursively under reports/; exact identifier patterns documented in docs/reproducibility.md.",
+    "empty_files": [
+      {
+        "bytes": 1,
+        "expected_empty_evidence": {
+          "key": "shared_sig_pathways_count",
+          "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+          "value": 0
+        },
+        "expected_empty_verified": true,
+        "identifier_counts": {
+          "biosample_accession": 0,
+          "geo_sample_accession": 0,
+          "plasma_sample_key": 0,
+          "sra_accession": 0,
+          "tcga_sample_barcode": 0
+        },
+        "path": "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
+        "status": "empty"
+      }
+    ],
     "excluded": [
       "Binary plots and image pixels are not text-scanned; the one known patient-level plasma driver plot is regenerated from redacted explanation labels and its source JSON is scanned.",
       "Raw input data under data/ are not scanned or copied into portal outputs."
@@ -1842,10 +1912,22 @@
         "status": "passed"
       },
       {
-        "error": "EmptyDataError: No columns to parse from file",
-        "identifier_counts": null,
+        "bytes": 1,
+        "expected_empty_evidence": {
+          "key": "shared_sig_pathways_count",
+          "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+          "value": 0
+        },
+        "expected_empty_verified": true,
+        "identifier_counts": {
+          "biosample_accession": 0,
+          "geo_sample_accession": 0,
+          "plasma_sample_key": 0,
+          "sra_accession": 0,
+          "tcga_sample_barcode": 0
+        },
         "path": "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
-        "status": "failed"
+        "status": "empty"
       },
       {
         "identifier_counts": {
@@ -2816,13 +2898,13 @@
         "status": "passed"
       }
     ],
-    "status": "warning",
-    "unscannable_outside_presentation": [
-      {
-        "error": "EmptyDataError: No columns to parse from file",
-        "path": "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
-      }
-    ]
+    "status": "passed",
+    "status_counts": {
+      "empty": 1,
+      "passed": 128
+    },
+    "unscannable_outside_presentation": [],
+    "unverified_empty_files": []
   },
   "remaining_failures": [],
   "required_artifacts": [
@@ -3336,10 +3418,115 @@
     }
   ],
   "status": "warning",
+  "text_scan": {
+    "coverage": "Text files under docs, README.md, app.py, src with suffixes ['.md', '.py', '.txt', '.yaml', '.yml'].",
+    "files_with_identifiers": [
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "README.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "docs/cfrna_audit.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 3
+        },
+        "path": "docs/cfrna_external_validation.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "docs/dataset_registry.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 4
+        },
+        "path": "docs/gse186607_feasibility.md"
+      },
+      {
+        "identifier_counts": {
+          "geo_sample_accession": 6
+        },
+        "path": "docs/gse83353_feasibility.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "docs/plasma_multiomics_integration.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "docs/status.md"
+      },
+      {
+        "identifier_counts": {
+          "tcga_sample_barcode": 3
+        },
+        "path": "docs/tissue_audit.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/evaluation/cfrna_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 4
+        },
+        "path": "src/oncoomics/evaluation/cfrna_audit_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 3
+        },
+        "path": "src/oncoomics/evaluation/cfrna_external_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "src/oncoomics/evaluation/multiomics_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/evaluation/site_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "tcga_sample_barcode": 2
+        },
+        "path": "src/oncoomics/evaluation/tissue_sample_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfrna.py"
+      }
+    ],
+    "not_scanned": [],
+    "note": "Documentation and source cite public cohort identifiers as audit evidence. They are not rendered by the portal. Matches are not redacted automatically.",
+    "scanned_files": 161,
+    "status": "warning"
+  },
   "warnings": [
     {
-      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
-      "name": "presentation privacy scan"
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "name": "documentation and portal source identifier scan"
     }
   ]
 }
