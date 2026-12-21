@@ -24,8 +24,8 @@ record" and are `not_verified` until that section is filled.
 | `fc385db` `Clean up Phase 07 Post Merge` | 19:46:32 | Scanner and audit changes, 8 new tests, docs, this report, `limitations.md` | **Yes.** 5 of 6 `reports/final_audit/*.json`, generated at 19:45 local from `045ff08` with 8 dirty paths and `reproducible_from_clean_checkout: false` |
 | `e055807` `Fix contradiction` | 19:51:05 | 4 documentation files | No |
 | `7aefbdc` `fix-2:phase_07_post_merge_cleanup` | after 19:51 | Inventory split (`automatically_verified` / `manually_assessed`), two-commit provenance fields, text scan widened to `src/`, 4 new tests, documentation reconciliation | No. The six audit JSONs still reflect the earlier audit implementation |
-| Source commit of the final round | see below | `scientific_status` made a structured manual judgement, contract test, this report | No |
-| Audit-artifact commit | see below | Regenerated `reports/final_audit/*.json` only | Yes |
+| `534d20b` source commit of the final round | after `7aefbdc` | `scientific_status` made a structured manual judgement, contract test, this report | No |
+| `737ea93` audit-artifact commit | after `534d20b` | Regenerated `reports/final_audit/*.json` only | Yes |
 
 ## Status of each step
 
@@ -176,15 +176,60 @@ Rating before the final round: the audit reports in the branch came from a dirty
 
 ## Final provenance record
 
-All fields are `not_verified` until the final steps are run, and this section is
-completed by a documentation-only commit after them.
+Written in a documentation-only commit after `737ea93`. That commit changes
+only this report and does not alter the audited source commit.
 
 | Field | Value |
 | :--- | :--- |
-| Source commit SHA | `not_verified` |
-| Working tree clean at generation | `not_verified` |
-| Audit-artifact commit SHA | `not_verified` |
-| Final tests (commands, exit codes, counts) | `not_verified` |
-| Audit JSON validation | `not_verified` |
-| Final privacy scan counts | `not_verified` |
-| Final verdict | `not_verified` |
+| Source commit SHA | `534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c` |
+| Working tree clean at generation | Yes. `git status --short` was empty before the audit ran, and the JSON records `source_working_tree_clean: true`, `dirty_paths: []`, `reproducible_from_clean_checkout: true` |
+| Audit-artifact commit SHA | `737ea931dc980f5fd41638b0f9d879aff0149a48` (`git log -1 --format=%H -- reports/final_audit`). Only `reports/final_audit/` was in it |
+| Provenance fields inside the JSONs | `audit_artifacts_generated_after_source_commit: true`, `audit_artifacts_committed: false`, `audit_artifact_commit: null`. They do not name their own commit |
+| Branch recorded | `cleanup/phase-07-post-merge` |
+| Remote branch | `not_verified` after `7aefbdc`. Pushes are made by the maintainer |
+
+**Final tests** (locked environment, `uv run --frozen`, on the clean checkout `737ea93`, after the audit commit):
+
+| Command | Exit | Result |
+| :--- | :---: | :--- |
+| `git diff --check` | 0 | no output |
+| `python3 -m compileall -q src app.py tests` | 0 | no output |
+| `uv run --frozen pytest -q -rs` | 0 | `252 passed in 23.56s`, 0 skipped, 0 failed, 0 collection errors |
+| `uv run --frozen pytest -q tests/test_portal.py` | 0 | `41 passed in 11.06s` |
+
+The same suite also passed before the source commit (`252 passed in 23.67s`).
+The suite was 251 in the previous round and gained 1 test. The pre-source-commit
+run is recorded here as not being the clean-checkout run.
+
+**Audit JSON validation:** `python3 -m json.tool` returned valid for all 6
+files. Overall status `warning`: 0 failed, 2 warnings, 8 `not_run`, 50 passed,
+1 not applicable.
+
+* Warnings: documentation and source text cite public identifiers (16 files); no serialized model artifacts (`unavailable`).
+* `not_run`: test execution (the generator does not run pytest), raw data and provenance, data alignment, preprocessing, feature selection, evaluation, explainability, biomarker evidence.
+* `artifact_provenance.json` was regenerated and is byte-identical to the previous version, because the referenced historical artifacts did not change.
+
+**Privacy (in `portal_data_validation.json`):** 129 JSON/CSV reports, 128
+`passed`, 1 `empty`, 0 `not_scanned`, 0 `failed`, 0 unverified empty files, 0
+portal-facing identifiers. The empty file `tissue_plasma_shared_pathways.csv` is
+`expected_empty_verified: true` (`shared_sig_pathways_count = 0`). Text scan:
+161 files under `docs/`, `README.md`, `app.py` and `src/`, 0 unreadable, 16 with
+known identifier patterns. No passed check lacks evidence.
+
+**Inventory:** `repository_inventory.json` has `automatically_verified` and
+`manually_assessed`. Every manual entry, including `scientific_status` and
+`independently_externally_validated`, has `status: manually_assessed`, a
+`source_document` and an assessed value. A test enforces this.
+
+**Scientific integrity:** the audit-artifact commit touches only
+`reports/final_audit/`. No metric, label, SHAP value, cohort, historical report
+or model changed. No model artifacts exist, so the prediction interface stays
+disabled.
+
+**Verdict: `READY_FOR_MERGE_WITH_WARNINGS`.** A clean-checkout audit now exists,
+252 tests pass, and there are 0 failed checks and 0 identifiers in
+structured or portal-facing reports. The warnings above remain, along with the
+tag problems (`v0.6.0-phase-04` and `v0.6.0-phase-05` share a version,
+`v0.9.0-phase-07` points at `9954a3a` and excludes the remediation and this
+branch) and the unmerged `75417d4`. Tags are to be corrected after merge, with
+approval.
