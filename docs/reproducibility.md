@@ -84,11 +84,12 @@ manifest. The recorded Git commit is `HEAD`; when the working tree is dirty,
 the commit alone does not identify all source changes.
 
 The `git` block in `final_project_status.json` is authoritative for what a
-report was generated from. The reports currently committed (`fc385db`) were
+report was generated from. The reports first committed in `fc385db` were
 generated from `045ff08` with 8 uncommitted paths, are `warning` with zero
-failed checks, and are **not** clean-checkout provenance. They also predate the
-inventory split above. They stay in place until the procedure above is run
-and verified; this document does not claim a clean-checkout audit exists. A
+failed checks, and are **not** clean-checkout provenance. They predate the
+inventory split above. A later regenerated set is identified only by its own
+`git` block (`source_commit`, `source_working_tree_clean`); the cleanup report's
+"Final provenance record" states which set is current. A
 clean-tree run is expected to show 2 warnings in place of 3 (below), and a
 `test execution` `not_run` entry. It reports:
 

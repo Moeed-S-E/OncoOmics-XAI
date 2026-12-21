@@ -571,3 +571,19 @@ def test_audit_provenance_records_two_commit_model(tmp_path):
     (tmp_path / "f.txt").write_text("changed")
     assert git_metadata(tmp_path)["source_working_tree_clean"] is False
     assert git_metadata(tmp_path / "nonexistent-dir-xyz")["source_working_tree_clean"] is None
+
+
+def test_every_manual_judgement_has_status_source_and_assessed_value():
+    manual = audit.repository_inventory([])["manually_assessed"]
+    entries = list(manual["components"]) + list(manual["dataset_states"])
+    for key, value in manual.items():
+        if isinstance(value, dict):
+            entries.append(value)
+        else:
+            assert key in {"components", "dataset_states"}, f"{key} is not a structured judgement"
+    for entry in entries:
+        assert entry["status"] == "manually_assessed"
+        assert entry["source_document"]
+        assert entry.get("assessed_status") or entry.get("datasets")
+        assert Path(entry["source_document"].split("#")[0]).is_file()
+    assert manual["scientific_status"]["assessed_status"]

@@ -1,8 +1,9 @@
 # Phase 07 post-merge cleanup
 
 Branch `cleanup/phase-07-post-merge`, created from `main` at
-`045ff0879daff68254074a38f382fe0cfdef03c9` (`phase 7 fix`). Not merged, pushed
-or tagged. No model, metric, label, cohort or dataset was changed.
+`045ff0879daff68254074a38f382fe0cfdef03c9` (`phase 7 fix`). Not merged into `main` and no tag was created. No model, metric,
+label, cohort or dataset was changed. Branch pushes were made by the maintainer,
+not by the assistant.
 
 This report separates what was implemented, what is committed, what the audit
 reports were generated from, and what is still unverified. Statements are
@@ -10,25 +11,30 @@ dated by commit. Where a number comes from an earlier stage it is labelled so.
 
 ## Commit timeline
 
-Verified with `git log main..HEAD` and `git show --stat`. `main` is `045ff08`
-and the branch is 2 commits ahead and 0 behind.
+Verified with `git log main..HEAD`, `git show --stat` and a read-only
+`git ls-remote origin` at the start of the final round. `main` is `045ff08`.
+At that point the branch was 3 commits ahead and 0 behind, and the remote
+branch `origin/cleanup/phase-07-post-merge` pointed at the same commit as the
+local branch (`7aefbdc`). Later commits are listed under "Final provenance
+record" and are `not_verified` until that section is filled.
 
 | Commit | Time (+05:00) | Changes | Audit reports included? |
 | :--- | :--- | :--- | :--- |
 | `045ff08` (`main`) | before 2026-12-21 | Phase 07 remediation, branch base | Yes, from before the cleanup (recorded commit `e29e10a`, dirty) |
-| `fc385db` `Clean up Phase 07 Post Merge` | 19:46:32 | Privacy scanner and audit changes, 8 new tests, docs, this report, `limitations.md` | **Yes.** 5 of 6 `reports/final_audit/*.json` regenerated. They record source commit `045ff08`, 8 dirty paths and `reproducible_from_clean_checkout: false`. They were generated at 14:45 UTC (19:45 local), before this commit existed |
-| `e055807` `Fix contradiction` | 19:51:05 | 4 documentation files only | No |
-| Final correction round | uncommitted | Inventory split, two-commit provenance fields, widened text scan, 4 new tests, documentation reconciliation | No. The committed audit reports are **not** regenerated |
+| `fc385db` `Clean up Phase 07 Post Merge` | 19:46:32 | Scanner and audit changes, 8 new tests, docs, this report, `limitations.md` | **Yes.** 5 of 6 `reports/final_audit/*.json`, generated at 19:45 local from `045ff08` with 8 dirty paths and `reproducible_from_clean_checkout: false` |
+| `e055807` `Fix contradiction` | 19:51:05 | 4 documentation files | No |
+| `7aefbdc` `fix-2:phase_07_post_merge_cleanup` | after 19:51 | Inventory split (`automatically_verified` / `manually_assessed`), two-commit provenance fields, text scan widened to `src/`, 4 new tests, documentation reconciliation | No. The six audit JSONs still reflect the earlier audit implementation |
+| Source commit of the final round | see below | `scientific_status` made a structured manual judgement, contract test, this report | No |
+| Audit-artifact commit | see below | Regenerated `reports/final_audit/*.json` only | Yes |
 
 ## Status of each step
 
-1. **Implemented:** scanner states (`passed`, `empty`, `not_scanned`, `failed`), verified-empty handling, git provenance fields, inventory split, text scan, tests, documentation.
-2. **Committed:** the scanner, git-provenance first version, 8 tests and docs (`fc385db`, `e055807`). The inventory split, two-commit fields, text-scan widening and 4 tests from the final round are **uncommitted** at the time of writing.
-3. **Audit reports generated:** once, before `fc385db`.
-4. **Source commit of those reports:** `045ff08`.
-5. **Was that source clean:** no. 8 paths differed from `045ff08` (3 code/test files and 5 documentation files).
-6. **Are the final audit reports committed:** the dirty-tree reports are committed in `fc385db`. No report from a clean committed checkout exists.
-7. **Unverified:** clean-checkout provenance. See the procedure below. Until it is run, no clean-checkout claim is made anywhere.
+1. **Implemented:** scanner states, verified-empty handling, git provenance fields, inventory split, widened text scan, tests, documentation.
+2. **Committed on the branch:** everything up to `7aefbdc`. The final-round source commit is listed below.
+3. **Audit reports in the branch before the final round:** the `fc385db` set, generated once, before that commit existed.
+4. **Source commit of those reports:** `045ff08`, with 8 dirty paths. They are not clean-checkout provenance and predate the inventory schema.
+5. **Final-round audit reports:** generated only after the source commit exists and the tree is clean. Their source commit and their own commit are recorded below.
+6. **Unverified:** anything under "Final provenance record" that reads `not_verified`.
 
 ## Repository state at the start
 
@@ -63,7 +69,7 @@ and the branch is 2 commits ahead and 0 behind.
 
 **`e055807`:** removed the stale "unscannable CSV" wording from `docs/status.md`, marked old Phase 07 statements as historical, replaced the test table with executed commands.
 
-**Final correction round (uncommitted)**
+**Final correction round (committed as `7aefbdc`, plus the source commit below)**
 
 | File | Reason |
 | :--- | :--- |
@@ -76,18 +82,13 @@ The legacy top-level inventory keys (`blocked`, `deferred`, `placeholders`, `run
 
 ## Audit provenance
 
-* Committed reports (`fc385db`): source `045ff08`, branch `cleanup/phase-07-post-merge`, 8 dirty paths, `reproducible_from_clean_checkout: false`, overall `warning`, 0 failed. **Not clean-checkout provenance**, and they predate the inventory split and the two-commit fields.
-* A clean-checkout audit has **not** been generated. It requires committing the final-round changes first.
-
-**Procedure after approval**
-
-1. Commit the final-round code and documentation. This is the source commit.
-2. `git status --short` must be empty.
-3. Rerun the tests, then `uv run python -m oncoomics.portal.audit`.
-4. Check `final_project_status.json`: `source_commit` equals the step 1 SHA and `source_working_tree_clean` is `true`.
-5. Commit `reports/final_audit/` separately. Those reports keep naming the step 1 commit as source. `audit_artifacts_committed` stays `false` inside them because they cannot reference their own commit. Resolve it with `git log -1 --format=%H -- reports/final_audit`.
-
-Documents that cite the reports should be updated only after step 4 confirms the result.
+* `fc385db` reports: source `045ff08`, branch `cleanup/phase-07-post-merge`, 8 dirty paths, `reproducible_from_clean_checkout: false`, `warning`, 0 failed. Not clean-checkout provenance.
+* Final-round reports follow the two-commit model:
+  1. Commit source and documentation (the source commit).
+  2. Confirm `git status --short` is empty.
+  3. Run `uv run python -m oncoomics.portal.audit`. The JSON records `source_commit` (that SHA), `source_working_tree_clean: true`, `audit_artifacts_generated_after_source_commit: true`, `audit_artifacts_committed: false`, `audit_artifact_commit: null`.
+  4. Commit `reports/final_audit/` alone. The JSON keeps naming the source commit and cannot name its own commit. Resolve it with `git log -1 --format=%H -- reports/final_audit`.
+  5. A documentation-only commit then records both SHAs in this report. It does not change the audited source commit.
 
 ## Privacy
 
@@ -107,11 +108,12 @@ Executed in this session with `uv run --frozen` (locked environment), Python 3.1
 | # | Command | Tree | Exit | Result |
 | :--- | :--- | :--- | :---: | :--- |
 | 1 | `uv run --frozen pytest -q` | `045ff08`, before changes (earlier turn) | 0 | `239 passed in 28.20s` |
-| 2 | `uv run --frozen pytest -q` | `e055807` plus uncommitted corrections | 0 | `247 passed` (earlier turn, before the final round) |
+| 2 | `uv run --frozen pytest -q` | `e055807` plus then-uncommitted corrections | 0 | `247 passed` (earlier turn, before the final round) |
 
-Rows 1 and 2 are earlier-stage results and are not the current result.
-Current-state results, from the final correction round (tree `e055807` plus
-uncommitted changes), all in the locked environment:
+Rows 1 and 2 are earlier-stage results. The table below is the previous
+round, not the final run. The final run is under "Final provenance record".
+Results from the previous round (tree `e055807` plus changes later committed as
+`7aefbdc`), all in the locked environment:
 
 | # | Command | Exit | Result |
 | :--- | :--- | :---: | :--- |
@@ -157,7 +159,7 @@ The branch changes, relative to `main`, are limited to `src/oncoomics/portal/`, 
 
 ## Remaining warnings
 
-* No clean-checkout audit exists yet. The committed audit reports come from a dirty tree at `045ff08`.
+* Clean-checkout provenance exists only if the "Final provenance record" says so. The `fc385db` reports come from a dirty tree at `045ff08`.
 * No serialized model artifacts. Prediction interface stays disabled.
 * 16 files (9 docs, 7 source) cite public identifiers. Redaction undecided.
 * `not_run` in the audit: raw data and provenance, data alignment, preprocessing, feature selection, evaluation, explainability, biomarker evidence, test execution. Historical results are not reproduced by this audit.
@@ -168,9 +170,21 @@ The branch changes, relative to `main`, are limited to `src/oncoomics/portal/`, 
 
 ## Merge recommendation
 
-**`NOT_READY_FOR_MERGE`** at the time of writing. The code, tests and privacy behavior are in good shape: 251 tests pass, there are 0 failed audit checks, and 0 identifiers are found in structured or portal-facing reports. Two things block it:
+Verdict before the final round: **`NOT_READY_FOR_MERGE`**. The code, tests and privacy behavior are in good shape: 251 tests pass, there are 0 failed audit checks, and 0 identifiers are found in structured or portal-facing reports. Two things block it:
 
-1. The final-round changes are uncommitted, so there is no commit to audit.
-2. The committed audit reports come from a dirty tree at `045ff08` and predate the inventory split and provenance fields. No clean-checkout audit exists.
+Rating before the final round: the audit reports in the branch came from a dirty tree at `045ff08` and predated the inventory split and provenance fields. The final verdict is under "Final provenance record" once the clean audit exists. The warnings above (no model artifacts, identifiers in 16 text files, `not_run` stages, tag problems) would remain. Tags should be addressed after the merge, with approval.
 
-Once the final round is committed and `reports/final_audit/` is regenerated from the clean checkout and committed separately (procedure above), the expected rating is `READY_FOR_MERGE_WITH_WARNINGS`. The warnings above (no model artifacts, identifiers in 16 text files, `not_run` stages, tag problems) would remain. Tags should be addressed after the merge, with approval.
+## Final provenance record
+
+All fields are `not_verified` until the final steps are run, and this section is
+completed by a documentation-only commit after them.
+
+| Field | Value |
+| :--- | :--- |
+| Source commit SHA | `not_verified` |
+| Working tree clean at generation | `not_verified` |
+| Audit-artifact commit SHA | `not_verified` |
+| Final tests (commands, exit codes, counts) | `not_verified` |
+| Audit JSON validation | `not_verified` |
+| Final privacy scan counts | `not_verified` |
+| Final verdict | `not_verified` |

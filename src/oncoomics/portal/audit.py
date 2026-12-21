@@ -491,15 +491,22 @@ def repository_inventory(
             ],
             "independently_externally_validated": {
                 "status": "manually_assessed",
+                "assessed_status": "none",
                 "value": "No plasma model is independently externally validated.",
                 "source_document": "docs/limitations.md",
             },
-            "scientific_status": "research prototype; not clinically validated",
+            "scientific_status": {
+                "status": "manually_assessed",
+                "assessed_status": "research_prototype_not_clinically_validated",
+                "value": "research prototype; not clinically validated",
+                "source_document": "docs/limitations.md",
+            },
         },
         "not_run": [
             {"name": "test execution", "detail": "The audit generator does not run pytest. Executed results are recorded in docs/phase_reports/phase_07_post_merge_cleanup.md."},
         ],
-        # Retained so existing consumers of these keys keep working.
+        # Retained so existing consumers of these keys keep working. These legacy
+        # keys are plain copies of manually assessed values, not verified checks.
         "blocked": list(MANUAL_DATASET_STATES["blocked"][0]),
         "deferred": list(MANUAL_DATASET_STATES["deferred"][0]),
         "placeholders": zero_byte_modules,
