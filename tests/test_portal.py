@@ -241,6 +241,7 @@ def test_missing_runtime_dependencies_come_from_dependency_checks():
     ]
     inventory = audit.repository_inventory(dependencies)
     assert inventory["missing_runtime_dependencies"] == ["missing-package"]
+    assert inventory["automatically_verified"]["missing_runtime_dependencies"] == ["missing-package"]
 
 
 def test_model_provenance_reports_real_paths_and_hashes(tmp_path):
@@ -531,3 +532,42 @@ def test_manifest_keeps_environment_details_out_of_deterministic_provenance():
     assert "python_version" in manifest["execution_metadata"]
     assert "generated_at_utc" not in json.dumps(deterministic)
     assert "reproducible_from_clean_checkout" in deterministic["repository"]
+
+
+def test_inventory_separates_manual_assessments_from_verified_checks():
+    inventory = audit.repository_inventory([])
+    manual = inventory["manually_assessed"]["components"]
+    assert manual
+    assert all(item["status"] == "manually_assessed" for item in manual)
+    assert all(item["source_document"] for item in manual)
+    assert not any(item["status"] == "passed" for item in manual)
+    assert any(item["name"] == "test execution" for item in inventory["not_run"])
+    checks = inventory["automatically_verified"]["inventory_reference_checks"]
+    assert checks and all(c["status"] == "passed" and c["evidence"] for c in checks)
+
+
+def test_inventory_reference_check_fails_for_missing_paths(tmp_path):
+    results = audit.automated_inventory_checks(tmp_path)
+    assert results and all(c["status"] == "failed" for c in results)
+    assert "Missing" in results[0]["detail"]
+
+
+def test_manual_assessments_reference_existing_documents():
+    for item in audit.MANUAL_ASSESSMENTS:
+        assert Path(item["source"].split("#")[0]).is_file(), item["name"]
+
+
+def test_audit_provenance_records_two_commit_model(tmp_path):
+    _git_repo(tmp_path)
+    result = git_metadata(tmp_path)
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert result["source_commit"] == head
+    assert result["source_working_tree_clean"] is True
+    assert result["audit_artifacts_generated_after_source_commit"] is True
+    assert result["audit_artifacts_committed"] is False
+    assert result["audit_artifact_commit"] is None
+    (tmp_path / "f.txt").write_text("changed")
+    assert git_metadata(tmp_path)["source_working_tree_clean"] is False
+    assert git_metadata(tmp_path / "nonexistent-dir-xyz")["source_working_tree_clean"] is None

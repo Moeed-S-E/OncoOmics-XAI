@@ -58,7 +58,7 @@ EXPECTED_EMPTY_ARTIFACTS = {
     ),
 }
 # Non-report text surfaces that are scanned separately from structured reports.
-TEXT_SCAN_ROOTS = ("docs", "README.md", "app.py", "src/oncoomics/portal", "src/oncoomics/liquid_biopsy_ui.py")
+TEXT_SCAN_ROOTS = ("docs", "README.md", "app.py", "src")
 TEXT_SCAN_SUFFIXES = {".md", ".py", ".txt", ".yaml", ".yml"}
 PSEUDONYM_PREFIXES = {
     "tcga_sample_barcode": "TCGA",

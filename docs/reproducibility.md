@@ -30,10 +30,40 @@ state are recorded explicitly. The recorded block also holds the branch, the lis
 of dirty paths (the audit output directory itself is excluded and that
 exclusion is recorded) and `reproducible_from_clean_checkout`, which is `true`
 only when the tree is clean. A dirty tree is reported as `warning` and is never
-described as a clean checkout. To produce a clean-checkout audit, commit or
-stash all changes, run the audit command, and review the regenerated reports.
-Committing the regenerated reports changes only `reports/final_audit/`, which
-the dirty check ignores, so the recorded commit stays the code commit.
+described as a clean checkout.
+
+### Two-commit provenance model
+
+An audit report cannot name the commit that contains it, so provenance uses two
+commits. The `git` block records:
+
+- `source_commit`: the commit the audit ran on, which holds the code and
+  documentation.
+- `source_working_tree_clean`: `true` only if `git status` was empty (apart from
+  `reports/final_audit/`), `false` if dirty, `null` if it could not be checked.
+- `audit_artifacts_generated_after_source_commit`: always `true`.
+- `audit_artifacts_committed` and `audit_artifact_commit`: always `false` and
+  `null` at generation time, because the reports do not yet exist in any commit.
+  Find the later commit with `git log -1 --format=%H -- reports/final_audit`.
+
+Procedure: (1) commit code and documentation; (2) confirm `git status --short`
+is empty; (3) run `uv run python -m oncoomics.portal.audit`; (4) check that the
+JSON shows the expected `source_commit` and `source_working_tree_clean: true`;
+(5) commit `reports/final_audit/` separately. The reports committed in step 5
+still name the step 1 commit as their source. A report generated with
+`source_working_tree_clean: false` is not clean-checkout provenance.
+
+### Inventory classifications
+
+`repository_inventory.json` separates `automatically_verified` from
+`manually_assessed`. The first holds results of checks the audit ran (referenced
+source, test and document paths exist; zero-byte placeholder modules; installed
+dependency versions). The second holds judgements that code cannot establish
+(implemented, internally evaluated, blocked, deferred, not externally
+validated). Each carries `status: manually_assessed` and its source document, and
+none is ever reported as `passed`. The audit does not run pytest, so
+`test execution` is `not_run` in the audit. Executed test results are recorded in
+the phase report.
 
 ## Manifest contents and limits
 
@@ -53,18 +83,18 @@ does not invent a path. No raw sample identifiers are included in the
 manifest. The recorded Git commit is `HEAD`; when the working tree is dirty,
 the commit alone does not identify all source changes.
 
-The audit is `warning` with zero failed checks. Whether the Git check is
-`passed` or `warning` depends on the tree it was generated from, and the
-recorded `git` block in `final_project_status.json` is authoritative. Reports
-generated while the cleanup was uncommitted record `dirty`, are not
-clean-checkout provenance, and show 3 warnings. Reports regenerated from the
-committed checkout show a clean tree and 2 warnings. A clean result is
-claimed only after that regeneration has been run and the JSON verified. It
-reports:
+The `git` block in `final_project_status.json` is authoritative for what a
+report was generated from. The reports currently committed (`fc385db`) were
+generated from `045ff08` with 8 uncommitted paths, are `warning` with zero
+failed checks, and are **not** clean-checkout provenance. They also predate the
+inventory split above. They stay in place until the procedure above is run
+and verified; this document does not claim a clean-checkout audit exists. A
+clean-tree run is expected to show 2 warnings in place of 3 (below), and a
+`test execution` `not_run` entry. It reports:
 
 - **Warnings:** the working tree is dirty (only when generated from a dirty
   tree); no serialized model artifact is available; documentation and source text cite public
-  cohort identifiers (9 files, see below).
+  cohort identifiers (16 files in the current scan, see below).
 - **Not run:** raw-data download/alignment, preprocessing, feature selection,
   model evaluation, explainability runs, and biomarker-evidence recomputation.
 - **Verified:** structured artifact schemas, installed dependencies,
@@ -103,8 +133,9 @@ The redaction covers:
 The scan assigns each file one of four states: `passed` (parsed, no known
 identifier), `empty` (no content), `not_scanned` (could not be parsed; reported
 as `not_run`, never clean) and `failed` (identifier in a portal-facing file).
-The current scan covers 129 JSON/CSV reports: 128 `passed`, 1 `empty`, 0
-`not_scanned`, 0 `failed`.
+A live scan of the working tree (code state after the final correction round) covers 129 JSON/CSV
+reports, the same 129 found on disk: 128 `passed`, 1 `empty`, 0 `not_scanned`,
+0 `failed`, 0 portal-facing identifiers.
 
 The one empty file is `reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv`
 (1 byte, a newline). `plasma_enrichment.py` writes `pd.DataFrame().to_csv()`
@@ -116,13 +147,15 @@ registered summary confirms it (`EXPECTED_EMPTY_ARTIFACTS` in
 and an empty portal-facing file is `failed`. Nothing in it can hold an
 identifier, but the audit says `empty`, not "clean parse".
 
-A separate text scan covers `docs/`, `README.md`, `app.py`, and portal source.
-It reports counts per file and never echoes the matched strings. It currently
-finds known public identifiers in 9 files (for example two donor keys in
-`README.md` and `docs/cfrna_audit.md`, GEO accessions in
-`docs/gse83353_feasibility.md`, TCGA barcodes in `docs/tissue_audit.md`).
-Those files are documentation, not portal output, and are left unredacted
-pending your decision. Raw data under `data/` may legitimately contain
+A separate text scan covers `docs/`, `README.md`, `app.py`, and all of `src/`
+(161 text files). It reports counts per file and never echoes the matched
+strings. It finds known identifier patterns in 16 files: 9 documentation files
+(`README.md` and `docs/` files citing donor keys, GEO accessions or TCGA
+barcodes) and 7 source files under `src/oncoomics/evaluation/` and
+`pipelines/liquid_biopsy/`. An earlier cleanup report said 9 files; that scan
+was limited to documentation and portal source, and widening it to `src/`
+added the 7 source files. These files are not portal output and are left
+unredacted. Whether to redact them is an open decision. Raw data under `data/` may legitimately contain
 identifiers, is git-ignored, and is not scanned or copied to portal outputs.
 
 The scan does not OCR binary plots, inspect raw/intermediate files under
