@@ -1,0 +1,124 @@
+{
+  "note": "All differential tests are descriptive (all samples in each dataset, not fold-internal). BH-FDR correction within each dataset. The same genes cannot constitute replication because all three GSE186607 datasets share the same donors.",
+  "MeDIP_GSE186575": {
+    "n_promoters_tested": 58288,
+    "n_crc": 30,
+    "n_nc": 6,
+    "n_promoters_q_lt_0.05": 0,
+    "n_genes_q_lt_0.05": 0,
+    "feature_to_gene_rule": "Ensembl versioned gene ID in the promoter row name -> GENCODE symbol",
+    "mapping_confidence_distribution": {
+      "direct_identifier": 58288
+    },
+    "top_gene_by_effect_crc_up": [
+      {
+        "gene": "ENSG00000175003",
+        "delta": 7.012530326843262,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000207837",
+        "delta": 11.155593872070312,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000231237",
+        "delta": 7.4045844078063965,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000261398",
+        "delta": 11.220253944396973,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000231980",
+        "delta": 14.37071704864502,
+        "q": 0.44492104622952133
+      }
+    ],
+    "top_gene_by_effect_crc_down": [
+      {
+        "gene": "ENSG00000186645",
+        "delta": -16.326555252075195,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000262094",
+        "delta": -21.360435485839844,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000214042",
+        "delta": -6.146383285522461,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000186579",
+        "delta": -8.861527442932129,
+        "q": 0.44492104622952133
+      },
+      {
+        "gene": "ENSG00000125207",
+        "delta": -44.86115646362305,
+        "q": 0.44492104622952133
+      }
+    ],
+    "caveat": "MeDIP CPM enrichment is not a methylation fraction; effect direction means increased/decreased enrichment, not methylation percentage"
+  },
+  "cfWGS_CPM_GSE186573": {
+    "n_genes_tested": 58288,
+    "n_crc": 26,
+    "n_nc": 6,
+    "n_genes_q_lt_0.05_CPM": 0,
+    "n_genes_q_lt_0.05_gene_level": 0,
+    "feature_to_gene_rule": "versioned Ensembl ID in the CPM row name -> GENCODE symbol",
+    "mapping_confidence_distribution": {
+      "direct_identifier": 58288
+    },
+    "top_gene_by_effect_crc_up": [
+      {
+        "gene": "ENSG00000253675",
+        "delta": 2.147012710571289,
+        "q": 0.3660959642660874
+      },
+      {
+        "gene": "ENSG00000253686",
+        "delta": 2.1219425201416016,
+        "q": 0.3660959642660874
+      },
+      {
+        "gene": "ENSG00000219665",
+        "delta": 2.1629867553710938,
+        "q": 0.3660959642660874
+      },
+      {
+        "gene": "ENSG00000234593",
+        "delta": 1.7635936737060547,
+        "q": 0.3660959642660874
+      },
+      {
+        "gene": "ENSG00000232001",
+        "delta": 0.2665456533432007,
+        "q": 0.3660959642660874
+      }
+    ],
+    "caveat": "CPM is a depth proxy; a high CPM can reflect a copy-number gain only if the sample has a detectable tumour fraction. Many confounders exist."
+  },
+  "cfRNA_GSE186587": {
+    "source": "Phase 03 frozen model (see reports/liquid_biopsy/cfrna/external_validation/gse186587); per-gene differential statistics not available because per-sample gene predictions were not saved",
+    "stable_genes": 0,
+    "note": "Gene-level feature statistics for GSE186587 would require refitting on the external cohort using external labels, which is not permitted."
+  },
+  "cfRNA_GSE174302": {
+    "stable_genes": 374,
+    "note": "From reports/liquid_biopsy/explainability/gse174302_plasma_mrna_biomarkers.csv; stable across 4+ of 5 folds"
+  },
+  "5mC_GSE124600": {
+    "n_stable_loci": 53,
+    "note": "Phase 04: all stable loci track detected-locus count. Gene-level mapping in reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv"
+  },
+  "5hmC_GSE263030": {
+    "status": "blocked; no mapping performed"
+  }
+}

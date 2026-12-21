@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-20 (Phase 04, branch `phase-04/cfdna-methylation-audit`).
+Last updated: 2026-12-21 (Phase 05, branch `phase-05/plasma-multiomics`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -20,7 +20,7 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-Phase 04, cfDNA methylation audit of `GSE124600` (5mC) and `GSE263030` (5hmC) (complete, awaiting review). Phases 01 to 03 are merged and tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
+Phase 05, plasma multiomics evidence integration (in review). Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is complete, present on `main`, and tagged `v0.6.0-phase-04`. Phases 01 to 03 are tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
 
 ## 2. Tissue engine
 

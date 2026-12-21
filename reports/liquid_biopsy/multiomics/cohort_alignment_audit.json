@@ -1,0 +1,130 @@
+{
+  "study_design": "GSE186607: each plasma sample was divided into 2-4 parts for different assays (PMC10694666). The key (title without the assay suffix) identifies the same individual across subseries.",
+  "depositor_key_definition": "title minus the assay suffix (pico, me, wgs, qia, T, N, PBMC). Pools: titles containing 'mix'.",
+  "concordance_summary": {
+    "n_keys_across_plasma_subseries": 140,
+    "n_concordant": 139,
+    "n_discordant": 1,
+    "discordant_examples": [
+      {
+        "n_records": 3,
+        "concordant": false,
+        "key": "NC-PKU-mix26"
+      }
+    ]
+  },
+  "pairwise_alignment": {
+    "GSE186587__GSE186575": {
+      "a": "GSE186587",
+      "b": "GSE186575",
+      "n_a": 127,
+      "n_b": 98,
+      "shared_keys": 85,
+      "tiers": {
+        "confirmed": 71,
+        "pool_level": 13,
+        "probable": 0,
+        "possible": 1,
+        "unmatched": 0,
+        "unidentifiable": 0
+      },
+      "tiers_by_group": {
+        "possible": {
+          "NC": 1
+        },
+        "confirmed": {
+          "STAD": 35,
+          "CRC": 30,
+          "NC": 6
+        },
+        "pool_level": {
+          "NC": 13
+        }
+      },
+      "unmatched_a": 42,
+      "unmatched_b": 13
+    },
+    "GSE186587__GSE186573": {
+      "a": "GSE186587",
+      "b": "GSE186573",
+      "n_a": 127,
+      "n_b": 86,
+      "shared_keys": 79,
+      "tiers": {
+        "confirmed": 67,
+        "pool_level": 11,
+        "probable": 0,
+        "possible": 1,
+        "unmatched": 0,
+        "unidentifiable": 0
+      },
+      "tiers_by_group": {
+        "possible": {
+          "NC": 1
+        },
+        "confirmed": {
+          "STAD": 35,
+          "CRC": 26,
+          "NC": 6
+        },
+        "pool_level": {
+          "NC": 11
+        }
+      },
+      "unmatched_a": 48,
+      "unmatched_b": 7
+    },
+    "GSE186575__GSE186573": {
+      "a": "GSE186575",
+      "b": "GSE186573",
+      "n_a": 98,
+      "n_b": 86,
+      "shared_keys": 85,
+      "tiers": {
+        "confirmed": 66,
+        "pool_level": 18,
+        "probable": 0,
+        "possible": 1,
+        "unmatched": 0,
+        "unidentifiable": 0
+      },
+      "tiers_by_group": {
+        "possible": {
+          "NC": 1
+        },
+        "confirmed": {
+          "STAD": 34,
+          "CRC": 26,
+          "NC": 6
+        },
+        "pool_level": {
+          "NC": 18
+        }
+      },
+      "unmatched_a": 13,
+      "unmatched_b": 1
+    }
+  },
+  "three_way_CRC_vs_NC_non_pool": {
+    "pico_AND_me_AND_wgs_CRC": 26,
+    "pico_AND_me_AND_wgs_NC": 6
+  },
+  "pools_across_plasma_subs": {
+    "n_pool_keys": 60,
+    "reading": "Pool keys share a mix number but are formed from several donors. Each pool sample has its own metadata and assay run. The underlying individuals cannot be matched."
+  },
+  "gse174302_vs_gse186607": {
+    "question": "Do the previously noted donors CRC-2384058 and CRC-2399129 appear in the plasma subseries of GSE186607?",
+    "answer": "No. Both appear in GSE211831 (tissue RNA-seq, subseries of GSE186607) only. Neither has a -pico, -me or -wgs record.",
+    "confirmed_overlap_between_gse174302_and_plasma_subseries": 0,
+    "7digit_keys_in_plasma_subseries": []
+  },
+  "within_gse186607_independence": "Within GSE186607 subseries the same donors appear across assays. This is by design (matched multiomics from one plasma sample). Findings from GSE186587, GSE186575 and GSE186573 are therefore NOT independent of each other; they are measurements of the same individuals. Shared biological evidence is evidence of the same cohort, not replication.",
+  "gse174302_independence": "No confirmed overlap between GSE174302 and the plasma subseries of GSE186607. Identity cannot be established from the identifier formats (7-digit hospital IDs vs short PKU serials). Treat as independent by accession; participant-level independence is unresolved.",
+  "gse124600_independence": "MCTA-Seq on a separate Japanese cohort (Peking University First Hospital vs. the Lu lab cohort). Different sample numbering. No overlap evidence.",
+  "cohort_relation_for_evidence_aggregation": {
+    "GSE186607": "GSE186587, GSE186575, GSE186573 share the same donors (GSE186607 cohort). Evidence from more than one of them does not constitute replication from an independent cohort.",
+    "GSE174302": "independent cohort by accession",
+    "GSE124600": "independent cohort by accession"
+  }
+}

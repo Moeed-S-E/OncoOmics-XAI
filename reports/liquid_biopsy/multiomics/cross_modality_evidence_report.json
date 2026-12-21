@@ -1,0 +1,58 @@
+{
+  "scope": "Within-GSE186607 comparison (MeDIP and cfWGS share the same donors). GSE174302 cfRNA is a separate independent cohort.",
+  "independence_warning": "GSE186575 and GSE186573 share donors (GSE186607 study). Agreement between them is not independent replication.",
+  "cross_assay_note": "MeDIP CPM measures methylated-DNA enrichment; cfWGS CPM measures depth. They measure different things. A gene with high MeDIP AND high cfWGS CPM may reflect: promoter hypermethylation plus copy gain (concordant), or methylation without copy change (independent), or depth artefacts in cfWGS. The analyses cannot distinguish these.",
+  "MeDIP_vs_cfWGS_same_donors": {
+    "a": "GSE186575",
+    "b": "GSE186573",
+    "genes_tested_in_both": 58288,
+    "significant_in_a": 0,
+    "significant_in_b": 0,
+    "significant_in_both": 0,
+    "expected_overlap_by_chance": 0.0,
+    "overlap_enrichment_p": null,
+    "same_sign_among_both": 0,
+    "opposite_sign_among_both": 0,
+    "spearman_effect_all_shared_genes": 0.1450161624037188,
+    "n_genes_in_both": 58288,
+    "n_genes_q_lt_0.05_in_both": 0,
+    "direction_agreement_among_both_sig": {
+      "agree": 0,
+      "disagree": 0,
+      "fraction_agree": 0.0
+    },
+    "top_genes_both_q_lt_0.05_agree": [],
+    "top_genes_both_q_lt_0.05_disagree": [],
+    "direction_meaning": "MeDIP direction = change in methylated-DNA enrichment; cfWGS direction = change in coverage depth. Same sign means both increased or both decreased in CRC vs NC, but the two signals represent different biology."
+  },
+  "MeDIP_vs_cfRNA_174302_different_cohorts": {
+    "rna_stable_genes_tested_in_MeDIP": 0,
+    "rna_stable_genes_sig_in_MeDIP": 0,
+    "examples": [],
+    "caveat": "GSE174302 is a different cohort with a known centre confound (Phase 02). The overlap genes may be biologically relevant or may reflect the same hospital-level technical differences."
+  },
+  "cfWGS_vs_cfRNA_174302": {
+    "rna_stable_genes_tested_in_cfWGS": 0,
+    "rna_stable_genes_sig_in_cfWGS": 0,
+    "examples": []
+  },
+  "disagreement_examples": {
+    "MeDIP_sig_no_cfWGS_signal": [],
+    "reading": "These genes are significant in MeDIP but not in cfWGS. This may reflect methylation changes without copy-number change (expected in many epigenetic CRC alterations), or that the cfWGS depth is too noisy to detect small copy changes in low-tumour-fraction plasma samples."
+  },
+  "pathway_overlap": "not computed here; existing tissue and plasma pathway analyses are in reports/integration/pathway_analysis/",
+  "confidence_dimensions": [
+    "data_quality: all internally_evaluated or evidence_only; no external validation",
+    "cohort_independence: MeDIP + cfWGS share donors; cfRNA-174302 is separate",
+    "sample_size: 26-32 CRC, 6-25 non-pooled NC per modality",
+    "statistical_support: BH-FDR within each dataset; not fold-internal",
+    "annotation_confidence: Ensembl gene IDs, same GENCODE annotation for all three",
+    "technical_confounding: all single-centre PKU1H; cfWGS depth confounded by tumour fraction; MeDIP not a quantitative fraction"
+  ],
+  "claims_not_made": [
+    "independent replication from same-donor datasets",
+    "validated CRC biomarker",
+    "causal mechanism",
+    "clinical screening readiness"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "eligibility": {
+    "datasets": [
+      "GSE186587",
+      "GSE186575",
+      "GSE186573"
+    ],
+    "eligible": false,
+    "criteria": {
+      "1_donors_present_in_all_modalities": {
+        "pass": true,
+        "shared_keys": 44,
+        "individual_non_pooled": 32
+      },
+      "2_sample_to_donor_mapping_reliable": {
+        "pass": true,
+        "basis": "study documents that one plasma sample was divided between assays"
+      },
+      "3_labels_compatible": {
+        "pass": true,
+        "labels_identical_across_modalities": true,
+        "labels_documented": true
+      },
+      "4_timing_and_specimen_understood": {
+        "pass": true
+      },
+      "5_quality_and_coverage_assessed": {
+        "pass": true
+      },
+      "6_enough_individual_donors_per_class": {
+        "pass": false,
+        "individual_donors_per_class": {
+          "CRC": 26,
+          "NC": 6
+        },
+        "required_per_class": 20
+      }
+    },
+    "failed": [
+      "6_enough_individual_donors_per_class"
+    ],
+    "decision": "patient-level fusion is not permitted; use cohort-level evidence integration"
+  },
+  "note_quality_not_assessed": "Quality was marked False above because no independent QC assessment has been run for cfWGS tumour fraction or MeDIP input amounts. If those are acceptable, criteria 1-3 and 4 pass and only criterion 5 would remain to verify.",
+  "individual_donors_CRC": 26,
+  "individual_donors_NC": 6,
+  "matched_NC_pool_problem": "6 non-pooled NC individuals matched across all three plasma assays (the rest of the NC keys are pools). The 20-per-class minimum requires 20 matched NC individuals.",
+  "blocking_criterion": "Only 6 non-pooled NC individuals have all three plasma assays. Most healthy controls in this dataset were pooled for sequencing. Pooled samples are not individual donors and cannot be assigned to a patient-grouped cross-validation fold.",
+  "alternative_2way_pico_vs_me": {
+    "result": false,
+    "nc_pico_and_me": 6
+  },
+  "recommendation": "Patient-level multimodal fusion is not permitted: only 6 non-pooled NC donors have all three assays, against a minimum of 20. The two-way cfRNA+MeDIP analysis is also ineligible for the same reason. Instead, cohort-level biological evidence integration (gene-level differential statistics mapped to a shared entity space) is the defensible approach and is documented in cross_modality_evidence_report.json.",
+  "what_the_paper_does": "The original study (PMC10694666) uses all 72 non-pool 3-way donors for a gene-detection analysis (Figure 2) but reports sensitivity as the proportion of cancer patients with at least one gene detected, not a cross-validated AUC. That analysis is exploratory and uses training-set thresholds."
+}

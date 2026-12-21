@@ -1,0 +1,87 @@
+{
+  "cfRNA": {
+    "datasets": {
+      "GSE186587": "Phase 03 established: 14,709 mRNA features (intron-spanning, log1p CPM); all 127 samples from PKU1H; primary frozen model AUC 0.748 on 91 eligible samples. Processing identical to GSE174302 pico-kit subset.",
+      "GSE174302": "Phase 02: centre-confounded; 54 CRC all from PKU1H; AUC 0.95 mostly centre-driven; within-PKU1H 0.81."
+    },
+    "feature_identifiers": "versioned Ensembl gene IDs (e.g. ENSG00000000003.14)",
+    "genome_build": "hg38 GENCODE v27",
+    "normalization": "log1p CPM per sample (library size summed over shared mRNA genes); no cohort statistic used",
+    "filtering": "intron-spanning; sparse features removed (>=10% non-zero)",
+    "batch_centre_effects": "major: GSE186587 all from PKU1H, GSE174302 all CRC from PKU1H; different healthy-control hospitals in GSE174302",
+    "missingness": "none in the processed matrix",
+    "separation_from_other_assays": "RNA features (expression counts) are not interchangeable with CPM enrichment (MeDIP) or depth (cfWGS)"
+  },
+  "MeDIP_seq": {
+    "dataset": "GSE186575",
+    "assay_description": "cfMeDIP-seq: antibody pulldown of methylated DNA fragments, then high-throughput sequencing. Values are CPM normalised to 1 million per sample. The column sums are all exactly 1,000,000.",
+    "what_it_measures": "relative enrichment of methylated DNA over a genomic region, NOT a per-CpG methylation percentage and NOT hydroxymethylation",
+    "NOT_comparable_with": [
+      "MCTA-Seq (GSE124600): MCTA-Seq is a bisulfite-based, locus-specific method with single-CpG resolution. MeDIP is an antibody enrichment assay; resolution is at the region level and values cannot be compared numerically.",
+      "5hmC-Seal (GSE263030): measures hydroxymethylation, not methylation. The two marks have different distributions.",
+      "Any method that reports a methylation fraction (beta or M value)."
+    ],
+    "feature_space": "58,288 unique gene promoters (defined as TSS +/- 2501 bp by the depositors). Index format: 'promoter_ENSG00000000003.14|2501'",
+    "genome_build": "hg38 (bowtie2, MACS2 peak calling)",
+    "values": {
+      "unit": "CPM enrichment",
+      "range": "0 to 30,515",
+      "zero_fraction": 0.093,
+      "col_sum": "exactly 1,000,000 for every sample"
+    },
+    "batch_centre_effects": "all 98 samples from PKU1H; no batch field available",
+    "technical_note": "MeDIP CPM enrichment tracks methylation density at the region level but cannot be translated to a fraction of methylated alleles. Downstream analyses should treat it as a rank-based signal.",
+    "limitations": [
+      "not a quantitative methylation fraction",
+      "promoter-level resolution only",
+      "no batch or input-DNA-amount field",
+      "single cohort",
+      "no donor identifier beyond the depositor key"
+    ]
+  },
+  "cfWGS_CNV": {
+    "dataset": "GSE186573",
+    "assay_description": "cfDNA whole-genome sequencing (WGS): total-cellular cfDNA, not enriched. Two supplementary matrices available: (1) CPM over gene bodies (coverage, normalised to 1M); (2) masked relative depth (log-ratio of gene-body depth to a background, based on a GC-corrected window model per the paper).",
+    "what_it_measures": "read coverage (depth) per gene. High depth over a region can reflect copy-number gain if the sample has a tumour fraction, but many confounders exist: GC content, mappability, library size, plasma input, tumour fraction, clonal haematopoiesis.",
+    "NOT_a_segmented_cnv": "Neither matrix is a segmented copy-number call. The CPM matrix is a coverage proxy. The masked depth matrix is a normalised relative-depth proxy. Neither contains chromosome-level CN calls, breakpoints or ploidy estimates.",
+    "feature_space": "58,288 unique gene bodies (same ENSG set as MeDIP: versioned IDs with length). Two matrices have the same row order.",
+    "genome_build": "hg38 (bwa-mem2, GATK dedup)",
+    "values_CPM": {
+      "unit": "CPM",
+      "range": "0 to 7346",
+      "col_sum": "exactly 1,000,000"
+    },
+    "values_maskedDepth": {
+      "unit": "log-ratio to background (relative depth)",
+      "range": "varies, all positive and mostly near 1.5",
+      "col_median_band": "1.38 to 1.53",
+      "zero_fraction": 0.0,
+      "interpretation": "values near 1.5 imply approximately 1.5 copies on average, consistent with a diploid genome (expected value ~2 for diploid, shifted by normalisation); gains would appear as values notably above the median, deletions below"
+    },
+    "batch_centre_effects": "all 86 samples from PKU1H; no batch field",
+    "limitations": [
+      "not a segmented or called CNV",
+      "depth confounded by GC content, mappability and tumour fraction",
+      "no tumour fraction estimate or purity measure",
+      "single cohort",
+      "no breakpoint or allele-fraction data",
+      "CRC plasma typically has low tumour fraction"
+    ]
+  },
+  "MCTA_seq_5mC": {
+    "dataset": "GSE124600",
+    "summary": "Phase 04: internally_evaluated; technical-only models match the classifier; not externally validated; hg19; separate from all GSE186607 modalities."
+  },
+  "5hmC_Seal": {
+    "dataset": "GSE263030",
+    "summary": "blocked; no outcome labels in GEO; no model trained; different quantity from MeDIP or MCTA-Seq."
+  },
+  "modality_separation_enforced": {
+    "principle": "each assay is kept in its own feature space; parameters are never shared; matrices are never concatenated",
+    "code_guards": [
+      "cfdna_audit.require_same_modality",
+      "multiomics.registry.resolve_contributors refuses blocked/deferred modalities",
+      "multiomics.mapping.require_same_build prevents cross-assembly coordinate comparison"
+    ]
+  }
+}

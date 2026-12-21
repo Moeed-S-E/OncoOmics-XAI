@@ -51,7 +51,9 @@ def parse_depositor_key(title: str) -> dict:
 def build_sample_table(records: pd.DataFrame) -> pd.DataFrame:
     """Add key, assay, group, kind and normalised metadata. ``records`` needs title, gender, age, stage."""
     parsed = records["title"].map(parse_depositor_key).apply(pd.Series)
-    out = pd.concat([records.reset_index(drop=True), parsed], axis=1)
+    generated = ["key", "assay", "group", "kind", "is_pool"]
+    base = records.drop(columns=[c for c in generated if c in records.columns]).reset_index(drop=True)
+    out = pd.concat([base, parsed], axis=1)
     out["gender_n"] = out["gender"].map(normalise_gender)
     out["stage_n"] = out["stage"].map(normalise_stage)
     out["age_n"] = pd.to_numeric(out["age"], errors="coerce")

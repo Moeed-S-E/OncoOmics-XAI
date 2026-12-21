@@ -106,6 +106,13 @@ def test_key_concordance_detects_conflicts():
     assert not bool(dn.key_concordance(t2).loc["CRC-PKU-1", "concordant"])
 
 
+def test_build_sample_table_replaces_preexisting_alignment_columns():
+    rec = _records().assign(key="old", assay="old", group="old", kind="old", is_pool=True)
+    t = dn.build_sample_table(rec)
+    assert "key" in t and t["key"].nunique() > 1
+    assert t["key"].tolist().count("CRC-PKU-1") == 3
+
+
 def test_pair_alignment_tiers_and_no_manufactured_matches():
     t = dn.build_sample_table(_records())
     r = dn.pair_alignment(t, "R", "M", study_design_documents_matching=True)

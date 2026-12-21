@@ -64,6 +64,7 @@ liquid_biopsy:
   GSE174302:
     modality: cfrna
     status: internally_evaluated  # Phase 02 audit: baseline AUC 0.9513 is mostly centre-driven; CRC vs healthy within the one CRC centre AUC 0.81; centre-held-out impossible; no external validation
+    integration_readiness: evidence_only
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174302
     raw_dir: data/raw/liquid_biopsy/gse174302
     interim_dir: data/interim/liquid_biopsy
@@ -75,6 +76,7 @@ liquid_biopsy:
     # internally_evaluated (Phase 04): internal 5-fold CV reproduced exactly, sample-level folds (no donor identifier), no external 5mC cohort.
     # Technical-only models match the loci model (AUC 0.827 vs 0.830); not evidence of disease-specific methylation; not externally_validated.
     status: internally_evaluated  # Phase 4 (docs/cfdna_blockers_audit.md): dup1.5 matrix has 268 plasma samples (139 CRC, 129 Normal), 200,680 unique loci
+    integration_readiness: evidence_only
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124600
     raw_dir: data/raw/liquid_biopsy/gse124600
     interim_dir: data/interim/liquid_biopsy
@@ -85,6 +87,7 @@ liquid_biopsy:
   GSE263030:
     modality: cfdna_5hmc
     status: blocked  # Phase 04 audit: 19,100 x 602 matrix present, no outcome labels in GEO (NCI CDAS withholds them); no label inferred, no model trained
+    integration_readiness: blocked
     source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263030
     raw_dir: data/raw/liquid_biopsy/gse263030
     access: public
@@ -99,12 +102,12 @@ liquid_biopsy:
     n_donors: 144
     exclude_donors_for_external_validation: [CRC-2384058, CRC-2399129]  # in GSE174302 and in tissue subseries GSE211831; not in GSE186587 (Phase 03)
     subseries:  # decisions are feasibility findings; only GSE186587 has been evaluated (Phase 03); none is externally_validated
-      GSE186587: {modality: plasma_cfrna, decision: go, status: implemented}  # Phase 03: one frozen-model evaluation; partial generalisation; not externally_validated
-      GSE186575: {modality: plasma_medip_seq, decision: go}
-      GSE186573: {modality: plasma_dna_cnv, decision: go_secondary}
-      GSE186595: {modality: plasma_mirna, decision: deferred}
-      GSE211831: {modality: tissue_rna, decision: deferred}
-      GSE218999: {modality: pbmc_rna, decision: deferred}
+      GSE186587: {modality: plasma_cfrna, decision: go, status: internally_evaluated, integration_readiness: ready_for_evidence_integration}  # Phase 03: one frozen-model evaluation; partial generalisation; not externally_validated
+      GSE186575: {modality: plasma_medip_seq, decision: go, status: implemented, integration_readiness: evidence_only}
+      GSE186573: {modality: plasma_dna_cnv, decision: go_secondary, status: implemented, integration_readiness: evidence_only}
+      GSE186595: {modality: plasma_mirna, decision: deferred, status: deferred, integration_readiness: deferred}
+      GSE211831: {modality: tissue_rna, decision: deferred, status: deferred, integration_readiness: deferred}
+      GSE218999: {modality: pbmc_rna, decision: deferred, status: deferred, integration_readiness: deferred}
 
   GSE83353:
     modality: cfrna

@@ -32,7 +32,8 @@ src/oncoomics/
 │   ├── biomarker_mapping/   cpg_to_gene (implemented); gene_mapping, genomic_regions (empty)
 │   ├── pathways/            enrichment (tissue GSEApy), plasma_enrichment (plasma Enrichr, tissue-plasma pathway overlap)
 │   ├── cross_pipeline/      tissue_plasma_comparison (implemented); biomarker_validation (empty)
-│   └── evidence/            evidence_builder, evidence_scoring (cross-compartment 0-100 score)
+│   ├── evidence/            evidence_builder, evidence_scoring (cross-compartment 0-100 score)
+│   └── plasma_multiomics/   donor alignment, feature mapping, evidence aggregation, fusion eligibility
 ├── liquid_biopsy_ui.py      Streamlit renderers for the liquid-biopsy and integration tabs
 └── reporting/        empty stubs
 ```

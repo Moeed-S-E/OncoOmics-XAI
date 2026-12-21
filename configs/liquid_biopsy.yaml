@@ -18,6 +18,14 @@ modalities:
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfrna
     model_module: oncoomics.pipelines.liquid_biopsy.models.cfrna_model
     status: internally_evaluated  # Phase 02 audit: see docs/cfrna_audit.md; all CRC from one centre, no donor identifier, no external validation
+    integration_readiness: evidence_only
+
+  gse186607_evidence:
+    datasets: [GSE186587, GSE186575, GSE186573]
+    status: implemented
+    integration_readiness: ready_for_evidence_integration
+    matched_donor_fusion: blocked  # 6 non-pooled NC individuals across all three assays; quality/timing documentation incomplete
+    donor_relationship: same_donors  # GSE186607 subseries share the depositor key; this is not independent replication
 
 
   cfdna_methylation:
@@ -25,11 +33,13 @@ modalities:
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_methylation
     model_module: oncoomics.pipelines.liquid_biopsy.models.cfdna_methylation_model
     status: internally_evaluated  # GSE124600 (MCTA-Seq), Phase 04: internal CV reproduced; technical-only models match it; sample-level folds; not externally_validated
+    integration_readiness: evidence_only
 
   cfdna_5hmc:
     datasets: [GSE263030]
     module: oncoomics.pipelines.liquid_biopsy.preprocessing.cfdna_5hmc
     status: blocked  # Phase 04: no outcome labels in GEO (NCI CDAS); no label inferred; no model trained
+    integration_readiness: blocked
 
   multimodal_plasma:
     # Only for samples with genuine matched measurements across modalities.

@@ -1,0 +1,80 @@
+{
+  "phase": "05",
+  "run_at_seconds": 83.7,
+  "datasets": {
+    "GSE186587": {
+      "dataset_status": "internally_evaluated",
+      "integration_readiness": "ready_for_evidence_integration",
+      "cohort_id": "GSE186607"
+    },
+    "GSE186575": {
+      "dataset_status": "implemented",
+      "integration_readiness": "evidence_only",
+      "cohort_id": "GSE186607"
+    },
+    "GSE186573": {
+      "dataset_status": "implemented",
+      "integration_readiness": "evidence_only",
+      "cohort_id": "GSE186607"
+    },
+    "GSE174302": {
+      "dataset_status": "internally_evaluated",
+      "integration_readiness": "evidence_only",
+      "cohort_id": "GSE174302"
+    },
+    "GSE124600": {
+      "dataset_status": "internally_evaluated",
+      "integration_readiness": "evidence_only",
+      "cohort_id": "GSE124600"
+    },
+    "GSE263030": {
+      "dataset_status": "blocked",
+      "integration_readiness": "blocked",
+      "cohort_id": "GSE263030"
+    },
+    "GSE186595": {
+      "dataset_status": "deferred",
+      "integration_readiness": "deferred",
+      "cohort_id": "GSE186607"
+    },
+    "GSE211831": {
+      "dataset_status": "deferred",
+      "integration_readiness": "deferred",
+      "cohort_id": "GSE211831"
+    },
+    "GSE218999": {
+      "dataset_status": "deferred",
+      "integration_readiness": "deferred",
+      "cohort_id": "GSE218999"
+    }
+  },
+  "contributing_to_evidence_integration": [
+    "GSE186587",
+    "GSE186575",
+    "GSE186573",
+    "GSE174302",
+    "GSE124600"
+  ],
+  "blocked_or_deferred": {
+    "GSE263030": "No outcome labels in GEO; NCI CDAS withholds them; no model trained",
+    "GSE186595": "explicitly deferred per Phase 05 scope",
+    "GSE211831": "explicitly deferred: not a plasma modality",
+    "GSE218999": "explicitly deferred: not plasma cfDNA or cfRNA"
+  },
+  "matched_donor_fusion_eligible": false,
+  "independence_warning": "GSE186575, GSE186573 and GSE186587 share donors (GSE186607). Their evidence is not independent replication.",
+  "limitations": [
+    "same-cohort donors for all three GSE186607 modalities",
+    "low non-pooled NC count (n=6) blocks fusion",
+    "single PKU1H centre",
+    "no donor identifier for GSE174302 or GSE124600",
+    "cfWGS depth is not a segmented copy-number call",
+    "MeDIP is not a methylation fraction",
+    "no external validation for any plasma modality except the same-hospital cfRNA evaluation in Phase 03"
+  ],
+  "claims_not_made": [
+    "validated CRC biomarkers",
+    "independent replication",
+    "clinical screening readiness"
+  ]
+}
