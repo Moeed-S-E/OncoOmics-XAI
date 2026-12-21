@@ -27,7 +27,7 @@
   "patient_examples": [
     {
       "case_type": "TP",
-      "sample_id": "CRC-2380493",
+      "sample_id": "Redacted sample 006",
       "disease": "Colorectal Cancer patient",
       "pred_prob": 0.9976,
       "entropy_bits": 0.0245,
@@ -120,7 +120,7 @@
     },
     {
       "case_type": "TN",
-      "sample_id": "NC_ChQ-70",
+      "sample_id": "Redacted sample 074",
       "disease": "Healthy donor",
       "pred_prob": 0.0004,
       "entropy_bits": 0.0048,
@@ -213,7 +213,7 @@
     },
     {
       "case_type": "FP",
-      "sample_id": "NC_PKU-2392931",
+      "sample_id": "Redacted sample 081",
       "disease": "Healthy donor",
       "pred_prob": 0.7878,
       "entropy_bits": 0.7456,
@@ -306,7 +306,7 @@
     },
     {
       "case_type": "FN",
-      "sample_id": "CRC-2398897",
+      "sample_id": "Redacted sample 037",
       "disease": "Colorectal Cancer patient",
       "pred_prob": 0.145,
       "entropy_bits": 0.5973,
@@ -399,7 +399,7 @@
     },
     {
       "case_type": "Borderline_Highest_Uncertainty",
-      "sample_id": "NC_PKU-2397878",
+      "sample_id": "Redacted sample 087",
       "disease": "Healthy donor",
       "pred_prob": 0.5053,
       "entropy_bits": 0.9999,
@@ -492,7 +492,7 @@
     }
   ],
   "all_patients": {
-    "CRC-2382513": [
+    "Redacted sample 007": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2631,
@@ -578,7 +578,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2383420": [
+    "Redacted sample 010": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2006,
@@ -664,7 +664,7 @@
         "n_sig_pathways": 26
       }
     ],
-    "CRC-2384058": [
+    "Redacted sample 013": [
       {
         "gene_symbol": "RPL9",
         "log_odds_contribution": 0.3969,
@@ -750,7 +750,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2384272": [
+    "Redacted sample 017": [
       {
         "gene_symbol": "SLC25A6",
         "log_odds_contribution": 0.2906,
@@ -836,7 +836,7 @@
         "n_sig_pathways": 3
       }
     ],
-    "CRC-2384422": [
+    "Redacted sample 019": [
       {
         "gene_symbol": "CNN1",
         "log_odds_contribution": 0.1794,
@@ -922,7 +922,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2388859": [
+    "Redacted sample 026": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.2191,
@@ -1008,7 +1008,7 @@
         "n_sig_pathways": 40
       }
     ],
-    "CRC-2391097": [
+    "Redacted sample 032": [
       {
         "gene_symbol": "BEST3",
         "log_odds_contribution": 0.2351,
@@ -1094,7 +1094,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2405108": [
+    "Redacted sample 039": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2631,
@@ -1180,7 +1180,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2406552": [
+    "Redacted sample 041": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.1653,
@@ -1266,7 +1266,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2408784": [
+    "Redacted sample 047": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.1817,
@@ -1352,7 +1352,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2412048": [
+    "Redacted sample 052": [
       {
         "gene_symbol": "BEST3",
         "log_odds_contribution": 0.1254,
@@ -1438,7 +1438,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-24": [
+    "Redacted sample 059": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": -0.3859,
@@ -1524,7 +1524,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-51": [
+    "Redacted sample 069": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.3577,
@@ -1610,7 +1610,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-65": [
+    "Redacted sample 073": [
       {
         "gene_symbol": "DEFA1B",
         "log_odds_contribution": -0.2692,
@@ -1696,7 +1696,7 @@
         "n_sig_pathways": 40
       }
     ],
-    "NC_HaiB-1": [
+    "Redacted sample 076": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.709,
@@ -1782,7 +1782,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ShH-1903250204": [
+    "Redacted sample 099": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.9016,
@@ -1868,7 +1868,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-21": [
+    "Redacted sample 057": [
       {
         "gene_symbol": "PARK7",
         "log_odds_contribution": -1.4067,
@@ -1954,7 +1954,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-58": [
+    "Redacted sample 071": [
       {
         "gene_symbol": "CNN1",
         "log_odds_contribution": -0.321,
@@ -2040,7 +2040,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2392860": [
+    "Redacted sample 080": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.5139,
@@ -2126,7 +2126,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-50": [
+    "Redacted sample 094": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.1545,
@@ -2212,7 +2212,7 @@
         "n_sig_pathways": 64
       }
     ],
-    "CRC-2280766": [
+    "Redacted sample 001": [
       {
         "gene_symbol": "FAM13C",
         "log_odds_contribution": 0.1476,
@@ -2298,7 +2298,7 @@
         "n_sig_pathways": 26
       }
     ],
-    "CRC-2362297": [
+    "Redacted sample 004": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2606,
@@ -2384,7 +2384,7 @@
         "n_sig_pathways": 40
       }
     ],
-    "CRC-2383018": [
+    "Redacted sample 008": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -2470,7 +2470,7 @@
         "n_sig_pathways": 6
       }
     ],
-    "CRC-2383730": [
+    "Redacted sample 012": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.1742,
@@ -2556,7 +2556,7 @@
         "n_sig_pathways": 10
       }
     ],
-    "CRC-2387327": [
+    "Redacted sample 025": [
       {
         "gene_symbol": "SLC1A5",
         "log_odds_contribution": 0.1614,
@@ -2642,7 +2642,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2388932": [
+    "Redacted sample 027": [
       {
         "gene_symbol": "SLC1A5",
         "log_odds_contribution": -0.238,
@@ -2728,7 +2728,7 @@
         "n_sig_pathways": 2
       }
     ],
-    "CRC-2390716": [
+    "Redacted sample 031": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -2814,7 +2814,7 @@
         "n_sig_pathways": 4
       }
     ],
-    "CRC-2406345": [
+    "Redacted sample 040": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.1229,
@@ -2900,7 +2900,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2410966": [
+    "Redacted sample 049": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -2986,7 +2986,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2411896": [
+    "Redacted sample 051": [
       {
         "gene_symbol": "HBD",
         "log_odds_contribution": -0.1496,
@@ -3072,7 +3072,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-9299429": [
+    "Redacted sample 054": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -3158,7 +3158,7 @@
         "n_sig_pathways": 40
       }
     ],
-    "NC_ChQ-40": [
+    "Redacted sample 067": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -3244,7 +3244,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_HaiB-3": [
+    "Redacted sample 078": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.6437,
@@ -3330,7 +3330,7 @@
         "n_sig_pathways": 2
       }
     ],
-    "NC_PKU-2394780": [
+    "Redacted sample 084": [
       {
         "gene_symbol": "DEPDC4",
         "log_odds_contribution": 0.1114,
@@ -3416,7 +3416,7 @@
         "n_sig_pathways": 34
       }
     ],
-    "NC_PKU-2396996": [
+    "Redacted sample 085": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.6996,
@@ -3502,7 +3502,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-28": [
+    "Redacted sample 089": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3232,
@@ -3588,7 +3588,7 @@
         "n_sig_pathways": 2
       }
     ],
-    "NC_PKU-37": [
+    "Redacted sample 092": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.3699,
@@ -3674,7 +3674,7 @@
         "n_sig_pathways": 3
       }
     ],
-    "NC_PKU-56": [
+    "Redacted sample 095": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.233,
@@ -3760,7 +3760,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-25": [
+    "Redacted sample 060": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.9543,
@@ -3846,7 +3846,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-28": [
+    "Redacted sample 063": [
       {
         "gene_symbol": "CALM3",
         "log_odds_contribution": -0.41,
@@ -3932,7 +3932,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2383555": [
+    "Redacted sample 011": [
       {
         "gene_symbol": "DEFA1B",
         "log_odds_contribution": 0.2946,
@@ -4018,7 +4018,7 @@
         "n_sig_pathways": 4
       }
     ],
-    "CRC-2384108": [
+    "Redacted sample 015": [
       {
         "gene_symbol": "DEFA1B",
         "log_odds_contribution": 0.2946,
@@ -4104,7 +4104,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2384548": [
+    "Redacted sample 021": [
       {
         "gene_symbol": "DEFA1B",
         "log_odds_contribution": -0.1329,
@@ -4190,7 +4190,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2389212": [
+    "Redacted sample 028": [
       {
         "gene_symbol": "RPS28",
         "log_odds_contribution": 0.4326,
@@ -4276,7 +4276,7 @@
         "n_sig_pathways": 30
       }
     ],
-    "CRC-2390539": [
+    "Redacted sample 030": [
       {
         "gene_symbol": "PPIB",
         "log_odds_contribution": 0.3982,
@@ -4362,7 +4362,7 @@
         "n_sig_pathways": 12
       }
     ],
-    "CRC-2396217": [
+    "Redacted sample 034": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": 0.2234,
@@ -4448,7 +4448,7 @@
         "n_sig_pathways": 6
       }
     ],
-    "CRC-2396837": [
+    "Redacted sample 035": [
       {
         "gene_symbol": "DEPDC4",
         "log_odds_contribution": 0.1601,
@@ -4534,7 +4534,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2398897": [
+    "Redacted sample 037": [
       {
         "gene_symbol": "ATP1B1",
         "log_odds_contribution": 0.19,
@@ -4620,7 +4620,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2408206": [
+    "Redacted sample 045": [
       {
         "gene_symbol": "ATP1B1",
         "log_odds_contribution": 0.2845,
@@ -4706,7 +4706,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2410759": [
+    "Redacted sample 048": [
       {
         "gene_symbol": "TRHDE",
         "log_odds_contribution": 0.1101,
@@ -4792,7 +4792,7 @@
         "n_sig_pathways": 2
       }
     ],
-    "CRC-2380493": [
+    "Redacted sample 006": [
       {
         "gene_symbol": "PFN1",
         "log_odds_contribution": 1.0247,
@@ -4878,7 +4878,7 @@
         "n_sig_pathways": 14
       }
     ],
-    "NC_ChQ-26": [
+    "Redacted sample 061": [
       {
         "gene_symbol": "DEFA1B",
         "log_odds_contribution": -0.3109,
@@ -4964,7 +4964,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-35": [
+    "Redacted sample 065": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.3568,
@@ -5050,7 +5050,7 @@
         "n_sig_pathways": 4
       }
     ],
-    "NC_ChQ-70": [
+    "Redacted sample 074": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.401,
@@ -5136,7 +5136,7 @@
         "n_sig_pathways": 4
       }
     ],
-    "NC_HaiB-2": [
+    "Redacted sample 077": [
       {
         "gene_symbol": "ATP1B1",
         "log_odds_contribution": -0.2858,
@@ -5222,7 +5222,7 @@
         "n_sig_pathways": 34
       }
     ],
-    "NC_PKU-2359973": [
+    "Redacted sample 079": [
       {
         "gene_symbol": "BEST3",
         "log_odds_contribution": 0.241,
@@ -5308,7 +5308,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2392931": [
+    "Redacted sample 081": [
       {
         "gene_symbol": "BEST3",
         "log_odds_contribution": 0.2127,
@@ -5394,7 +5394,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2392932": [
+    "Redacted sample 082": [
       {
         "gene_symbol": "DEFA3",
         "log_odds_contribution": 0.1177,
@@ -5480,7 +5480,7 @@
         "n_sig_pathways": 34
       }
     ],
-    "NC_PKU-48": [
+    "Redacted sample 093": [
       {
         "gene_symbol": "ATP1B1",
         "log_odds_contribution": 0.1234,
@@ -5566,7 +5566,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-34": [
+    "Redacted sample 091": [
       {
         "gene_symbol": "BEST3",
         "log_odds_contribution": 0.1601,
@@ -5652,7 +5652,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2384377": [
+    "Redacted sample 018": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2241,
@@ -5738,7 +5738,7 @@
         "n_sig_pathways": 6
       }
     ],
-    "CRC-2384541": [
+    "Redacted sample 020": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3254,
@@ -5824,7 +5824,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2386412": [
+    "Redacted sample 023": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3254,
@@ -5910,7 +5910,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2390502": [
+    "Redacted sample 029": [
       {
         "gene_symbol": "SYNPO",
         "log_odds_contribution": -0.1008,
@@ -5996,7 +5996,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2397180": [
+    "Redacted sample 036": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3254,
@@ -6082,7 +6082,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2407821": [
+    "Redacted sample 042": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2385,
@@ -6168,7 +6168,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2408137": [
+    "Redacted sample 043": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2355,
@@ -6254,7 +6254,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2408162": [
+    "Redacted sample 044": [
       {
         "gene_symbol": "PCGF5",
         "log_odds_contribution": 0.0967,
@@ -6340,7 +6340,7 @@
         "n_sig_pathways": 1
       }
     ],
-    "CRC-2408346": [
+    "Redacted sample 046": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.1,
@@ -6426,7 +6426,7 @@
         "n_sig_pathways": 40
       }
     ],
-    "CRC-2412066": [
+    "Redacted sample 053": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": 0.278,
@@ -6512,7 +6512,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2384226": [
+    "Redacted sample 016": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.2399,
@@ -6598,7 +6598,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-27": [
+    "Redacted sample 062": [
       {
         "gene_symbol": "BCAP31",
         "log_odds_contribution": -0.3378,
@@ -6684,7 +6684,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-52": [
+    "Redacted sample 070": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -1.1932,
@@ -6770,7 +6770,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-61": [
+    "Redacted sample 072": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": 0.3254,
@@ -6856,7 +6856,7 @@
         "n_sig_pathways": 16
       }
     ],
-    "NC_PKU-2399728": [
+    "Redacted sample 088": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.5956,
@@ -6942,7 +6942,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-69": [
+    "Redacted sample 096": [
       {
         "gene_symbol": "HBB",
         "log_odds_contribution": -0.0861,
@@ -7028,7 +7028,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-8111237": [
+    "Redacted sample 097": [
       {
         "gene_symbol": "CXCL8",
         "log_odds_contribution": -0.0936,
@@ -7114,7 +7114,7 @@
         "n_sig_pathways": 14
       }
     ],
-    "NC_ChQ-23": [
+    "Redacted sample 058": [
       {
         "gene_symbol": "PRKAR1A",
         "log_odds_contribution": -1.9894,
@@ -7200,7 +7200,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-49": [
+    "Redacted sample 068": [
       {
         "gene_symbol": "BEX3",
         "log_odds_contribution": -0.3665,
@@ -7286,7 +7286,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2397512": [
+    "Redacted sample 086": [
       {
         "gene_symbol": "BEX3",
         "log_odds_contribution": 0.156,
@@ -7372,7 +7372,7 @@
         "n_sig_pathways": 16
       }
     ],
-    "CRC-2327118": [
+    "Redacted sample 002": [
       {
         "gene_symbol": "ITGAL",
         "log_odds_contribution": 0.21,
@@ -7458,7 +7458,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2334660": [
+    "Redacted sample 003": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": 0.325,
@@ -7544,7 +7544,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2372270": [
+    "Redacted sample 005": [
       {
         "gene_symbol": "PCNP",
         "log_odds_contribution": 0.1963,
@@ -7630,7 +7630,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2383387": [
+    "Redacted sample 009": [
       {
         "gene_symbol": "ITGAL",
         "log_odds_contribution": 0.3648,
@@ -7716,7 +7716,7 @@
         "n_sig_pathways": 14
       }
     ],
-    "CRC-2384796": [
+    "Redacted sample 022": [
       {
         "gene_symbol": "CNN1",
         "log_odds_contribution": 0.1174,
@@ -7802,7 +7802,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2386612": [
+    "Redacted sample 024": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": 0.325,
@@ -7888,7 +7888,7 @@
         "n_sig_pathways": 14
       }
     ],
-    "CRC-2393807": [
+    "Redacted sample 033": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": 0.2243,
@@ -7974,7 +7974,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2399129": [
+    "Redacted sample 038": [
       {
         "gene_symbol": "YBX1",
         "log_odds_contribution": -1.311,
@@ -8060,7 +8060,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2411883": [
+    "Redacted sample 050": [
       {
         "gene_symbol": "TRHDE",
         "log_odds_contribution": 0.1096,
@@ -8146,7 +8146,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "CRC-2384076": [
+    "Redacted sample 014": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": 0.2022,
@@ -8232,7 +8232,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-10": [
+    "Redacted sample 055": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.2536,
@@ -8318,7 +8318,7 @@
         "n_sig_pathways": 24
       }
     ],
-    "NC_ChQ-11": [
+    "Redacted sample 056": [
       {
         "gene_symbol": "CCL14",
         "log_odds_contribution": -0.3264,
@@ -8404,7 +8404,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-29": [
+    "Redacted sample 064": [
       {
         "gene_symbol": "PCNP",
         "log_odds_contribution": -0.4963,
@@ -8490,7 +8490,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-36": [
+    "Redacted sample 066": [
       {
         "gene_symbol": "CCL14",
         "log_odds_contribution": -0.3383,
@@ -8576,7 +8576,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ChQ-71": [
+    "Redacted sample 075": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.4525,
@@ -8662,7 +8662,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2392993": [
+    "Redacted sample 083": [
       {
         "gene_symbol": "CNN1",
         "log_odds_contribution": 0.1635,
@@ -8748,7 +8748,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_PKU-2397878": [
+    "Redacted sample 087": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": 0.152,
@@ -8834,7 +8834,7 @@
         "n_sig_pathways": 1
       }
     ],
-    "NC_PKU-33": [
+    "Redacted sample 090": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": 0.155,
@@ -8920,7 +8920,7 @@
         "n_sig_pathways": 42
       }
     ],
-    "NC_ShH-1903250135": [
+    "Redacted sample 098": [
       {
         "gene_symbol": "FBN1",
         "log_odds_contribution": -0.3971,
@@ -9006,7 +9006,7 @@
         "n_sig_pathways": 0
       }
     ],
-    "NC_ShH-1903250374": [
+    "Redacted sample 100": [
       {
         "gene_symbol": "NAP1L1",
         "log_odds_contribution": -0.2776,

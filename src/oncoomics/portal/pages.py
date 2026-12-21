@@ -132,13 +132,20 @@ def render_reproducibility() -> None:
     if not audit:
         st.warning("Reproducibility manifest is missing.")
         return
+    provenance = audit.get("deterministic_provenance", {})
+    repository = provenance.get("repository", {})
+    commit = repository.get("commit")
     c1, c2 = st.columns(2)
-    c1.metric("Git commit", audit["repository"]["git_commit"][:12])
-    c2.metric("Python", audit["repository"]["python"])
+    c1.metric("Git commit", commit[:12] if commit else "Unavailable")
+    c2.metric("Python", repository.get("python_version", "Unavailable"))
     st.subheader("Dependencies")
-    st.dataframe(pd.DataFrame(audit["dependencies"]), use_container_width=True, hide_index=True)
+    st.dataframe(
+        pd.DataFrame(provenance.get("dependencies", [])),
+        use_container_width=True,
+        hide_index=True,
+    )
     st.subheader("Configuration hashes")
-    st.json(audit["configuration_hashes"])
+    st.json(provenance.get("configuration_hashes", {}))
 
 
 def render_about() -> None:

@@ -34,7 +34,7 @@ See [`docs/`](docs/README.md) for architecture, run instructions, report layout 
 * **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features, best of 12 configurations), but this is mostly a collection-centre effect: against healthy samples from the CRC hospital the AUC is `0.81` (`19` healthy, CI `0.67`-`0.93`). Status `internally_evaluated`, not a validated biomarker. See [`docs/cfrna_audit.md`](docs/cfrna_audit.md).
 * **Tissue-Plasma Integration:** Gene-level overlap, pathway-level overlap and a 0-100 cross-compartment evidence score for `649` candidate biomarkers.
 * **Confounding Audit (Phase 02):** Metadata-only controls, healthy-only centre prediction (AUC `1.0`), within-centre evaluation and a leakage review of `GSE174302`. Leave-one-centre-out validation is impossible because all CRC samples come from one hospital.
-* **Interactive Streamlit Portal:** 7-page report-exploration dashboard (`app.py`) reading precomputed artifacts from `reports/`.
+* **Interactive Streamlit Portal:** 7-page report-exploration dashboard (`app.py`) reading precomputed artifacts from `reports/`; the portal is report-only, uses redacted sample labels, and does not provide clinical predictions. See the [portal guide](docs/portal_guide.md) and [Phase 07 audit report](docs/phase_reports/phase_07_portal_reproducibility.md).
 
 ---
 

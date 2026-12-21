@@ -1,4 +1,5 @@
 {
+  "audit_status": "warning",
   "blocked": [
     "GSE263030"
   ],
@@ -8,17 +9,49 @@
     "GSE211831",
     "GSE218999"
   ],
-  "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+  "git": {
+    "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+    "detail": "Git commit resolved; working tree has uncommitted changes.",
+    "status": "warning",
+    "working_tree": "dirty"
+  },
   "limitations": [
-    "TCGA-COAD is highly imbalanced (278 tumor, 19 normal)",
-    "Tissue external validation intervals are mostly sample-level",
-    "GSE174302 is centre-confounded",
-    "GSE124600 is technical-confounded and not patient-independent",
-    "GSE263030 labels are unavailable"
+    "TCGA-COAD is highly imbalanced (278 tumor, 19 normal).",
+    "Tissue external validation intervals are mostly sample-level.",
+    "GSE174302 is centre-confounded.",
+    "GSE124600 is technically confounded and not patient-independent.",
+    "GSE263030 labels are unavailable."
+  ],
+  "model_artifacts": {
+    "artifacts": [],
+    "availability": "unavailable",
+    "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+    "status": "warning"
+  },
+  "not_run": [
+    {
+      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
+      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    }
   ],
   "portal_status": "report_exploration",
-  "prediction_interface_status": "omitted: no complete verified serializable end-to-end artifact",
+  "prediction_interface_status": "not_applicable: no complete verified serializable model and preprocessing contract",
+  "remaining_failures": [],
   "research_prototype": true,
-  "sample_explorer_status": "omitted_for_raw_TCGA_identifiers: use redacted aggregate explanations only",
-  "schema_version": "1.0"
+  "sample_explorer_status": "not_applicable: only redacted representative explanations are shown",
+  "schema_version": "1.1",
+  "warnings": [
+    {
+      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "name": "presentation privacy scan"
+    },
+    {
+      "detail": "Git commit resolved; working tree has uncommitted changes.",
+      "name": "git metadata"
+    },
+    {
+      "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+      "name": "serialized model artifacts"
+    }
+  ]
 }

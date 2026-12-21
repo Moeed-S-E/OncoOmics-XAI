@@ -2,52 +2,74 @@
   "artifacts": [
     {
       "exists": true,
-      "name": "TCGA tissue SHAP",
+      "name": "tissue_shap",
       "path": "reports/shap_biomarker_rankings.csv",
-      "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee"
+      "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "TCGA tissue external validation",
-      "path": "reports/external_validation_gse39582.csv",
-      "sha256": "9379e56c71a631cdb6a5904780fa2e3773d37b3f05b5dddaf26cd74c4ec1baa4"
+      "name": "tissue_patient_examples",
+      "path": "reports/shap_patient_examples.json",
+      "sha256": "5698689c8a1e718c001317e65d9b960f181e90f5de4d8ec4b7ba9af0976e1c91",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "GSE174302 plasma benchmark",
+      "name": "tissue_model_metrics",
+      "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+      "sha256": "0f4f2ab974e0f71bee4c8f5e23ae0ddb514f130f1ae0ec63bc303a364b176abb",
+      "status": "passed"
+    },
+    {
+      "exists": true,
+      "name": "plasma_benchmark",
       "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
-      "sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620"
+      "sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "GSE174302 plasma explanations",
+      "name": "plasma_patient_explanations",
       "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
-      "sha256": "9000330fa7d7daa7528211fb494a35222dc00f39ebf34890a6135c89f1d4bdad"
+      "sha256": "3c9f326684c34989a9534711cc35fdb72eaec05d48f253fc4b0ad4c8645a3b4a",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "GSE124600 5mC audit",
+      "name": "plasma_uncertainty",
+      "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+      "sha256": "5df989abed3a43c3c472001abb81f1edef7b5174e3c034673973cdc9c80d62f7",
+      "status": "passed"
+    },
+    {
+      "exists": true,
+      "name": "cfdna_5mc_audit",
       "path": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
-      "sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914"
+      "sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "GSE263030 blocker",
+      "name": "cfdna_5hmc_blocker",
       "path": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
-      "sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee"
+      "sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "Phase 06 biomarker intelligence",
+      "name": "biomarker_intelligence",
       "path": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
-      "sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278"
+      "sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278",
+      "status": "passed"
     },
     {
       "exists": true,
-      "name": "Phase 05 plasma evidence",
+      "name": "plasma_multiomics",
       "path": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
-      "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545"
+      "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545",
+      "status": "passed"
     }
   ],
-  "schema_version": "1.0"
+  "status": "passed"
 }

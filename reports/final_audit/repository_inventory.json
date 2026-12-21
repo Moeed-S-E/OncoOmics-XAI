@@ -7,7 +7,12 @@
     "GSE211831",
     "GSE218999"
   ],
-  "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+  "git": {
+    "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+    "detail": "Git commit resolved; working tree has uncommitted changes.",
+    "status": "warning",
+    "working_tree": "dirty"
+  },
   "implemented": [
     "TCGA-COAD tissue pipeline",
     "tissue patient-grouped evaluation",
@@ -19,7 +24,7 @@
     "Streamlit report exploration"
   ],
   "independently_externally_validated": [
-    "No plasma model is independently externally validated"
+    "No plasma model is independently externally validated."
   ],
   "internally_evaluated": [
     "GSE174302",
@@ -28,29 +33,136 @@
   ],
   "missing_runtime_dependencies": [],
   "placeholders": [
-    "src/oncoomics/reporting/figures.py",
-    "src/oncoomics/reporting/report_builder.py",
-    "src/oncoomics/reporting/tables.py",
-    "src/oncoomics/pipelines/liquid_biopsy/models/fragmentomics_model.py",
-    "src/oncoomics/pipelines/liquid_biopsy/models/hydroxymethylation_model.py",
-    "src/oncoomics/pipelines/liquid_biopsy/models/methylation_model.py",
-    "src/oncoomics/pipelines/liquid_biopsy/models/multimodal_fusion.py",
+    "src/oncoomics/data/loaders/ega.py",
+    "src/oncoomics/data/manifests/sample_mapping.py",
+    "src/oncoomics/data/validation/metadata_qc.py",
+    "src/oncoomics/data/validation/sample_qc.py",
+    "src/oncoomics/data/validation/schema.py",
+    "src/oncoomics/pipelines/liquid_biopsy/evaluation/cross_validation.py",
+    "src/oncoomics/pipelines/liquid_biopsy/evaluation/external_validation.py",
     "src/oncoomics/pipelines/liquid_biopsy/features/fragment_features.py",
     "src/oncoomics/pipelines/liquid_biopsy/features/hydroxymethylation_features.py",
     "src/oncoomics/pipelines/liquid_biopsy/features/methylation_features.py",
     "src/oncoomics/pipelines/liquid_biopsy/features/rna_features.py",
-    "src/oncoomics/pipelines/liquid_biopsy/evaluation/cross_validation.py",
-    "src/oncoomics/pipelines/liquid_biopsy/evaluation/external_validation.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/fragmentomics_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/hydroxymethylation_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/methylation_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/multimodal_fusion.py",
     "src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfdna_5hmc.py",
     "src/oncoomics/pipelines/liquid_biopsy/preprocessing/fragmentomics.py",
     "src/oncoomics/pipelines/tissue/evaluation/external_validation.py",
     "src/oncoomics/pipelines/tissue/features/selection.py",
     "src/oncoomics/pipelines/tissue/features/transformation.py",
-    "src/oncoomics/data/loaders/ega.py",
-    "src/oncoomics/data/manifests/sample_mapping.py",
-    "src/oncoomics/data/validation/schema.py",
-    "src/oncoomics/data/validation/sample_qc.py",
-    "src/oncoomics/data/validation/metadata_qc.py"
+    "src/oncoomics/reporting/figures.py",
+    "src/oncoomics/reporting/report_builder.py",
+    "src/oncoomics/reporting/tables.py"
+  ],
+  "runtime_dependencies": [
+    {
+      "detail": "Installed distribution found.",
+      "name": "fastparquet",
+      "requested": "fastparquet>=2026.11.0",
+      "status": "passed",
+      "version": "2026.11.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "geoparse",
+      "requested": "geoparse>=2.0.4",
+      "status": "passed",
+      "version": "2.0.4"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "gseapy",
+      "requested": "gseapy>=1.3.2",
+      "status": "passed",
+      "version": "1.3.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "ipykernel",
+      "requested": "ipykernel>=7.4.0",
+      "status": "passed",
+      "version": "7.4.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "lightgbm",
+      "requested": "lightgbm>=4.7.0",
+      "status": "passed",
+      "version": "4.7.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "matplotlib",
+      "requested": "matplotlib>=3.11.2",
+      "status": "passed",
+      "version": "3.11.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "pyarrow",
+      "requested": "pyarrow>=26.0.1",
+      "status": "passed",
+      "version": "26.0.1"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "pyyaml",
+      "requested": "pyyaml>=6.0",
+      "status": "passed",
+      "version": "6.0.5"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "scikit-learn",
+      "requested": "scikit-learn>=1.10.0",
+      "status": "passed",
+      "version": "1.10.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "seaborn",
+      "requested": "seaborn>=0.13.2",
+      "status": "passed",
+      "version": "0.13.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "shap",
+      "requested": "shap>=0.54.1",
+      "status": "passed",
+      "version": "0.54.1"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "six",
+      "requested": "six>=1.17.0",
+      "status": "passed",
+      "version": "1.17.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "streamlit",
+      "requested": "streamlit>=1.68.0",
+      "status": "passed",
+      "version": "1.68.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "torch",
+      "requested": "torch>=2.15.0",
+      "status": "passed",
+      "version": "2.15.0+cpu"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "xgboost-cpu",
+      "requested": "xgboost-cpu>=3.4.1",
+      "status": "passed",
+      "version": "3.4.1"
+    }
   ],
   "scientific_status": "research prototype; not clinically validated",
   "tested": [
@@ -61,6 +173,7 @@
     "cfRNA external validation",
     "cfDNA audit",
     "plasma multiomics",
-    "biomarker intelligence"
+    "biomarker intelligence",
+    "portal and reproducibility audit"
   ]
 }

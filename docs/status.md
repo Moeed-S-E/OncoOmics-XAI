@@ -98,3 +98,28 @@ Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; Phase 0
 Review of Phase 03, then a cfRNA cohort with CRC and controls from several hospitals and a documented patient identifier. Without one, `GSE174302` cannot move beyond `internally_evaluated`.
 
 Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) not in `main`. It is outside Phase 0 scope and was not merged here.
+
+## 10. Portal privacy and reproducibility remediation
+
+The Phase 07 remediation is on the separate branch
+`remediation/phase-07-privacy-audit`. Tissue SHAP examples and GSE174302
+patient-level explanation outputs use stable redacted sample labels; their
+scientific values were preserved. A structured scan covers all report JSON and
+CSV files. It finds no known identifiers in the presentation artifacts, but
+reports 13 retained historical structured artifacts outside the portal
+presentation set and one empty, unscannable CSV. The remaining files and scan
+exclusions are documented in
+[`reproducibility.md`](reproducibility.md).
+
+Portal audit reports validate required JSON/CSV schemas, actual installed
+dependencies, artifact references and checksums, Git availability and
+serialized model artifacts. Audit status and remaining failures come from
+these checks. No serialized model artifact was found; therefore there is no
+prediction interface. The manifest separates deterministic provenance from
+execution metadata and records only actual available artifacts.
+
+The portal remains report exploration only. It has not been independently
+clinically validated, and this remediation did not retrain models, change
+feature selection, or alter historical metrics. See the detailed findings and
+test results in
+[`phase_reports/phase_07_portal_reproducibility.md`](phase_reports/phase_07_portal_reproducibility.md).

@@ -143,8 +143,6 @@ def fit_model(X_train: np.ndarray, y_train: np.ndarray) -> XGBClassifier:
 
 
 def patient_example(
-    i: int,
-    sample_id: str,
     label: int,
     prob: float,
     base_value: float,
@@ -156,7 +154,7 @@ def patient_example(
     """Describe one validation patient and their most influential features."""
     top = np.argsort(np.abs(shap_row))[::-1][:N_EXAMPLE_FEATURES]
     return {
-        "sampleID": sample_id,
+        "sampleID": "Redacted tumor example" if label == 1 else "Redacted normal example",
         "true_label": label,
         "pred_tumor_prob": prob,
         "base_value": base_value,
@@ -233,7 +231,7 @@ def run_folds(
                 if matches.size:
                     i = int(matches[0])
                     examples[tag] = patient_example(
-                        i, val_ids[i], label, float(probs[i]), base_value,
+                        label, float(probs[i]), base_value,
                         X_val[i], shap_values[i], names, modalities,
                     )
 

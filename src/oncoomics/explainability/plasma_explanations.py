@@ -191,6 +191,10 @@ def main() -> None:
     X = X_df.loc[sub_m.index, mrna_cols].to_numpy(dtype=np.float32)
     y = (sub_m["disease"] == "Colorectal Cancer patient").to_numpy(dtype=np.int32)
     sample_ids = sub_m.index.to_numpy()
+    redacted_ids = {
+        str(sid): f"Redacted sample {i:03d}"
+        for i, sid in enumerate(sorted(map(str, sample_ids)), start=1)
+    }
     del X_df
     gc.collect()
 
@@ -267,7 +271,7 @@ def main() -> None:
 
     unc_df = pd.DataFrame(
         {
-            "sample_id": sample_ids,
+            "sample_id": [redacted_ids[str(sid)] for sid in sample_ids],
             "disease": sub_m["disease"].to_numpy(),
             "y_true": y,
             "oof_fold": oof_folds,
@@ -302,7 +306,12 @@ def main() -> None:
                     "disease": row["disease"],
                     "pred_prob": float(row["pred_prob"]),
                     "entropy_bits": float(row["entropy_bits"]),
-                    "top_gene_drivers": patient_contribs[row["sample_id"]],
+                    "top_gene_drivers": patient_contribs[
+                        next(
+                            sid for sid in patient_contribs
+                            if redacted_ids[sid] == row["sample_id"]
+                        )
+                    ],
                 }
             )
 
@@ -315,7 +324,12 @@ def main() -> None:
             "disease": borderline["disease"],
             "pred_prob": float(borderline["pred_prob"]),
             "entropy_bits": float(borderline["entropy_bits"]),
-            "top_gene_drivers": patient_contribs[borderline["sample_id"]],
+            "top_gene_drivers": patient_contribs[
+                next(
+                    sid for sid in patient_contribs
+                    if redacted_ids[sid] == borderline["sample_id"]
+                )
+            ],
         }
     )
 
@@ -337,7 +351,10 @@ def main() -> None:
         if (unc_df["y_true"] != unc_df["pred_label"]).any()
         else None,
         "patient_examples": examples,
-        "all_patients": patient_contribs,
+        "all_patients": {
+            redacted_ids[sid]: drivers
+            for sid, drivers in patient_contribs.items()
+        },
     }
     with open(OUT_DIR / "gse174302_patient_explanations.json", "w") as f:
         json.dump(payload, f, indent=2)

@@ -61,22 +61,17 @@ def render_liquid_biopsy_tab() -> None:
         all_patients = xai.get("all_patients", {})
         if all_patients and PLASMA_UNC_CSV.exists():
             unc_df = pd.read_csv(PLASMA_UNC_CSV).set_index("sample_id")
-            redacted_ids = {
-                f"Redacted sample {i + 1}": sid
-                for i, sid in enumerate(sorted(all_patients.keys()))
-            }
             label = st.selectbox(
                 "Inspect plasma sample",
-                list(redacted_ids),
+                sorted(all_patients),
                 key="lb_sid",
             )
-            sid = redacted_ids[label]
-            row = unc_df.loc[sid]
+            row = unc_df.loc[label]
             st.write(
                 f"**Disease:** {row['disease']} | **Pred CRC Prob:** `{row['pred_prob']:.1%}` "
                 f"| **Outcome:** `{row['outcome_group']}` | **Entropy:** `{row['entropy_bits']:.4f} bits`"
             )
-            st.dataframe(pd.DataFrame(all_patients[sid]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(all_patients[label]), use_container_width=True, hide_index=True)
 
     if PLASMA_BIOMARKERS_CSV.exists():
         st.subheader("Top Stable Plasma mRNA Biomarkers (≥4/5 Folds)")

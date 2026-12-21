@@ -1,141 +1,1080 @@
 {
-  "configuration_hashes": {
-    "configs/datasets.yaml": "d111aff63d7c472eb4dbd3f99fa70b83014158b633a7c88d188005d9e8ec8eee",
-    "configs/liquid_biopsy.yaml": "5c8121473f2bba046266ad4c0c5b458fc58bb9a34fe73a4689129a4bdc5b3266",
-    "configs/project.yaml": "9abe7c081e0545cf08d1465541d706854e83be67c82821c1d251172f2b436efb"
+  "deterministic_provenance": {
+    "available_model_artifacts": {
+      "artifacts": [],
+      "availability": "unavailable",
+      "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+      "status": "warning"
+    },
+    "configuration_hashes": {
+      "configs/datasets.yaml": "d111aff63d7c472eb4dbd3f99fa70b83014158b633a7c88d188005d9e8ec8eee",
+      "configs/liquid_biopsy.yaml": "5c8121473f2bba046266ad4c0c5b458fc58bb9a34fe73a4689129a4bdc5b3266",
+      "configs/project.yaml": "9abe7c081e0545cf08d1465541d706854e83be67c82821c1d251172f2b436efb",
+      "configs/tissue.yaml": "101ef0819d170b2cf59b35917d2ebbc271b1f03977b18b963edadee583a93c7e"
+    },
+    "dataset_identifiers": [
+      "GSE124600",
+      "GSE131013",
+      "GSE174302",
+      "GSE186573",
+      "GSE186575",
+      "GSE186587",
+      "GSE186595",
+      "GSE186607",
+      "GSE193535",
+      "GSE211831",
+      "GSE218999",
+      "GSE263030",
+      "GSE39582",
+      "GSE42752",
+      "GSE44076",
+      "GSE48684",
+      "GSE83353",
+      "TCGA-COAD"
+    ],
+    "dependencies": [
+      {
+        "detail": "Installed distribution found.",
+        "name": "fastparquet",
+        "requested": "fastparquet>=2026.11.0",
+        "status": "passed",
+        "version": "2026.11.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "geoparse",
+        "requested": "geoparse>=2.0.4",
+        "status": "passed",
+        "version": "2.0.4"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "gseapy",
+        "requested": "gseapy>=1.3.2",
+        "status": "passed",
+        "version": "1.3.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "ipykernel",
+        "requested": "ipykernel>=7.4.0",
+        "status": "passed",
+        "version": "7.4.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "lightgbm",
+        "requested": "lightgbm>=4.7.0",
+        "status": "passed",
+        "version": "4.7.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "matplotlib",
+        "requested": "matplotlib>=3.11.2",
+        "status": "passed",
+        "version": "3.11.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "pyarrow",
+        "requested": "pyarrow>=26.0.1",
+        "status": "passed",
+        "version": "26.0.1"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "pyyaml",
+        "requested": "pyyaml>=6.0",
+        "status": "passed",
+        "version": "6.0.5"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "scikit-learn",
+        "requested": "scikit-learn>=1.10.0",
+        "status": "passed",
+        "version": "1.10.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "seaborn",
+        "requested": "seaborn>=0.13.2",
+        "status": "passed",
+        "version": "0.13.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "shap",
+        "requested": "shap>=0.54.1",
+        "status": "passed",
+        "version": "0.54.1"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "six",
+        "requested": "six>=1.17.0",
+        "status": "passed",
+        "version": "1.17.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "streamlit",
+        "requested": "streamlit>=1.68.0",
+        "status": "passed",
+        "version": "1.68.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "torch",
+        "requested": "torch>=2.15.0",
+        "status": "passed",
+        "version": "2.15.0+cpu"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "xgboost-cpu",
+        "requested": "xgboost-cpu>=3.4.1",
+        "status": "passed",
+        "version": "3.4.1"
+      }
+    ],
+    "preprocessing_artifacts": [
+      {
+        "detail": "File hashed.",
+        "exists": true,
+        "path": "data/interim/tissue/sample_manifest.parquet",
+        "sha256": "af6f0005582bfb841e585e835f3544a8bef780e670bff182fd81554bfd5c93b8",
+        "status": "passed"
+      },
+      {
+        "detail": "File hashed.",
+        "exists": true,
+        "path": "data/interim/liquid_biopsy/gse174302_manifest.parquet",
+        "sha256": "b2fc023eef8e5ce5e1dfc41d8319ffe5495f1911c3cd3fd6bafeb2a18041ad4f",
+        "status": "passed"
+      },
+      {
+        "detail": "File hashed.",
+        "exists": true,
+        "path": "data/interim/liquid_biopsy/gse174302_intron_spanning_features.parquet",
+        "sha256": "c2a590bf8896884002ea08950985bcc4b77ac6240e01cb5fe806ecb4e467ba9d",
+        "status": "passed"
+      },
+      {
+        "detail": "File hashed.",
+        "exists": true,
+        "path": "data/interim/liquid_biopsy/gse124600_manifest.parquet",
+        "sha256": "326b8802a4a6dd5b4a9280ea7376bda60c561fa17b50c5913e23b823180fc532",
+        "status": "passed"
+      },
+      {
+        "detail": "File hashed.",
+        "exists": true,
+        "path": "data/interim/liquid_biopsy/gse124600_loci.parquet",
+        "sha256": "e2da755e6c2162d8a643ddf7630f581d043e8f6c3c425b55a78ce8b182db7a57",
+        "status": "passed"
+      }
+    ],
+    "privacy": "No raw patient-level identifiers or personal metadata are included.",
+    "random_seeds": {
+      "configs/liquid_biopsy.yaml.random_state": 42,
+      "configs/project.yaml.random_seed": 42,
+      "configs/tissue.yaml.random_state": 42,
+      "src/oncoomics/evaluation/cfrna_audit.py:SEED": 42,
+      "src/oncoomics/evaluation/cfrna_confounding_audit.py:RANDOM_STATE": 42,
+      "src/oncoomics/evaluation/cfrna_external.py:SEED": 42,
+      "src/oncoomics/evaluation/external_cohort_audit.py:SEED": 42,
+      "src/oncoomics/evaluation/permutation_tests.py:RANDOM_STATE": 42,
+      "src/oncoomics/evaluation/tissue_audit.py:RANDOM_STATE": 42,
+      "src/oncoomics/explainability/plasma_explanations.py:RANDOM_STATE": 42,
+      "src/oncoomics/integration/cross_pipeline/tissue_plasma_comparison.py:RANDOM_STATE": 42,
+      "src/oncoomics/pipelines/liquid_biopsy/models/cfdna_methylation_model.py:RANDOM_STATE": 42,
+      "src/oncoomics/pipelines/liquid_biopsy/models/cfrna_model.py:RANDOM_STATE": 42
+    },
+    "report_references": [
+      {
+        "path": "reports/baseline_xgboost_folds.csv",
+        "sha256": "650263ab490e8ce1cf99507dc96c43d0f3b9d1eae08923fb35a22739c6eb7730",
+        "status": "passed"
+      },
+      {
+        "path": "reports/baseline_xgboost_oof_confusion_matrix.csv",
+        "sha256": "1fbd2d101a90241f7d26590a28591ef212880ec2be508180ad04bf8f82d9d5cb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/baseline_xgboost_summary.json",
+        "sha256": "473c22c50f9c8576937debdf6cb26b530ec8b6da857f9bbb0fe944497b122c8a",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/architecture_audit.json",
+        "sha256": "34e0b0e01515c17820cb46dd109cdb86c8c3d3a6bde99febbe204ff39386bfb6",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
+        "sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+        "sha256": "38a5d1600602aa93109f4ca52a4aa4beb94fcd6ee64d1548c1e616334e373ec8",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/candidate_discovery_report.json",
+        "sha256": "1e03f390e6b8c463f0dd85803a96981ba52aeb5bca6c5004316aed179abdba4c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/candidate_evidence_categories.png",
+        "sha256": "b4b912c0e0ba41bc9396578e83d703d25a13fe6270a11913bfe56d09f8c1579d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/cross_modality_biomarker_evidence.json",
+        "sha256": "ddf70123ffa59967dc886e70567d0fa477940ae1090eb58008c8f7143356385b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/evidence_schema.json",
+        "sha256": "7b80c91089aca294a97eda30546b3f3394efa53c23b1d3e16823f4c728f6c3af",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/feature_stability.png",
+        "sha256": "c473baec22981e4736692274a70e5de640e7ee7fa485110493ee45f34e2b84bc",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/pathway_evidence_report.json",
+        "sha256": "609a17c8dafbc423ed06f362610f5e11190a27ba773bef6af9adf8854ad70ce8",
+        "status": "passed"
+      },
+      {
+        "path": "reports/biomarker_intelligence/patient_explanation_audit.json",
+        "sha256": "b7f70db66311aefaf9875b252d1e6c9548c1a8797c46ddc8d7098ab767bf83db",
+        "status": "passed"
+      },
+      {
+        "path": "reports/clinical_stress_test.csv",
+        "sha256": "6930d2b7e89fc009089cab8c563aee034574893e5182ef30072063591d9ff3fd",
+        "status": "passed"
+      },
+      {
+        "path": "reports/clinical_stress_test_confusion_matrices.png",
+        "sha256": "744784121fd1d7437230901762332b096b3f0fb63dc43a2f489caed3f0fe6b01",
+        "status": "passed"
+      },
+      {
+        "path": "reports/clinical_stress_test_metrics.png",
+        "sha256": "2a30a5f249e19569c7efbb829dbea7a45c308a6be23bf735403c543ae0e76e33",
+        "status": "passed"
+      },
+      {
+        "path": "reports/clinical_stress_test_oof_predictions.csv",
+        "sha256": "b5c7afe34215ec3e76e714c285923b4adcc6c85f197dacd2725aa19b7b1bbe2e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/clinical_stress_test_roc_pr.png",
+        "sha256": "ee6cffedb0a0682399f21bf5f4debf240aba8380b32dd113f76cdb0e58aad82d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/cpg_to_gene_mapping.csv",
+        "sha256": "53f097f0c3e8bd982041b4f220d9df00f8b6ba83b613318ebdf72dfed7cca518",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse193535.csv",
+        "sha256": "0ec8d47bf4d6667ccf258595d530f856bf69b6a495ce397987cf54ba23538122",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse39582.csv",
+        "sha256": "9379e56c71a631cdb6a5904780fa2e3773d37b3f05b5dddaf26cd74c4ec1baa4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse39582_confusion_matrices.png",
+        "sha256": "7417109423099008711f26832ac05e1156098e762e064a19df85f446519b81a7",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse39582_metrics.png",
+        "sha256": "a47998d69ec5a1b4efbf6211445c71fea26c1611479f8195f295889900ac818d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse39582_roc_pr.png",
+        "sha256": "5ab236165c47dad6ff5ea2f52bca616ffeb6f527b3c2a865d1489e2683b3a010",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse42752.csv",
+        "sha256": "dc7338eca11939037eeaa18cfb4811d26c66b26942b257b3a4b37b7462453e71",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse44076.csv",
+        "sha256": "01808bb37124e32e6ac35d50c7f640ce13b701074d1599f03e336b48a82e60f0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse44076_confusion_matrices.png",
+        "sha256": "80ee55497a5c4e766b7a6b374cdfc5b7044ee8897b8dc0ed35bc66c7dbec4523",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse44076_metrics.png",
+        "sha256": "6e0389516e2b5295dcd278e4bad0cabf78c39327b7c8dc9ad3006a7d157bdfec",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse44076_roc_pr.png",
+        "sha256": "934b846950235eae12d8b922c6004755869581ef4308946b7ab18accac89747e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse48684.csv",
+        "sha256": "206a6c184974790fe931962ae2192e07c6d4b52631378873d8b4b0a5f19668ab",
+        "status": "passed"
+      },
+      {
+        "path": "reports/external_validation_gse48684_curves.png",
+        "sha256": "aac89df3ea194157683be26b7b582ee32310013136abd767bbbf62a11b4c9231",
+        "status": "passed"
+      },
+      {
+        "path": "reports/fold_audit.csv",
+        "sha256": "b3128115378b359bd19b4c775b4cfd217357de9e5c11d273efa6e9b8c20eeb1d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gse193535_confusion_matrices.png",
+        "sha256": "baa1df96795c5aa2cf23f6b7b05d73d65a84cadb7f636fa47b7d59609aa4eca0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gse193535_metrics_comparison.png",
+        "sha256": "c98503f59b04838cc129e4cefb375aec9affc68bd5e51f538cdcd7ccf0de5d67",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gse193535_roc_pr_curves.png",
+        "sha256": "a5a380b92eb9e6123bc5c7a956063b7c93aab557df78ee1d4293007f06356e08",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gseapy_dotplot.png",
+        "sha256": "d434d8636a8a8390bdf93428822cb75c24d8159d9e11f829a2570133cc8c169c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gseapy_gene_membership.png",
+        "sha256": "b1588511ab04a67a471fa47c68d4462c267729f52873eddf32963fe874749943",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gseapy_pathways.csv",
+        "sha256": "dda8e9019cecadd1f833bc0cc69f4eeae282704e4726f08f87a9e594adb41725",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gseapy_source_comparison.png",
+        "sha256": "7d5605d2478f81ceab966670b43ab9e0acf195a393104f1091fde542156a2268",
+        "status": "passed"
+      },
+      {
+        "path": "reports/gseapy_top_pathways.png",
+        "sha256": "63f7c099ac911a46d86874263e7e1336165acdeebce0f2acd40bc1a0602ab3a0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/cross_compartment_biomarker_evidence.csv",
+        "sha256": "d2f14f84fc5874141aed8af6848b8699f3ba029abcd64bf7667bacafb210fd76",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/cross_compartment_tier_breakdown.png",
+        "sha256": "9932937733ec20592964fa5466c2dda9401186c5915490d18cc966c2797d54be",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/cross_compartment_top20_scores.png",
+        "sha256": "4f9c0d1213e79a98329412ab2c51bbd6a0eeb24c371bce555dac60a2bbbcc7a3",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/evidence_weight_sensitivity.csv",
+        "sha256": "b4b31135f65845d45ad83704dd64d46ee9187639189423c0cb3182d924cb0ad0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/evidence_weight_sensitivity.json",
+        "sha256": "ff3e2db06959e959917f7a65b7618495ff159a6b8f23bc535fd9ed5b9f42d42d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/biomarker_evidence/evidence_weight_sensitivity_scores.csv",
+        "sha256": "fd2d804a50923f608131d2eb2553b4d286ce4005a26f6cf602a5797384ecc858",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/cross_pipeline_validation/tissue_plasma_gene_overlap.csv",
+        "sha256": "4da3398e806da4c6e24eb2a3d9c50b8bf0c0f0bd0d13e0250819aced134731a1",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/cross_pipeline_validation/tissue_plasma_overlap_summary.json",
+        "sha256": "8eb9abc81f26fa42593df0a8f19e6a8876100076f503cd273ad0741743c2e8c5",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/cross_pipeline_validation/tissue_plasma_overlap_summary.png",
+        "sha256": "df5f5b6fa382bf3b3414b4ec04cb3728afb5538adf8348df1f8dd887b151402c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/final_validation/gse174302_audit_summary.json",
+        "sha256": "d7cfd9c1f2acc67741775531449fc106927bb854649effa9f28dc89cb83ec9a2",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/final_validation/gse174302_subgroup_audit.csv",
+        "sha256": "8a433d077584a48824526a461954aa4b7e5cba9ed9381508a89f357932fae802",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/background_sensitivity_summary.json",
+        "sha256": "e899fbbff6d92d651f33482857cb7a67b5ea09b6dcbbf0007cfb386e66ddff5f",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/gse174302_plasma_pathways.csv",
+        "sha256": "90138339808ba65afdcf1db86f828aa2490545f5cac346a3609a023271e7f928",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "sha256": "0ddb6415a04d1354d10c257bcce75d96a6aeee23953c8541da853eef0617065d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/plasma_background_sensitivity.csv",
+        "sha256": "e80cc9e2b3accf3d8b4e7dd5c2cae4ea7f4d5f8a7e18a00e9eff03c26f569e0b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/tissue_background_sensitivity.csv",
+        "sha256": "0a279318abef540be86f5dce80b38ae321bc00c1ccfb2445e54d74de267fb531",
+        "status": "passed"
+      },
+      {
+        "path": "reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_Healthy_all_cfrna_oof.csv",
+        "sha256": "4fe74b7792411ed230a9f04333d2262098f56356991797cd58c9c8f48c968b5d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_Healthy_circRNA_only_oof.csv",
+        "sha256": "1c9776572ea7e20324832f4fc88d5612f2cca982192f017e545dbcec3068c951",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_Healthy_mRNA_only_oof.csv",
+        "sha256": "302eb378d84ec865dd2268fabd539e049847864d57e9ae834939410fd63aabaf",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_OtherCancers_all_cfrna_oof.csv",
+        "sha256": "422823b896a14165ded2f9b1369247b3fa98e84c1aef888999f12edef19e0bc1",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_OtherCancers_circRNA_only_oof.csv",
+        "sha256": "981fcf61c3dc255fad44d49c681ec66f4bf75dc61f8be89371c2a5123ed56e73",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_CRC_vs_OtherCancers_mRNA_only_oof.csv",
+        "sha256": "4adc079afb2df0f07f61200d6336b7ba98a03c6a3d7e32f9ce3d69c03f413e5f",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+        "sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_brier_score.png",
+        "sha256": "3a165cc807235244e5ede91e095553b2c9ca6db56f5a2faecf416f87422a77f3",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_roc_auc.png",
+        "sha256": "383e7e79002b46b4868956a2b2d9290a6dd5ef0b139ecc1799cde7c2892985fb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_roc_pr_curves.png",
+        "sha256": "c5b0866e312a9724a31cf47694c45b5fc81a6fa8b6b6decbff8333aeba283182",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_sens_at_spec.png",
+        "sha256": "4bd3c9f67c67d7c7e333aa14bf84cde0930603dc1b0444f051e843da7049fff9",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/cfdna_audit_summary.json",
+        "sha256": "097d069dee9685ded8dad4d89c876e82e036f6228d3a046cbbb30b582d094509",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_biomarker_audit.json",
+        "sha256": "79496ba15c875a575cc0177970e6c83c672afbb17ea0a747febc904c9f4ca2ff",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_confounding_audit.json",
+        "sha256": "dac0614e0cacaa8450b766e3e26e01c39d847b02c062879b4371934825da526f",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_data_audit.json",
+        "sha256": "05c05d02737b157be78f48ef08fc62903e0d3f094d4f993eb4516fad64cbdc0b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv",
+        "sha256": "932b3dfd38c8c3026f6680dea6838c7ff12b5900b5768d945c4e898456683faa",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
+        "sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_validation_metrics.json",
+        "sha256": "2b81bb4c6e374bdccd47dcc08135cdbf1fd3661506d22afcdd61077f3f3dfac9",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse263030_5hmc_feasibility.json",
+        "sha256": "626df7530224750938b9342f702f3d7f65a314a6d3b8ca36676906018aead6a0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
+        "sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_benchmark.csv",
+        "sha256": "10fe633e85390152e4e9ed23e8d524b332947012d5243acbeb66bf3c08baf916",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_roc_auc_vs_neg_controls.png",
+        "sha256": "6501f181161619ecfb38014deae515b1da74922917364d95a342e1ff512c7cd4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_specificity_wilson_ci.png",
+        "sha256": "30a6adc62f150cd9e8dc6aa3e1918a110510cf409c65147d10662517bd7bc8fa",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_summary.json",
+        "sha256": "fe79110f27bf09ac739c98f2d28a1b262b4162e8b2aa8f13dc61685bfc09bfcb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_loci_provenance.json",
+        "sha256": "07db0dc6eb8109ce016d77975d5dd3f9b481686ae5c533287b0312ad50c2fe28",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfdna_methylation/gse124600_preprocessing_qc.png",
+        "sha256": "be202851a91f7e88b8537321d5cce03b1bc9eadcb440562b6ce5ccf987887d16",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/centre_validation_audit.json",
+        "sha256": "f2f8244c52a4a95d13bcf4c4b8cca9071176278ecdc8f1a2e789a28b4a84ed0c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/cfrna_audit_summary.json",
+        "sha256": "9fdb19b583184b6dc09065e11849c53766b6f824ae2bd5525fb681b40a7fbfaa",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/feature_confounding_audit.json",
+        "sha256": "ab89b438ad2aad5af1c6bce0316739dd81612a34b677c36d0260ef95cd8c1128",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/leakage_audit.json",
+        "sha256": "0341aa8511c509a54e25c1703b4f17f78f7afa2c538721cb17ea69d12bd070e4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
+        "sha256": "eb15ba87747e58ef354a4422baed796cd3e28b9851a5445587fa120f6cbf57b3",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv",
+        "sha256": "bc7aca7560b6d0e17fc6d8ca48e7ad7c677ce2a61fc7eea4c23038c83193d687",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/audit/stable_features_confounding.csv",
+        "sha256": "f0899a04393e673b2dcaddc33e40dcb7873627924692dcbd7d940e1f7f73257e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
+        "sha256": "7c44e749f7f756bc75c26cb362b071f810000b912a0d8a343f2a338921082ded",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/data_readiness_audit.json",
+        "sha256": "8becd538a8ac4454dac618295834f3d43c79a4125785cd7ea9714ac1db6d1231",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/domain_shift_audit.json",
+        "sha256": "62e2bb2309f7481fe17fbc3fc64019b5d138d372dec75ed2a8aab3be02fbe198",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv",
+        "sha256": "b7d76b42ad5a6906fa3b5ac11d3d96187e9053084d381f4886baa1b8079c0443",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_metrics.json",
+        "sha256": "68c809b4b47f743daf2685b665ec2473a35a8e57298e0b0761d921e938b587cd",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_summary.json",
+        "sha256": "db6b6c51d983d512afaabc28c30b5fe23315c8865946e7cb8c58e855b085e81f",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/feature_compatibility_audit.json",
+        "sha256": "bff8ad010a2071bee528efec29535277d8474518387f172bd556480bcfe675da",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/frozen_model_manifest.json",
+        "sha256": "d1fcf9ab6305971feacac1569b2d3a80e821f7f50b6d09f1e4a5897b8b0eabcd",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv",
+        "sha256": "79ca48c46d9407093e1e0af3a778f60aed068e0326782b6576fc9900187f5018",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv",
+        "sha256": "1a02eed1f674d5ec61c1496792a08ccaab07a52a68ff2e56aaf7784d9d066000",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/confounding_audit/gse174302_confounding_audit.csv",
+        "sha256": "034b04c75fb4255bee98274cc70ad96fbc3b5f05d9422e658bbf2e545b281dd0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/confounding_audit/gse174302_confounding_audit_roc_auc.png",
+        "sha256": "dae64c5398201a49d0dbeb3a7b889aff93350138771cd39bd915815d73463d71",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/confounding_audit/gse174302_confounding_summary.json",
+        "sha256": "c956c200b0c987dc1417f1b3a1fc71900a6ff3d4590bdacc30731a45093a1bc4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/dataset_feasibility/feasibility_summary.csv",
+        "sha256": "1e19fa2ffe50b46b899fe1c1d7bd12f0238fa5ddb03968cae16ea5ca6251b10b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_calibration_curve.csv",
+        "sha256": "19903115ee19b0c473875eab0ff324b6388cfeb0704279927b68a0a39d7e139e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_calibration_curve.png",
+        "sha256": "bdb41b064c69222ff169296618f8b3d94a398b859d0ae82ce4024b713bcfae2c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_examples_drivers.png",
+        "sha256": "b89f01470db79e02b7dfebc3a09f54a58774f82cae1484a168c7a6774b67b5b5",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+        "sha256": "3c9f326684c34989a9534711cc35fdb72eaec05d48f253fc4b0ad4c8645a3b4a",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_plasma_fold_stability.png",
+        "sha256": "956bdc6e762598a81aa3d12c8fe6c842f9dbc6fbef661d65e80c9239354a504d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_plasma_mrna_biomarkers.csv",
+        "sha256": "559bf25593d4f38b21d89937eee5b39167fe9d4bbe1df2cf223fb031f8b28115",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_plasma_mrna_volcano.png",
+        "sha256": "fa8b5a4def110df1b06a5026e64e132014cc36f6e47da62d36d86e41bcc3d5b5",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_top20_plasma_mrna.png",
+        "sha256": "e96e185872d141005372fa119a4118ad362380b6381490bff776f13991b98b9e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_analysis.png",
+        "sha256": "bf03c77ea5d8ccec65f4a6f556bdd1d6ee77da3b271c88683711a1c210da315d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+        "sha256": "5df989abed3a43c3c472001abb81f1edef7b5174e3c034673973cdc9c80d62f7",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv",
+        "sha256": "6f3d24d4a926df94ac82ad3e05e59234afe31a9dffadff4ac1a9cd1392861690",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
+        "sha256": "a06f8fbde6c11f92feb295983650a223b1a8deca8a451e603fa516d573893fbb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv",
+        "sha256": "9a8a73b3dd7a3f773dca086466eed18f3a1d944e0c1195e75ff1f03ed855ae3e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/biological_evidence_mapping.json",
+        "sha256": "7c2714504de5b3f0b2ff5c61faedca4a8e5e46d79953647d03a0b527a897dc8e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
+        "sha256": "f3f29141b2e9a641258fe65a733e799158421c6be2579fb766a25e5ecb667fda",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/cross_modality_evidence_report.json",
+        "sha256": "c4bb9ae6737a1480548c1dfbfcd88a4585553fe315056a36389a83b595a1e265",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/dataset_inventory.json",
+        "sha256": "529e51fc171f68609529a95972198057273a3dcb5d90f58413c8445f5581ebb4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/fusion_feasibility_audit.json",
+        "sha256": "915717f6ac2b05a9a3d3620e7ead2bb5ee8c52f23b1ac4cbe135da44f3d1c9b6",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/modality_pipeline_audit.json",
+        "sha256": "caa0cff895f8dd1869c6b572778f3b1aa7d5d870743099686276f1e96249656c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
+        "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_all_reads_biotypes.png",
+        "sha256": "9977c6c5f9caf44f76d501b3c48b9d87e4c7c65b987489b982645ddc21f7baec",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_all_reads_qc_summary.png",
+        "sha256": "0e32ac5bc90fd9e8c95fae5bdeb74dea80b187680a4676e46164683979eedc09",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_all_reads_sparsity_filter.png",
+        "sha256": "e79d05de6db882663fcaed7b1162d0e08c3112b4b5cf80887ab6703233c9bafc",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_intron_spanning_biotypes.png",
+        "sha256": "b54ec83f26e6de587d70b57dfa1d8ef4721221800f53b91cd5550eefb321408b",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_intron_spanning_qc_summary.png",
+        "sha256": "527841368bc8734c6c7fd8f23d130621680780319481cc69d4edff646528e5fa",
+        "status": "passed"
+      },
+      {
+        "path": "reports/liquid_biopsy/preprocessing/gse174302_intron_spanning_sparsity_filter.png",
+        "sha256": "669fdbce1f2c15df9bcfd9d9bd9bea987d4c2e71824613afa9d1579674cada65",
+        "status": "passed"
+      },
+      {
+        "path": "reports/multimodal_pytorch_folds.csv",
+        "sha256": "c404c9cbe9939216876e936dbfd1d5d468f7dde397c5d396e537a09357ffc2b4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/multimodal_pytorch_summary.json",
+        "sha256": "fd22c530f6191c3d8b325e7855584e60843e93568ddf9eba0f5a3649312bb087",
+        "status": "passed"
+      },
+      {
+        "path": "reports/scientific_audit_fold_coverage.png",
+        "sha256": "b3b76ba50bca4a17ca50227041b6d92c8c0237c5e44fe7c3eb4a67e27ce1a180",
+        "status": "passed"
+      },
+      {
+        "path": "reports/scientific_audit_summary.json",
+        "sha256": "6485097c87df0fe983e960a65296fc514ca38879fe95af4239020cdf986d6f8c",
+        "status": "passed"
+      },
+      {
+        "path": "reports/scientific_audit_summary.png",
+        "sha256": "e1ca8f7a4fd28fd8429064c5c23360ea746ca0dcc6f9462da2bed0cf40e3cfb2",
+        "status": "passed"
+      },
+      {
+        "path": "reports/selected_biomarkers_by_fold.json",
+        "sha256": "c27575cd98024d26cefb62e78608073063b4485c4ddd3aea9ef3c66eb1c75430",
+        "status": "passed"
+      },
+      {
+        "path": "reports/shap_biomarker_rankings.csv",
+        "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee",
+        "status": "passed"
+      },
+      {
+        "path": "reports/shap_fold_heatmap.png",
+        "sha256": "c7fdcfd260224cb8918dddb7a890b546ec4679a83dc752e66468d97815b9f0c4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/shap_patient_examples.json",
+        "sha256": "5698689c8a1e718c001317e65d9b960f181e90f5de4d8ec4b7ba9af0976e1c91",
+        "status": "passed"
+      },
+      {
+        "path": "reports/shap_selection_stability.png",
+        "sha256": "d009a7e264ccb9014f67cfc41055c72c961901b69fa195a408098e01cb71370d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/shap_top20_biomarkers.png",
+        "sha256": "bfa7dc1cd967b6a44b8586d78246214c3c164da203786003eca8ad44e2c02be1",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tabular_benchmark_folds.csv",
+        "sha256": "03868f8d25381e082e505e2682b4454e3ba17eeecd5d6aea720b2107d0bfedd0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tabular_benchmark_summary.csv",
+        "sha256": "f0457012dd537d3d5546464482c8e1f05165735577c35d582fc56d33463cdedd",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/external_cohort_profile.json",
+        "sha256": "33bb1a5685497c4c2fd3be9ef4ff0ee0070fdbbf5ead0c5a56622f3ef0601e2e",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/external_validation_audit.json",
+        "sha256": "33a493c87bc317c38b0f2ba77acb3317f14c22b3132800e5f95090447935a1a1",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/fold_audit.csv",
+        "sha256": "b3128115378b359bd19b4c775b4cfd217357de9e5c11d273efa6e9b8c20eeb1d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/fusion_vs_single.csv",
+        "sha256": "7a55e22654cd0ff44b4b02d4b4e8ee5bf4d92f67010bf29046b8e06bd92404ff",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/leakage_audit.json",
+        "sha256": "0da2a99840c562b81bdf6bdc04e29a6d8be342800799cffe844dd6b329df9c98",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/model_evaluation_audit.json",
+        "sha256": "431ed2154d15d3f677f117368f89becc2ff78564a15dc988b05622df07515269",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/model_evaluation_cluster_ci.csv",
+        "sha256": "d8064fa03705e9fca303296bc543189c51649ac06095c23854629df153ba6d92",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+        "sha256": "0f4f2ab974e0f71bee4c8f5e23ae0ddb514f130f1ae0ec63bc303a364b176abb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/oof_predictions.csv",
+        "sha256": "83df5cfd1864b07b283fb274e9f838c478dac09a02282a962dddfc9f4c85c242",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/permutation_null.csv",
+        "sha256": "9fc5025bd9b5c9bd51d56397e88534a37bd0270014588fbb3bb94baba838f2e3",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/permutation_results.json",
+        "sha256": "d8cbe9c55d143e30ad6905b5640d3b58db1de09afc83ae0dfb8c666dbb9b7a24",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/reproduction_vs_published.csv",
+        "sha256": "ff8f4380f40cb34a59f3ea2b94ea0d62ede86320f9971425dd0379e94e83a287",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/sample_alignment_audit.json",
+        "sha256": "3f9598b4f5b61522861da4ca2ef470ea87a4d9fec4e9fd455b0112a938660ef1",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/scientific_audit_fold_coverage.png",
+        "sha256": "b3b76ba50bca4a17ca50227041b6d92c8c0237c5e44fe7c3eb4a67e27ce1a180",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/scientific_audit_summary.json",
+        "sha256": "501afe54bf40113d120392d9e95f0235d91d49ba1a03b2f3027d80ab2aaf0d72",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/scientific_audit_summary.png",
+        "sha256": "3940763c45fa8824b56885ff9f25fc93e71d61d2c4b8a63daa60cbcc067aa990",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/seed_stability.csv",
+        "sha256": "8c61b4cb98a7231fe69bb9dddf7877048714b0838b32b98c049ff3db859deeed",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/selected_features.json",
+        "sha256": "d175101473060691cba2f0f177d998d69fa3d1e16cfafe6d76c7fcbce6576231",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/stress_test_cluster_ci.csv",
+        "sha256": "0b247142ef05d1657bc327395b496a296a9f8642482f0d8434d01c2cdd933958",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/audit/tissue_audit_summary.json",
+        "sha256": "c78bdd384acf9dea0f0e4f46c9f8065dd2adcf7b7b64b859ec36471cb2632116",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/benchmarks/baseline_xgboost_folds.csv",
+        "sha256": "650263ab490e8ce1cf99507dc96c43d0f3b9d1eae08923fb35a22739c6eb7730",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/benchmarks/baseline_xgboost_oof_confusion_matrix.csv",
+        "sha256": "1fbd2d101a90241f7d26590a28591ef212880ec2be508180ad04bf8f82d9d5cb",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/benchmarks/baseline_xgboost_summary.json",
+        "sha256": "473c22c50f9c8576937debdf6cb26b530ec8b6da857f9bbb0fe944497b122c8a",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/permutation_test_results.csv",
+        "sha256": "a8fcedcf171e746dfeb1d019ed29260b988e517ee888e503904c26d40d6c72a6",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/phase1_audit_summary.json",
+        "sha256": "4562c285baa89dfce652807c7793d5489d30f6d14544aa1531b7c099c38a7baa",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/phase1_permutation_null_auc.png",
+        "sha256": "62ce41baadd97d055b0db8492a8b4322501e5f4afa190fc4729353882f732847",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/phase1_specificity_cis.csv",
+        "sha256": "b61cc9f4ff7a209cc9b16bec69d32031d5d593fc23e4e903181cab9137148b4d",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/phase1_specificity_wilson_ci.png",
+        "sha256": "27b09030822e1e644f156c0eb53c7f8dc0cbbd2c13643be31c0e6673b9b1b3a0",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/phase1b_controls_summary.json",
+        "sha256": "4e0bdbe6b217bd3b42dd8f3b5c82d3cdf38918ff7eee52e96e2702191ff912b4",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/tissue_bootstrap_cis.csv",
+        "sha256": "39724874b456c0c4e7071a785c1f8d81669461f489ba43e1aa0ce475f83c45ff",
+        "status": "passed"
+      },
+      {
+        "path": "reports/tissue/tissue_calibration_curve.csv",
+        "sha256": "fec199ea791c7783dcf61fe094cca3f7c4b00ec357363b8670bd581dea896e76",
+        "status": "passed"
+      }
+    ],
+    "repository": {
+      "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+      "python_version": "3.12.12",
+      "status": "warning",
+      "working_tree": "dirty"
+    },
+    "schema_version": "1.1"
   },
-  "dataset_identifiers": [
-    "GSE174302",
-    "GSE124600",
-    "GSE263030",
-    "GSE186607",
-    "GSE83353",
-    "EGA_FRAGMENTOMICS"
-  ],
-  "dependencies": [
-    {
-      "name": "streamlit",
-      "version": "1.68.0"
-    },
-    {
-      "name": "pandas",
-      "version": "3.1.2"
-    },
-    {
-      "name": "numpy",
-      "version": "2.5.4"
-    },
-    {
-      "name": "scikit-learn",
-      "version": "1.10.0"
-    },
-    {
-      "name": "matplotlib",
-      "version": "3.11.2"
-    },
-    {
-      "name": "seaborn",
-      "version": "0.13.2"
-    },
-    {
-      "name": "pyyaml",
-      "version": "6.0.5"
-    },
-    {
-      "name": "xgboost-cpu",
-      "version": "3.4.1"
-    },
-    {
-      "name": "shap",
-      "version": "0.54.1"
-    }
-  ],
-  "generated_at_utc": "2026-12-21T12:22:30.998090+00:00",
-  "liquid_biopsy_modalities": [
-    "cfrna",
-    "gse186607_evidence",
-    "cfdna_methylation",
-    "cfdna_5hmc",
-    "multimodal_plasma",
-    "fragmentomics"
-  ],
-  "model_artifact_references": [],
-  "privacy": "No raw patient-level identifiers or personal metadata are included.",
-  "random_seed": 42,
-  "report_references": [
-    "reports/baseline_xgboost_summary.json",
-    "reports/biomarker_intelligence/architecture_audit.json",
-    "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
-    "reports/biomarker_intelligence/biomarker_ranking_report.json",
-    "reports/biomarker_intelligence/candidate_discovery_report.json",
-    "reports/biomarker_intelligence/cross_modality_biomarker_evidence.json",
-    "reports/biomarker_intelligence/evidence_schema.json",
-    "reports/biomarker_intelligence/pathway_evidence_report.json",
-    "reports/biomarker_intelligence/patient_explanation_audit.json",
-    "reports/final_audit/artifact_provenance.json",
-    "reports/final_audit/end_to_end_audit.json",
-    "reports/final_audit/final_project_status.json",
-    "reports/final_audit/portal_data_validation.json",
-    "reports/final_audit/repository_inventory.json",
-    "reports/final_audit/reproducibility_audit.json",
-    "reports/integration/biomarker_evidence/evidence_weight_sensitivity.json",
-    "reports/integration/cross_pipeline_validation/tissue_plasma_overlap_summary.json",
-    "reports/integration/final_validation/gse174302_audit_summary.json",
-    "reports/integration/pathway_analysis/background_sensitivity_summary.json",
-    "reports/integration/pathway_analysis/pathway_convergence_summary.json",
-    "reports/liquid_biopsy/cfdna/audit/cfdna_audit_summary.json",
-    "reports/liquid_biopsy/cfdna/audit/gse124600_biomarker_audit.json",
-    "reports/liquid_biopsy/cfdna/audit/gse124600_confounding_audit.json",
-    "reports/liquid_biopsy/cfdna/audit/gse124600_data_audit.json",
-    "reports/liquid_biopsy/cfdna/audit/gse124600_validation_metrics.json",
-    "reports/liquid_biopsy/cfdna/audit/gse263030_5hmc_feasibility.json",
-    "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
-    "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_summary.json",
-    "reports/liquid_biopsy/cfdna_methylation/gse124600_loci_provenance.json",
-    "reports/liquid_biopsy/cfrna/audit/centre_validation_audit.json",
-    "reports/liquid_biopsy/cfrna/audit/cfrna_audit_summary.json",
-    "reports/liquid_biopsy/cfrna/audit/feature_confounding_audit.json",
-    "reports/liquid_biopsy/cfrna/audit/leakage_audit.json",
-    "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/data_readiness_audit.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/domain_shift_audit.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_metrics.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_summary.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/feature_compatibility_audit.json",
-    "reports/liquid_biopsy/cfrna/external_validation/gse186587/frozen_model_manifest.json",
-    "reports/liquid_biopsy/confounding_audit/gse174302_confounding_summary.json",
-    "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
-    "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
-    "reports/liquid_biopsy/multiomics/biological_evidence_mapping.json",
-    "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
-    "reports/liquid_biopsy/multiomics/cross_modality_evidence_report.json",
-    "reports/liquid_biopsy/multiomics/dataset_inventory.json",
-    "reports/liquid_biopsy/multiomics/fusion_feasibility_audit.json",
-    "reports/liquid_biopsy/multiomics/modality_pipeline_audit.json",
-    "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
-    "reports/multimodal_pytorch_summary.json",
-    "reports/scientific_audit_summary.json",
-    "reports/selected_biomarkers_by_fold.json",
-    "reports/shap_patient_examples.json",
-    "reports/tissue/audit/external_cohort_profile.json",
-    "reports/tissue/audit/external_validation_audit.json",
-    "reports/tissue/audit/leakage_audit.json",
-    "reports/tissue/audit/model_evaluation_audit.json",
-    "reports/tissue/audit/permutation_results.json",
-    "reports/tissue/audit/sample_alignment_audit.json",
-    "reports/tissue/audit/scientific_audit_summary.json",
-    "reports/tissue/audit/selected_features.json",
-    "reports/tissue/audit/tissue_audit_summary.json",
-    "reports/tissue/benchmarks/baseline_xgboost_summary.json",
-    "reports/tissue/phase1_audit_summary.json",
-    "reports/tissue/phase1b_controls_summary.json"
-  ],
-  "repository": {
-    "executable": "/home/moeed/Projects/bravo/.venv/bin/python3",
-    "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+  "execution_metadata": {
+    "generated_at_utc": "2026-12-21T13:07:22.715886+00:00",
     "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
-    "python": "3.12.12"
-  },
-  "schema_version": "1.0"
+    "python_executable": "/home/moeed/Projects/bravo/.venv/bin/python3"
+  }
 }

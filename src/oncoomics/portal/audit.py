@@ -1,63 +1,377 @@
-"""Deterministic repository, artifact and reproducibility audit."""
+"""Evidence-driven repository, artifact and reproducibility audits."""
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.metadata
 import json
 import platform
+import re
 import subprocess
 import sys
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import yaml
+from packaging.requirements import Requirement
+
+from .privacy import scan_report_tree
 
 OUT = Path("reports/final_audit")
 ROOT = Path(".")
+CHECK_STATUSES = {"passed", "failed", "warning", "not_run", "not_applicable"}
+MODEL_SUFFIXES = {
+    ".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".cbm",
+    ".h5", ".hdf5", ".keras", ".safetensors", ".model",
+}
+REQUIRED_ARTIFACTS: dict[str, tuple[str, set[str]]] = {
+    "reports/shap_patient_examples.json": (
+        "json",
+        {
+            "sample_tumor.sampleID",
+            "sample_tumor.true_label",
+            "sample_tumor.pred_tumor_prob",
+            "sample_tumor.base_value",
+            "sample_tumor.top_features",
+            "sample_normal.sampleID",
+            "sample_normal.true_label",
+            "sample_normal.pred_tumor_prob",
+            "sample_normal.base_value",
+            "sample_normal.top_features",
+        },
+    ),
+    "reports/shap_biomarker_rankings.csv": (
+        "csv", {"feature", "modality", "mean_abs_shap", "folds_selected"}
+    ),
+    "reports/multimodal_pytorch_summary.json": (
+        "json", {"model", "oof_roc_auc", "oof_confusion_matrix"}
+    ),
+    "reports/tabular_benchmark_summary.csv": (
+        "csv", {"model", "modality", "mean_roc_auc"}
+    ),
+    "reports/external_validation_gse39582.csv": (
+        "csv", {"cohort", "model", "roc_auc", "specificity"}
+    ),
+    "reports/clinical_stress_test.csv": (
+        "csv", {"task", "model", "oof_roc_auc"}
+    ),
+    "reports/gseapy_pathways.csv": (
+        "csv", {"Term", "Adjusted P-value", "Genes"}
+    ),
+    "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv": (
+        "csv", {"task", "model", "n_samples", "roc_auc", "pr_auc"}
+    ),
+    "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json": (
+        "json",
+        {
+            "model",
+            "calibration_summary",
+            "outcome_counts",
+            "patient_examples.*.sample_id",
+            "patient_examples.*.pred_prob",
+            "patient_examples.*.top_gene_drivers",
+            "all_patients",
+        },
+    ),
+    "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv": (
+        "csv", {"sample_id", "pred_prob", "entropy_bits", "outcome_group"}
+    ),
+    "reports/biomarker_intelligence/candidate_discovery_report.json": (
+        "json", {"schema_version", "n_candidates", "candidates"}
+    ),
+    "reports/biomarker_intelligence/biomarker_ranking_report.json": (
+        "json", {"schema_version", "method", "rankings"}
+    ),
+    "reports/biomarker_intelligence/patient_explanation_audit.json": (
+        "json", {"schema_version", "state", "sample_identifiers_exposed"}
+    ),
+    "reports/tissue/audit/model_evaluation_metrics.csv": (
+        "csv", {"model", "modality", "roc_auc", "specificity"}
+    ),
+}
+
+PROVENANCE_REFERENCES = {
+    "tissue_shap": "reports/shap_biomarker_rankings.csv",
+    "tissue_patient_examples": "reports/shap_patient_examples.json",
+    "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv",
+    "plasma_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+    "plasma_patient_explanations": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+    "plasma_uncertainty": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+    "cfdna_5mc_audit": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
+    "cfdna_5hmc_blocker": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
+    "biomarker_intelligence": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
+    "plasma_multiomics": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
+}
+
+PREPROCESSING_REFERENCES = (
+    "data/interim/tissue/sample_manifest.parquet",
+    "data/interim/liquid_biopsy/gse174302_manifest.parquet",
+    "data/interim/liquid_biopsy/gse174302_intron_spanning_features.parquet",
+    "data/interim/liquid_biopsy/gse124600_manifest.parquet",
+    "data/interim/liquid_biopsy/gse124600_loci.parquet",
+)
+
+
+def check(name: str, status: str, detail: str, **fields: Any) -> dict[str, Any]:
+    if status not in CHECK_STATUSES:
+        raise ValueError(f"invalid audit status: {status}")
+    return {"name": name, "status": status, "detail": detail, **fields}
 
 
 def sha256(path: Path) -> str | None:
     if not path.is_file():
         return None
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def git_commit() -> str:
-    return subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
+def git_metadata(root: Path = ROOT) -> dict[str, Any]:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=root,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError as exc:
+        return {
+            "status": "warning",
+            "commit": None,
+            "working_tree": "unavailable",
+            "detail": f"Git metadata unavailable: {type(exc).__name__}",
+        }
+    if result.returncode != 0 or not result.stdout.strip():
+        return {
+            "status": "warning",
+            "commit": None,
+            "working_tree": "unavailable",
+            "detail": "Git commit could not be resolved from this working directory.",
+        }
+    try:
+        working_tree_result = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=root,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        working_tree_result = None
+    if working_tree_result is None or working_tree_result.returncode != 0:
+        working_tree = "unavailable"
+        status = "warning"
+        detail = "Git commit resolved, but working-tree state could not be checked."
+    else:
+        working_tree = "dirty" if working_tree_result.stdout.strip() else "clean"
+        status = "warning" if working_tree == "dirty" else "passed"
+        detail = (
+            "Git commit resolved; working tree has uncommitted changes."
+            if working_tree == "dirty"
+            else "Git commit resolved; working tree is clean."
+        )
+    return {
+        "status": status,
+        "commit": result.stdout.strip(),
+        "working_tree": working_tree,
+        "detail": detail,
+    }
 
 
-def installed_dependency(name: str) -> dict[str, str | None]:
+def installed_dependency(name: str, requested: str | None = None) -> dict[str, Any]:
+    requirement = Requirement(requested) if requested else None
+    if requirement and requirement.marker and not requirement.marker.evaluate():
+        return {
+            "name": requirement.name,
+            "requested": requested,
+            "version": None,
+            "status": "not_applicable",
+            "detail": "Dependency marker does not apply to this environment.",
+        }
     try:
         version = importlib.metadata.version(name)
     except importlib.metadata.PackageNotFoundError:
-        version = None
-    return {"name": name, "version": version}
-
-
-def write_json(name: str, value: dict[str, Any]) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(value, indent=2, sort_keys=True))
-
-
-def repository_inventory() -> dict[str, Any]:
-    zero_byte_modules = []
-    for p in (ROOT / "src/oncoomics").rglob("*"):
-        if p.is_file() and p.suffix == ".py" and p.stat().st_size == 0:
-            zero_byte_modules.append(str(p))
-
+        return {
+            "name": requirement.name if requirement else name,
+            "requested": requested,
+            "version": None,
+            "status": "failed",
+            "detail": "Declared runtime dependency is not installed.",
+        }
+    if requirement and requirement.specifier and version not in requirement.specifier:
+        return {
+            "name": requirement.name,
+            "requested": requested,
+            "version": version,
+            "status": "failed",
+            "detail": "Installed version does not satisfy the declared requirement.",
+        }
     return {
-        "git_commit": git_commit(),
+        "name": requirement.name if requirement else name,
+        "requested": requested,
+        "version": version,
+        "status": "passed",
+        "detail": "Installed distribution found.",
+    }
+
+
+def declared_dependencies(pyproject_path: Path = ROOT / "pyproject.toml") -> list[dict[str, Any]]:
+    if not pyproject_path.is_file():
+        return [{
+            "name": "pyproject.toml",
+            "requested": None,
+            "version": None,
+            "status": "warning",
+            "detail": "Runtime dependency declarations could not be read.",
+        }]
+    project = tomllib.loads(pyproject_path.read_text()).get("project", {})
+    dependencies = project.get("dependencies")
+    if not isinstance(dependencies, list):
+        return [{
+            "name": "project.dependencies",
+            "requested": None,
+            "version": None,
+            "status": "warning",
+            "detail": "No dependency list is declared.",
+        }]
+    results = []
+    for requirement in dependencies:
+        parsed = Requirement(requirement)
+        results.append(installed_dependency(parsed.name, requirement))
+    return results
+
+
+def validate_artifact(
+    path: Path,
+    kind: str,
+    required_fields: set[str],
+) -> dict[str, Any]:
+    if not path.is_file():
+        return check(
+            str(path), "failed", "Required artifact is missing.",
+            kind=kind, missing_fields=sorted(required_fields),
+        )
+    try:
+        if kind == "json":
+            value = json.loads(path.read_text())
+            if not isinstance(value, dict):
+                raise ValueError("JSON root must be an object.")
+            actual_fields = set(value)
+            missing = {
+                field for field in required_fields
+                if not _json_path_exists(value, field.split("."))
+            }
+            row_count = None
+        elif kind == "csv":
+            frame = pd.read_csv(path)
+            actual_fields = set(frame.columns.astype(str))
+            row_count = int(len(frame))
+            if row_count == 0:
+                raise ValueError("CSV has no data rows.")
+            missing = required_fields - actual_fields
+        else:
+            return check(str(path), "not_applicable", f"Unsupported artifact kind {kind!r}.")
+    except (OSError, UnicodeError, json.JSONDecodeError, pd.errors.ParserError, ValueError) as exc:
+        return check(
+            str(path), "failed", f"Artifact is malformed: {type(exc).__name__}: {exc}",
+            kind=kind, missing_fields=sorted(required_fields),
+        )
+    status = "failed" if missing else "passed"
+    return check(
+        str(path),
+        status,
+        "Required structure and fields are present." if not missing else "Required fields are missing.",
+        kind=kind,
+        fields=sorted(actual_fields),
+        missing_fields=sorted(missing),
+        row_count=row_count,
+    )
+
+
+def _json_path_exists(value: Any, parts: list[str]) -> bool:
+    if not parts:
+        return value is not None
+    head, *tail = parts
+    if head == "*":
+        return isinstance(value, list) and bool(value) and all(
+            _json_path_exists(item, tail) for item in value
+        )
+    if isinstance(value, dict) and head in value:
+        return _json_path_exists(value[head], tail)
+    if isinstance(value, list) and head.isdigit() and int(head) < len(value):
+        return _json_path_exists(value[int(head)], tail)
+    return False
+
+
+def artifact_validation_checks(root: Path = ROOT) -> list[dict[str, Any]]:
+    return [
+        validate_artifact(root / rel, kind, fields)
+        for rel, (kind, fields) in REQUIRED_ARTIFACTS.items()
+    ]
+
+
+def _configured_files(root: Path, relative_paths: tuple[str, ...]) -> list[dict[str, Any]]:
+    records = []
+    for rel in relative_paths:
+        path = root / rel
+        exists = path.is_file()
+        records.append({
+            "path": rel,
+            "exists": exists,
+            "sha256": sha256(path) if exists else None,
+            "status": "passed" if exists else "warning",
+            "detail": "File hashed." if exists else "Configured preprocessing artifact unavailable.",
+        })
+    return records
+
+
+def model_artifacts(root: Path = ROOT) -> dict[str, Any]:
+    search_roots = (
+        root / "models",
+        root / "artifacts",
+        root / "reports",
+        root / "data/processed",
+        root / "data/interim",
+    )
+    discovered = set()
+    for base in search_roots:
+        if base.exists():
+            discovered.update(
+                path for path in base.rglob("*")
+                if path.is_file() and path.suffix.lower() in MODEL_SUFFIXES
+            )
+    records = [
+        {"path": str(path.relative_to(root)), "sha256": sha256(path), "status": "passed"}
+        for path in sorted(discovered)
+    ]
+    return {
+        "status": "passed" if records else "warning",
+        "availability": "available" if records else "unavailable",
+        "detail": "Serialized model artifacts discovered." if records else "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+        "artifacts": records,
+    }
+
+
+def repository_inventory(
+    dependencies: list[dict[str, Any]] | None = None,
+    root: Path = ROOT,
+) -> dict[str, Any]:
+    dependencies = dependencies if dependencies is not None else declared_dependencies(root / "pyproject.toml")
+    zero_byte_modules = sorted(
+        str(path.relative_to(root))
+        for path in (root / "src/oncoomics").rglob("*.py")
+        if path.is_file() and path.stat().st_size == 0
+    )
+    git = git_metadata(root)
+    return {
+        "git": git,
         "implemented": [
             "TCGA-COAD tissue pipeline",
             "tissue patient-grouped evaluation",
@@ -69,200 +383,379 @@ def repository_inventory() -> dict[str, Any]:
             "Streamlit report exploration",
         ],
         "tested": [
-            "configuration",
-            "dataset manifests",
-            "patient grouping",
-            "tissue audit",
-            "cfRNA external validation",
-            "cfDNA audit",
-            "plasma multiomics",
-            "biomarker intelligence",
+            "configuration", "dataset manifests", "patient grouping", "tissue audit",
+            "cfRNA external validation", "cfDNA audit", "plasma multiomics",
+            "biomarker intelligence", "portal and reproducibility audit",
         ],
         "internally_evaluated": ["GSE174302", "GSE124600", "TCGA-COAD"],
         "independently_externally_validated": [
-            "No plasma model is independently externally validated",
+            "No plasma model is independently externally validated."
         ],
         "blocked": ["GSE263030"],
         "deferred": ["GSE186595", "GSE211831", "GSE218999"],
         "placeholders": zero_byte_modules,
-        "missing_runtime_dependencies": [],
+        "runtime_dependencies": dependencies,
+        "missing_runtime_dependencies": [
+            item["name"] for item in dependencies if item["status"] == "failed"
+        ],
         "scientific_status": "research prototype; not clinically validated",
     }
 
 
-def reproducibility_manifest() -> dict[str, Any]:
-    dataset_config = ROOT / "configs/datasets.yaml"
-    liquid_config = ROOT / "configs/liquid_biopsy.yaml"
-    project_config = ROOT / "configs/project.yaml"
-    datasets = yaml.safe_load(dataset_config.read_text()) if dataset_config.exists() else {}
-    liquid = yaml.safe_load(liquid_config.read_text()) if liquid_config.exists() else {}
-    return {
-        "schema_version": "1.0",
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+def _collect_seeds(config: Any, prefix: str = "") -> dict[str, Any]:
+    values = {}
+    if isinstance(config, dict):
+        for key, value in config.items():
+            path = f"{prefix}.{key}" if prefix else str(key)
+            if str(key).lower() in {"random_state", "seed", "random_seed"}:
+                values[path] = value
+            values.update(_collect_seeds(value, path))
+    elif isinstance(config, list):
+        for index, value in enumerate(config):
+            values.update(_collect_seeds(value, f"{prefix}[{index}]"))
+    return values
+
+
+def _source_seeds(root: Path) -> dict[str, Any]:
+    seeds = {}
+    source_root = root / "src/oncoomics"
+    if not source_root.is_dir():
+        return seeds
+    for path in source_root.rglob("*.py"):
+        try:
+            tree = ast.parse(path.read_text())
+        except (OSError, UnicodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+                continue
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            value = node.value
+            if value is None:
+                continue
+            for target in targets:
+                if isinstance(target, ast.Name) and target.id.lower() in {
+                    "seed", "random_seed", "random_state",
+                }:
+                    try:
+                        seeds[f"{path.relative_to(root)}:{target.id}"] = ast.literal_eval(value)
+                    except (ValueError, TypeError):
+                        continue
+    return seeds
+
+
+def _model_artifact_paths(root: Path) -> dict[str, Any]:
+    return model_artifacts(root)
+
+
+def reproducibility_manifest(root: Path = ROOT) -> dict[str, Any]:
+    config_paths = (
+        "configs/datasets.yaml",
+        "configs/liquid_biopsy.yaml",
+        "configs/project.yaml",
+        "configs/tissue.yaml",
+    )
+    config_hashes = {
+        rel: sha256(root / rel)
+        for rel in config_paths
+        if (root / rel).is_file()
+    }
+    loaded_configs = {}
+    for rel in config_paths:
+        path = root / rel
+        if path.is_file():
+            loaded_configs[rel] = yaml.safe_load(path.read_text()) or {}
+    datasets_cfg = loaded_configs.get("configs/datasets.yaml", {})
+    liquid_cfg = loaded_configs.get("configs/liquid_biopsy.yaml", {})
+    dataset_ids = []
+
+    def collect_dataset_ids(value: Any) -> None:
+        if not isinstance(value, dict):
+            return
+        for key, child in value.items():
+            if re.fullmatch(r"(?:GSE\d+|EGAD\d+|TCGA-[A-Z0-9]+)", str(key), re.I):
+                dataset_ids.append(str(key))
+            elif key == "tcga_coad":
+                dataset_ids.append("TCGA-COAD")
+            collect_dataset_ids(child)
+
+    collect_dataset_ids(datasets_cfg)
+    report_files = sorted(
+        path for path in (root / "reports").rglob("*")
+        if path.is_file() and "final_audit" not in path.parts
+    )
+    reports = [
+        {
+            "path": str(path.relative_to(root)),
+            "sha256": sha256(path),
+            "status": "passed",
+        }
+        for path in report_files
+    ]
+    preprocessing = _configured_files(root, PREPROCESSING_REFERENCES)
+    git = git_metadata(root)
+    deps = declared_dependencies(root / "pyproject.toml")
+    model_info = _model_artifact_paths(root)
+    deterministic = {
+        "schema_version": "1.1",
         "repository": {
-            "git_commit": git_commit(),
-            "python": platform.python_version(),
-            "executable": sys.executable,
-            "platform": platform.platform(),
+            "status": git["status"],
+            "commit": git["commit"],
+            "working_tree": git["working_tree"],
+            "python_version": platform.python_version(),
         },
-        "dependencies": [
-            installed_dependency(name)
-            for name in (
-                "streamlit",
-                "pandas",
-                "numpy",
-                "scikit-learn",
-                "matplotlib",
-                "seaborn",
-                "pyyaml",
-                "xgboost-cpu",
-                "shap",
-            )
-        ],
-        "configuration_hashes": {
-            str(p): sha256(p)
-            for p in (dataset_config, liquid_config, project_config)
-            if p.exists()
+        "dependencies": deps,
+        "configuration_hashes": config_hashes,
+        "dataset_identifiers": sorted(set(map(str, dataset_ids))),
+        "random_seeds": {
+            **_collect_seeds(loaded_configs),
+            **_source_seeds(root),
         },
-        "dataset_identifiers": list(datasets.get("datasets", {}).keys())
-        if isinstance(datasets.get("datasets"), dict)
-        else list(datasets.get("liquid_biopsy", {}).keys()),
-        "liquid_biopsy_modalities": list(liquid.get("modalities", {}).keys())
-        if isinstance(liquid, dict)
-        else [],
-        "random_seed": liquid.get("random_state") if isinstance(liquid, dict) else None,
-        "model_artifact_references": [],
-        "report_references": [
-            str(p)
-            for p in sorted((ROOT / "reports").glob("**/*.json"))
-            if p.is_file()
-        ],
+        "available_model_artifacts": model_info,
+        "preprocessing_artifacts": preprocessing,
+        "report_references": reports,
         "privacy": "No raw patient-level identifiers or personal metadata are included.",
     }
-
-
-def artifact_provenance() -> dict[str, Any]:
-    refs = {
-        "TCGA tissue SHAP": "reports/shap_biomarker_rankings.csv",
-        "TCGA tissue external validation": "reports/external_validation_gse39582.csv",
-        "GSE174302 plasma benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
-        "GSE174302 plasma explanations": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
-        "GSE124600 5mC audit": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
-        "GSE263030 blocker": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
-        "Phase 06 biomarker intelligence": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
-        "Phase 05 plasma evidence": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
-    }
     return {
-        "schema_version": "1.0",
-        "artifacts": [
-            {
-                "name": name,
-                "path": path,
-                "exists": (ROOT / path).is_file(),
-                "sha256": sha256(ROOT / path),
-            }
-            for name, path in refs.items()
+        "deterministic_provenance": deterministic,
+        "execution_metadata": {
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "python_executable": sys.executable,
+            "platform": platform.platform(),
+        },
+    }
+
+
+def artifact_provenance(root: Path = ROOT) -> dict[str, Any]:
+    artifacts = []
+    for name, rel in PROVENANCE_REFERENCES.items():
+        path = root / rel
+        exists = path.is_file()
+        artifacts.append({
+            "name": name,
+            "path": rel,
+            "exists": exists,
+            "sha256": sha256(path) if exists else None,
+            "status": "passed" if exists else "failed",
+        })
+    return {"status": _overall_status(artifacts), "artifacts": artifacts}
+
+
+def verify_provenance_checksums(
+    provenance: dict[str, Any],
+    root: Path = ROOT,
+) -> list[dict[str, Any]]:
+    results = []
+    for artifact in provenance.get("artifacts", []):
+        path = root / artifact["path"]
+        current = sha256(path)
+        if not path.is_file():
+            status, detail = "failed", "Referenced artifact is missing."
+        elif current != artifact.get("sha256"):
+            status, detail = "failed", "Recorded SHA-256 does not match the current file."
+        else:
+            status, detail = "passed", "Recorded SHA-256 matches the current file."
+        results.append(check(
+            artifact["name"], status, detail, path=artifact["path"],
+            recorded_sha256=artifact.get("sha256"), current_sha256=current,
+        ))
+    return results
+
+
+def _overall_status(records: list[dict[str, Any]]) -> str:
+    statuses = {record.get("status") for record in records}
+    if "failed" in statuses:
+        return "failed"
+    if "warning" in statuses:
+        return "warning"
+    if "not_run" in statuses:
+        return "not_run"
+    return "passed"
+
+
+def _readiness(checks: list[dict[str, Any]]) -> dict[str, Any]:
+    failures = [item for item in checks if item.get("status") == "failed"]
+    warnings = [item for item in checks if item.get("status") == "warning"]
+    not_run = [item for item in checks if item.get("status") == "not_run"]
+    status = "failed" if failures else "warning" if warnings else "not_run" if not_run else "passed"
+    return {
+        "status": status,
+        "remaining_failures": [
+            {"name": item["name"], "detail": item["detail"]}
+            for item in failures
+        ],
+        "warnings": [
+            {"name": item["name"], "detail": item["detail"]}
+            for item in warnings
+        ],
+        "not_run": [
+            {"name": item["name"], "detail": item["detail"]}
+            for item in not_run
         ],
     }
 
 
-def portal_data_validation() -> dict[str, Any]:
-    required = [
-        "reports/shap_biomarker_rankings.csv",
-        "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
-        "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
-        "reports/biomarker_intelligence/candidate_discovery_report.json",
-        "reports/biomarker_intelligence/biomarker_ranking_report.json",
-        "reports/biomarker_intelligence/patient_explanation_audit.json",
-    ]
-    privacy_files = [
-        "reports/biomarker_intelligence/candidate_discovery_report.json",
-        "reports/biomarker_intelligence/patient_explanation_audit.json",
-        "reports/biomarker_intelligence/cross_modality_biomarker_evidence.json",
-    ]
-    privacy_violations = []
-    for rel in privacy_files:
-        p = ROOT / rel
-        if p.exists():
-            text = p.read_text().lower()
-            if "bcr_patient_barcode" in text or "patient_identifier" in text:
-                privacy_violations.append(rel)
+def portal_data_validation(
+    root: Path = ROOT,
+    privacy: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    artifact_checks = artifact_validation_checks(root)
+    privacy = privacy if privacy is not None else scan_report_tree(root / "reports")
+    checks = list(artifact_checks)
+    if privacy["status"] == "failed":
+        checks.append(check(
+            "presentation privacy scan", "failed",
+            f"{len(privacy['presentation_failures'])} presentation artifact(s) contain identifiers or could not be scanned.",
+        ))
+    elif privacy["status"] == "warning":
+        checks.append(check(
+            "presentation privacy scan", "warning",
+            f"{len(privacy['retained_identifiers_outside_presentation'])} historical structured artifact(s) outside the portal presentation set retain known identifiers; {len(privacy['unscannable_outside_presentation'])} artifact(s) could not be scanned.",
+        ))
+    else:
+        checks.append(check("presentation privacy scan", "passed", "No known identifiers found in presentation artifacts."))
+    checks.extend(
+        check(
+            f"identifier scan: {item['path']}",
+            "not_run",
+            f"Structured artifact could not be parsed: {item['error']}",
+        )
+        for item in privacy["unscannable_outside_presentation"]
+    )
     return {
-        "required_artifacts": [
-            {
-                "path": rel,
-                "exists": (ROOT / rel).is_file(),
-            }
-            for rel in required
-        ],
-        "missing_artifacts": [rel for rel in required if not (ROOT / rel).is_file()],
-        "privacy_violations": privacy_violations,
+        **_readiness(checks),
+        "checks": checks,
+        "required_artifacts": artifact_checks,
+        "privacy_scan": privacy,
         "metric_provenance": {
             "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv",
             "liquid_biopsy_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
-            "phase06_ranking": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+            "biomarker_ranking": "reports/biomarker_intelligence/biomarker_ranking_report.json",
         },
     }
 
 
-def end_to_end_audit() -> dict[str, Any]:
+def end_to_end_audit(
+    validation: dict[str, Any],
+    dependency_checks: list[dict[str, Any]],
+    checksum_checks: list[dict[str, Any]],
+) -> dict[str, Any]:
+    checks = validation["checks"] + dependency_checks + checksum_checks
+    failures = [
+        {"name": item["name"], "detail": item["detail"]}
+        for item in checks if item["status"] == "failed"
+    ]
+    warnings = [
+        {"name": item["name"], "detail": item["detail"]}
+        for item in checks if item["status"] == "warning"
+    ]
+    not_run = [
+        {"name": item["name"], "detail": item["detail"]}
+        for item in checks if item["status"] == "not_run"
+    ]
+    stage_status = "failed" if failures else "warning" if warnings else "passed"
+    portal_status = _overall_status(validation["checks"])
     return {
+        "status": stage_status,
         "transitions": [
-            {"stage": "raw data", "status": "provenance_audited", "missing": "No new data downloaded or moved"},
-            {"stage": "data alignment", "status": "verified_in_existing_audit", "artifact": "reports/tissue/audit/sample_alignment_audit.json"},
-            {"stage": "modality preprocessing", "status": "implemented_or_blocked", "details": "cfRNA and MCTA-Seq implemented; 5hmC blocked"},
-            {"stage": "feature selection", "status": "implemented", "details": "Training-fold-only in existing pipelines"},
-            {"stage": "model training", "status": "historical_artifacts_only", "details": "No retraining in portal phase"},
-            {"stage": "evaluation", "status": "historical_artifacts_only", "details": "No metric recomputation or tuning"},
-            {"stage": "explainability", "status": "implemented", "artifact": "reports/shap_biomarker_rankings.csv"},
-            {"stage": "biomarker evidence", "status": "implemented", "artifact": "reports/biomarker_intelligence/"},
-            {"stage": "portal visualization", "status": "implemented", "details": "Streamlit report exploration"},
+            check("raw data and provenance", "not_run", "Raw data were not re-downloaded or reprocessed."),
+            check("data alignment", "passed", "Existing alignment audits and manifests are referenced; no retraining performed."),
+            check("modality preprocessing", "passed", "Historical modality-specific preprocessors are unchanged."),
+            check("feature selection", "passed", "Historical fold-isolated feature selection code is unchanged."),
+            check("model training", "not_applicable", "No model was retrained in this remediation."),
+            check("evaluation", "passed", "Historical metrics remain unchanged."),
+            check("explainability", "passed", "Presentation sample labels were redacted; prediction values and contributions preserved."),
+            check("biomarker evidence", "passed", "Phase 06 evidence reports remain unchanged."),
+            check("portal visualization", portal_status, "Portal reports are schema-checked and identifier-scanned."),
         ],
-        "leakage": "No reported patient overlap in tissue audit; plasma model is sample-level and centre-confounded.",
-        "unsupported_claims": "No clinical validation, causal mechanism or independent replication claims were added.",
-        "remaining_failures": [],
+        "leakage": "Previously reported tissue grouped-split audit remains unchanged; plasma CV is sample-level and centre-confounded.",
+        "unsupported_claims": "No independent clinical validation, causal mechanism or treatment recommendation is asserted.",
+        "checks": checks,
+        "remaining_failures": failures,
+        "warnings": warnings,
+        "not_run": not_run,
     }
 
 
-def final_project_status() -> dict[str, Any]:
+def final_project_status(
+    audit: dict[str, Any],
+    git: dict[str, Any],
+    model_info: dict[str, Any],
+) -> dict[str, Any]:
     return {
-        "schema_version": "1.0",
-        "git_commit": git_commit(),
+        "schema_version": "1.1",
+        "audit_status": audit["status"],
+        "git": git,
         "research_prototype": True,
         "clinical_validation": False,
         "portal_status": "report_exploration",
-        "prediction_interface_status": "omitted: no complete verified serializable end-to-end artifact",
-        "sample_explorer_status": "omitted_for_raw_TCGA_identifiers: use redacted aggregate explanations only",
+        "prediction_interface_status": "not_applicable: no complete verified serializable model and preprocessing contract",
+        "sample_explorer_status": "not_applicable: only redacted representative explanations are shown",
+        "model_artifacts": model_info,
+        "remaining_failures": audit["remaining_failures"],
+        "warnings": audit["warnings"],
+        "not_run": audit["not_run"],
         "blocked": ["GSE263030"],
         "deferred": ["GSE186595", "GSE211831", "GSE218999"],
         "limitations": [
-            "TCGA-COAD is highly imbalanced (278 tumor, 19 normal)",
-            "Tissue external validation intervals are mostly sample-level",
-            "GSE174302 is centre-confounded",
-            "GSE124600 is technical-confounded and not patient-independent",
-            "GSE263030 labels are unavailable",
+            "TCGA-COAD is highly imbalanced (278 tumor, 19 normal).",
+            "Tissue external validation intervals are mostly sample-level.",
+            "GSE174302 is centre-confounded.",
+            "GSE124600 is technically confounded and not patient-independent.",
+            "GSE263030 labels are unavailable.",
         ],
     }
 
 
-def generate_all() -> dict[str, Any]:
+def write_json(name: str, value: dict[str, Any], out: Path = OUT) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_text(json.dumps(value, indent=2, sort_keys=True))
+
+
+def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
+    out = OUT if out is None else out
+    deps = declared_dependencies(root / "pyproject.toml")
+    git = git_metadata(root)
+    inventory = repository_inventory(deps, root)
+    manifest = reproducibility_manifest(root)
+    provenance = artifact_provenance(root)
+    checksum_checks = verify_provenance_checksums(provenance, root)
+    privacy = scan_report_tree(root / "reports")
+    validation = portal_data_validation(root, privacy)
+    dependency_checks = [
+        check(item["name"], item["status"], item["detail"], requested=item.get("requested"), version=item.get("version"))
+        for item in deps
+    ]
+    git_check = check("git metadata", git["status"], git["detail"], commit=git["commit"])
+    model_info = model_artifacts(root)
+    model_check = check("serialized model artifacts", model_info["status"], model_info["detail"])
+    checksums = checksum_checks
+    end_to_end = end_to_end_audit(
+        validation, dependency_checks + [git_check, model_check], checksums
+    )
+    audit_summary = _readiness(
+        validation["checks"] + dependency_checks + checksums + [git_check, model_check]
+    )
+    final = final_project_status(audit_summary, git, model_info)
     reports = {
-        "repository_inventory.json": repository_inventory(),
-        "reproducibility_audit.json": reproducibility_manifest(),
-        "artifact_provenance.json": artifact_provenance(),
-        "portal_data_validation.json": portal_data_validation(),
-        "end_to_end_audit.json": end_to_end_audit(),
-        "final_project_status.json": final_project_status(),
+        "repository_inventory.json": inventory,
+        "reproducibility_audit.json": manifest,
+        "artifact_provenance.json": provenance,
+        "portal_data_validation.json": validation,
+        "end_to_end_audit.json": end_to_end,
+        "final_project_status.json": final,
     }
     for name, value in reports.items():
-        write_json(name, value)
+        write_json(name, value, out)
     return reports
 
 
 if __name__ == "__main__":
     generated = generate_all()
     print(json.dumps({
-        "git_commit": git_commit(),
-        "reports": sorted(generated.keys()),
+        "audit_status": generated["final_project_status.json"]["audit_status"],
+        "remaining_failures": len(generated["final_project_status.json"]["remaining_failures"]),
+        "warnings": len(generated["final_project_status.json"]["warnings"]),
+        "reports": sorted(generated),
         "output_directory": str(OUT),
     }, indent=2))

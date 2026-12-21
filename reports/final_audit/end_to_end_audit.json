@@ -1,52 +1,556 @@
 {
-  "leakage": "No reported patient overlap in tissue audit; plasma model is sample-level and centre-confounded.",
-  "remaining_failures": [],
-  "transitions": [
+  "checks": [
     {
-      "missing": "No new data downloaded or moved",
-      "stage": "raw data",
-      "status": "provenance_audited"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "sample_normal",
+        "sample_tumor"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/shap_patient_examples.json",
+      "row_count": null,
+      "status": "passed"
     },
     {
-      "artifact": "reports/tissue/audit/sample_alignment_audit.json",
-      "stage": "data alignment",
-      "status": "verified_in_existing_audit"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "feature",
+        "folds_selected",
+        "mean_abs_shap",
+        "mean_signed_shap",
+        "modality"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/shap_biomarker_rankings.csv",
+      "row_count": 580,
+      "status": "passed"
     },
     {
-      "details": "cfRNA and MCTA-Seq implemented; 5hmC blocked",
-      "stage": "modality preprocessing",
-      "status": "implemented_or_blocked"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "mean_f1",
+        "mean_pr_auc",
+        "mean_roc_auc",
+        "mean_sens_at_95_spec",
+        "mean_specificity",
+        "model",
+        "oof_confusion_matrix",
+        "oof_pr_auc",
+        "oof_roc_auc",
+        "oof_specificity",
+        "std_roc_auc"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/multimodal_pytorch_summary.json",
+      "row_count": null,
+      "status": "passed"
     },
     {
-      "details": "Training-fold-only in existing pipelines",
-      "stage": "feature selection",
-      "status": "implemented"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "mean_f1",
+        "mean_pr_auc",
+        "mean_roc_auc",
+        "mean_sens_at_95_spec",
+        "mean_specificity",
+        "modality",
+        "model",
+        "oof_pr_auc",
+        "oof_roc_auc",
+        "oof_specificity",
+        "std_roc_auc"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/tabular_benchmark_summary.csv",
+      "row_count": 9,
+      "status": "passed"
     },
     {
-      "details": "No retraining in portal phase",
-      "stage": "model training",
-      "status": "historical_artifacts_only"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "cohort",
+        "f1",
+        "fn",
+        "fp",
+        "modality",
+        "model",
+        "n_neg",
+        "n_pos",
+        "pr_auc",
+        "roc_auc",
+        "sensitivity",
+        "specificity",
+        "task",
+        "tn",
+        "tp"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/external_validation_gse39582.csv",
+      "row_count": 6,
+      "status": "passed"
     },
     {
-      "details": "No metric recomputation or tuning",
-      "stage": "evaluation",
-      "status": "historical_artifacts_only"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "model",
+        "n_neg",
+        "n_pos",
+        "oof_f1",
+        "oof_pr_auc",
+        "oof_roc_auc",
+        "task"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/clinical_stress_test.csv",
+      "row_count": 4,
+      "status": "passed"
     },
     {
-      "artifact": "reports/shap_biomarker_rankings.csv",
-      "stage": "explainability",
-      "status": "implemented"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "Adjusted P-value",
+        "Combined Score",
+        "Gene_set",
+        "Genes",
+        "Odds Ratio",
+        "Old Adjusted P-value",
+        "Old P-value",
+        "Overlap",
+        "P-value",
+        "Term",
+        "biomarker_source",
+        "gene_set_library"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/gseapy_pathways.csv",
+      "row_count": 2830,
+      "status": "passed"
     },
     {
-      "artifact": "reports/biomarker_intelligence/",
-      "stage": "biomarker evidence",
-      "status": "implemented"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "brier_score",
+        "feature_set",
+        "model",
+        "n_neg",
+        "n_pos",
+        "n_samples",
+        "pr_auc",
+        "roc_auc",
+        "roc_auc_ci_high",
+        "roc_auc_ci_low",
+        "sens_at_90_spec",
+        "sens_at_95_spec",
+        "task"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+      "row_count": 24,
+      "status": "passed"
     },
     {
-      "details": "Streamlit report exploration",
-      "stage": "portal visualization",
-      "status": "implemented"
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "all_patients",
+        "calibration_summary",
+        "cohort_caveats",
+        "mean_entropy_correct",
+        "mean_entropy_incorrect",
+        "model",
+        "outcome_counts",
+        "patient_examples"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+      "row_count": null,
+      "status": "passed"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "confidence_margin",
+        "disease",
+        "entropy_bits",
+        "oof_fold",
+        "outcome_group",
+        "pred_label",
+        "pred_prob",
+        "sample_id",
+        "y_true"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+      "row_count": 100,
+      "status": "passed"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "blocked_or_unavailable",
+        "candidate_counts_by_modality",
+        "candidate_counts_by_status",
+        "candidates",
+        "eligible_source_datasets",
+        "n_candidates",
+        "n_unique_biomarker_ids",
+        "schema_version"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/biomarker_intelligence/candidate_discovery_report.json",
+      "row_count": null,
+      "status": "passed"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "category_rules",
+        "method",
+        "rankings",
+        "schema_version",
+        "sensitivity_analysis"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+      "row_count": null,
+      "status": "passed"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "cohort_caveats",
+        "model",
+        "n_redacted_representative_examples",
+        "out_of_distribution_warning",
+        "outcome_counts",
+        "patient_level_capabilities",
+        "restrictions",
+        "sample_identifiers_exposed",
+        "schema_version",
+        "state"
+      ],
+      "kind": "json",
+      "missing_fields": [],
+      "name": "reports/biomarker_intelligence/patient_explanation_audit.json",
+      "row_count": null,
+      "status": "passed"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "fields": [
+        "balanced_accuracy",
+        "brier",
+        "evaluation",
+        "f1",
+        "fn",
+        "fp",
+        "modality",
+        "model",
+        "n_neg",
+        "n_pos",
+        "pr_auc",
+        "precision",
+        "recall",
+        "roc_auc",
+        "seed",
+        "sensitivity",
+        "specificity",
+        "tn",
+        "tp"
+      ],
+      "kind": "csv",
+      "missing_fields": [],
+      "name": "reports/tissue/audit/model_evaluation_metrics.csv",
+      "row_count": 27,
+      "status": "passed"
+    },
+    {
+      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "name": "presentation privacy scan",
+      "status": "warning"
+    },
+    {
+      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
+      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv",
+      "status": "not_run"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "fastparquet",
+      "requested": "fastparquet>=2026.11.0",
+      "status": "passed",
+      "version": "2026.11.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "geoparse",
+      "requested": "geoparse>=2.0.4",
+      "status": "passed",
+      "version": "2.0.4"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "gseapy",
+      "requested": "gseapy>=1.3.2",
+      "status": "passed",
+      "version": "1.3.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "ipykernel",
+      "requested": "ipykernel>=7.4.0",
+      "status": "passed",
+      "version": "7.4.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "lightgbm",
+      "requested": "lightgbm>=4.7.0",
+      "status": "passed",
+      "version": "4.7.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "matplotlib",
+      "requested": "matplotlib>=3.11.2",
+      "status": "passed",
+      "version": "3.11.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "pyarrow",
+      "requested": "pyarrow>=26.0.1",
+      "status": "passed",
+      "version": "26.0.1"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "pyyaml",
+      "requested": "pyyaml>=6.0",
+      "status": "passed",
+      "version": "6.0.5"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "scikit-learn",
+      "requested": "scikit-learn>=1.10.0",
+      "status": "passed",
+      "version": "1.10.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "seaborn",
+      "requested": "seaborn>=0.13.2",
+      "status": "passed",
+      "version": "0.13.2"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "shap",
+      "requested": "shap>=0.54.1",
+      "status": "passed",
+      "version": "0.54.1"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "six",
+      "requested": "six>=1.17.0",
+      "status": "passed",
+      "version": "1.17.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "streamlit",
+      "requested": "streamlit>=1.68.0",
+      "status": "passed",
+      "version": "1.68.0"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "torch",
+      "requested": "torch>=2.15.0",
+      "status": "passed",
+      "version": "2.15.0+cpu"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "name": "xgboost-cpu",
+      "requested": "xgboost-cpu>=3.4.1",
+      "status": "passed",
+      "version": "3.4.1"
+    },
+    {
+      "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+      "detail": "Git commit resolved; working tree has uncommitted changes.",
+      "name": "git metadata",
+      "status": "warning"
+    },
+    {
+      "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+      "name": "serialized model artifacts",
+      "status": "warning"
+    },
+    {
+      "current_sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "tissue_shap",
+      "path": "reports/shap_biomarker_rankings.csv",
+      "recorded_sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "5698689c8a1e718c001317e65d9b960f181e90f5de4d8ec4b7ba9af0976e1c91",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "tissue_patient_examples",
+      "path": "reports/shap_patient_examples.json",
+      "recorded_sha256": "5698689c8a1e718c001317e65d9b960f181e90f5de4d8ec4b7ba9af0976e1c91",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "0f4f2ab974e0f71bee4c8f5e23ae0ddb514f130f1ae0ec63bc303a364b176abb",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "tissue_model_metrics",
+      "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+      "recorded_sha256": "0f4f2ab974e0f71bee4c8f5e23ae0ddb514f130f1ae0ec63bc303a364b176abb",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "plasma_benchmark",
+      "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+      "recorded_sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "3c9f326684c34989a9534711cc35fdb72eaec05d48f253fc4b0ad4c8645a3b4a",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "plasma_patient_explanations",
+      "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+      "recorded_sha256": "3c9f326684c34989a9534711cc35fdb72eaec05d48f253fc4b0ad4c8645a3b4a",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "5df989abed3a43c3c472001abb81f1edef7b5174e3c034673973cdc9c80d62f7",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "plasma_uncertainty",
+      "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+      "recorded_sha256": "5df989abed3a43c3c472001abb81f1edef7b5174e3c034673973cdc9c80d62f7",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "cfdna_5mc_audit",
+      "path": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
+      "recorded_sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "cfdna_5hmc_blocker",
+      "path": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
+      "recorded_sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "biomarker_intelligence",
+      "path": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
+      "recorded_sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278",
+      "status": "passed"
+    },
+    {
+      "current_sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545",
+      "detail": "Recorded SHA-256 matches the current file.",
+      "name": "plasma_multiomics",
+      "path": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
+      "recorded_sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545",
+      "status": "passed"
     }
   ],
-  "unsupported_claims": "No clinical validation, causal mechanism or independent replication claims were added."
+  "leakage": "Previously reported tissue grouped-split audit remains unchanged; plasma CV is sample-level and centre-confounded.",
+  "not_run": [
+    {
+      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
+      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    }
+  ],
+  "remaining_failures": [],
+  "status": "warning",
+  "transitions": [
+    {
+      "detail": "Raw data were not re-downloaded or reprocessed.",
+      "name": "raw data and provenance",
+      "status": "not_run"
+    },
+    {
+      "detail": "Existing alignment audits and manifests are referenced; no retraining performed.",
+      "name": "data alignment",
+      "status": "passed"
+    },
+    {
+      "detail": "Historical modality-specific preprocessors are unchanged.",
+      "name": "modality preprocessing",
+      "status": "passed"
+    },
+    {
+      "detail": "Historical fold-isolated feature selection code is unchanged.",
+      "name": "feature selection",
+      "status": "passed"
+    },
+    {
+      "detail": "No model was retrained in this remediation.",
+      "name": "model training",
+      "status": "not_applicable"
+    },
+    {
+      "detail": "Historical metrics remain unchanged.",
+      "name": "evaluation",
+      "status": "passed"
+    },
+    {
+      "detail": "Presentation sample labels were redacted; prediction values and contributions preserved.",
+      "name": "explainability",
+      "status": "passed"
+    },
+    {
+      "detail": "Phase 06 evidence reports remain unchanged.",
+      "name": "biomarker evidence",
+      "status": "passed"
+    },
+    {
+      "detail": "Portal reports are schema-checked and identifier-scanned.",
+      "name": "portal visualization",
+      "status": "warning"
+    }
+  ],
+  "unsupported_claims": "No independent clinical validation, causal mechanism or treatment recommendation is asserted.",
+  "warnings": [
+    {
+      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "name": "presentation privacy scan"
+    },
+    {
+      "detail": "Git commit resolved; working tree has uncommitted changes.",
+      "name": "git metadata"
+    },
+    {
+      "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
+      "name": "serialized model artifacts"
+    }
+  ]
 }
