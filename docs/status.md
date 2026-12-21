@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-21 (Phase 05, branch `phase-05/plasma-multiomics`).
+Last updated: 2026-12-21 (Phase 06, branch `phase-06/biomarker-intelligence-xai`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -20,7 +20,7 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-Phase 05, plasma multiomics evidence integration (in review). Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is complete, present on `main`, and tagged `v0.6.0-phase-04`. Phases 01 to 03 are tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
+Phase 06, biomarker intelligence and explainable AI (in review). Phase 05 plasma multiomics integration is present on `main` and tagged `v0.6.0-phase-05`. Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is tagged `v0.6.0-phase-04`; Phases 01 to 03 are tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
 
 ## 2. Tissue engine
 
@@ -51,6 +51,8 @@ Zero-byte placeholders (not pipelines): `cfdna_5hmc.py`, `fragmentomics.py` (pre
 ## 4. Integration and XAI
 
 `implemented`: out-of-fold SHAP, CpG-to-gene mapping (`GPL16304`), tissue and plasma pathway enrichment, tissue-to-plasma gene overlap, and a 0-100 cross-compartment evidence score. The score is a heuristic. Tissue biomarkers did not transfer to plasma in this analysis (`CA1` and `HSP90AB1` overlap only). Measured, mapped and exploratory evidence stay separate. Tissue and plasma samples are not matched and are not fused.
+
+Phase 06 adds a separate biomarker-intelligence evidence schema and report generator under `src/oncoomics/biomarker_intelligence/`. It does not replace the historical 0-100 score or claim clinical or independent-replication status. GSE174302 and GSE124600 observations remain confounded; GSE263030 remains blocked.
 
 ## 5. Dataset registry summary
 

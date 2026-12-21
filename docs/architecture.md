@@ -34,6 +34,11 @@ src/oncoomics/
 │   ├── cross_pipeline/      tissue_plasma_comparison (implemented); biomarker_validation (empty)
 │   ├── evidence/            evidence_builder, evidence_scoring (cross-compartment 0-100 score)
 │   └── plasma_multiomics/   donor alignment, feature mapping, evidence aggregation, fusion eligibility
+├── biomarker_intelligence/
+│   ├── schema.py             versioned validated candidate evidence records
+│   ├── discovery.py          evidence ingestion from verified historical reports
+│   ├── evidence.py           cross-modality grouping and transparent ranking categories
+│   └── run_biomarker_intelligence.py  deterministic report generation
 ├── liquid_biopsy_ui.py      Streamlit renderers for the liquid-biopsy and integration tabs
 └── reporting/        empty stubs
 ```

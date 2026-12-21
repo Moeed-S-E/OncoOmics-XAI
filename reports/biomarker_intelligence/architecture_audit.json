@@ -1,0 +1,59 @@
+{
+  "phase": "06",
+  "status": "audited",
+  "existing_components": [
+    {
+      "component": "TCGA tissue OOF SHAP",
+      "path": "src/oncoomics/explainability/shap_analysis.py",
+      "strength": "donor-grouped 5-fold SHAP, selection frequency and fold-level values",
+      "limitation": "SHAP importance is predictive evidence, not statistical association"
+    },
+    {
+      "component": "GSE174302 patient explanations",
+      "path": "src/oncoomics/explainability/plasma_explanations.py",
+      "strength": "OOF probabilities, exact linear log-odds contributions and uncertainty summary",
+      "limitation": "sample-level 5-fold model; centre confounding and no patient identifier"
+    },
+    {
+      "component": "Cross-compartment evidence",
+      "path": "src/oncoomics/integration/evidence/evidence_builder.py",
+      "strength": "gene-level tissue-plasma integration",
+      "limitation": "uses a legacy heuristic 0-100 score and is not a biological confidence score"
+    },
+    {
+      "component": "Cross-compartment scoring",
+      "path": "src/oncoomics/integration/evidence/evidence_scoring.py",
+      "strength": "separate tissue, plasma and integration components",
+      "limitation": "arbitrary formula; must not be relabeled as clinical or biological confidence"
+    },
+    {
+      "component": "Phase 05 evidence integration",
+      "path": "src/oncoomics/integration/plasma_multiomics/",
+      "strength": "modality separation, donor alignment, mapping and fusion guards",
+      "limitation": "cohort-level evidence only; matched fusion is ineligible"
+    },
+    {
+      "component": "Pathway evidence",
+      "path": "src/oncoomics/integration/pathways/",
+      "strength": "existing plasma/tissue enrichment and background sensitivity",
+      "limitation": "background universes and enrichment direction require case-specific interpretation"
+    }
+  ],
+  "duplicates_or_conflicts": [
+    "Multiple biomarker ranking concepts exist: SHAP rank, plasma coefficient rank and legacy 0-100 evidence score.",
+    "Patient explanation code uses linear log-odds contributions, while tissue SHAP uses TreeExplainer; they are not interchangeable.",
+    "Pathway reports and biomarker reports use gene symbols but preserve no common evidence provenance object.",
+    "The legacy evidence score is visually prominent but its formula must remain labeled as historical prioritization only."
+  ],
+  "phase06_resolution": [
+    "Keep historical implementations unchanged.",
+    "Add a separate validated evidence schema and modality-aware candidate records.",
+    "Use transparent ranking categories, not a new confidence total.",
+    "Retain original feature identifiers and report provenance."
+  ],
+  "placeholders": [
+    "src/oncoomics/reporting/ has generic table/figure helpers but no biomarker evidence portal.",
+    "GSE263030 has no eligible findings.",
+    "GSE186587 has no saved per-gene Phase 03 differential result."
+  ]
+}

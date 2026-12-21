@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "allowed_evidence_statuses": [
+    "predictive_feature",
+    "statistically_associated",
+    "candidate_biomarker",
+    "independently_replicated_candidate",
+    "insufficient_evidence",
+    "confounded",
+    "unresolved"
+  ],
+  "json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://oncoomics.local/schemas/biomarker-candidate-evidence/1.0",
+    "title": "OncoOmics biomarker candidate evidence",
+    "type": "object",
+    "required": [
+      "biomarker_id",
+      "identity",
+      "statistical_evidence",
+      "predictive_evidence",
+      "biological_evidence",
+      "cross_modality_evidence",
+      "reliability",
+      "evidence_status",
+      "provenance",
+      "schema_version"
+    ],
+    "properties": {
+      "biomarker_id": {
+        "type": "string"
+      },
+      "identity": {
+        "type": "object",
+        "required": [
+          "molecular_modality",
+          "original_feature_identifiers"
+        ]
+      },
+      "statistical_evidence": {
+        "type": "object"
+      },
+      "predictive_evidence": {
+        "type": "object"
+      },
+      "biological_evidence": {
+        "type": "object"
+      },
+      "cross_modality_evidence": {
+        "type": "object"
+      },
+      "reliability": {
+        "type": "object"
+      },
+      "evidence_status": {
+        "type": "string",
+        "enum": [
+          "predictive_feature",
+          "statistically_associated",
+          "candidate_biomarker",
+          "independently_replicated_candidate",
+          "insufficient_evidence",
+          "confounded",
+          "unresolved"
+        ]
+      },
+      "provenance": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "schema_version": {
+        "const": "1.0"
+      }
+    },
+    "additionalProperties": false
+  },
+  "python_model": "oncoomics.biomarker_intelligence.schema.CandidateEvidence",
+  "unknown_values": "remain explicit nulls or explicit unknown fields"
+}

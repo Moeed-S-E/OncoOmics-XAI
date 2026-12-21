@@ -1,0 +1,28 @@
+{
+  "phase": "06",
+  "schema_version": "1.0",
+  "n_candidate_observations": 1007,
+  "n_predictive_tissue_features": 580,
+  "n_plasma_cfrna_candidates": 374,
+  "n_plasma_mcta_5mc_loci": 53,
+  "ranking_category_counts": {
+    "preliminary_evidence": 580,
+    "confounded_or_unreliable": 427
+  },
+  "independent_replicated_candidate_count": 0,
+  "clinically_validated_candidate_count": 0,
+  "blocked_modalities": [
+    "GSE263030"
+  ],
+  "deferred_modalities": [
+    "GSE186595",
+    "GSE211831",
+    "GSE218999"
+  ],
+  "claims_not_made": [
+    "clinical validation",
+    "causal mechanism",
+    "independent biomarker replication",
+    "unsupported pathway activation"
+  ]
+}

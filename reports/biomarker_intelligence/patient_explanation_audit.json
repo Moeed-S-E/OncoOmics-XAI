@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "state": "available_research_preview",
+  "model": "LogisticRegression (mRNA_only, intron_spanning)",
+  "cohort_caveats": {
+    "evidence_status": "internal_cv_only_confounded",
+    "external_validation": "none (GSE83353 rejected in Phase 3)",
+    "confounding_warning": "All 54 CRC samples carry CRC-* prefixes while all 46 healthy controls carry centre tags (ChQ, PKU, HaiB, ShH). Healthy-only NC_ChQ vs NC_PKU AUC = 1.0000; within-centre HCC_ChQ vs NC_ChQ AUC = 0.5238.",
+    "specificity_tn_over_n": "37/46",
+    "specificity": 0.8043,
+    "specificity_wilson_95_ci": [
+      0.6683,
+      0.8935
+    ]
+  },
+  "n_redacted_representative_examples": 5,
+  "outcome_counts": {
+    "TP": 50,
+    "TN": 37,
+    "FP": 9,
+    "FN": 4
+  },
+  "sample_identifiers_exposed": false,
+  "patient_level_capabilities": [
+    "prediction probability",
+    "outcome-group uncertainty",
+    "top log-odds drivers",
+    "existing gene evidence labels"
+  ],
+  "restrictions": [
+    "model behaviour only",
+    "not a clinical diagnosis",
+    "no treatment recommendation",
+    "prediction confidence is distinct from biomarker evidence confidence"
+  ],
+  "out_of_distribution_warning": "unavailable: no explicit OOD assessment in the artifact"
+}
