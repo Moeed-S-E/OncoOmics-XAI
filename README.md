@@ -34,7 +34,7 @@ See [`docs/`](docs/README.md) for architecture, run instructions, report layout 
 * **Liquid-Biopsy cfRNA Benchmark (`GSE174302`):** 5-fold CV on plasma cfRNA, CRC vs. healthy reaches `0.951` ROC-AUC (logistic regression, mRNA features, best of 12 configurations), but this is mostly a collection-centre effect: against healthy samples from the CRC hospital the AUC is `0.81` (`19` healthy, CI `0.67`-`0.93`). Status `internally_evaluated`, not a validated biomarker. See [`docs/cfrna_audit.md`](docs/cfrna_audit.md).
 * **Tissue-Plasma Integration:** Gene-level overlap, pathway-level overlap and a 0-100 cross-compartment evidence score for `649` candidate biomarkers.
 * **Confounding Audit (Phase 02):** Metadata-only controls, healthy-only centre prediction (AUC `1.0`), within-centre evaluation and a leakage review of `GSE174302`. Leave-one-centre-out validation is impossible because all CRC samples come from one hospital.
-* **Interactive Streamlit Portal:** 8-tab dashboard (`app.py`) reading precomputed artifacts from `reports/` for zero-setup cloud deployment.
+* **Interactive Streamlit Portal:** 7-page report-exploration dashboard (`app.py`) reading precomputed artifacts from `reports/`.
 
 ---
 
@@ -263,7 +263,15 @@ uv run streamlit run app.py
 uv run pytest
 ```
 
-### 3. Reproduce the Tissue Pipeline
+### 3. Start the Research Portal
+
+```bash
+uv run streamlit run app.py
+```
+
+The portal explores existing report artifacts only. It does not retrain models or provide a prediction interface. Use [`docs/portal_guide.md`](docs/portal_guide.md) for scope and [`docs/reproducibility.md`](docs/reproducibility.md) for audit generation.
+
+### 4. Reproduce the Tissue Pipeline
 Place the TCGA-COAD raw files and GEO cohorts where `configs/datasets.yaml` expects them (see [`docs/dataset_registry.md`](docs/dataset_registry.md), which also lists the expected folder layout). Each step is a module run from the repository root. The modeling steps load the full RNA and methylation matrices and need a large amount of memory.
 
 ```bash

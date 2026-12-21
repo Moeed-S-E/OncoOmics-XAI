@@ -1,0 +1,66 @@
+{
+  "blocked": [
+    "GSE263030"
+  ],
+  "deferred": [
+    "GSE186595",
+    "GSE211831",
+    "GSE218999"
+  ],
+  "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+  "implemented": [
+    "TCGA-COAD tissue pipeline",
+    "tissue patient-grouped evaluation",
+    "five external tissue GEO evaluations",
+    "GSE174302 cfRNA audit and internal evaluation",
+    "GSE124600 5mC audit",
+    "GSE186607 plasma evidence integration",
+    "biomarker intelligence evidence schema",
+    "Streamlit report exploration"
+  ],
+  "independently_externally_validated": [
+    "No plasma model is independently externally validated"
+  ],
+  "internally_evaluated": [
+    "GSE174302",
+    "GSE124600",
+    "TCGA-COAD"
+  ],
+  "missing_runtime_dependencies": [],
+  "placeholders": [
+    "src/oncoomics/reporting/figures.py",
+    "src/oncoomics/reporting/report_builder.py",
+    "src/oncoomics/reporting/tables.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/fragmentomics_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/hydroxymethylation_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/methylation_model.py",
+    "src/oncoomics/pipelines/liquid_biopsy/models/multimodal_fusion.py",
+    "src/oncoomics/pipelines/liquid_biopsy/features/fragment_features.py",
+    "src/oncoomics/pipelines/liquid_biopsy/features/hydroxymethylation_features.py",
+    "src/oncoomics/pipelines/liquid_biopsy/features/methylation_features.py",
+    "src/oncoomics/pipelines/liquid_biopsy/features/rna_features.py",
+    "src/oncoomics/pipelines/liquid_biopsy/evaluation/cross_validation.py",
+    "src/oncoomics/pipelines/liquid_biopsy/evaluation/external_validation.py",
+    "src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfdna_5hmc.py",
+    "src/oncoomics/pipelines/liquid_biopsy/preprocessing/fragmentomics.py",
+    "src/oncoomics/pipelines/tissue/evaluation/external_validation.py",
+    "src/oncoomics/pipelines/tissue/features/selection.py",
+    "src/oncoomics/pipelines/tissue/features/transformation.py",
+    "src/oncoomics/data/loaders/ega.py",
+    "src/oncoomics/data/manifests/sample_mapping.py",
+    "src/oncoomics/data/validation/schema.py",
+    "src/oncoomics/data/validation/sample_qc.py",
+    "src/oncoomics/data/validation/metadata_qc.py"
+  ],
+  "scientific_status": "research prototype; not clinically validated",
+  "tested": [
+    "configuration",
+    "dataset manifests",
+    "patient grouping",
+    "tissue audit",
+    "cfRNA external validation",
+    "cfDNA audit",
+    "plasma multiomics",
+    "biomarker intelligence"
+  ]
+}

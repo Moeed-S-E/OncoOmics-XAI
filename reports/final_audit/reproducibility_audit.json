@@ -1,0 +1,141 @@
+{
+  "configuration_hashes": {
+    "configs/datasets.yaml": "d111aff63d7c472eb4dbd3f99fa70b83014158b633a7c88d188005d9e8ec8eee",
+    "configs/liquid_biopsy.yaml": "5c8121473f2bba046266ad4c0c5b458fc58bb9a34fe73a4689129a4bdc5b3266",
+    "configs/project.yaml": "9abe7c081e0545cf08d1465541d706854e83be67c82821c1d251172f2b436efb"
+  },
+  "dataset_identifiers": [
+    "GSE174302",
+    "GSE124600",
+    "GSE263030",
+    "GSE186607",
+    "GSE83353",
+    "EGA_FRAGMENTOMICS"
+  ],
+  "dependencies": [
+    {
+      "name": "streamlit",
+      "version": "1.68.0"
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.10.0"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2"
+    },
+    {
+      "name": "seaborn",
+      "version": "0.13.2"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.5"
+    },
+    {
+      "name": "xgboost-cpu",
+      "version": "3.4.1"
+    },
+    {
+      "name": "shap",
+      "version": "0.54.1"
+    }
+  ],
+  "generated_at_utc": "2026-12-21T12:22:30.998090+00:00",
+  "liquid_biopsy_modalities": [
+    "cfrna",
+    "gse186607_evidence",
+    "cfdna_methylation",
+    "cfdna_5hmc",
+    "multimodal_plasma",
+    "fragmentomics"
+  ],
+  "model_artifact_references": [],
+  "privacy": "No raw patient-level identifiers or personal metadata are included.",
+  "random_seed": 42,
+  "report_references": [
+    "reports/baseline_xgboost_summary.json",
+    "reports/biomarker_intelligence/architecture_audit.json",
+    "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
+    "reports/biomarker_intelligence/biomarker_ranking_report.json",
+    "reports/biomarker_intelligence/candidate_discovery_report.json",
+    "reports/biomarker_intelligence/cross_modality_biomarker_evidence.json",
+    "reports/biomarker_intelligence/evidence_schema.json",
+    "reports/biomarker_intelligence/pathway_evidence_report.json",
+    "reports/biomarker_intelligence/patient_explanation_audit.json",
+    "reports/final_audit/artifact_provenance.json",
+    "reports/final_audit/end_to_end_audit.json",
+    "reports/final_audit/final_project_status.json",
+    "reports/final_audit/portal_data_validation.json",
+    "reports/final_audit/repository_inventory.json",
+    "reports/final_audit/reproducibility_audit.json",
+    "reports/integration/biomarker_evidence/evidence_weight_sensitivity.json",
+    "reports/integration/cross_pipeline_validation/tissue_plasma_overlap_summary.json",
+    "reports/integration/final_validation/gse174302_audit_summary.json",
+    "reports/integration/pathway_analysis/background_sensitivity_summary.json",
+    "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+    "reports/liquid_biopsy/cfdna/audit/cfdna_audit_summary.json",
+    "reports/liquid_biopsy/cfdna/audit/gse124600_biomarker_audit.json",
+    "reports/liquid_biopsy/cfdna/audit/gse124600_confounding_audit.json",
+    "reports/liquid_biopsy/cfdna/audit/gse124600_data_audit.json",
+    "reports/liquid_biopsy/cfdna/audit/gse124600_validation_metrics.json",
+    "reports/liquid_biopsy/cfdna/audit/gse263030_5hmc_feasibility.json",
+    "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
+    "reports/liquid_biopsy/cfdna_methylation/gse124600_5mc_summary.json",
+    "reports/liquid_biopsy/cfdna_methylation/gse124600_loci_provenance.json",
+    "reports/liquid_biopsy/cfrna/audit/centre_validation_audit.json",
+    "reports/liquid_biopsy/cfrna/audit/cfrna_audit_summary.json",
+    "reports/liquid_biopsy/cfrna/audit/feature_confounding_audit.json",
+    "reports/liquid_biopsy/cfrna/audit/leakage_audit.json",
+    "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/data_readiness_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/domain_shift_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_metrics.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_validation_summary.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/feature_compatibility_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/frozen_model_manifest.json",
+    "reports/liquid_biopsy/confounding_audit/gse174302_confounding_summary.json",
+    "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+    "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
+    "reports/liquid_biopsy/multiomics/biological_evidence_mapping.json",
+    "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
+    "reports/liquid_biopsy/multiomics/cross_modality_evidence_report.json",
+    "reports/liquid_biopsy/multiomics/dataset_inventory.json",
+    "reports/liquid_biopsy/multiomics/fusion_feasibility_audit.json",
+    "reports/liquid_biopsy/multiomics/modality_pipeline_audit.json",
+    "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
+    "reports/multimodal_pytorch_summary.json",
+    "reports/scientific_audit_summary.json",
+    "reports/selected_biomarkers_by_fold.json",
+    "reports/shap_patient_examples.json",
+    "reports/tissue/audit/external_cohort_profile.json",
+    "reports/tissue/audit/external_validation_audit.json",
+    "reports/tissue/audit/leakage_audit.json",
+    "reports/tissue/audit/model_evaluation_audit.json",
+    "reports/tissue/audit/permutation_results.json",
+    "reports/tissue/audit/sample_alignment_audit.json",
+    "reports/tissue/audit/scientific_audit_summary.json",
+    "reports/tissue/audit/selected_features.json",
+    "reports/tissue/audit/tissue_audit_summary.json",
+    "reports/tissue/benchmarks/baseline_xgboost_summary.json",
+    "reports/tissue/phase1_audit_summary.json",
+    "reports/tissue/phase1b_controls_summary.json"
+  ],
+  "repository": {
+    "executable": "/home/moeed/Projects/bravo/.venv/bin/python3",
+    "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+    "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "python": "3.12.12"
+  },
+  "schema_version": "1.0"
+}

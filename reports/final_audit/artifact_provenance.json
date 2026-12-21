@@ -1,0 +1,53 @@
+{
+  "artifacts": [
+    {
+      "exists": true,
+      "name": "TCGA tissue SHAP",
+      "path": "reports/shap_biomarker_rankings.csv",
+      "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee"
+    },
+    {
+      "exists": true,
+      "name": "TCGA tissue external validation",
+      "path": "reports/external_validation_gse39582.csv",
+      "sha256": "9379e56c71a631cdb6a5904780fa2e3773d37b3f05b5dddaf26cd74c4ec1baa4"
+    },
+    {
+      "exists": true,
+      "name": "GSE174302 plasma benchmark",
+      "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+      "sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620"
+    },
+    {
+      "exists": true,
+      "name": "GSE174302 plasma explanations",
+      "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+      "sha256": "9000330fa7d7daa7528211fb494a35222dc00f39ebf34890a6135c89f1d4bdad"
+    },
+    {
+      "exists": true,
+      "name": "GSE124600 5mC audit",
+      "path": "reports/liquid_biopsy/cfdna/audit/gse124600_stable_loci.csv",
+      "sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914"
+    },
+    {
+      "exists": true,
+      "name": "GSE263030 blocker",
+      "path": "reports/liquid_biopsy/cfdna/audit/gse263030_data_audit.json",
+      "sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee"
+    },
+    {
+      "exists": true,
+      "name": "Phase 06 biomarker intelligence",
+      "path": "reports/biomarker_intelligence/biomarker_intelligence_summary.json",
+      "sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278"
+    },
+    {
+      "exists": true,
+      "name": "Phase 05 plasma evidence",
+      "path": "reports/liquid_biopsy/multiomics/multiomics_integration_summary.json",
+      "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545"
+    }
+  ],
+  "schema_version": "1.0"
+}

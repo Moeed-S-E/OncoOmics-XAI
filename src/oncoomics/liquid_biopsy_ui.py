@@ -61,7 +61,16 @@ def render_liquid_biopsy_tab() -> None:
         all_patients = xai.get("all_patients", {})
         if all_patients and PLASMA_UNC_CSV.exists():
             unc_df = pd.read_csv(PLASMA_UNC_CSV).set_index("sample_id")
-            sid = st.selectbox("Inspect plasma sample", sorted(all_patients.keys()), key="lb_sid")
+            redacted_ids = {
+                f"Redacted sample {i + 1}": sid
+                for i, sid in enumerate(sorted(all_patients.keys()))
+            }
+            label = st.selectbox(
+                "Inspect plasma sample",
+                list(redacted_ids),
+                key="lb_sid",
+            )
+            sid = redacted_ids[label]
             row = unc_df.loc[sid]
             st.write(
                 f"**Disease:** {row['disease']} | **Pred CRC Prob:** `{row['pred_prob']:.1%}` "

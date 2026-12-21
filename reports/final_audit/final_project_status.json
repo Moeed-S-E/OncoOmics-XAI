@@ -1,0 +1,24 @@
+{
+  "blocked": [
+    "GSE263030"
+  ],
+  "clinical_validation": false,
+  "deferred": [
+    "GSE186595",
+    "GSE211831",
+    "GSE218999"
+  ],
+  "git_commit": "bdb6eef49cc268ff701713fbc7f98eb1a34e7531",
+  "limitations": [
+    "TCGA-COAD is highly imbalanced (278 tumor, 19 normal)",
+    "Tissue external validation intervals are mostly sample-level",
+    "GSE174302 is centre-confounded",
+    "GSE124600 is technical-confounded and not patient-independent",
+    "GSE263030 labels are unavailable"
+  ],
+  "portal_status": "report_exploration",
+  "prediction_interface_status": "omitted: no complete verified serializable end-to-end artifact",
+  "research_prototype": true,
+  "sample_explorer_status": "omitted_for_raw_TCGA_identifiers: use redacted aggregate explanations only",
+  "schema_version": "1.0"
+}

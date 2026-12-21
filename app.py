@@ -12,6 +12,15 @@ from oncoomics.liquid_biopsy_ui import (
     render_cross_compartment_tab,
     render_liquid_biopsy_tab,
 )
+from oncoomics.portal.audit import generate_all
+from oncoomics.portal.pages import (
+    render_about,
+    render_biomarker_intelligence,
+    render_dataset_explorer,
+    render_explainability,
+    render_overview,
+    render_reproducibility,
+)
 REPORTS_DIR = Path("reports")
 CLASS_NAMES = {1: "Primary tumor", 0: "Solid tissue normal"}
 ACCENT, MUTED = "#0062ce", "#aeaeb2"
@@ -312,11 +321,9 @@ def render_patient() -> None:
         return
 
     st.caption("Fold 1 validation samples, explained by XGBoost (not the PyTorch model).")
-    key = choose(
-        "Sample",
-        list(examples),
-        format_func=lambda k: f"{CLASS_NAMES[examples[k]['true_label']]}: {examples[k]['sampleID']}",
-    )
+    redacted = {f"Redacted example {i + 1}": key for i, key in enumerate(examples)}
+    label = choose("Sample", list(redacted))
+    key = redacted[label]
     patient = examples[key]
     probability = patient["pred_tumor_prob"]
     predicted = int(probability >= 0.5)
@@ -377,6 +384,7 @@ def render_pathways() -> None:
 
 
 def main() -> None:
+    generate_all()
     st.set_page_config(page_title="OncoOmics XAI: TCGA-COAD", layout="centered")
     sns.set_theme(style="ticks")
     st.markdown(CSS, unsafe_allow_html=True)
@@ -388,15 +396,26 @@ def main() -> None:
     )
     st.warning("Research prototype. Not a diagnostic tool; do not use it for medical decisions.")
 
+    def render_model_evaluation() -> None:
+        render_performance()
+        render_external_validation()
+        render_stress_and_audit()
+
+    def render_explainability_and_liquid_biopsy() -> None:
+        render_explainability()
+        render_patient()
+        render_pathways()
+        render_liquid_biopsy_tab()
+        render_cross_compartment_tab()
+
     pages = {
-        "Performance": render_performance,
-        "External validation": render_external_validation,
-        "Stress test & audit": render_stress_and_audit,
-        "Sample explanation": render_patient,
-        "Biomarkers": render_biomarkers,
-        "Pathways": render_pathways,
-        "Liquid Biopsy (cfRNA)": render_liquid_biopsy_tab,
-        "Tissue–Plasma Integration": render_cross_compartment_tab,
+        "Overview": render_overview,
+        "Dataset Explorer": render_dataset_explorer,
+        "Model Evaluation": render_model_evaluation,
+        "Biomarker Intelligence": render_biomarker_intelligence,
+        "Explainability": render_explainability_and_liquid_biopsy,
+        "Reproducibility": render_reproducibility,
+        "About & Limitations": render_about,
     }
 
     for tab, render in zip(st.tabs(list(pages)), pages.values()):

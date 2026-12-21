@@ -3,6 +3,9 @@
 | File | Content |
 | :--- | :--- |
 | [`architecture.md`](architecture.md) | Package layout, configuration, path handling, design rules |
+| [`portal_guide.md`](portal_guide.md) | Streamlit portal startup and report-exploration scope |
+| [`reproducibility.md`](reproducibility.md) | Reproducibility manifest and audit workflow |
+| [`limitations.md`](limitations.md) | Clinical and scientific limitations |
 | [`pipelines.md`](pipelines.md) | Ordered commands for every workflow, with inputs and outputs |
 | [`reports.md`](reports.md) | Report directory layout and which files the portal reads |
 | [`final_report.md`](final_report.md) | Research report: liquid-biopsy benchmark, tissue-plasma integration, evidence scoring, subgroup audit |

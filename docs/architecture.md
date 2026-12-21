@@ -39,6 +39,9 @@ src/oncoomics/
 │   ├── discovery.py          evidence ingestion from verified historical reports
 │   ├── evidence.py           cross-modality grouping and transparent ranking categories
 │   └── run_biomarker_intelligence.py  deterministic report generation
+├── portal/
+│   ├── pages.py              Streamlit report-exploration pages
+│   └── audit.py              reproducibility and final repository audits
 ├── liquid_biopsy_ui.py      Streamlit renderers for the liquid-biopsy and integration tabs
 └── reporting/        empty stubs
 ```

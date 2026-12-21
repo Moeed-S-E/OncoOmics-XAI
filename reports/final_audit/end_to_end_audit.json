@@ -1,0 +1,52 @@
+{
+  "leakage": "No reported patient overlap in tissue audit; plasma model is sample-level and centre-confounded.",
+  "remaining_failures": [],
+  "transitions": [
+    {
+      "missing": "No new data downloaded or moved",
+      "stage": "raw data",
+      "status": "provenance_audited"
+    },
+    {
+      "artifact": "reports/tissue/audit/sample_alignment_audit.json",
+      "stage": "data alignment",
+      "status": "verified_in_existing_audit"
+    },
+    {
+      "details": "cfRNA and MCTA-Seq implemented; 5hmC blocked",
+      "stage": "modality preprocessing",
+      "status": "implemented_or_blocked"
+    },
+    {
+      "details": "Training-fold-only in existing pipelines",
+      "stage": "feature selection",
+      "status": "implemented"
+    },
+    {
+      "details": "No retraining in portal phase",
+      "stage": "model training",
+      "status": "historical_artifacts_only"
+    },
+    {
+      "details": "No metric recomputation or tuning",
+      "stage": "evaluation",
+      "status": "historical_artifacts_only"
+    },
+    {
+      "artifact": "reports/shap_biomarker_rankings.csv",
+      "stage": "explainability",
+      "status": "implemented"
+    },
+    {
+      "artifact": "reports/biomarker_intelligence/",
+      "stage": "biomarker evidence",
+      "status": "implemented"
+    },
+    {
+      "details": "Streamlit report exploration",
+      "stage": "portal visualization",
+      "status": "implemented"
+    }
+  ],
+  "unsupported_claims": "No clinical validation, causal mechanism or independent replication claims were added."
+}

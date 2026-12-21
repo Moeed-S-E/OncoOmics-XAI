@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-21 (Phase 06, branch `phase-06/biomarker-intelligence-xai`).
+Last updated: 2026-12-21 (separate portal branch).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -20,7 +20,7 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-Phase 06, biomarker intelligence and explainable AI (in review). Phase 05 plasma multiomics integration is present on `main` and tagged `v0.6.0-phase-05`. Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is tagged `v0.6.0-phase-04`; Phases 01 to 03 are tagged `v0.3.0-phase-01`, `v0.4.0-phase-02` and `v0.5.0-phase-03`.
+The biomarker intelligence and portal work is present on its separate branch. Phase 05 plasma multiomics integration is tagged `v0.6.0-phase-05`; Phase 06 biomarker intelligence is tagged `v0.8.0-phase-06`. Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is tagged `v0.6.0-phase-04`; earlier phases retain their historical tags.
 
 ## 2. Tissue engine
 

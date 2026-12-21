@@ -1,0 +1,35 @@
+{
+  "metric_provenance": {
+    "liquid_biopsy_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+    "phase06_ranking": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+    "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv"
+  },
+  "missing_artifacts": [],
+  "privacy_violations": [],
+  "required_artifacts": [
+    {
+      "exists": true,
+      "path": "reports/shap_biomarker_rankings.csv"
+    },
+    {
+      "exists": true,
+      "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv"
+    },
+    {
+      "exists": true,
+      "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json"
+    },
+    {
+      "exists": true,
+      "path": "reports/biomarker_intelligence/candidate_discovery_report.json"
+    },
+    {
+      "exists": true,
+      "path": "reports/biomarker_intelligence/biomarker_ranking_report.json"
+    },
+    {
+      "exists": true,
+      "path": "reports/biomarker_intelligence/patient_explanation_audit.json"
+    }
+  ]
+}
