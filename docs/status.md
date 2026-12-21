@@ -101,25 +101,26 @@ Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75
 
 ## 10. Portal privacy and reproducibility remediation
 
-The Phase 07 remediation is on the separate branch
-`remediation/phase-07-privacy-audit`. Tissue SHAP examples and GSE174302
-patient-level explanation outputs use stable redacted sample labels; their
-scientific values were preserved. A structured scan covers all report JSON and
-CSV files. It finds no known identifiers in the presentation artifacts, but
-reports 13 retained historical structured artifacts outside the portal
-presentation set and one empty, unscannable CSV. The remaining files and scan
-exclusions are documented in
-[`reproducibility.md`](reproducibility.md).
+The final remediation is on branch `remediation/phase-07-distributed-privacy`.
+All 13 historical JSON/CSV reports previously identified with sample
+identifiers have been pseudonymized using deterministic labels, consistently
+across files. Row counts, labels, predictions, probabilities, fold assignments,
+metrics and other scientific values were preserved. A recursive scan of 129
+parseable structured reports now finds zero known identifiers. One empty CSV
+cannot be parsed; its check is `not_run`, not passed. Scan exclusions and file
+coverage are documented in [`reproducibility.md`](reproducibility.md).
 
-Portal audit reports validate required JSON/CSV schemas, actual installed
-dependencies, artifact references and checksums, Git availability and
-serialized model artifacts. Audit status and remaining failures come from
-these checks. No serialized model artifact was found; therefore there is no
-prediction interface. The manifest separates deterministic provenance from
-execution metadata and records only actual available artifacts.
+Audit status uses evidence-based precedence: `failed`, `warning`, `not_run`,
+`passed`, then `not_applicable`. Passed checks require supporting evidence.
+Current warnings reflect the uncommitted working tree, unavailable serialized
+model artifacts, and the unscannable empty CSV; there are no failed checks.
+Analysis stages not rerun by this remediation remain `not_run`, and retraining
+is `not_applicable`.
 
-The portal remains report exploration only. It has not been independently
-clinically validated, and this remediation did not retrain models, change
-feature selection, or alter historical metrics. See the detailed findings and
-test results in
-[`phase_reports/phase_07_portal_reproducibility.md`](phase_reports/phase_07_portal_reproducibility.md).
+The portal reads the latest audit reports without regenerating them on
+startup, tab changes or widget interaction. Its Reproducibility page shows the
+stored status and generation timestamp. There is still no prediction
+interface. The portal and this remediation make no independent clinical or
+plasma validation claim and do not change historical scientific metrics. See
+[`phase_reports/phase_07_portal_reproducibility.md`](phase_reports/phase_07_portal_reproducibility.md)
+for exact checks, test results and limitations.

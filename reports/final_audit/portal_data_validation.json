@@ -2,6 +2,15 @@
   "checks": [
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "sample_normal",
+          "sample_tumor"
+        ],
+        "kind": "json",
+        "path": "reports/shap_patient_examples.json",
+        "row_count": null
+      },
       "fields": [
         "sample_normal",
         "sample_tumor"
@@ -14,6 +23,18 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "feature",
+          "folds_selected",
+          "mean_abs_shap",
+          "mean_signed_shap",
+          "modality"
+        ],
+        "kind": "csv",
+        "path": "reports/shap_biomarker_rankings.csv",
+        "row_count": 580
+      },
       "fields": [
         "feature",
         "folds_selected",
@@ -29,6 +50,24 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "model",
+          "oof_confusion_matrix",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "json",
+        "path": "reports/multimodal_pytorch_summary.json",
+        "row_count": null
+      },
       "fields": [
         "mean_f1",
         "mean_pr_auc",
@@ -50,6 +89,24 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "modality",
+          "model",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "csv",
+        "path": "reports/tabular_benchmark_summary.csv",
+        "row_count": 9
+      },
       "fields": [
         "mean_f1",
         "mean_pr_auc",
@@ -71,6 +128,28 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "roc_auc",
+          "sensitivity",
+          "specificity",
+          "task",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/external_validation_gse39582.csv",
+        "row_count": 6
+      },
       "fields": [
         "cohort",
         "f1",
@@ -96,6 +175,20 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "model",
+          "n_neg",
+          "n_pos",
+          "oof_f1",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/clinical_stress_test.csv",
+        "row_count": 4
+      },
       "fields": [
         "model",
         "n_neg",
@@ -113,6 +206,25 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "Adjusted P-value",
+          "Combined Score",
+          "Gene_set",
+          "Genes",
+          "Odds Ratio",
+          "Old Adjusted P-value",
+          "Old P-value",
+          "Overlap",
+          "P-value",
+          "Term",
+          "biomarker_source",
+          "gene_set_library"
+        ],
+        "kind": "csv",
+        "path": "reports/gseapy_pathways.csv",
+        "row_count": 2830
+      },
       "fields": [
         "Adjusted P-value",
         "Combined Score",
@@ -135,6 +247,26 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "brier_score",
+          "feature_set",
+          "model",
+          "n_neg",
+          "n_pos",
+          "n_samples",
+          "pr_auc",
+          "roc_auc",
+          "roc_auc_ci_high",
+          "roc_auc_ci_low",
+          "sens_at_90_spec",
+          "sens_at_95_spec",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+        "row_count": 24
+      },
       "fields": [
         "brier_score",
         "feature_set",
@@ -158,6 +290,21 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "all_patients",
+          "calibration_summary",
+          "cohort_caveats",
+          "mean_entropy_correct",
+          "mean_entropy_incorrect",
+          "model",
+          "outcome_counts",
+          "patient_examples"
+        ],
+        "kind": "json",
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+        "row_count": null
+      },
       "fields": [
         "all_patients",
         "calibration_summary",
@@ -176,6 +323,22 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "confidence_margin",
+          "disease",
+          "entropy_bits",
+          "oof_fold",
+          "outcome_group",
+          "pred_label",
+          "pred_prob",
+          "sample_id",
+          "y_true"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+        "row_count": 100
+      },
       "fields": [
         "confidence_margin",
         "disease",
@@ -195,6 +358,21 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "blocked_or_unavailable",
+          "candidate_counts_by_modality",
+          "candidate_counts_by_status",
+          "candidates",
+          "eligible_source_datasets",
+          "n_candidates",
+          "n_unique_biomarker_ids",
+          "schema_version"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/candidate_discovery_report.json",
+        "row_count": null
+      },
       "fields": [
         "blocked_or_unavailable",
         "candidate_counts_by_modality",
@@ -213,6 +391,18 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "category_rules",
+          "method",
+          "rankings",
+          "schema_version",
+          "sensitivity_analysis"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+        "row_count": null
+      },
       "fields": [
         "category_rules",
         "method",
@@ -228,6 +418,23 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort_caveats",
+          "model",
+          "n_redacted_representative_examples",
+          "out_of_distribution_warning",
+          "outcome_counts",
+          "patient_level_capabilities",
+          "restrictions",
+          "sample_identifiers_exposed",
+          "schema_version",
+          "state"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/patient_explanation_audit.json",
+        "row_count": null
+      },
       "fields": [
         "cohort_caveats",
         "model",
@@ -248,6 +455,32 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "balanced_accuracy",
+          "brier",
+          "evaluation",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "precision",
+          "recall",
+          "roc_auc",
+          "seed",
+          "sensitivity",
+          "specificity",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+        "row_count": 27
+      },
       "fields": [
         "balanced_accuracy",
         "brier",
@@ -276,7 +509,7 @@
       "status": "passed"
     },
     {
-      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
       "name": "presentation privacy scan",
       "status": "warning"
     },
@@ -291,10 +524,302 @@
     "liquid_biopsy_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
     "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv"
   },
+  "not_applicable": [],
   "not_run": [
     {
       "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
       "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    }
+  ],
+  "passed_checks": [
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "sample_normal",
+          "sample_tumor"
+        ],
+        "kind": "json",
+        "path": "reports/shap_patient_examples.json",
+        "row_count": null
+      },
+      "name": "reports/shap_patient_examples.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "feature",
+          "folds_selected",
+          "mean_abs_shap",
+          "mean_signed_shap",
+          "modality"
+        ],
+        "kind": "csv",
+        "path": "reports/shap_biomarker_rankings.csv",
+        "row_count": 580
+      },
+      "name": "reports/shap_biomarker_rankings.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "model",
+          "oof_confusion_matrix",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "json",
+        "path": "reports/multimodal_pytorch_summary.json",
+        "row_count": null
+      },
+      "name": "reports/multimodal_pytorch_summary.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "modality",
+          "model",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "csv",
+        "path": "reports/tabular_benchmark_summary.csv",
+        "row_count": 9
+      },
+      "name": "reports/tabular_benchmark_summary.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "roc_auc",
+          "sensitivity",
+          "specificity",
+          "task",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/external_validation_gse39582.csv",
+        "row_count": 6
+      },
+      "name": "reports/external_validation_gse39582.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "model",
+          "n_neg",
+          "n_pos",
+          "oof_f1",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/clinical_stress_test.csv",
+        "row_count": 4
+      },
+      "name": "reports/clinical_stress_test.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "Adjusted P-value",
+          "Combined Score",
+          "Gene_set",
+          "Genes",
+          "Odds Ratio",
+          "Old Adjusted P-value",
+          "Old P-value",
+          "Overlap",
+          "P-value",
+          "Term",
+          "biomarker_source",
+          "gene_set_library"
+        ],
+        "kind": "csv",
+        "path": "reports/gseapy_pathways.csv",
+        "row_count": 2830
+      },
+      "name": "reports/gseapy_pathways.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "brier_score",
+          "feature_set",
+          "model",
+          "n_neg",
+          "n_pos",
+          "n_samples",
+          "pr_auc",
+          "roc_auc",
+          "roc_auc_ci_high",
+          "roc_auc_ci_low",
+          "sens_at_90_spec",
+          "sens_at_95_spec",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+        "row_count": 24
+      },
+      "name": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "all_patients",
+          "calibration_summary",
+          "cohort_caveats",
+          "mean_entropy_correct",
+          "mean_entropy_incorrect",
+          "model",
+          "outcome_counts",
+          "patient_examples"
+        ],
+        "kind": "json",
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+        "row_count": null
+      },
+      "name": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "confidence_margin",
+          "disease",
+          "entropy_bits",
+          "oof_fold",
+          "outcome_group",
+          "pred_label",
+          "pred_prob",
+          "sample_id",
+          "y_true"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+        "row_count": 100
+      },
+      "name": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "blocked_or_unavailable",
+          "candidate_counts_by_modality",
+          "candidate_counts_by_status",
+          "candidates",
+          "eligible_source_datasets",
+          "n_candidates",
+          "n_unique_biomarker_ids",
+          "schema_version"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/candidate_discovery_report.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/candidate_discovery_report.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "category_rules",
+          "method",
+          "rankings",
+          "schema_version",
+          "sensitivity_analysis"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/biomarker_ranking_report.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort_caveats",
+          "model",
+          "n_redacted_representative_examples",
+          "out_of_distribution_warning",
+          "outcome_counts",
+          "patient_level_capabilities",
+          "restrictions",
+          "sample_identifiers_exposed",
+          "schema_version",
+          "state"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/patient_explanation_audit.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/patient_explanation_audit.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "balanced_accuracy",
+          "brier",
+          "evaluation",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "precision",
+          "recall",
+          "roc_auc",
+          "seed",
+          "sensitivity",
+          "specificity",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+        "row_count": 27
+      },
+      "name": "reports/tissue/audit/model_evaluation_metrics.csv"
     }
   ],
   "privacy_scan": {
@@ -316,91 +841,27 @@
       "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
       "reports/shap_patient_examples.json"
     ],
-    "retained_identifiers_outside_presentation": [
-      {
-        "identifier_counts": {
-          "biosample_accession": 268,
-          "geo_sample_accession": 268
-        },
-        "path": "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv"
-      },
-      {
-        "identifier_counts": {
-          "plasma_sample_key": 4
-        },
-        "path": "reports/liquid_biopsy/cfrna/audit/metadata_audit.json"
-      },
-      {
-        "identifier_counts": {
-          "biosample_accession": 230,
-          "geo_sample_accession": 230,
-          "plasma_sample_key": 91
-        },
-        "path": "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv"
-      },
-      {
-        "identifier_counts": {
-          "plasma_sample_key": 8
-        },
-        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json"
-      },
-      {
-        "identifier_counts": {
-          "geo_sample_accession": 91
-        },
-        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv"
-      },
-      {
-        "identifier_counts": {
-          "geo_sample_accession": 127
-        },
-        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv"
-      },
-      {
-        "identifier_counts": {
-          "biosample_accession": 127,
-          "geo_sample_accession": 127
-        },
-        "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv"
-      },
-      {
-        "identifier_counts": {
-          "plasma_sample_key": 4
-        },
-        "path": "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv"
-      },
-      {
-        "identifier_counts": {
-          "plasma_sample_key": 2
-        },
-        "path": "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json"
-      },
-      {
-        "identifier_counts": {
-          "geo_sample_accession": 404,
-          "plasma_sample_key": 12
-        },
-        "path": "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv"
-      },
-      {
-        "identifier_counts": {
-          "plasma_sample_key": 2
-        },
-        "path": "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json"
-      },
-      {
-        "identifier_counts": {
-          "tcga_sample_barcode": 16038
-        },
-        "path": "reports/tissue/audit/oof_predictions.csv"
-      },
-      {
-        "identifier_counts": {
-          "tcga_sample_barcode": 20
-        },
-        "path": "reports/tissue/audit/sample_alignment_audit.json"
-      }
-    ],
+    "redaction_scope": {
+      "dataset_accessions_preserved": true,
+      "historical_reports": [
+        "reports/tissue/audit/oof_predictions.csv",
+        "reports/tissue/audit/sample_alignment_audit.json",
+        "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv",
+        "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
+        "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv",
+        "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
+        "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv",
+        "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv",
+        "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv",
+        "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv",
+        "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
+        "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv",
+        "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json"
+      ],
+      "method": "Exact recognized identifier strings in JSON keys/values and CSV headers/cells are replaced with deterministic SHA-256-derived pseudonyms under a versioned namespace.",
+      "scientific_fields_preserved": true
+    },
+    "retained_identifiers_outside_presentation": [],
     "sample_identifier_fields": [
       {
         "fields": [
@@ -1509,14 +1970,14 @@
       },
       {
         "identifier_counts": {
-          "biosample_accession": 268,
-          "geo_sample_accession": 268,
+          "biosample_accession": 0,
+          "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1643,23 +2104,23 @@
         "identifier_counts": {
           "biosample_accession": 0,
           "geo_sample_accession": 0,
-          "plasma_sample_key": 4,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
-          "biosample_accession": 230,
-          "geo_sample_accession": 230,
-          "plasma_sample_key": 91,
+          "biosample_accession": 0,
+          "geo_sample_accession": 0,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1676,12 +2137,12 @@
         "identifier_counts": {
           "biosample_accession": 0,
           "geo_sample_accession": 0,
-          "plasma_sample_key": 8,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1708,13 +2169,13 @@
       {
         "identifier_counts": {
           "biosample_accession": 0,
-          "geo_sample_accession": 91,
+          "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1763,24 +2224,24 @@
       {
         "identifier_counts": {
           "biosample_accession": 0,
-          "geo_sample_accession": 127,
+          "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
-          "biosample_accession": 127,
-          "geo_sample_accession": 127,
+          "biosample_accession": 0,
+          "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1863,34 +2324,34 @@
         "identifier_counts": {
           "biosample_accession": 0,
           "geo_sample_accession": 0,
-          "plasma_sample_key": 4,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
           "biosample_accession": 0,
           "geo_sample_accession": 0,
-          "plasma_sample_key": 2,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
           "biosample_accession": 0,
-          "geo_sample_accession": 404,
-          "plasma_sample_key": 12,
+          "geo_sample_accession": 0,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -1907,12 +2368,12 @@
         "identifier_counts": {
           "biosample_accession": 0,
           "geo_sample_accession": 0,
-          "plasma_sample_key": 2,
+          "plasma_sample_key": 0,
           "sra_accession": 0,
           "tcga_sample_barcode": 0
         },
         "path": "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -2151,10 +2612,10 @@
           "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
-          "tcga_sample_barcode": 16038
+          "tcga_sample_barcode": 0
         },
         "path": "reports/tissue/audit/oof_predictions.csv",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -2195,10 +2656,10 @@
           "geo_sample_accession": 0,
           "plasma_sample_key": 0,
           "sra_accession": 0,
-          "tcga_sample_barcode": 20
+          "tcga_sample_barcode": 0
         },
         "path": "reports/tissue/audit/sample_alignment_audit.json",
-        "status": "warning"
+        "status": "passed"
       },
       {
         "identifier_counts": {
@@ -2367,6 +2828,15 @@
   "required_artifacts": [
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "sample_normal",
+          "sample_tumor"
+        ],
+        "kind": "json",
+        "path": "reports/shap_patient_examples.json",
+        "row_count": null
+      },
       "fields": [
         "sample_normal",
         "sample_tumor"
@@ -2379,6 +2849,18 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "feature",
+          "folds_selected",
+          "mean_abs_shap",
+          "mean_signed_shap",
+          "modality"
+        ],
+        "kind": "csv",
+        "path": "reports/shap_biomarker_rankings.csv",
+        "row_count": 580
+      },
       "fields": [
         "feature",
         "folds_selected",
@@ -2394,6 +2876,24 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "model",
+          "oof_confusion_matrix",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "json",
+        "path": "reports/multimodal_pytorch_summary.json",
+        "row_count": null
+      },
       "fields": [
         "mean_f1",
         "mean_pr_auc",
@@ -2415,6 +2915,24 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "modality",
+          "model",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "csv",
+        "path": "reports/tabular_benchmark_summary.csv",
+        "row_count": 9
+      },
       "fields": [
         "mean_f1",
         "mean_pr_auc",
@@ -2436,6 +2954,28 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "roc_auc",
+          "sensitivity",
+          "specificity",
+          "task",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/external_validation_gse39582.csv",
+        "row_count": 6
+      },
       "fields": [
         "cohort",
         "f1",
@@ -2461,6 +3001,20 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "model",
+          "n_neg",
+          "n_pos",
+          "oof_f1",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/clinical_stress_test.csv",
+        "row_count": 4
+      },
       "fields": [
         "model",
         "n_neg",
@@ -2478,6 +3032,25 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "Adjusted P-value",
+          "Combined Score",
+          "Gene_set",
+          "Genes",
+          "Odds Ratio",
+          "Old Adjusted P-value",
+          "Old P-value",
+          "Overlap",
+          "P-value",
+          "Term",
+          "biomarker_source",
+          "gene_set_library"
+        ],
+        "kind": "csv",
+        "path": "reports/gseapy_pathways.csv",
+        "row_count": 2830
+      },
       "fields": [
         "Adjusted P-value",
         "Combined Score",
@@ -2500,6 +3073,26 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "brier_score",
+          "feature_set",
+          "model",
+          "n_neg",
+          "n_pos",
+          "n_samples",
+          "pr_auc",
+          "roc_auc",
+          "roc_auc_ci_high",
+          "roc_auc_ci_low",
+          "sens_at_90_spec",
+          "sens_at_95_spec",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+        "row_count": 24
+      },
       "fields": [
         "brier_score",
         "feature_set",
@@ -2523,6 +3116,21 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "all_patients",
+          "calibration_summary",
+          "cohort_caveats",
+          "mean_entropy_correct",
+          "mean_entropy_incorrect",
+          "model",
+          "outcome_counts",
+          "patient_examples"
+        ],
+        "kind": "json",
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+        "row_count": null
+      },
       "fields": [
         "all_patients",
         "calibration_summary",
@@ -2541,6 +3149,22 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "confidence_margin",
+          "disease",
+          "entropy_bits",
+          "oof_fold",
+          "outcome_group",
+          "pred_label",
+          "pred_prob",
+          "sample_id",
+          "y_true"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+        "row_count": 100
+      },
       "fields": [
         "confidence_margin",
         "disease",
@@ -2560,6 +3184,21 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "blocked_or_unavailable",
+          "candidate_counts_by_modality",
+          "candidate_counts_by_status",
+          "candidates",
+          "eligible_source_datasets",
+          "n_candidates",
+          "n_unique_biomarker_ids",
+          "schema_version"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/candidate_discovery_report.json",
+        "row_count": null
+      },
       "fields": [
         "blocked_or_unavailable",
         "candidate_counts_by_modality",
@@ -2578,6 +3217,18 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "category_rules",
+          "method",
+          "rankings",
+          "schema_version",
+          "sensitivity_analysis"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+        "row_count": null
+      },
       "fields": [
         "category_rules",
         "method",
@@ -2593,6 +3244,23 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort_caveats",
+          "model",
+          "n_redacted_representative_examples",
+          "out_of_distribution_warning",
+          "outcome_counts",
+          "patient_level_capabilities",
+          "restrictions",
+          "sample_identifiers_exposed",
+          "schema_version",
+          "state"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/patient_explanation_audit.json",
+        "row_count": null
+      },
       "fields": [
         "cohort_caveats",
         "model",
@@ -2613,6 +3281,32 @@
     },
     {
       "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "balanced_accuracy",
+          "brier",
+          "evaluation",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "precision",
+          "recall",
+          "roc_auc",
+          "seed",
+          "sensitivity",
+          "specificity",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+        "row_count": 27
+      },
       "fields": [
         "balanced_accuracy",
         "brier",
@@ -2644,7 +3338,7 @@
   "status": "warning",
   "warnings": [
     {
-      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
       "name": "presentation privacy scan"
     }
   ]

@@ -269,12 +269,12 @@
     "repeated_samples_from_one_patient": "cannot be excluded or confirmed; no donor identifier exists",
     "cross_study_identifiers_in_titles": {
       "checked": [
-        "CRC-2384058",
-        "CRC-2399129"
+        "REDACTED-PLASMA-df60a514520e",
+        "REDACTED-PLASMA-98aee42067d1"
       ],
       "present_in_gse174302": [
-        "CRC-2384058",
-        "CRC-2399129"
+        "REDACTED-PLASMA-df60a514520e",
+        "REDACTED-PLASMA-98aee42067d1"
       ],
       "meaning": "These two titles also occur in GSE186607, so CRC title numbers look like hospital patient identifiers shared across studies. They are not used to infer donors here."
     }

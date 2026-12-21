@@ -119,6 +119,8 @@ PREPROCESSING_REFERENCES = (
 def check(name: str, status: str, detail: str, **fields: Any) -> dict[str, Any]:
     if status not in CHECK_STATUSES:
         raise ValueError(f"invalid audit status: {status}")
+    if status == "passed" and not fields.get("evidence"):
+        raise ValueError("passed audit checks must include supporting evidence")
     return {"name": name, "status": status, "detail": detail, **fields}
 
 
@@ -288,6 +290,12 @@ def validate_artifact(
         str(path),
         status,
         "Required structure and fields are present." if not missing else "Required fields are missing.",
+        evidence={
+            "path": str(path),
+            "kind": kind,
+            "fields": sorted(actual_fields),
+            "row_count": row_count,
+        } if status == "passed" else None,
         kind=kind,
         fields=sorted(actual_fields),
         missing_fields=sorted(missing),
@@ -537,6 +545,7 @@ def artifact_provenance(root: Path = ROOT) -> dict[str, Any]:
             "exists": exists,
             "sha256": sha256(path) if exists else None,
             "status": "passed" if exists else "failed",
+            "evidence": {"path": rel, "sha256": sha256(path)} if exists else None,
         })
     return {"status": _overall_status(artifacts), "artifacts": artifacts}
 
@@ -557,27 +566,57 @@ def verify_provenance_checksums(
             status, detail = "passed", "Recorded SHA-256 matches the current file."
         results.append(check(
             artifact["name"], status, detail, path=artifact["path"],
+            evidence={"sha256": current} if status == "passed" else None,
             recorded_sha256=artifact.get("sha256"), current_sha256=current,
         ))
     return results
 
 
 def _overall_status(records: list[dict[str, Any]]) -> str:
-    statuses = {record.get("status") for record in records}
+    statuses = {_effective_status(record) for record in records}
     if "failed" in statuses:
         return "failed"
     if "warning" in statuses:
         return "warning"
     if "not_run" in statuses:
         return "not_run"
-    return "passed"
+    if "passed" in statuses:
+        return "passed"
+    return "not_applicable" if statuses else "not_run"
+
+
+def _effective_status(record: dict[str, Any]) -> str:
+    status = record.get("status")
+    if status not in CHECK_STATUSES:
+        raise ValueError(f"invalid audit status in check {record.get('name', '<unnamed>')!r}")
+    if status == "passed" and not record.get("evidence"):
+        return "not_run"
+    return status
+
+
+def _normalize_checks(checks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    normalized = []
+    for item in checks:
+        status = _effective_status(item)
+        if status != item["status"]:
+            normalized.append({
+                **item,
+                "status": status,
+                "detail": f"{item['detail']} No supporting evidence was supplied; check treated as not_run.",
+            })
+        else:
+            normalized.append(item)
+    return normalized
 
 
 def _readiness(checks: list[dict[str, Any]]) -> dict[str, Any]:
-    failures = [item for item in checks if item.get("status") == "failed"]
-    warnings = [item for item in checks if item.get("status") == "warning"]
-    not_run = [item for item in checks if item.get("status") == "not_run"]
-    status = "failed" if failures else "warning" if warnings else "not_run" if not_run else "passed"
+    checks = _normalize_checks(checks)
+    failures = [item for item in checks if item["status"] == "failed"]
+    warnings = [item for item in checks if item["status"] == "warning"]
+    not_run = [item for item in checks if item["status"] == "not_run"]
+    passed = [item for item in checks if item["status"] == "passed"]
+    not_applicable = [item for item in checks if item["status"] == "not_applicable"]
+    status = _overall_status(checks)
     return {
         "status": status,
         "remaining_failures": [
@@ -591,6 +630,14 @@ def _readiness(checks: list[dict[str, Any]]) -> dict[str, Any]:
         "not_run": [
             {"name": item["name"], "detail": item["detail"]}
             for item in not_run
+        ],
+        "passed_checks": [
+            {"name": item["name"], "detail": item["detail"], "evidence": item["evidence"]}
+            for item in passed
+        ],
+        "not_applicable": [
+            {"name": item["name"], "detail": item["detail"]}
+            for item in not_applicable
         ],
     }
 
@@ -613,7 +660,16 @@ def portal_data_validation(
             f"{len(privacy['retained_identifiers_outside_presentation'])} historical structured artifact(s) outside the portal presentation set retain known identifiers; {len(privacy['unscannable_outside_presentation'])} artifact(s) could not be scanned.",
         ))
     else:
-        checks.append(check("presentation privacy scan", "passed", "No known identifiers found in presentation artifacts."))
+        checks.append(check(
+            "presentation privacy scan",
+            "passed",
+            "No known identifiers found in presentation artifacts.",
+            evidence={
+                "scanned_files": len(privacy["scanned_files"]),
+                "patterns": sorted(privacy["patterns"]),
+                "presentation_files": privacy["presentation_files"],
+            },
+        ))
     checks.extend(
         check(
             f"identifier scan: {item['path']}",
@@ -640,40 +696,52 @@ def end_to_end_audit(
     dependency_checks: list[dict[str, Any]],
     checksum_checks: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    checks = validation["checks"] + dependency_checks + checksum_checks
+    checks = _normalize_checks(
+        validation["checks"] + dependency_checks + checksum_checks
+    )
+    transitions = [
+        check("raw data and provenance", "not_run", "Raw data were not re-downloaded or reprocessed."),
+        check("data alignment", "not_run", "Existing alignment results were not recomputed in this remediation."),
+        check("modality preprocessing", "not_run", "Historical preprocessing was not rerun."),
+        check("feature selection", "not_run", "Historical feature selection was not rerun."),
+        check("model training", "not_applicable", "No model was retrained in this remediation."),
+        check("evaluation", "not_run", "Historical metrics were not recomputed in this remediation."),
+        check("explainability", "not_run", "Scientific attribution values were preserved; no explainability run was performed."),
+        check("biomarker evidence", "not_run", "Historical biomarker evidence was not recomputed."),
+    ]
+    all_checks = _normalize_checks(checks + transitions)
     failures = [
         {"name": item["name"], "detail": item["detail"]}
-        for item in checks if item["status"] == "failed"
+        for item in all_checks if item["status"] == "failed"
     ]
     warnings = [
         {"name": item["name"], "detail": item["detail"]}
-        for item in checks if item["status"] == "warning"
+        for item in all_checks if item["status"] == "warning"
     ]
     not_run = [
         {"name": item["name"], "detail": item["detail"]}
-        for item in checks if item["status"] == "not_run"
+        for item in all_checks if item["status"] == "not_run"
     ]
-    stage_status = "failed" if failures else "warning" if warnings else "passed"
-    portal_status = _overall_status(validation["checks"])
+    passed = [
+        {"name": item["name"], "detail": item["detail"], "evidence": item["evidence"]}
+        for item in all_checks if item["status"] == "passed"
+    ]
+    not_applicable = [
+        {"name": item["name"], "detail": item["detail"]}
+        for item in all_checks if item["status"] == "not_applicable"
+    ]
+    stage_status = _overall_status(all_checks)
     return {
         "status": stage_status,
-        "transitions": [
-            check("raw data and provenance", "not_run", "Raw data were not re-downloaded or reprocessed."),
-            check("data alignment", "passed", "Existing alignment audits and manifests are referenced; no retraining performed."),
-            check("modality preprocessing", "passed", "Historical modality-specific preprocessors are unchanged."),
-            check("feature selection", "passed", "Historical fold-isolated feature selection code is unchanged."),
-            check("model training", "not_applicable", "No model was retrained in this remediation."),
-            check("evaluation", "passed", "Historical metrics remain unchanged."),
-            check("explainability", "passed", "Presentation sample labels were redacted; prediction values and contributions preserved."),
-            check("biomarker evidence", "passed", "Phase 06 evidence reports remain unchanged."),
-            check("portal visualization", portal_status, "Portal reports are schema-checked and identifier-scanned."),
-        ],
+        "transitions": transitions,
         "leakage": "Previously reported tissue grouped-split audit remains unchanged; plasma CV is sample-level and centre-confounded.",
         "unsupported_claims": "No independent clinical validation, causal mechanism or treatment recommendation is asserted.",
         "checks": checks,
         "remaining_failures": failures,
         "warnings": warnings,
         "not_run": not_run,
+        "passed_checks": passed,
+        "not_applicable": not_applicable,
     }
 
 
@@ -695,6 +763,8 @@ def final_project_status(
         "remaining_failures": audit["remaining_failures"],
         "warnings": audit["warnings"],
         "not_run": audit["not_run"],
+        "passed_checks": audit["passed_checks"],
+        "not_applicable": audit["not_applicable"],
         "blocked": ["GSE263030"],
         "deferred": ["GSE186595", "GSE211831", "GSE218999"],
         "limitations": [
@@ -723,18 +793,43 @@ def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
     privacy = scan_report_tree(root / "reports")
     validation = portal_data_validation(root, privacy)
     dependency_checks = [
-        check(item["name"], item["status"], item["detail"], requested=item.get("requested"), version=item.get("version"))
+        check(
+            item["name"],
+            item["status"],
+            item["detail"],
+            evidence={
+                "requested": item.get("requested"),
+                "installed_version": item.get("version"),
+            } if item["status"] == "passed" else None,
+            requested=item.get("requested"),
+            version=item.get("version"),
+        )
         for item in deps
     ]
-    git_check = check("git metadata", git["status"], git["detail"], commit=git["commit"])
+    git_check = check(
+        "git metadata",
+        git["status"],
+        git["detail"],
+        evidence={"commit": git["commit"], "working_tree": git["working_tree"]} if git["status"] == "passed" else None,
+        commit=git["commit"],
+    )
     model_info = model_artifacts(root)
-    model_check = check("serialized model artifacts", model_info["status"], model_info["detail"])
+    model_check = check(
+        "serialized model artifacts",
+        model_info["status"],
+        model_info["detail"],
+        evidence={"artifacts": model_info["artifacts"]} if model_info["status"] == "passed" else None,
+    )
     checksums = checksum_checks
     end_to_end = end_to_end_audit(
         validation, dependency_checks + [git_check, model_check], checksums
     )
     audit_summary = _readiness(
-        validation["checks"] + dependency_checks + checksums + [git_check, model_check]
+        validation["checks"]
+        + dependency_checks
+        + checksums
+        + [git_check, model_check]
+        + end_to_end["transitions"]
     )
     final = final_project_status(audit_summary, git, model_info)
     reports = {

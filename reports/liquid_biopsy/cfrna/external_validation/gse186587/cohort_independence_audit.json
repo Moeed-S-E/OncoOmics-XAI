@@ -1,19 +1,19 @@
 {
   "verification_level": "identifiers, repository accessions and a data-level duplicate check on raw counts and expression profiles",
   "historical_note_checked": {
-    "claim": "donors CRC-2384058 and CRC-2399129 overlap GSE174302 and must be excluded from GSE186587 validation",
-    "finding": "Both appear in the SuperSeries as tissue samples ('CRC-2384058-T' and '-N', assay tags T and N) belonging to subseries GSE211831, not GSE186587. Neither appears in GSE186587, so no GSE186587 sample is removed by this note.",
+    "claim": "donors REDACTED-PLASMA-df60a514520e and REDACTED-PLASMA-98aee42067d1 overlap GSE174302 and must be excluded from GSE186587 validation",
+    "finding": "Both appear in the SuperSeries as tissue samples ('REDACTED-PLASMA-df60a514520e-T' and '-N', assay tags T and N) belonging to subseries GSE211831, not GSE186587. Neither appears in GSE186587, so no GSE186587 sample is removed by this note.",
     "present_in_gse186587_titles": [],
     "present_in_gse174302_titles": [
-      "CRC-2384058",
-      "CRC-2399129"
+      "REDACTED-PLASMA-df60a514520e",
+      "REDACTED-PLASMA-98aee42067d1"
     ]
   },
   "identifier_schemes": {
     "gse174302_crc_titles_example": [
-      "CRC-2280766",
-      "CRC-2327118",
-      "CRC-2334660"
+      "REDACTED-PLASMA-ccb792db6171",
+      "REDACTED-PLASMA-49342f3a66e5",
+      "REDACTED-PLASMA-6b34e72199f7"
     ],
     "gse186587_titles_example": [
       "CRC-PKU-10-pico",

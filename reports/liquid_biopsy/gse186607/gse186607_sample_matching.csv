@@ -1,405 +1,405 @@
 gsm,title,donor_id,group,centre,assay_tag,source,strategy,stage,gender,age,overlaps_gse174302
-GSM5655902,CRC-PKU-10-wgs,CRC-PKU-10,CRC,PKU,wgs,plasma,OTHER,3B,female,63,False
-GSM5655903,CRC-PKU-12-wgs,CRC-PKU-12,CRC,PKU,wgs,plasma,OTHER,2A,female,62,False
-GSM5655904,CRC-PKU-13-wgs,CRC-PKU-13,CRC,PKU,wgs,plasma,OTHER,1,female,75,False
-GSM5655905,CRC-PKU-14-wgs,CRC-PKU-14,CRC,PKU,wgs,plasma,OTHER,1,male,55,False
-GSM5655906,CRC-PKU-15-wgs,CRC-PKU-15,CRC,PKU,wgs,plasma,OTHER,1,male,61,False
-GSM5655907,CRC-PKU-16-wgs,CRC-PKU-16,CRC,PKU,wgs,plasma,OTHER,1,female,48,False
-GSM5655908,CRC-PKU-17-wgs,CRC-PKU-17,CRC,PKU,wgs,plasma,OTHER,1,male,42,False
-GSM5655909,CRC-PKU-18-wgs,CRC-PKU-18,CRC,PKU,wgs,plasma,OTHER,1,male,48,False
-GSM5655910,CRC-PKU-21-wgs,CRC-PKU-21,CRC,PKU,wgs,plasma,OTHER,1,male,65,False
-GSM5655911,CRC-PKU-22-wgs,CRC-PKU-22,CRC,PKU,wgs,plasma,OTHER,1,male,68,False
-GSM5655912,CRC-PKU-23-wgs,CRC-PKU-23,CRC,PKU,wgs,plasma,OTHER,1,male,63,False
-GSM5655913,CRC-PKU-24-wgs,CRC-PKU-24,CRC,PKU,wgs,plasma,OTHER,1,male,66,False
-GSM5655914,CRC-PKU-25-wgs,CRC-PKU-25,CRC,PKU,wgs,plasma,OTHER,2A,female,78,False
-GSM5655915,CRC-PKU-26-wgs,CRC-PKU-26,CRC,PKU,wgs,plasma,OTHER,2A,female,63,False
-GSM5655916,CRC-PKU-27-wgs,CRC-PKU-27,CRC,PKU,wgs,plasma,OTHER,3a,male,53,False
-GSM5655917,CRC-PKU-28-wgs,CRC-PKU-28,CRC,PKU,wgs,plasma,OTHER,2a,male,56,False
-GSM5655918,CRC-PKU-29-wgs,CRC-PKU-29,CRC,PKU,wgs,plasma,OTHER,3,female,61,False
-GSM5655919,CRC-PKU-30-wgs,CRC-PKU-30,CRC,PKU,wgs,plasma,OTHER,3,female,67,False
-GSM5655920,CRC-PKU-31-wgs,CRC-PKU-31,CRC,PKU,wgs,plasma,OTHER,1,male,46,False
-GSM5655921,CRC-PKU-32-wgs,CRC-PKU-32,CRC,PKU,wgs,plasma,OTHER,1,female,49,False
-GSM5655922,CRC-PKU-33-wgs,CRC-PKU-33,CRC,PKU,wgs,plasma,OTHER,2A,female,72,False
-GSM5655923,CRC-PKU-3-wgs,CRC-PKU-3,CRC,PKU,wgs,plasma,OTHER,2B,male,74,False
-GSM5655924,CRC-PKU-5-wgs,CRC-PKU-5,CRC,PKU,wgs,plasma,OTHER,3B,female,49,False
-GSM5655925,CRC-PKU-6-wgs,CRC-PKU-6,CRC,PKU,wgs,plasma,OTHER,3B,male,64,False
-GSM5655926,CRC-PKU-8-wgs,CRC-PKU-8,CRC,PKU,wgs,plasma,OTHER,2A,male,65,False
-GSM5655927,CRC-PKU-9-wgs,CRC-PKU-9,CRC,PKU,wgs,plasma,OTHER,3C,female,52,False
-GSM5655928,NC-PKU-10-wgs,NC-PKU-10,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,82,False
-GSM5655929,NC-PKU-11-wgs,NC-PKU-11,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,28,False
-GSM5655930,NC-PKU-12-wgs,NC-PKU-12,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,37,False
-GSM5655931,NC-PKU-13-wgs,NC-PKU-13,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,54,False
-GSM5655932,NC-PKU-14-wgs,NC-PKU-14,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,61,False
-GSM5655933,NC-PKU-9-wgs,NC-PKU-9,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,39,False
-GSM5655934,NC-PKU-mix15-wgs,NC-PKU-mix15,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,58,False
-GSM5655935,NC-PKU-mix16-wgs,NC-PKU-mix16,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,54,False
-GSM5655936,NC-PKU-mix20-wgs,NC-PKU-mix20,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,40,False
-GSM5655937,NC-PKU-mix21-wgs,NC-PKU-mix21,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,46,False
-GSM5655938,NC-PKU-mix22-wgs,NC-PKU-mix22,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,48,False
-GSM5655939,NC-PKU-mix23-wgs,NC-PKU-mix23,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
-GSM5655940,NC-PKU-mix24-wgs,NC-PKU-mix24,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
-GSM5655941,NC-PKU-mix25-wgs,NC-PKU-mix25,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
-GSM5655942,NC-PKU-mix26-wgs,NC-PKU-mix26,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
-GSM5655943,NC-PKU-mix27-wgs,NC-PKU-mix27,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
-GSM5655944,NC-PKU-mix28-wgs,NC-PKU-mix28,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
-GSM5655945,NC-PKU-mix29-wgs,NC-PKU-mix29,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
-GSM5655946,NC-PKU-mix30-wgs,NC-PKU-mix30,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,51,False
-GSM5655947,NC-PKU-mix3-wgs,NC-PKU-mix3,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,62,False
-GSM5655948,NC-PKU-mix4-wgs,NC-PKU-mix4,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,50,False
-GSM5655949,NC-PKU-mix6-wgs,NC-PKU-mix6,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,56,False
-GSM5655950,NC-PKU-mix7-wgs,NC-PKU-mix7,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,59,False
-GSM5655951,NC-PKU-mix8-wgs,NC-PKU-mix8,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,63,False
-GSM5655952,NC-PKU-mix9-wgs,NC-PKU-mix9,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,49,False
-GSM5655953,STAD-PKU-10-wgs,STAD-PKU-10,STAD,PKU,wgs,plasma,OTHER,1A,male,61,False
-GSM5655954,STAD-PKU-11-wgs,STAD-PKU-11,STAD,PKU,wgs,plasma,OTHER,3B,male,78,False
-GSM5655955,STAD-PKU-12-wgs,STAD-PKU-12,STAD,PKU,wgs,plasma,OTHER,3B,male,71,False
-GSM5655956,STAD-PKU-13-wgs,STAD-PKU-13,STAD,PKU,wgs,plasma,OTHER,3C,male,76,False
-GSM5655957,STAD-PKU-15-wgs,STAD-PKU-15,STAD,PKU,wgs,plasma,OTHER,1A,female,64,False
-GSM5655958,STAD-PKU-16-wgs,STAD-PKU-16,STAD,PKU,wgs,plasma,OTHER,3C,female,68,False
-GSM5655959,STAD-PKU-17-wgs,STAD-PKU-17,STAD,PKU,wgs,plasma,OTHER,3B,male,66,False
-GSM5655960,STAD-PKU-18-wgs,STAD-PKU-18,STAD,PKU,wgs,plasma,OTHER,3B,male,55,False
-GSM5655961,STAD-PKU-19-wgs,STAD-PKU-19,STAD,PKU,wgs,plasma,OTHER,3B,male,58,False
-GSM5655962,STAD-PKU-1-wgs,STAD-PKU-1,STAD,PKU,wgs,plasma,OTHER,1A,male,60,False
-GSM5655963,STAD-PKU-21-wgs,STAD-PKU-21,STAD,PKU,wgs,plasma,OTHER,2B,male,56,False
-GSM5655964,STAD-PKU-22-wgs,STAD-PKU-22,STAD,PKU,wgs,plasma,OTHER,1A,male,63,False
-GSM5655965,STAD-PKU-23-wgs,STAD-PKU-23,STAD,PKU,wgs,plasma,OTHER,1A,female,63,False
-GSM5655966,STAD-PKU-24-wgs,STAD-PKU-24,STAD,PKU,wgs,plasma,OTHER,1A,male,56,False
-GSM5655967,STAD-PKU-25-wgs,STAD-PKU-25,STAD,PKU,wgs,plasma,OTHER,3B,male,54,False
-GSM5655968,STAD-PKU-26-wgs,STAD-PKU-26,STAD,PKU,wgs,plasma,OTHER,2B,male,70,False
-GSM5655969,STAD-PKU-27-wgs,STAD-PKU-27,STAD,PKU,wgs,plasma,OTHER,3C,male,49,False
-GSM5655970,STAD-PKU-28-wgs,STAD-PKU-28,STAD,PKU,wgs,plasma,OTHER,3C,male,70,False
-GSM5655971,STAD-PKU-29-wgs,STAD-PKU-29,STAD,PKU,wgs,plasma,OTHER,3B,male,75,False
-GSM5655972,STAD-PKU-2-wgs,STAD-PKU-2,STAD,PKU,wgs,plasma,OTHER,2B,male,65,False
-GSM5655973,STAD-PKU-30-wgs,STAD-PKU-30,STAD,PKU,wgs,plasma,OTHER,2A,male,59,False
-GSM5655974,STAD-PKU-31-wgs,STAD-PKU-31,STAD,PKU,wgs,plasma,OTHER,1A,male,51,False
-GSM5655975,STAD-PKU-33-wgs,STAD-PKU-33,STAD,PKU,wgs,plasma,OTHER,1A,male,70,False
-GSM5655976,STAD-PKU-34-wgs,STAD-PKU-34,STAD,PKU,wgs,plasma,OTHER,4,male,74,False
-GSM5655977,STAD-PKU-35-wgs,STAD-PKU-35,STAD,PKU,wgs,plasma,OTHER,4,female,55,False
-GSM5655978,STAD-PKU-36-wgs,STAD-PKU-36,STAD,PKU,wgs,plasma,OTHER,4,female,62,False
-GSM5655979,STAD-PKU-37-wgs,STAD-PKU-37,STAD,PKU,wgs,plasma,OTHER,4,male,64,False
-GSM5655980,STAD-PKU-38-wgs,STAD-PKU-38,STAD,PKU,wgs,plasma,OTHER,4,female,76,False
-GSM5655981,STAD-PKU-3-wgs,STAD-PKU-3,STAD,PKU,wgs,plasma,OTHER,2B,male,65,False
-GSM5655982,STAD-PKU-4-wgs,STAD-PKU-4,STAD,PKU,wgs,plasma,OTHER,2B,male,60,False
-GSM5655983,STAD-PKU-5-wgs,STAD-PKU-5,STAD,PKU,wgs,plasma,OTHER,1A,male,66,False
-GSM5655984,STAD-PKU-6-wgs,STAD-PKU-6,STAD,PKU,wgs,plasma,OTHER,1B,female,78,False
-GSM5655985,STAD-PKU-7-wgs,STAD-PKU-7,STAD,PKU,wgs,plasma,OTHER,1A,female,72,False
-GSM5655986,STAD-PKU-8-wgs,STAD-PKU-8,STAD,PKU,wgs,plasma,OTHER,1A,female,46,False
-GSM5655987,STAD-PKU-9-wgs,STAD-PKU-9,STAD,PKU,wgs,plasma,OTHER,1B,male,73,False
-GSM5656000,CRC-PKU-10-me,CRC-PKU-10,CRC,PKU,me,plasma,MeDIP-Seq,3B,female,63,False
-GSM5656001,CRC-PKU-12-me,CRC-PKU-12,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,62,False
-GSM5656002,CRC-PKU-13-me,CRC-PKU-13,CRC,PKU,me,plasma,MeDIP-Seq,1,female,75,False
-GSM5656003,CRC-PKU-14-me,CRC-PKU-14,CRC,PKU,me,plasma,MeDIP-Seq,1,male,55,False
-GSM5656004,CRC-PKU-15-me,CRC-PKU-15,CRC,PKU,me,plasma,MeDIP-Seq,1,male,61,False
-GSM5656005,CRC-PKU-16-me,CRC-PKU-16,CRC,PKU,me,plasma,MeDIP-Seq,1,female,48,False
-GSM5656006,CRC-PKU-17-me,CRC-PKU-17,CRC,PKU,me,plasma,MeDIP-Seq,1,male,42,False
-GSM5656007,CRC-PKU-18-me,CRC-PKU-18,CRC,PKU,me,plasma,MeDIP-Seq,1,male,48,False
-GSM5656008,CRC-PKU-19-me,CRC-PKU-19,CRC,PKU,me,plasma,MeDIP-Seq,1,female,46,False
-GSM5656009,CRC-PKU-20-me,CRC-PKU-20,CRC,PKU,me,plasma,MeDIP-Seq,1,male,76,False
-GSM5656010,CRC-PKU-21-me,CRC-PKU-21,CRC,PKU,me,plasma,MeDIP-Seq,1,male,65,False
-GSM5656011,CRC-PKU-22-me,CRC-PKU-22,CRC,PKU,me,plasma,MeDIP-Seq,1,male,68,False
-GSM5656012,CRC-PKU-23-me,CRC-PKU-23,CRC,PKU,me,plasma,MeDIP-Seq,1,male,63,False
-GSM5656013,CRC-PKU-24-me,CRC-PKU-24,CRC,PKU,me,plasma,MeDIP-Seq,1,male,66,False
-GSM5656014,CRC-PKU-25-me,CRC-PKU-25,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,78,False
-GSM5656015,CRC-PKU-26-me,CRC-PKU-26,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,63,False
-GSM5656016,CRC-PKU-27-me,CRC-PKU-27,CRC,PKU,me,plasma,MeDIP-Seq,3a,male,53,False
-GSM5656017,CRC-PKU-28-me,CRC-PKU-28,CRC,PKU,me,plasma,MeDIP-Seq,2a,male,56,False
-GSM5656018,CRC-PKU-29-me,CRC-PKU-29,CRC,PKU,me,plasma,MeDIP-Seq,3,female,61,False
-GSM5656019,CRC-PKU-2-me,CRC-PKU-2,CRC,PKU,me,plasma,MeDIP-Seq,2C,female,47,False
-GSM5656020,CRC-PKU-30-me,CRC-PKU-30,CRC,PKU,me,plasma,MeDIP-Seq,3,female,67,False
-GSM5656021,CRC-PKU-31-me,CRC-PKU-31,CRC,PKU,me,plasma,MeDIP-Seq,1,male,46,False
-GSM5656022,CRC-PKU-32-me,CRC-PKU-32,CRC,PKU,me,plasma,MeDIP-Seq,1,female,49,False
-GSM5656023,CRC-PKU-33-me,CRC-PKU-33,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,72,False
-GSM5656024,CRC-PKU-3-me,CRC-PKU-3,CRC,PKU,me,plasma,MeDIP-Seq,2B,male,74,False
-GSM5656025,CRC-PKU-4-me,CRC-PKU-4,CRC,PKU,me,plasma,MeDIP-Seq,2C,male,56,False
-GSM5656026,CRC-PKU-5-me,CRC-PKU-5,CRC,PKU,me,plasma,MeDIP-Seq,3B,female,49,False
-GSM5656027,CRC-PKU-6-me,CRC-PKU-6,CRC,PKU,me,plasma,MeDIP-Seq,3B,male,64,False
-GSM5656028,CRC-PKU-8-me,CRC-PKU-8,CRC,PKU,me,plasma,MeDIP-Seq,2A,male,65,False
-GSM5656029,CRC-PKU-9-me,CRC-PKU-9,CRC,PKU,me,plasma,MeDIP-Seq,3C,female,52,False
-GSM5656030,CRC-PKU-mix0-me,CRC-PKU-mix0,CRC,PKU,me,plasma,MeDIP-Seq,Null,female,83,False
-GSM5656031,CRC-PKU-mix1-me,CRC-PKU-mix1,CRC,PKU,me,plasma,MeDIP-Seq,Null,female,70,False
-GSM5656032,NC-PKU-10-me,NC-PKU-10,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,82,False
-GSM5656033,NC-PKU-11-me,NC-PKU-11,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,28,False
-GSM5656034,NC-PKU-12-me,NC-PKU-12,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,37,False
-GSM5656035,NC-PKU-13-me,NC-PKU-13,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,54,False
-GSM5656036,NC-PKU-14-me,NC-PKU-14,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,61,False
-GSM5656037,NC-PKU-9-me,NC-PKU-9,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,39,False
-GSM5656038,NC-PKU-mix0-me,NC-PKU-mix0,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,26,False
-GSM5656039,NC-PKU-mix15-me,NC-PKU-mix15,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
-GSM5656040,NC-PKU-mix16-me,NC-PKU-mix16,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,54,False
-GSM5656041,NC-PKU-mix17-me,NC-PKU-mix17,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
-GSM5656042,NC-PKU-mix18-me,NC-PKU-mix18,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
-GSM5656043,NC-PKU-mix1-me,NC-PKU-mix1,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,60,False
-GSM5656044,NC-PKU-mix20-me,NC-PKU-mix20,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,40,False
-GSM5656045,NC-PKU-mix21-me,NC-PKU-mix21,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,46,False
-GSM5656046,NC-PKU-mix22-me,NC-PKU-mix22,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,48,False
-GSM5656047,NC-PKU-mix23-me,NC-PKU-mix23,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
-GSM5656048,NC-PKU-mix24-me,NC-PKU-mix24,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
-GSM5656049,NC-PKU-mix25-me,NC-PKU-mix25,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
-GSM5656050,NC-PKU-mix26-me,NC-PKU-mix26,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
-GSM5656051,NC-PKU-mix27-me,NC-PKU-mix27,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
-GSM5656052,NC-PKU-mix28-me,NC-PKU-mix28,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
-GSM5656053,NC-PKU-mix29-me,NC-PKU-mix29,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
-GSM5656054,NC-PKU-mix2-me,NC-PKU-mix2,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,65,False
-GSM5656055,NC-PKU-mix30-me,NC-PKU-mix30,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,51,False
-GSM5656056,NC-PKU-mix3-me,NC-PKU-mix3,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,62,False
-GSM5656057,NC-PKU-mix4-me,NC-PKU-mix4,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,50,False
-GSM5656058,NC-PKU-mix5-me,NC-PKU-mix5,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,60,False
-GSM5656059,NC-PKU-mix6-me,NC-PKU-mix6,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,56,False
-GSM5656060,NC-PKU-mix7-me,NC-PKU-mix7,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,59,False
-GSM5656061,NC-PKU-mix8-me,NC-PKU-mix8,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,63,False
-GSM5656062,NC-PKU-mix9-me,NC-PKU-mix9,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,49,False
-GSM5656063,STAD-PKU-10-me,STAD-PKU-10,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,61,False
-GSM5656064,STAD-PKU-11-me,STAD-PKU-11,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,78,False
-GSM5656065,STAD-PKU-12-me,STAD-PKU-12,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,71,False
-GSM5656066,STAD-PKU-13-me,STAD-PKU-13,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,76,False
-GSM5656067,STAD-PKU-15-me,STAD-PKU-15,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,64,False
-GSM5656068,STAD-PKU-16-me,STAD-PKU-16,STAD,PKU,me,plasma,MeDIP-Seq,3C,female,68,False
-GSM5656069,STAD-PKU-17-me,STAD-PKU-17,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,66,False
-GSM5656070,STAD-PKU-18-me,STAD-PKU-18,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,55,False
-GSM5656071,STAD-PKU-19-me,STAD-PKU-19,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,58,False
-GSM5656072,STAD-PKU-1-me,STAD-PKU-1,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,60,False
-GSM5656073,STAD-PKU-21-me,STAD-PKU-21,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,56,False
-GSM5656074,STAD-PKU-22-me,STAD-PKU-22,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,63,False
-GSM5656075,STAD-PKU-23-me,STAD-PKU-23,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,63,False
-GSM5656076,STAD-PKU-24-me,STAD-PKU-24,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,56,False
-GSM5656077,STAD-PKU-25-me,STAD-PKU-25,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,54,False
-GSM5656078,STAD-PKU-26-me,STAD-PKU-26,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,70,False
-GSM5656079,STAD-PKU-27-me,STAD-PKU-27,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,49,False
-GSM5656080,STAD-PKU-28-me,STAD-PKU-28,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,70,False
-GSM5656081,STAD-PKU-29-me,STAD-PKU-29,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,75,False
-GSM5656082,STAD-PKU-2-me,STAD-PKU-2,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,65,False
-GSM5656083,STAD-PKU-30-me,STAD-PKU-30,STAD,PKU,me,plasma,MeDIP-Seq,2A,male,59,False
-GSM5656084,STAD-PKU-31-me,STAD-PKU-31,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,51,False
-GSM5656085,STAD-PKU-32-me,STAD-PKU-32,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,74,False
-GSM5656086,STAD-PKU-33-me,STAD-PKU-33,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,70,False
-GSM5656087,STAD-PKU-34-me,STAD-PKU-34,STAD,PKU,me,plasma,MeDIP-Seq,4,male,74,False
-GSM5656088,STAD-PKU-35-me,STAD-PKU-35,STAD,PKU,me,plasma,MeDIP-Seq,4,female,55,False
-GSM5656089,STAD-PKU-36-me,STAD-PKU-36,STAD,PKU,me,plasma,MeDIP-Seq,4,female,62,False
-GSM5656090,STAD-PKU-37-me,STAD-PKU-37,STAD,PKU,me,plasma,MeDIP-Seq,4,male,64,False
-GSM5656091,STAD-PKU-38-me,STAD-PKU-38,STAD,PKU,me,plasma,MeDIP-Seq,4,female,76,False
-GSM5656092,STAD-PKU-3-me,STAD-PKU-3,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,65,False
-GSM5656093,STAD-PKU-4-me,STAD-PKU-4,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,60,False
-GSM5656094,STAD-PKU-5-me,STAD-PKU-5,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,66,False
-GSM5656095,STAD-PKU-7-me,STAD-PKU-7,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,72,False
-GSM5656096,STAD-PKU-8-me,STAD-PKU-8,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,46,False
-GSM5656097,STAD-PKU-9-me,STAD-PKU-9,STAD,PKU,me,plasma,MeDIP-Seq,1B,male,73,False
-GSM5656685,CRC-PKU-10-pico,CRC-PKU-10,CRC,PKU,pico,plasma,RNA-Seq,3B,female,63,False
-GSM5656686,CRC-PKU-12-pico,CRC-PKU-12,CRC,PKU,pico,plasma,RNA-Seq,2A,female,62,False
-GSM5656687,CRC-PKU-13-pico,CRC-PKU-13,CRC,PKU,pico,plasma,RNA-Seq,1,female,75,False
-GSM5656688,CRC-PKU-14-pico,CRC-PKU-14,CRC,PKU,pico,plasma,RNA-Seq,1,male,55,False
-GSM5656689,CRC-PKU-15-pico,CRC-PKU-15,CRC,PKU,pico,plasma,RNA-Seq,1,male,61,False
-GSM5656690,CRC-PKU-16-pico,CRC-PKU-16,CRC,PKU,pico,plasma,RNA-Seq,1,female,48,False
-GSM5656691,CRC-PKU-17-pico,CRC-PKU-17,CRC,PKU,pico,plasma,RNA-Seq,1,male,42,False
-GSM5656692,CRC-PKU-18-pico,CRC-PKU-18,CRC,PKU,pico,plasma,RNA-Seq,1,male,48,False
-GSM5656693,CRC-PKU-19-pico,CRC-PKU-19,CRC,PKU,pico,plasma,RNA-Seq,1,female,46,False
-GSM5656694,CRC-PKU-20-pico,CRC-PKU-20,CRC,PKU,pico,plasma,RNA-Seq,1,male,76,False
-GSM5656695,CRC-PKU-21-pico,CRC-PKU-21,CRC,PKU,pico,plasma,RNA-Seq,1,male,65,False
-GSM5656696,CRC-PKU-22-pico,CRC-PKU-22,CRC,PKU,pico,plasma,RNA-Seq,1,male,68,False
-GSM5656697,CRC-PKU-23-pico,CRC-PKU-23,CRC,PKU,pico,plasma,RNA-Seq,1,male,63,False
-GSM5656698,CRC-PKU-24-pico,CRC-PKU-24,CRC,PKU,pico,plasma,RNA-Seq,1,male,66,False
-GSM5656699,CRC-PKU-25-pico,CRC-PKU-25,CRC,PKU,pico,plasma,RNA-Seq,2A,female,78,False
-GSM5656700,CRC-PKU-26-pico,CRC-PKU-26,CRC,PKU,pico,plasma,RNA-Seq,2A,female,63,False
-GSM5656701,CRC-PKU-27-pico,CRC-PKU-27,CRC,PKU,pico,plasma,RNA-Seq,3A,male,53,False
-GSM5656702,CRC-PKU-28-pico,CRC-PKU-28,CRC,PKU,pico,plasma,RNA-Seq,2A,male,56,False
-GSM5656703,CRC-PKU-29-pico,CRC-PKU-29,CRC,PKU,pico,plasma,RNA-Seq,3,female,61,False
-GSM5656704,CRC-PKU-2-pico,CRC-PKU-2,CRC,PKU,pico,plasma,RNA-Seq,2C,female,47,False
-GSM5656705,CRC-PKU-30-pico,CRC-PKU-30,CRC,PKU,pico,plasma,RNA-Seq,3,female,67,False
-GSM5656706,CRC-PKU-31-pico,CRC-PKU-31,CRC,PKU,pico,plasma,RNA-Seq,1,male,46,False
-GSM5656707,CRC-PKU-32-pico,CRC-PKU-32,CRC,PKU,pico,plasma,RNA-Seq,1,female,49,False
-GSM5656708,CRC-PKU-33-pico,CRC-PKU-33,CRC,PKU,pico,plasma,RNA-Seq,2A,female,72,False
-GSM5656709,CRC-PKU-34-pico,CRC-PKU-34,CRC,PKU,pico,plasma,RNA-Seq,1,male,61,False
-GSM5656710,CRC-PKU-35-pico,CRC-PKU-35,CRC,PKU,pico,plasma,RNA-Seq,2C,female,68,False
-GSM5656711,CRC-PKU-36-pico,CRC-PKU-36,CRC,PKU,pico,plasma,RNA-Seq,2A,male,65,False
-GSM5656712,CRC-PKU-37-pico,CRC-PKU-37,CRC,PKU,pico,plasma,RNA-Seq,2A,male,63,False
-GSM5656713,CRC-PKU-38-pico,CRC-PKU-38,CRC,PKU,pico,plasma,RNA-Seq,3B,female,65,False
-GSM5656714,CRC-PKU-39-pico,CRC-PKU-39,CRC,PKU,pico,plasma,RNA-Seq,3B,female,63,False
-GSM5656715,CRC-PKU-3-pico,CRC-PKU-3,CRC,PKU,pico,plasma,RNA-Seq,2B,male,74,False
-GSM5656716,CRC-PKU-40-pico,CRC-PKU-40,CRC,PKU,pico,plasma,RNA-Seq,3C,male,82,False
-GSM5656717,CRC-PKU-41-pico,CRC-PKU-41,CRC,PKU,pico,plasma,RNA-Seq,2A,male,76,False
-GSM5656718,CRC-PKU-4-pico,CRC-PKU-4,CRC,PKU,pico,plasma,RNA-Seq,2C,male,56,False
-GSM5656719,CRC-PKU-5-pico,CRC-PKU-5,CRC,PKU,pico,plasma,RNA-Seq,3B,female,49,False
-GSM5656720,CRC-PKU-6-pico,CRC-PKU-6,CRC,PKU,pico,plasma,RNA-Seq,3B,male,64,False
-GSM5656721,CRC-PKU-8-pico,CRC-PKU-8,CRC,PKU,pico,plasma,RNA-Seq,2A,male,65,False
-GSM5656722,CRC-PKU-9-pico,CRC-PKU-9,CRC,PKU,pico,plasma,RNA-Seq,3C,female,52,False
-GSM5656723,CRC-PKU-mix1-1-pico,CRC-PKU-mix1-1,CRC,PKU,pico,plasma,RNA-Seq,2C,female,76,False
-GSM5656724,CRC-PKU-mix1-2-pico,CRC-PKU-mix1-2,CRC,PKU,pico,plasma,RNA-Seq,3B,female,61,False
-GSM5656725,CRC-PKU-mix1-3-pico,CRC-PKU-mix1-3,CRC,PKU,pico,plasma,RNA-Seq,1,male,72,False
-GSM5656726,NC-PKU-10-pico,NC-PKU-10,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,82,False
-GSM5656727,NC-PKU-11-pico,NC-PKU-11,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,28,False
-GSM5656728,NC-PKU-12-pico,NC-PKU-12,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,37,False
-GSM5656729,NC-PKU-13-pico,NC-PKU-13,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,54,False
-GSM5656730,NC-PKU-14-pico,NC-PKU-14,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,61,False
-GSM5656731,NC-PKU-9-pico,NC-PKU-9,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,39,False
-GSM5656732,NC-PKU-mix1-1-pico,NC-PKU-mix1-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
-GSM5656733,NC-PKU-mix1-2-pico,NC-PKU-mix1-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,63,False
-GSM5656734,NC-PKU-mix1-3-pico,NC-PKU-mix1-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
-GSM5656735,NC-PKU-mix15-pico,NC-PKU-mix15,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
-GSM5656736,NC-PKU-mix16-pico,NC-PKU-mix16,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,54,False
-GSM5656737,NC-PKU-mix17-pico,NC-PKU-mix17,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
-GSM5656738,NC-PKU-mix18-pico,NC-PKU-mix18,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
-GSM5656739,NC-PKU-mix19-pico,NC-PKU-mix19,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,57,False
-GSM5656740,NC-PKU-mix20-pico,NC-PKU-mix20,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,40,False
-GSM5656741,NC-PKU-mix2-1-pico,NC-PKU-mix2-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,63,False
-GSM5656742,NC-PKU-mix21-pico,NC-PKU-mix21,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,46,False
-GSM5656743,NC-PKU-mix2-2-pico,NC-PKU-mix2-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,67,False
-GSM5656744,NC-PKU-mix22-pico,NC-PKU-mix22,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,48,False
-GSM5656745,NC-PKU-mix24-pico,NC-PKU-mix24,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,49,False
-GSM5656746,NC-PKU-mix25-pico,NC-PKU-mix25,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,49,False
-GSM5656747,NC-PKU-mix26-pico,NC-PKU-mix26,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
-GSM5656748,NC-PKU-mix27-pico,NC-PKU-mix27,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
-GSM5656749,NC-PKU-mix28-pico,NC-PKU-mix28,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
-GSM5656750,NC-PKU-mix29-pico,NC-PKU-mix29,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
-GSM5656751,NC-PKU-mix30-pico,NC-PKU-mix30,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,51,False
-GSM5656752,NC-PKU-mix3-1-pico,NC-PKU-mix3-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,61,False
-GSM5656753,NC-PKU-mix3-2-pico,NC-PKU-mix3-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,61,False
-GSM5656754,NC-PKU-mix3-3-pico,NC-PKU-mix3-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,66,False
-GSM5656755,NC-PKU-mix3-4-pico,NC-PKU-mix3-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
-GSM5656756,NC-PKU-mix3-5-pico,NC-PKU-mix3-5,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
-GSM5656757,NC-PKU-mix4-1-pico,NC-PKU-mix4-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,50,False
-GSM5656759,NC-PKU-mix4-2-pico,NC-PKU-mix4-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,50,False
-GSM5656760,NC-PKU-mix5-1-pico,NC-PKU-mix5-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,60,False
-GSM5656762,NC-PKU-mix5-2-pico,NC-PKU-mix5-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
-GSM5656764,NC-PKU-mix5-3-pico,NC-PKU-mix5-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,63,False
-GSM5656765,NC-PKU-mix6-1-pico,NC-PKU-mix6-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,53,False
-GSM5656767,NC-PKU-mix6-2-pico,NC-PKU-mix6-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,54,False
-GSM5656769,NC-PKU-mix6-3-pico,NC-PKU-mix6-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
-GSM5656771,NC-PKU-mix6-4-pico,NC-PKU-mix6-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
-GSM5656773,NC-PKU-mix6-5-pico,NC-PKU-mix6-5,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
-GSM5656774,NC-PKU-mix6-6-pico,NC-PKU-mix6-6,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,59,False
-GSM5656776,NC-PKU-mix7-1-pico,NC-PKU-mix7-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,59,False
-GSM5656778,NC-PKU-mix7-2-pico,NC-PKU-mix7-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,59,False
-GSM5656780,NC-PKU-mix8-1-pico,NC-PKU-mix8-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
-GSM5656781,NC-PKU-mix8-2-pico,NC-PKU-mix8-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,62,False
-GSM5656783,NC-PKU-mix8-3-pico,NC-PKU-mix8-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
-GSM5656786,NC-PKU-mix8-4-pico,NC-PKU-mix8-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,70,False
-GSM5656787,NC-PKU-mix9-1-pico,NC-PKU-mix9-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,51,False
-GSM5656789,NC-PKU-mix9-2-pico,NC-PKU-mix9-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,47,False
-GSM5656792,STAD-PKU-10-pico,STAD-PKU-10,STAD,PKU,pico,plasma,RNA-Seq,1A,male,61,False
-GSM5656794,STAD-PKU-11-pico,STAD-PKU-11,STAD,PKU,pico,plasma,RNA-Seq,3B,male,78,False
-GSM5656796,STAD-PKU-12-pico,STAD-PKU-12,STAD,PKU,pico,plasma,RNA-Seq,3B,male,71,False
-GSM5656797,STAD-PKU-13-pico,STAD-PKU-13,STAD,PKU,pico,plasma,RNA-Seq,3C,male,76,False
-GSM5656798,STAD-PKU-15-pico,STAD-PKU-15,STAD,PKU,pico,plasma,RNA-Seq,1A,female,64,False
-GSM5656799,STAD-PKU-16-pico,STAD-PKU-16,STAD,PKU,pico,plasma,RNA-Seq,3C,female,68,False
-GSM5656800,STAD-PKU-17-pico,STAD-PKU-17,STAD,PKU,pico,plasma,RNA-Seq,3B,male,66,False
-GSM5656801,STAD-PKU-18-pico,STAD-PKU-18,STAD,PKU,pico,plasma,RNA-Seq,3B,male,55,False
-GSM5656802,STAD-PKU-19-pico,STAD-PKU-19,STAD,PKU,pico,plasma,RNA-Seq,3B,male,58,False
-GSM5656803,STAD-PKU-1-pico,STAD-PKU-1,STAD,PKU,pico,plasma,RNA-Seq,1A,male,60,False
-GSM5656804,STAD-PKU-21-pico,STAD-PKU-21,STAD,PKU,pico,plasma,RNA-Seq,2B,male,56,False
-GSM5656805,STAD-PKU-22-pico,STAD-PKU-22,STAD,PKU,pico,plasma,RNA-Seq,1A,male,63,False
-GSM5656806,STAD-PKU-23-pico,STAD-PKU-23,STAD,PKU,pico,plasma,RNA-Seq,1A,female,63,False
-GSM5656807,STAD-PKU-24-pico,STAD-PKU-24,STAD,PKU,pico,plasma,RNA-Seq,1A,male,56,False
-GSM5656808,STAD-PKU-25-pico,STAD-PKU-25,STAD,PKU,pico,plasma,RNA-Seq,3B,male,54,False
-GSM5656809,STAD-PKU-26-pico,STAD-PKU-26,STAD,PKU,pico,plasma,RNA-Seq,2B,male,70,False
-GSM5656810,STAD-PKU-27-pico,STAD-PKU-27,STAD,PKU,pico,plasma,RNA-Seq,3C,male,49,False
-GSM5656811,STAD-PKU-28-pico,STAD-PKU-28,STAD,PKU,pico,plasma,RNA-Seq,3C,male,70,False
-GSM5656812,STAD-PKU-29-pico,STAD-PKU-29,STAD,PKU,pico,plasma,RNA-Seq,3B,male,75,False
-GSM5656813,STAD-PKU-2-pico,STAD-PKU-2,STAD,PKU,pico,plasma,RNA-Seq,2B,male,65,False
-GSM5656814,STAD-PKU-30-pico,STAD-PKU-30,STAD,PKU,pico,plasma,RNA-Seq,2A,male,59,False
-GSM5656815,STAD-PKU-31-pico,STAD-PKU-31,STAD,PKU,pico,plasma,RNA-Seq,1A,male,51,False
-GSM5656816,STAD-PKU-32-pico,STAD-PKU-32,STAD,PKU,pico,plasma,RNA-Seq,1A,male,74,False
-GSM5656817,STAD-PKU-33-pico,STAD-PKU-33,STAD,PKU,pico,plasma,RNA-Seq,1A,male,70,False
-GSM5656818,STAD-PKU-34-pico,STAD-PKU-34,STAD,PKU,pico,plasma,RNA-Seq,4,male,74,False
-GSM5656819,STAD-PKU-35-pico,STAD-PKU-35,STAD,PKU,pico,plasma,RNA-Seq,4,female,55,False
-GSM5656820,STAD-PKU-36-pico,STAD-PKU-36,STAD,PKU,pico,plasma,RNA-Seq,4,female,62,False
-GSM5656821,STAD-PKU-37-pico,STAD-PKU-37,STAD,PKU,pico,plasma,RNA-Seq,4,male,64,False
-GSM5656822,STAD-PKU-38-pico,STAD-PKU-38,STAD,PKU,pico,plasma,RNA-Seq,4,female,76,False
-GSM5656823,STAD-PKU-3-pico,STAD-PKU-3,STAD,PKU,pico,plasma,RNA-Seq,2B,male,65,False
-GSM5656824,STAD-PKU-4-pico,STAD-PKU-4,STAD,PKU,pico,plasma,RNA-Seq,2B,male,60,False
-GSM5656825,STAD-PKU-5-pico,STAD-PKU-5,STAD,PKU,pico,plasma,RNA-Seq,1A,male,66,False
-GSM5656826,STAD-PKU-6-pico,STAD-PKU-6,STAD,PKU,pico,plasma,RNA-Seq,1B,female,78,False
-GSM5656827,STAD-PKU-7-pico,STAD-PKU-7,STAD,PKU,pico,plasma,RNA-Seq,1A,female,72,False
-GSM5656828,STAD-PKU-8-pico,STAD-PKU-8,STAD,PKU,pico,plasma,RNA-Seq,1A,female,46,False
-GSM5656829,STAD-PKU-9-pico,STAD-PKU-9,STAD,PKU,pico,plasma,RNA-Seq,1B,male,73,False
-GSM5657238,CRC-PKU-13-qia,CRC-PKU-13,CRC,PKU,qia,plasma,miRNA-Seq,1,female,75,False
-GSM5657239,CRC-PKU-14-qia,CRC-PKU-14,CRC,PKU,qia,plasma,miRNA-Seq,1,male,55,False
-GSM5657240,CRC-PKU-15-qia,CRC-PKU-15,CRC,PKU,qia,plasma,miRNA-Seq,1,male,61,False
-GSM5657241,CRC-PKU-16-qia,CRC-PKU-16,CRC,PKU,qia,plasma,miRNA-Seq,1,female,48,False
-GSM5657242,CRC-PKU-17-qia,CRC-PKU-17,CRC,PKU,qia,plasma,miRNA-Seq,1,male,42,False
-GSM5657243,CRC-PKU-19-qia,CRC-PKU-19,CRC,PKU,qia,plasma,miRNA-Seq,1,female,46,False
-GSM5657244,CRC-PKU-20-qia,CRC-PKU-20,CRC,PKU,qia,plasma,miRNA-Seq,1,male,76,False
-GSM5657245,CRC-PKU-21-qia,CRC-PKU-21,CRC,PKU,qia,plasma,miRNA-Seq,1,male,65,False
-GSM5657246,CRC-PKU-23-qia,CRC-PKU-23,CRC,PKU,qia,plasma,miRNA-Seq,1,male,63,False
-GSM5657247,CRC-PKU-24-qia,CRC-PKU-24,CRC,PKU,qia,plasma,miRNA-Seq,1,male,66,False
-GSM5657248,CRC-PKU-27-qia,CRC-PKU-27,CRC,PKU,qia,plasma,miRNA-Seq,3A,male,53,False
-GSM5657249,CRC-PKU-28-qia,CRC-PKU-28,CRC,PKU,qia,plasma,miRNA-Seq,2A,male,56,False
-GSM5657250,CRC-PKU-29-qia,CRC-PKU-29,CRC,PKU,qia,plasma,miRNA-Seq,3,female,61,False
-GSM5657251,CRC-PKU-30-qia,CRC-PKU-30,CRC,PKU,qia,plasma,miRNA-Seq,3,female,67,False
-GSM5657252,CRC-PKU-31-qia,CRC-PKU-31,CRC,PKU,qia,plasma,miRNA-Seq,1,male,46,False
-GSM5657253,CRC-PKU-32-qia,CRC-PKU-32,CRC,PKU,qia,plasma,miRNA-Seq,1,female,49,False
-GSM5657254,NC-PKU-10-qia,NC-PKU-10,NC,PKU,qia,plasma,miRNA-Seq,1,female,82,False
-GSM5657255,NC-PKU-11-qia,NC-PKU-11,NC,PKU,qia,plasma,miRNA-Seq,1,female,28,False
-GSM5657256,NC-PKU-12-qia,NC-PKU-12,NC,PKU,qia,plasma,miRNA-Seq,1,female,37,False
-GSM5657257,NC-PKU-13-qia,NC-PKU-13,NC,PKU,qia,plasma,miRNA-Seq,1,female,54,False
-GSM5657258,NC-PKU-14-qia,NC-PKU-14,NC,PKU,qia,plasma,miRNA-Seq,1,female,61,False
-GSM5657259,NC-PKU-9-qia,NC-PKU-9,NC,PKU,qia,plasma,miRNA-Seq,1,female,39,False
-GSM5657260,NC-PKU-mix0-qia,NC-PKU-mix0,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,26,False
-GSM5657261,NC-PKU-mix15-qia,NC-PKU-mix15,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),female,58,False
-GSM5657262,NC-PKU-mix19-qia,NC-PKU-mix19,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),female,57,False
-GSM5657263,NC-PKU-mix20-qia,NC-PKU-mix20,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,40,False
-GSM5657264,NC-PKU-mix21-qia,NC-PKU-mix21,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,46,False
-GSM5657265,NC-PKU-mix22-qia,NC-PKU-mix22,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,48,False
-GSM5657266,NC-PKU-mix23-qia,NC-PKU-mix23,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
-GSM5657267,NC-PKU-mix24-qia,NC-PKU-mix24,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
-GSM5657268,NC-PKU-mix25-qia,NC-PKU-mix25,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
-GSM5657269,NC-PKU-mix26-qia,NC-PKU-mix26,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
-GSM5657270,NC-PKU-mix27-qia,NC-PKU-mix27,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
-GSM5657271,NC-PKU-mix28-qia,NC-PKU-mix28,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
-GSM5657272,NC-PKU-mix29-qia,NC-PKU-mix29,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
-GSM5657273,NC-PKU-mix30-qia,NC-PKU-mix30,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,51,False
-GSM5657274,STAD-PKU-16-qia,STAD-PKU-16,STAD,PKU,qia,plasma,miRNA-Seq,3C,female,68,False
-GSM5657275,STAD-PKU-18-qia,STAD-PKU-18,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,55,False
-GSM5657276,STAD-PKU-35-qia,STAD-PKU-35,STAD,PKU,qia,plasma,miRNA-Seq,4,female,55,False
-GSM5657277,STAD-PKU-36-qia,STAD-PKU-36,STAD,PKU,qia,plasma,miRNA-Seq,4,female,62,False
-GSM5657278,STAD-PKU-13-qia,STAD-PKU-13,STAD,PKU,qia,plasma,miRNA-Seq,3C,male,76,False
-GSM5657279,STAD-PKU-15-qia,STAD-PKU-15,STAD,PKU,qia,plasma,miRNA-Seq,1A,female,64,False
-GSM5657280,STAD-PKU-17-qia,STAD-PKU-17,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,66,False
-GSM5657281,STAD-PKU-19-qia,STAD-PKU-19,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,58,False
-GSM5657282,STAD-PKU-21-qia,STAD-PKU-21,STAD,PKU,qia,plasma,miRNA-Seq,2B,male,56,False
-GSM5657283,STAD-PKU-22-qia,STAD-PKU-22,STAD,PKU,qia,plasma,miRNA-Seq,1A,male,63,False
-GSM5657284,STAD-PKU-23-qia,STAD-PKU-23,STAD,PKU,qia,plasma,miRNA-Seq,1A,female,63,False
-GSM5657285,STAD-PKU-25-qia,STAD-PKU-25,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,54,False
-GSM5657286,STAD-PKU-33-qia,STAD-PKU-33,STAD,PKU,qia,plasma,miRNA-Seq,1A,male,70,False
-GSM6503090,CRC-2384058-T,CRC-2384058,CRC,2384058,T,Tumor,RNA-Seq,3B,male,61,True
-GSM6503091,CRC-2399129-T,CRC-2399129,CRC,2399129,T,Tumor,RNA-Seq,1,male,68,True
-GSM6503092,CRC-PKU-27-T,CRC-PKU-27,CRC,PKU,T,Tumor,RNA-Seq,3A,male,53,False
-GSM6503093,CRC-PKU-28-T,CRC-PKU-28,CRC,PKU,T,Tumor,RNA-Seq,2A,male,56,False
-GSM6503094,CRC-PKU-29-T,CRC-PKU-29,CRC,PKU,T,Tumor,RNA-Seq,3,female,61,False
-GSM6503095,CRC-PKU-30-T,CRC-PKU-30,CRC,PKU,T,Tumor,RNA-Seq,3,female,67,False
-GSM6503096,CRC-PKU-32-T,CRC-PKU-32,CRC,PKU,T,Tumor,RNA-Seq,1,female,49,False
-GSM6503097,CRC-PKU-34-T,CRC-PKU-34,CRC,PKU,T,Tumor,RNA-Seq,1,male,61,False
-GSM6503098,CRC-PKU-35-T,CRC-PKU-35,CRC,PKU,T,Tumor,RNA-Seq,2C,female,68,False
-GSM6503099,CRC-PKU-36-T,CRC-PKU-36,CRC,PKU,T,Tumor,RNA-Seq,2A,male,65,False
-GSM6503100,CRC-PKU-37-T,CRC-PKU-37,CRC,PKU,T,Tumor,RNA-Seq,2A,male,63,False
-GSM6503101,CRC-PKU-38-T,CRC-PKU-38,CRC,PKU,T,Tumor,RNA-Seq,3B,female,65,False
-GSM6503102,CRC-PKU-39-T,CRC-PKU-39,CRC,PKU,T,Tumor,RNA-Seq,3B,female,63,False
-GSM6503103,CRC-PKU-40-T,CRC-PKU-40,CRC,PKU,T,Tumor,RNA-Seq,3C,male,82,False
-GSM6503104,CRC-PKU-41-T,CRC-PKU-41,CRC,PKU,T,Tumor,RNA-Seq,2A,male,76,False
-GSM6503105,CRC-2384058-N,CRC-2384058,CRC,2384058,N,Normal adjacent tumor tissue,RNA-Seq,3B,male,61,True
-GSM6503106,CRC-2399129-N,CRC-2399129,CRC,2399129,N,Normal adjacent tumor tissue,RNA-Seq,1,male,68,True
-GSM6503107,CRC-PKU-27-N,CRC-PKU-27,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3A,male,53,False
-GSM6503108,CRC-PKU-28-N,CRC-PKU-28,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,56,False
-GSM6503109,CRC-PKU-29-N,CRC-PKU-29,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3,female,61,False
-GSM6503110,CRC-PKU-30-N,CRC-PKU-30,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3,female,67,False
-GSM6503111,CRC-PKU-32-N,CRC-PKU-32,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,1,female,49,False
-GSM6503112,CRC-PKU-34-N,CRC-PKU-34,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,1,male,61,False
-GSM6503113,CRC-PKU-35-N,CRC-PKU-35,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2C,female,68,False
-GSM6503114,CRC-PKU-36-N,CRC-PKU-36,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,65,False
-GSM6503115,CRC-PKU-37-N,CRC-PKU-37,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,63,False
-GSM6503116,CRC-PKU-38-N,CRC-PKU-38,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3B,female,65,False
-GSM6503117,CRC-PKU-39-N,CRC-PKU-39,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3B,female,63,False
-GSM6503118,CRC-PKU-40-N,CRC-PKU-40,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3C,male,82,False
-GSM6503119,CRC-PKU-41-N,CRC-PKU-41,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,76,False
-GSM6762200,CRC-2415350-PBMC,CRC-2415350,CRC,2415350,PBMC,PBMC,RNA-Seq,NA,missing,NA,False
-GSM6762201,CRC-2415420-PBMC,CRC-2415420,CRC,2415420,PBMC,PBMC,RNA-Seq,NA,missing,NA,False
-GSM6762202,CRC-PKU-27-PBMC,CRC-PKU-27,CRC,PKU,PBMC,PBMC,RNA-Seq,3a,Male,53,False
-GSM6762203,CRC-PKU-28-PBMC,CRC-PKU-28,CRC,PKU,PBMC,PBMC,RNA-Seq,2a,Male,56,False
-GSM6762204,CRC-PKU-29-PBMC,CRC-PKU-29,CRC,PKU,PBMC,PBMC,RNA-Seq,3,Female,61,False
-GSM6762205,CRC-PKU-30-PBMC,CRC-PKU-30,CRC,PKU,PBMC,PBMC,RNA-Seq,3,Female,67,False
-GSM6762206,CRC-PKU-31-PBMC,CRC-PKU-31,CRC,PKU,PBMC,PBMC,RNA-Seq,1,Male,46,False
-GSM6762207,CRC-PKU-32-PBMC,CRC-PKU-32,CRC,PKU,PBMC,PBMC,RNA-Seq,1,Female,49,False
-GSM6762208,NC-PKU-10-PBMC,NC-PKU-10,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,82,False
-GSM6762209,NC-PKU-11-PBMC,NC-PKU-11,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,28,False
-GSM6762210,NC-PKU-12-PBMC,NC-PKU-12,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,37,False
-GSM6762211,NC-PKU-13-PBMC,NC-PKU-13,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,54,False
-GSM6762212,NC-PKU-14-PBMC,NC-PKU-14,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,61,False
-GSM6762213,NC-PKU-9-PBMC,NC-PKU-9,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,39,False
+REDACTED-GEO-2c28378fb744,CRC-PKU-10-wgs,CRC-PKU-10,CRC,PKU,wgs,plasma,OTHER,3B,female,63,False
+REDACTED-GEO-5487aa09df56,CRC-PKU-12-wgs,CRC-PKU-12,CRC,PKU,wgs,plasma,OTHER,2A,female,62,False
+REDACTED-GEO-04d2b3bd09c2,CRC-PKU-13-wgs,CRC-PKU-13,CRC,PKU,wgs,plasma,OTHER,1,female,75,False
+REDACTED-GEO-c19600ff5893,CRC-PKU-14-wgs,CRC-PKU-14,CRC,PKU,wgs,plasma,OTHER,1,male,55,False
+REDACTED-GEO-1a4d32a90362,CRC-PKU-15-wgs,CRC-PKU-15,CRC,PKU,wgs,plasma,OTHER,1,male,61,False
+REDACTED-GEO-a1ec7b8b28d3,CRC-PKU-16-wgs,CRC-PKU-16,CRC,PKU,wgs,plasma,OTHER,1,female,48,False
+REDACTED-GEO-e47d51eb167f,CRC-PKU-17-wgs,CRC-PKU-17,CRC,PKU,wgs,plasma,OTHER,1,male,42,False
+REDACTED-GEO-7b9eeb06a0f6,CRC-PKU-18-wgs,CRC-PKU-18,CRC,PKU,wgs,plasma,OTHER,1,male,48,False
+REDACTED-GEO-5cb203899c4b,CRC-PKU-21-wgs,CRC-PKU-21,CRC,PKU,wgs,plasma,OTHER,1,male,65,False
+REDACTED-GEO-3465a6cfe98b,CRC-PKU-22-wgs,CRC-PKU-22,CRC,PKU,wgs,plasma,OTHER,1,male,68,False
+REDACTED-GEO-26c539a7c7fe,CRC-PKU-23-wgs,CRC-PKU-23,CRC,PKU,wgs,plasma,OTHER,1,male,63,False
+REDACTED-GEO-79285f84f30b,CRC-PKU-24-wgs,CRC-PKU-24,CRC,PKU,wgs,plasma,OTHER,1,male,66,False
+REDACTED-GEO-9b9fa9ee42f3,CRC-PKU-25-wgs,CRC-PKU-25,CRC,PKU,wgs,plasma,OTHER,2A,female,78,False
+REDACTED-GEO-c6fd6afe2da5,CRC-PKU-26-wgs,CRC-PKU-26,CRC,PKU,wgs,plasma,OTHER,2A,female,63,False
+REDACTED-GEO-e625e951ce11,CRC-PKU-27-wgs,CRC-PKU-27,CRC,PKU,wgs,plasma,OTHER,3a,male,53,False
+REDACTED-GEO-a3bb42e0a56e,CRC-PKU-28-wgs,CRC-PKU-28,CRC,PKU,wgs,plasma,OTHER,2a,male,56,False
+REDACTED-GEO-d284a325c0c9,CRC-PKU-29-wgs,CRC-PKU-29,CRC,PKU,wgs,plasma,OTHER,3,female,61,False
+REDACTED-GEO-f1fb74cd0753,CRC-PKU-30-wgs,CRC-PKU-30,CRC,PKU,wgs,plasma,OTHER,3,female,67,False
+REDACTED-GEO-19d92ceb72f5,CRC-PKU-31-wgs,CRC-PKU-31,CRC,PKU,wgs,plasma,OTHER,1,male,46,False
+REDACTED-GEO-36c9dfc7367f,CRC-PKU-32-wgs,CRC-PKU-32,CRC,PKU,wgs,plasma,OTHER,1,female,49,False
+REDACTED-GEO-bcfea0166a2d,CRC-PKU-33-wgs,CRC-PKU-33,CRC,PKU,wgs,plasma,OTHER,2A,female,72,False
+REDACTED-GEO-703af8159580,CRC-PKU-3-wgs,CRC-PKU-3,CRC,PKU,wgs,plasma,OTHER,2B,male,74,False
+REDACTED-GEO-0bedc4313e44,CRC-PKU-5-wgs,CRC-PKU-5,CRC,PKU,wgs,plasma,OTHER,3B,female,49,False
+REDACTED-GEO-42c5bcf19160,CRC-PKU-6-wgs,CRC-PKU-6,CRC,PKU,wgs,plasma,OTHER,3B,male,64,False
+REDACTED-GEO-96779ac2c75b,CRC-PKU-8-wgs,CRC-PKU-8,CRC,PKU,wgs,plasma,OTHER,2A,male,65,False
+REDACTED-GEO-d3259cea1f11,CRC-PKU-9-wgs,CRC-PKU-9,CRC,PKU,wgs,plasma,OTHER,3C,female,52,False
+REDACTED-GEO-2239df7bea47,NC-PKU-10-wgs,NC-PKU-10,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,82,False
+REDACTED-GEO-be3ea831e35e,NC-PKU-11-wgs,NC-PKU-11,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,28,False
+REDACTED-GEO-77347985931f,NC-PKU-12-wgs,NC-PKU-12,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,37,False
+REDACTED-GEO-43b7413f2f4a,NC-PKU-13-wgs,NC-PKU-13,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,54,False
+REDACTED-GEO-77758b0fdf25,NC-PKU-14-wgs,NC-PKU-14,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,61,False
+REDACTED-GEO-682c93c698e1,NC-PKU-9-wgs,NC-PKU-9,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,39,False
+REDACTED-GEO-1337fd5b203f,NC-PKU-mix15-wgs,NC-PKU-mix15,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,58,False
+REDACTED-GEO-452f4374ebf5,NC-PKU-mix16-wgs,NC-PKU-mix16,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,54,False
+REDACTED-GEO-ece1b22208f6,NC-PKU-mix20-wgs,NC-PKU-mix20,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,40,False
+REDACTED-GEO-93049715a8dc,NC-PKU-mix21-wgs,NC-PKU-mix21,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,46,False
+REDACTED-GEO-3743bc041278,NC-PKU-mix22-wgs,NC-PKU-mix22,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,48,False
+REDACTED-GEO-4c711839b1fb,NC-PKU-mix23-wgs,NC-PKU-mix23,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
+REDACTED-GEO-9e3494db4aea,NC-PKU-mix24-wgs,NC-PKU-mix24,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
+REDACTED-GEO-cfa2856012ce,NC-PKU-mix25-wgs,NC-PKU-mix25,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
+REDACTED-GEO-25b12e4e5dbc,NC-PKU-mix26-wgs,NC-PKU-mix26,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,49,False
+REDACTED-GEO-2b479e3e19a8,NC-PKU-mix27-wgs,NC-PKU-mix27,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
+REDACTED-GEO-75c2392c8802,NC-PKU-mix28-wgs,NC-PKU-mix28,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
+REDACTED-GEO-21d8778d561e,NC-PKU-mix29-wgs,NC-PKU-mix29,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,50,False
+REDACTED-GEO-3cff87670648,NC-PKU-mix30-wgs,NC-PKU-mix30,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,51,False
+REDACTED-GEO-cb81d99f0734,NC-PKU-mix3-wgs,NC-PKU-mix3,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,62,False
+REDACTED-GEO-7515d426e827,NC-PKU-mix4-wgs,NC-PKU-mix4,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,50,False
+REDACTED-GEO-45bc15ca77fd,NC-PKU-mix6-wgs,NC-PKU-mix6,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,56,False
+REDACTED-GEO-ad096df33625,NC-PKU-mix7-wgs,NC-PKU-mix7,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,59,False
+REDACTED-GEO-fe69dae42dd4,NC-PKU-mix8-wgs,NC-PKU-mix8,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),male,63,False
+REDACTED-GEO-94e77b9595f2,NC-PKU-mix9-wgs,NC-PKU-mix9,NC,PKU,wgs,plasma,OTHER,No stage (healthy donor),female,49,False
+REDACTED-GEO-fee527d1366d,STAD-PKU-10-wgs,STAD-PKU-10,STAD,PKU,wgs,plasma,OTHER,1A,male,61,False
+REDACTED-GEO-08184e9921b5,STAD-PKU-11-wgs,STAD-PKU-11,STAD,PKU,wgs,plasma,OTHER,3B,male,78,False
+REDACTED-GEO-fb53fd843675,STAD-PKU-12-wgs,STAD-PKU-12,STAD,PKU,wgs,plasma,OTHER,3B,male,71,False
+REDACTED-GEO-5fad26aa9ad8,STAD-PKU-13-wgs,STAD-PKU-13,STAD,PKU,wgs,plasma,OTHER,3C,male,76,False
+REDACTED-GEO-26542d301080,STAD-PKU-15-wgs,STAD-PKU-15,STAD,PKU,wgs,plasma,OTHER,1A,female,64,False
+REDACTED-GEO-b7792e0defff,STAD-PKU-16-wgs,STAD-PKU-16,STAD,PKU,wgs,plasma,OTHER,3C,female,68,False
+REDACTED-GEO-92a0d9d4a58c,STAD-PKU-17-wgs,STAD-PKU-17,STAD,PKU,wgs,plasma,OTHER,3B,male,66,False
+REDACTED-GEO-fcc609604df7,STAD-PKU-18-wgs,STAD-PKU-18,STAD,PKU,wgs,plasma,OTHER,3B,male,55,False
+REDACTED-GEO-c97b822ea5f7,STAD-PKU-19-wgs,STAD-PKU-19,STAD,PKU,wgs,plasma,OTHER,3B,male,58,False
+REDACTED-GEO-5907c652572c,STAD-PKU-1-wgs,STAD-PKU-1,STAD,PKU,wgs,plasma,OTHER,1A,male,60,False
+REDACTED-GEO-13557882cbd4,STAD-PKU-21-wgs,STAD-PKU-21,STAD,PKU,wgs,plasma,OTHER,2B,male,56,False
+REDACTED-GEO-e614fa602fdd,STAD-PKU-22-wgs,STAD-PKU-22,STAD,PKU,wgs,plasma,OTHER,1A,male,63,False
+REDACTED-GEO-f4c62ca6ce6c,STAD-PKU-23-wgs,STAD-PKU-23,STAD,PKU,wgs,plasma,OTHER,1A,female,63,False
+REDACTED-GEO-e701a7adabc4,STAD-PKU-24-wgs,STAD-PKU-24,STAD,PKU,wgs,plasma,OTHER,1A,male,56,False
+REDACTED-GEO-557a311cb964,STAD-PKU-25-wgs,STAD-PKU-25,STAD,PKU,wgs,plasma,OTHER,3B,male,54,False
+REDACTED-GEO-4d570dd64bed,STAD-PKU-26-wgs,STAD-PKU-26,STAD,PKU,wgs,plasma,OTHER,2B,male,70,False
+REDACTED-GEO-ff8046c62362,STAD-PKU-27-wgs,STAD-PKU-27,STAD,PKU,wgs,plasma,OTHER,3C,male,49,False
+REDACTED-GEO-7e6fe395482c,STAD-PKU-28-wgs,STAD-PKU-28,STAD,PKU,wgs,plasma,OTHER,3C,male,70,False
+REDACTED-GEO-1c483a80bf25,STAD-PKU-29-wgs,STAD-PKU-29,STAD,PKU,wgs,plasma,OTHER,3B,male,75,False
+REDACTED-GEO-3536d0c69e16,STAD-PKU-2-wgs,STAD-PKU-2,STAD,PKU,wgs,plasma,OTHER,2B,male,65,False
+REDACTED-GEO-93372b29b45b,STAD-PKU-30-wgs,STAD-PKU-30,STAD,PKU,wgs,plasma,OTHER,2A,male,59,False
+REDACTED-GEO-a52c52e5eb28,STAD-PKU-31-wgs,STAD-PKU-31,STAD,PKU,wgs,plasma,OTHER,1A,male,51,False
+REDACTED-GEO-e365cb757f4d,STAD-PKU-33-wgs,STAD-PKU-33,STAD,PKU,wgs,plasma,OTHER,1A,male,70,False
+REDACTED-GEO-e248db871681,STAD-PKU-34-wgs,STAD-PKU-34,STAD,PKU,wgs,plasma,OTHER,4,male,74,False
+REDACTED-GEO-5437fc8ac874,STAD-PKU-35-wgs,STAD-PKU-35,STAD,PKU,wgs,plasma,OTHER,4,female,55,False
+REDACTED-GEO-e951e287034e,STAD-PKU-36-wgs,STAD-PKU-36,STAD,PKU,wgs,plasma,OTHER,4,female,62,False
+REDACTED-GEO-3737f5cf8d17,STAD-PKU-37-wgs,STAD-PKU-37,STAD,PKU,wgs,plasma,OTHER,4,male,64,False
+REDACTED-GEO-4d7637106763,STAD-PKU-38-wgs,STAD-PKU-38,STAD,PKU,wgs,plasma,OTHER,4,female,76,False
+REDACTED-GEO-0499f88f26c6,STAD-PKU-3-wgs,STAD-PKU-3,STAD,PKU,wgs,plasma,OTHER,2B,male,65,False
+REDACTED-GEO-6f31875cddee,STAD-PKU-4-wgs,STAD-PKU-4,STAD,PKU,wgs,plasma,OTHER,2B,male,60,False
+REDACTED-GEO-61299db0fb96,STAD-PKU-5-wgs,STAD-PKU-5,STAD,PKU,wgs,plasma,OTHER,1A,male,66,False
+REDACTED-GEO-dbc6ebb5bd1e,STAD-PKU-6-wgs,STAD-PKU-6,STAD,PKU,wgs,plasma,OTHER,1B,female,78,False
+REDACTED-GEO-280b29e77079,STAD-PKU-7-wgs,STAD-PKU-7,STAD,PKU,wgs,plasma,OTHER,1A,female,72,False
+REDACTED-GEO-0242e1592473,STAD-PKU-8-wgs,STAD-PKU-8,STAD,PKU,wgs,plasma,OTHER,1A,female,46,False
+REDACTED-GEO-89cb996764cc,STAD-PKU-9-wgs,STAD-PKU-9,STAD,PKU,wgs,plasma,OTHER,1B,male,73,False
+REDACTED-GEO-ea52bea088e3,CRC-PKU-10-me,CRC-PKU-10,CRC,PKU,me,plasma,MeDIP-Seq,3B,female,63,False
+REDACTED-GEO-420717d089de,CRC-PKU-12-me,CRC-PKU-12,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,62,False
+REDACTED-GEO-5b70e1472d3d,CRC-PKU-13-me,CRC-PKU-13,CRC,PKU,me,plasma,MeDIP-Seq,1,female,75,False
+REDACTED-GEO-00f932557d6f,CRC-PKU-14-me,CRC-PKU-14,CRC,PKU,me,plasma,MeDIP-Seq,1,male,55,False
+REDACTED-GEO-9692f7fd694b,CRC-PKU-15-me,CRC-PKU-15,CRC,PKU,me,plasma,MeDIP-Seq,1,male,61,False
+REDACTED-GEO-4a98d140a5f0,CRC-PKU-16-me,CRC-PKU-16,CRC,PKU,me,plasma,MeDIP-Seq,1,female,48,False
+REDACTED-GEO-c0dfce18537d,CRC-PKU-17-me,CRC-PKU-17,CRC,PKU,me,plasma,MeDIP-Seq,1,male,42,False
+REDACTED-GEO-17705353428b,CRC-PKU-18-me,CRC-PKU-18,CRC,PKU,me,plasma,MeDIP-Seq,1,male,48,False
+REDACTED-GEO-5b151e6c93ae,CRC-PKU-19-me,CRC-PKU-19,CRC,PKU,me,plasma,MeDIP-Seq,1,female,46,False
+REDACTED-GEO-ef319602134e,CRC-PKU-20-me,CRC-PKU-20,CRC,PKU,me,plasma,MeDIP-Seq,1,male,76,False
+REDACTED-GEO-b588d1ba91a7,CRC-PKU-21-me,CRC-PKU-21,CRC,PKU,me,plasma,MeDIP-Seq,1,male,65,False
+REDACTED-GEO-407a5080e854,CRC-PKU-22-me,CRC-PKU-22,CRC,PKU,me,plasma,MeDIP-Seq,1,male,68,False
+REDACTED-GEO-2c9716e92cbe,CRC-PKU-23-me,CRC-PKU-23,CRC,PKU,me,plasma,MeDIP-Seq,1,male,63,False
+REDACTED-GEO-7cb602f845d6,CRC-PKU-24-me,CRC-PKU-24,CRC,PKU,me,plasma,MeDIP-Seq,1,male,66,False
+REDACTED-GEO-976b5cb08b48,CRC-PKU-25-me,CRC-PKU-25,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,78,False
+REDACTED-GEO-ef2d65d7246b,CRC-PKU-26-me,CRC-PKU-26,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,63,False
+REDACTED-GEO-ba2cb868811e,CRC-PKU-27-me,CRC-PKU-27,CRC,PKU,me,plasma,MeDIP-Seq,3a,male,53,False
+REDACTED-GEO-cf7778b8f022,CRC-PKU-28-me,CRC-PKU-28,CRC,PKU,me,plasma,MeDIP-Seq,2a,male,56,False
+REDACTED-GEO-b6220de0b6d2,CRC-PKU-29-me,CRC-PKU-29,CRC,PKU,me,plasma,MeDIP-Seq,3,female,61,False
+REDACTED-GEO-9a61a7033548,CRC-PKU-2-me,CRC-PKU-2,CRC,PKU,me,plasma,MeDIP-Seq,2C,female,47,False
+REDACTED-GEO-5596a6ca4312,CRC-PKU-30-me,CRC-PKU-30,CRC,PKU,me,plasma,MeDIP-Seq,3,female,67,False
+REDACTED-GEO-8534e32bb81e,CRC-PKU-31-me,CRC-PKU-31,CRC,PKU,me,plasma,MeDIP-Seq,1,male,46,False
+REDACTED-GEO-c0b8e927eae0,CRC-PKU-32-me,CRC-PKU-32,CRC,PKU,me,plasma,MeDIP-Seq,1,female,49,False
+REDACTED-GEO-c266dd123594,CRC-PKU-33-me,CRC-PKU-33,CRC,PKU,me,plasma,MeDIP-Seq,2A,female,72,False
+REDACTED-GEO-64f1136b2764,CRC-PKU-3-me,CRC-PKU-3,CRC,PKU,me,plasma,MeDIP-Seq,2B,male,74,False
+REDACTED-GEO-e3a63f237872,CRC-PKU-4-me,CRC-PKU-4,CRC,PKU,me,plasma,MeDIP-Seq,2C,male,56,False
+REDACTED-GEO-3edbb90e1542,CRC-PKU-5-me,CRC-PKU-5,CRC,PKU,me,plasma,MeDIP-Seq,3B,female,49,False
+REDACTED-GEO-6297444ed99a,CRC-PKU-6-me,CRC-PKU-6,CRC,PKU,me,plasma,MeDIP-Seq,3B,male,64,False
+REDACTED-GEO-1d75d8879b92,CRC-PKU-8-me,CRC-PKU-8,CRC,PKU,me,plasma,MeDIP-Seq,2A,male,65,False
+REDACTED-GEO-a6ea74341d5f,CRC-PKU-9-me,CRC-PKU-9,CRC,PKU,me,plasma,MeDIP-Seq,3C,female,52,False
+REDACTED-GEO-d70cfd719b2d,CRC-PKU-mix0-me,CRC-PKU-mix0,CRC,PKU,me,plasma,MeDIP-Seq,Null,female,83,False
+REDACTED-GEO-300b957de3da,CRC-PKU-mix1-me,CRC-PKU-mix1,CRC,PKU,me,plasma,MeDIP-Seq,Null,female,70,False
+REDACTED-GEO-9cda36b61add,NC-PKU-10-me,NC-PKU-10,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,82,False
+REDACTED-GEO-fcb4aa55b2f8,NC-PKU-11-me,NC-PKU-11,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,28,False
+REDACTED-GEO-14778abaab29,NC-PKU-12-me,NC-PKU-12,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,37,False
+REDACTED-GEO-395e11429252,NC-PKU-13-me,NC-PKU-13,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,54,False
+REDACTED-GEO-a50faa7adc98,NC-PKU-14-me,NC-PKU-14,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,61,False
+REDACTED-GEO-306ef8a11c29,NC-PKU-9-me,NC-PKU-9,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,39,False
+REDACTED-GEO-c97d0bac19f9,NC-PKU-mix0-me,NC-PKU-mix0,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,26,False
+REDACTED-GEO-c59a90696c36,NC-PKU-mix15-me,NC-PKU-mix15,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-e16ea461808f,NC-PKU-mix16-me,NC-PKU-mix16,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,54,False
+REDACTED-GEO-1bee2955b2c7,NC-PKU-mix17-me,NC-PKU-mix17,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-7dd8bda6d8f6,NC-PKU-mix18-me,NC-PKU-mix18,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-2beca122d3ab,NC-PKU-mix1-me,NC-PKU-mix1,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-59d6059ea08b,NC-PKU-mix20-me,NC-PKU-mix20,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,40,False
+REDACTED-GEO-87f696334e70,NC-PKU-mix21-me,NC-PKU-mix21,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,46,False
+REDACTED-GEO-b0d628274591,NC-PKU-mix22-me,NC-PKU-mix22,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,48,False
+REDACTED-GEO-fea7fca6ea2c,NC-PKU-mix23-me,NC-PKU-mix23,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-76625e247e0b,NC-PKU-mix24-me,NC-PKU-mix24,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-242797aa4446,NC-PKU-mix25-me,NC-PKU-mix25,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-2810356687c3,NC-PKU-mix26-me,NC-PKU-mix26,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-b9f20c77444b,NC-PKU-mix27-me,NC-PKU-mix27,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-fbb4e149407f,NC-PKU-mix28-me,NC-PKU-mix28,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-60dee9424a12,NC-PKU-mix29-me,NC-PKU-mix29,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-f86566929c63,NC-PKU-mix2-me,NC-PKU-mix2,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,65,False
+REDACTED-GEO-d50ac7f6585b,NC-PKU-mix30-me,NC-PKU-mix30,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,51,False
+REDACTED-GEO-da8ae5c50277,NC-PKU-mix3-me,NC-PKU-mix3,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,62,False
+REDACTED-GEO-5d510d03217c,NC-PKU-mix4-me,NC-PKU-mix4,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,50,False
+REDACTED-GEO-a3ce1d2a153a,NC-PKU-mix5-me,NC-PKU-mix5,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,60,False
+REDACTED-GEO-ffb2b0258b75,NC-PKU-mix6-me,NC-PKU-mix6,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,56,False
+REDACTED-GEO-92308f5eb930,NC-PKU-mix7-me,NC-PKU-mix7,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,59,False
+REDACTED-GEO-8757b8f67486,NC-PKU-mix8-me,NC-PKU-mix8,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),male,63,False
+REDACTED-GEO-1ecaa35a0a59,NC-PKU-mix9-me,NC-PKU-mix9,NC,PKU,me,plasma,MeDIP-Seq,No stage (healthy donor),female,49,False
+REDACTED-GEO-a9bab67f2852,STAD-PKU-10-me,STAD-PKU-10,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,61,False
+REDACTED-GEO-1b7fc789cb8e,STAD-PKU-11-me,STAD-PKU-11,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,78,False
+REDACTED-GEO-759b3aa60fc7,STAD-PKU-12-me,STAD-PKU-12,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,71,False
+REDACTED-GEO-52dee87ba19b,STAD-PKU-13-me,STAD-PKU-13,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,76,False
+REDACTED-GEO-d1b65058bbda,STAD-PKU-15-me,STAD-PKU-15,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,64,False
+REDACTED-GEO-2df0822152f7,STAD-PKU-16-me,STAD-PKU-16,STAD,PKU,me,plasma,MeDIP-Seq,3C,female,68,False
+REDACTED-GEO-824602684a88,STAD-PKU-17-me,STAD-PKU-17,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,66,False
+REDACTED-GEO-9b680d05054b,STAD-PKU-18-me,STAD-PKU-18,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,55,False
+REDACTED-GEO-11cdad66d621,STAD-PKU-19-me,STAD-PKU-19,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,58,False
+REDACTED-GEO-cb1ec9bef817,STAD-PKU-1-me,STAD-PKU-1,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,60,False
+REDACTED-GEO-723f39af578e,STAD-PKU-21-me,STAD-PKU-21,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,56,False
+REDACTED-GEO-aa8c3746b9af,STAD-PKU-22-me,STAD-PKU-22,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,63,False
+REDACTED-GEO-f4aa13f401b6,STAD-PKU-23-me,STAD-PKU-23,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,63,False
+REDACTED-GEO-23fb88b855fc,STAD-PKU-24-me,STAD-PKU-24,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,56,False
+REDACTED-GEO-2a33b1453ef3,STAD-PKU-25-me,STAD-PKU-25,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,54,False
+REDACTED-GEO-1ffbda5368d6,STAD-PKU-26-me,STAD-PKU-26,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,70,False
+REDACTED-GEO-a3103f1f0f9e,STAD-PKU-27-me,STAD-PKU-27,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,49,False
+REDACTED-GEO-725802a4cb4b,STAD-PKU-28-me,STAD-PKU-28,STAD,PKU,me,plasma,MeDIP-Seq,3C,male,70,False
+REDACTED-GEO-0a09b6bc2c64,STAD-PKU-29-me,STAD-PKU-29,STAD,PKU,me,plasma,MeDIP-Seq,3B,male,75,False
+REDACTED-GEO-253f58bae4d0,STAD-PKU-2-me,STAD-PKU-2,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,65,False
+REDACTED-GEO-35af101c7cb4,STAD-PKU-30-me,STAD-PKU-30,STAD,PKU,me,plasma,MeDIP-Seq,2A,male,59,False
+REDACTED-GEO-937706f444cc,STAD-PKU-31-me,STAD-PKU-31,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,51,False
+REDACTED-GEO-bd8fdbf681ff,STAD-PKU-32-me,STAD-PKU-32,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,74,False
+REDACTED-GEO-2b6877c1039a,STAD-PKU-33-me,STAD-PKU-33,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,70,False
+REDACTED-GEO-d3ec64f00db1,STAD-PKU-34-me,STAD-PKU-34,STAD,PKU,me,plasma,MeDIP-Seq,4,male,74,False
+REDACTED-GEO-1a9f7c9b7f31,STAD-PKU-35-me,STAD-PKU-35,STAD,PKU,me,plasma,MeDIP-Seq,4,female,55,False
+REDACTED-GEO-acd1620dbc37,STAD-PKU-36-me,STAD-PKU-36,STAD,PKU,me,plasma,MeDIP-Seq,4,female,62,False
+REDACTED-GEO-e0e5d829b267,STAD-PKU-37-me,STAD-PKU-37,STAD,PKU,me,plasma,MeDIP-Seq,4,male,64,False
+REDACTED-GEO-41ca2856b28b,STAD-PKU-38-me,STAD-PKU-38,STAD,PKU,me,plasma,MeDIP-Seq,4,female,76,False
+REDACTED-GEO-d454969ba16e,STAD-PKU-3-me,STAD-PKU-3,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,65,False
+REDACTED-GEO-d608fed303d8,STAD-PKU-4-me,STAD-PKU-4,STAD,PKU,me,plasma,MeDIP-Seq,2B,male,60,False
+REDACTED-GEO-eaf3d1b9c529,STAD-PKU-5-me,STAD-PKU-5,STAD,PKU,me,plasma,MeDIP-Seq,1A,male,66,False
+REDACTED-GEO-9d30cb1b14dd,STAD-PKU-7-me,STAD-PKU-7,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,72,False
+REDACTED-GEO-ff46e4a6f872,STAD-PKU-8-me,STAD-PKU-8,STAD,PKU,me,plasma,MeDIP-Seq,1A,female,46,False
+REDACTED-GEO-a6f99ef213a3,STAD-PKU-9-me,STAD-PKU-9,STAD,PKU,me,plasma,MeDIP-Seq,1B,male,73,False
+REDACTED-GEO-f16449e45400,CRC-PKU-10-pico,CRC-PKU-10,CRC,PKU,pico,plasma,RNA-Seq,3B,female,63,False
+REDACTED-GEO-476cf7ee8ddc,CRC-PKU-12-pico,CRC-PKU-12,CRC,PKU,pico,plasma,RNA-Seq,2A,female,62,False
+REDACTED-GEO-c98fe60739b8,CRC-PKU-13-pico,CRC-PKU-13,CRC,PKU,pico,plasma,RNA-Seq,1,female,75,False
+REDACTED-GEO-b4b4f0aa7554,CRC-PKU-14-pico,CRC-PKU-14,CRC,PKU,pico,plasma,RNA-Seq,1,male,55,False
+REDACTED-GEO-aea1669669ba,CRC-PKU-15-pico,CRC-PKU-15,CRC,PKU,pico,plasma,RNA-Seq,1,male,61,False
+REDACTED-GEO-2a6948b8ece2,CRC-PKU-16-pico,CRC-PKU-16,CRC,PKU,pico,plasma,RNA-Seq,1,female,48,False
+REDACTED-GEO-5bcddc95033e,CRC-PKU-17-pico,CRC-PKU-17,CRC,PKU,pico,plasma,RNA-Seq,1,male,42,False
+REDACTED-GEO-5c5f0a1ce201,CRC-PKU-18-pico,CRC-PKU-18,CRC,PKU,pico,plasma,RNA-Seq,1,male,48,False
+REDACTED-GEO-afe0ad7e50aa,CRC-PKU-19-pico,CRC-PKU-19,CRC,PKU,pico,plasma,RNA-Seq,1,female,46,False
+REDACTED-GEO-a0f8c3460490,CRC-PKU-20-pico,CRC-PKU-20,CRC,PKU,pico,plasma,RNA-Seq,1,male,76,False
+REDACTED-GEO-eab6330479e1,CRC-PKU-21-pico,CRC-PKU-21,CRC,PKU,pico,plasma,RNA-Seq,1,male,65,False
+REDACTED-GEO-5cac98af2e99,CRC-PKU-22-pico,CRC-PKU-22,CRC,PKU,pico,plasma,RNA-Seq,1,male,68,False
+REDACTED-GEO-d7a75b6b5c68,CRC-PKU-23-pico,CRC-PKU-23,CRC,PKU,pico,plasma,RNA-Seq,1,male,63,False
+REDACTED-GEO-01d05177ecd2,CRC-PKU-24-pico,CRC-PKU-24,CRC,PKU,pico,plasma,RNA-Seq,1,male,66,False
+REDACTED-GEO-47de6900279d,CRC-PKU-25-pico,CRC-PKU-25,CRC,PKU,pico,plasma,RNA-Seq,2A,female,78,False
+REDACTED-GEO-cbd492ba1465,CRC-PKU-26-pico,CRC-PKU-26,CRC,PKU,pico,plasma,RNA-Seq,2A,female,63,False
+REDACTED-GEO-839d4506b418,CRC-PKU-27-pico,CRC-PKU-27,CRC,PKU,pico,plasma,RNA-Seq,3A,male,53,False
+REDACTED-GEO-1f4f3a31da17,CRC-PKU-28-pico,CRC-PKU-28,CRC,PKU,pico,plasma,RNA-Seq,2A,male,56,False
+REDACTED-GEO-91c656e18aae,CRC-PKU-29-pico,CRC-PKU-29,CRC,PKU,pico,plasma,RNA-Seq,3,female,61,False
+REDACTED-GEO-74715a8d5279,CRC-PKU-2-pico,CRC-PKU-2,CRC,PKU,pico,plasma,RNA-Seq,2C,female,47,False
+REDACTED-GEO-058dfc3a0cc6,CRC-PKU-30-pico,CRC-PKU-30,CRC,PKU,pico,plasma,RNA-Seq,3,female,67,False
+REDACTED-GEO-66412596f539,CRC-PKU-31-pico,CRC-PKU-31,CRC,PKU,pico,plasma,RNA-Seq,1,male,46,False
+REDACTED-GEO-eeee19044496,CRC-PKU-32-pico,CRC-PKU-32,CRC,PKU,pico,plasma,RNA-Seq,1,female,49,False
+REDACTED-GEO-0925e4dac5b1,CRC-PKU-33-pico,CRC-PKU-33,CRC,PKU,pico,plasma,RNA-Seq,2A,female,72,False
+REDACTED-GEO-9e4257d7847e,CRC-PKU-34-pico,CRC-PKU-34,CRC,PKU,pico,plasma,RNA-Seq,1,male,61,False
+REDACTED-GEO-16ea7129c83b,CRC-PKU-35-pico,CRC-PKU-35,CRC,PKU,pico,plasma,RNA-Seq,2C,female,68,False
+REDACTED-GEO-daf520078556,CRC-PKU-36-pico,CRC-PKU-36,CRC,PKU,pico,plasma,RNA-Seq,2A,male,65,False
+REDACTED-GEO-5fbc5d86416a,CRC-PKU-37-pico,CRC-PKU-37,CRC,PKU,pico,plasma,RNA-Seq,2A,male,63,False
+REDACTED-GEO-6139eed5fc69,CRC-PKU-38-pico,CRC-PKU-38,CRC,PKU,pico,plasma,RNA-Seq,3B,female,65,False
+REDACTED-GEO-1146aad71ed2,CRC-PKU-39-pico,CRC-PKU-39,CRC,PKU,pico,plasma,RNA-Seq,3B,female,63,False
+REDACTED-GEO-1dad0414fe69,CRC-PKU-3-pico,CRC-PKU-3,CRC,PKU,pico,plasma,RNA-Seq,2B,male,74,False
+REDACTED-GEO-008728c5519a,CRC-PKU-40-pico,CRC-PKU-40,CRC,PKU,pico,plasma,RNA-Seq,3C,male,82,False
+REDACTED-GEO-c5d836854186,CRC-PKU-41-pico,CRC-PKU-41,CRC,PKU,pico,plasma,RNA-Seq,2A,male,76,False
+REDACTED-GEO-cf411aa1e071,CRC-PKU-4-pico,CRC-PKU-4,CRC,PKU,pico,plasma,RNA-Seq,2C,male,56,False
+REDACTED-GEO-45cca8cb2ce5,CRC-PKU-5-pico,CRC-PKU-5,CRC,PKU,pico,plasma,RNA-Seq,3B,female,49,False
+REDACTED-GEO-4936ad38cb05,CRC-PKU-6-pico,CRC-PKU-6,CRC,PKU,pico,plasma,RNA-Seq,3B,male,64,False
+REDACTED-GEO-c692bb874a4b,CRC-PKU-8-pico,CRC-PKU-8,CRC,PKU,pico,plasma,RNA-Seq,2A,male,65,False
+REDACTED-GEO-f8280cba6378,CRC-PKU-9-pico,CRC-PKU-9,CRC,PKU,pico,plasma,RNA-Seq,3C,female,52,False
+REDACTED-GEO-0a6e16466d74,CRC-PKU-mix1-1-pico,CRC-PKU-mix1-1,CRC,PKU,pico,plasma,RNA-Seq,2C,female,76,False
+REDACTED-GEO-9a4e2538e1f3,CRC-PKU-mix1-2-pico,CRC-PKU-mix1-2,CRC,PKU,pico,plasma,RNA-Seq,3B,female,61,False
+REDACTED-GEO-d9e86d6f016f,CRC-PKU-mix1-3-pico,CRC-PKU-mix1-3,CRC,PKU,pico,plasma,RNA-Seq,1,male,72,False
+REDACTED-GEO-e490821158d6,NC-PKU-10-pico,NC-PKU-10,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,82,False
+REDACTED-GEO-c5031efe43d0,NC-PKU-11-pico,NC-PKU-11,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,28,False
+REDACTED-GEO-d101309fd376,NC-PKU-12-pico,NC-PKU-12,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,37,False
+REDACTED-GEO-4fcc18fc62e5,NC-PKU-13-pico,NC-PKU-13,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,54,False
+REDACTED-GEO-97b252be83e8,NC-PKU-14-pico,NC-PKU-14,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,61,False
+REDACTED-GEO-33c1906ca528,NC-PKU-9-pico,NC-PKU-9,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,39,False
+REDACTED-GEO-0b57d14f6d17,NC-PKU-mix1-1-pico,NC-PKU-mix1-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-afe7d98ad9cf,NC-PKU-mix1-2-pico,NC-PKU-mix1-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,63,False
+REDACTED-GEO-5f7ee8b2043a,NC-PKU-mix1-3-pico,NC-PKU-mix1-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
+REDACTED-GEO-e13c7f0d3b4f,NC-PKU-mix15-pico,NC-PKU-mix15,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-7c503d0876a7,NC-PKU-mix16-pico,NC-PKU-mix16,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,54,False
+REDACTED-GEO-33d4b1e34cf4,NC-PKU-mix17-pico,NC-PKU-mix17,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-6da36e6e3fed,NC-PKU-mix18-pico,NC-PKU-mix18,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-340f8f197f1b,NC-PKU-mix19-pico,NC-PKU-mix19,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,57,False
+REDACTED-GEO-c7911d759b87,NC-PKU-mix20-pico,NC-PKU-mix20,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,40,False
+REDACTED-GEO-7dfb20380541,NC-PKU-mix2-1-pico,NC-PKU-mix2-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,63,False
+REDACTED-GEO-d6334b36c7a1,NC-PKU-mix21-pico,NC-PKU-mix21,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,46,False
+REDACTED-GEO-6ded12072605,NC-PKU-mix2-2-pico,NC-PKU-mix2-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,67,False
+REDACTED-GEO-0b3d872560f9,NC-PKU-mix22-pico,NC-PKU-mix22,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,48,False
+REDACTED-GEO-edcbb6969404,NC-PKU-mix24-pico,NC-PKU-mix24,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-448eb06fdd73,NC-PKU-mix25-pico,NC-PKU-mix25,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-3cd4ee8791d6,NC-PKU-mix26-pico,NC-PKU-mix26,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-525948b1794d,NC-PKU-mix27-pico,NC-PKU-mix27,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-e3d24bf5fc1a,NC-PKU-mix28-pico,NC-PKU-mix28,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-c793796cd7d7,NC-PKU-mix29-pico,NC-PKU-mix29,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-77d61a48acb7,NC-PKU-mix30-pico,NC-PKU-mix30,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,51,False
+REDACTED-GEO-f3e04cfaf7c3,NC-PKU-mix3-1-pico,NC-PKU-mix3-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,61,False
+REDACTED-GEO-d7ca8222a8aa,NC-PKU-mix3-2-pico,NC-PKU-mix3-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,61,False
+REDACTED-GEO-e0179e4c730f,NC-PKU-mix3-3-pico,NC-PKU-mix3-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,66,False
+REDACTED-GEO-82f2678914a7,NC-PKU-mix3-4-pico,NC-PKU-mix3-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-16f5e5ca24c9,NC-PKU-mix3-5-pico,NC-PKU-mix3-5,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-2221cfb9726a,NC-PKU-mix4-1-pico,NC-PKU-mix4-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,50,False
+REDACTED-GEO-2bbeb389907d,NC-PKU-mix4-2-pico,NC-PKU-mix4-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,50,False
+REDACTED-GEO-25ee6da5a15f,NC-PKU-mix5-1-pico,NC-PKU-mix5-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,60,False
+REDACTED-GEO-10eff9dd40cc,NC-PKU-mix5-2-pico,NC-PKU-mix5-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-aec78859e47b,NC-PKU-mix5-3-pico,NC-PKU-mix5-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,63,False
+REDACTED-GEO-9706067c4bca,NC-PKU-mix6-1-pico,NC-PKU-mix6-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,53,False
+REDACTED-GEO-c1a27fdb6bc2,NC-PKU-mix6-2-pico,NC-PKU-mix6-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,54,False
+REDACTED-GEO-8fab477d78c0,NC-PKU-mix6-3-pico,NC-PKU-mix6-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
+REDACTED-GEO-de95aa795ab7,NC-PKU-mix6-4-pico,NC-PKU-mix6-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
+REDACTED-GEO-65703c82be30,NC-PKU-mix6-5-pico,NC-PKU-mix6-5,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,57,False
+REDACTED-GEO-2e5b782c81c4,NC-PKU-mix6-6-pico,NC-PKU-mix6-6,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,59,False
+REDACTED-GEO-28972b09ad8f,NC-PKU-mix7-1-pico,NC-PKU-mix7-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,59,False
+REDACTED-GEO-3f16d58cb848,NC-PKU-mix7-2-pico,NC-PKU-mix7-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,59,False
+REDACTED-GEO-ebe9afb30053,NC-PKU-mix8-1-pico,NC-PKU-mix8-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-4ffbf236239f,NC-PKU-mix8-2-pico,NC-PKU-mix8-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,62,False
+REDACTED-GEO-29dabef953a3,NC-PKU-mix8-3-pico,NC-PKU-mix8-3,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,60,False
+REDACTED-GEO-c269e9d8c8dc,NC-PKU-mix8-4-pico,NC-PKU-mix8-4,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),male,70,False
+REDACTED-GEO-4845ad4b4643,NC-PKU-mix9-1-pico,NC-PKU-mix9-1,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,51,False
+REDACTED-GEO-eadea101a8ca,NC-PKU-mix9-2-pico,NC-PKU-mix9-2,NC,PKU,pico,plasma,RNA-Seq,No stage (healthy donor),female,47,False
+REDACTED-GEO-6a75f230cb1b,STAD-PKU-10-pico,STAD-PKU-10,STAD,PKU,pico,plasma,RNA-Seq,1A,male,61,False
+REDACTED-GEO-370ae92ca0f0,STAD-PKU-11-pico,STAD-PKU-11,STAD,PKU,pico,plasma,RNA-Seq,3B,male,78,False
+REDACTED-GEO-abd10351aee7,STAD-PKU-12-pico,STAD-PKU-12,STAD,PKU,pico,plasma,RNA-Seq,3B,male,71,False
+REDACTED-GEO-f498b43636ce,STAD-PKU-13-pico,STAD-PKU-13,STAD,PKU,pico,plasma,RNA-Seq,3C,male,76,False
+REDACTED-GEO-14e490e2f750,STAD-PKU-15-pico,STAD-PKU-15,STAD,PKU,pico,plasma,RNA-Seq,1A,female,64,False
+REDACTED-GEO-0d93d3a66d79,STAD-PKU-16-pico,STAD-PKU-16,STAD,PKU,pico,plasma,RNA-Seq,3C,female,68,False
+REDACTED-GEO-872aa8003aab,STAD-PKU-17-pico,STAD-PKU-17,STAD,PKU,pico,plasma,RNA-Seq,3B,male,66,False
+REDACTED-GEO-49eb31217517,STAD-PKU-18-pico,STAD-PKU-18,STAD,PKU,pico,plasma,RNA-Seq,3B,male,55,False
+REDACTED-GEO-e6cf822b3f03,STAD-PKU-19-pico,STAD-PKU-19,STAD,PKU,pico,plasma,RNA-Seq,3B,male,58,False
+REDACTED-GEO-a4e81ced438a,STAD-PKU-1-pico,STAD-PKU-1,STAD,PKU,pico,plasma,RNA-Seq,1A,male,60,False
+REDACTED-GEO-6740e028a388,STAD-PKU-21-pico,STAD-PKU-21,STAD,PKU,pico,plasma,RNA-Seq,2B,male,56,False
+REDACTED-GEO-fc375199d3b1,STAD-PKU-22-pico,STAD-PKU-22,STAD,PKU,pico,plasma,RNA-Seq,1A,male,63,False
+REDACTED-GEO-a8bd4d026506,STAD-PKU-23-pico,STAD-PKU-23,STAD,PKU,pico,plasma,RNA-Seq,1A,female,63,False
+REDACTED-GEO-c43b47551046,STAD-PKU-24-pico,STAD-PKU-24,STAD,PKU,pico,plasma,RNA-Seq,1A,male,56,False
+REDACTED-GEO-0ccaa73a01c5,STAD-PKU-25-pico,STAD-PKU-25,STAD,PKU,pico,plasma,RNA-Seq,3B,male,54,False
+REDACTED-GEO-bab4e31a0a78,STAD-PKU-26-pico,STAD-PKU-26,STAD,PKU,pico,plasma,RNA-Seq,2B,male,70,False
+REDACTED-GEO-d7e6433f0e65,STAD-PKU-27-pico,STAD-PKU-27,STAD,PKU,pico,plasma,RNA-Seq,3C,male,49,False
+REDACTED-GEO-c171ddaefd5d,STAD-PKU-28-pico,STAD-PKU-28,STAD,PKU,pico,plasma,RNA-Seq,3C,male,70,False
+REDACTED-GEO-37b7b74964af,STAD-PKU-29-pico,STAD-PKU-29,STAD,PKU,pico,plasma,RNA-Seq,3B,male,75,False
+REDACTED-GEO-c65c86e5e702,STAD-PKU-2-pico,STAD-PKU-2,STAD,PKU,pico,plasma,RNA-Seq,2B,male,65,False
+REDACTED-GEO-e6be98f161f8,STAD-PKU-30-pico,STAD-PKU-30,STAD,PKU,pico,plasma,RNA-Seq,2A,male,59,False
+REDACTED-GEO-a58105e7d664,STAD-PKU-31-pico,STAD-PKU-31,STAD,PKU,pico,plasma,RNA-Seq,1A,male,51,False
+REDACTED-GEO-7634bc753781,STAD-PKU-32-pico,STAD-PKU-32,STAD,PKU,pico,plasma,RNA-Seq,1A,male,74,False
+REDACTED-GEO-dce9ef6d824a,STAD-PKU-33-pico,STAD-PKU-33,STAD,PKU,pico,plasma,RNA-Seq,1A,male,70,False
+REDACTED-GEO-d88d63bae3b5,STAD-PKU-34-pico,STAD-PKU-34,STAD,PKU,pico,plasma,RNA-Seq,4,male,74,False
+REDACTED-GEO-6422b6bd06e5,STAD-PKU-35-pico,STAD-PKU-35,STAD,PKU,pico,plasma,RNA-Seq,4,female,55,False
+REDACTED-GEO-b6b1d085c7ba,STAD-PKU-36-pico,STAD-PKU-36,STAD,PKU,pico,plasma,RNA-Seq,4,female,62,False
+REDACTED-GEO-bffb90f550b6,STAD-PKU-37-pico,STAD-PKU-37,STAD,PKU,pico,plasma,RNA-Seq,4,male,64,False
+REDACTED-GEO-50d9c1091e03,STAD-PKU-38-pico,STAD-PKU-38,STAD,PKU,pico,plasma,RNA-Seq,4,female,76,False
+REDACTED-GEO-c19c0c1571af,STAD-PKU-3-pico,STAD-PKU-3,STAD,PKU,pico,plasma,RNA-Seq,2B,male,65,False
+REDACTED-GEO-36d45ce77d3f,STAD-PKU-4-pico,STAD-PKU-4,STAD,PKU,pico,plasma,RNA-Seq,2B,male,60,False
+REDACTED-GEO-944d33173dde,STAD-PKU-5-pico,STAD-PKU-5,STAD,PKU,pico,plasma,RNA-Seq,1A,male,66,False
+REDACTED-GEO-6f2a6132ab17,STAD-PKU-6-pico,STAD-PKU-6,STAD,PKU,pico,plasma,RNA-Seq,1B,female,78,False
+REDACTED-GEO-ac335357fa7e,STAD-PKU-7-pico,STAD-PKU-7,STAD,PKU,pico,plasma,RNA-Seq,1A,female,72,False
+REDACTED-GEO-e2d125bcd848,STAD-PKU-8-pico,STAD-PKU-8,STAD,PKU,pico,plasma,RNA-Seq,1A,female,46,False
+REDACTED-GEO-56b704db4656,STAD-PKU-9-pico,STAD-PKU-9,STAD,PKU,pico,plasma,RNA-Seq,1B,male,73,False
+REDACTED-GEO-f4cf2bac4e15,CRC-PKU-13-qia,CRC-PKU-13,CRC,PKU,qia,plasma,miRNA-Seq,1,female,75,False
+REDACTED-GEO-a4a4ec2ce3c0,CRC-PKU-14-qia,CRC-PKU-14,CRC,PKU,qia,plasma,miRNA-Seq,1,male,55,False
+REDACTED-GEO-714db9f5cac1,CRC-PKU-15-qia,CRC-PKU-15,CRC,PKU,qia,plasma,miRNA-Seq,1,male,61,False
+REDACTED-GEO-48d94511a7ee,CRC-PKU-16-qia,CRC-PKU-16,CRC,PKU,qia,plasma,miRNA-Seq,1,female,48,False
+REDACTED-GEO-6e951add4473,CRC-PKU-17-qia,CRC-PKU-17,CRC,PKU,qia,plasma,miRNA-Seq,1,male,42,False
+REDACTED-GEO-fd943efc8818,CRC-PKU-19-qia,CRC-PKU-19,CRC,PKU,qia,plasma,miRNA-Seq,1,female,46,False
+REDACTED-GEO-cf6b75e3717a,CRC-PKU-20-qia,CRC-PKU-20,CRC,PKU,qia,plasma,miRNA-Seq,1,male,76,False
+REDACTED-GEO-2325f59a27c7,CRC-PKU-21-qia,CRC-PKU-21,CRC,PKU,qia,plasma,miRNA-Seq,1,male,65,False
+REDACTED-GEO-191f920a4f76,CRC-PKU-23-qia,CRC-PKU-23,CRC,PKU,qia,plasma,miRNA-Seq,1,male,63,False
+REDACTED-GEO-121165c93802,CRC-PKU-24-qia,CRC-PKU-24,CRC,PKU,qia,plasma,miRNA-Seq,1,male,66,False
+REDACTED-GEO-4612939946c2,CRC-PKU-27-qia,CRC-PKU-27,CRC,PKU,qia,plasma,miRNA-Seq,3A,male,53,False
+REDACTED-GEO-8e4ad32964ad,CRC-PKU-28-qia,CRC-PKU-28,CRC,PKU,qia,plasma,miRNA-Seq,2A,male,56,False
+REDACTED-GEO-15c4aa50ba38,CRC-PKU-29-qia,CRC-PKU-29,CRC,PKU,qia,plasma,miRNA-Seq,3,female,61,False
+REDACTED-GEO-f20932501682,CRC-PKU-30-qia,CRC-PKU-30,CRC,PKU,qia,plasma,miRNA-Seq,3,female,67,False
+REDACTED-GEO-57282f45b04e,CRC-PKU-31-qia,CRC-PKU-31,CRC,PKU,qia,plasma,miRNA-Seq,1,male,46,False
+REDACTED-GEO-2148a482203e,CRC-PKU-32-qia,CRC-PKU-32,CRC,PKU,qia,plasma,miRNA-Seq,1,female,49,False
+REDACTED-GEO-cb0d9b8a2465,NC-PKU-10-qia,NC-PKU-10,NC,PKU,qia,plasma,miRNA-Seq,1,female,82,False
+REDACTED-GEO-c02a4c60d652,NC-PKU-11-qia,NC-PKU-11,NC,PKU,qia,plasma,miRNA-Seq,1,female,28,False
+REDACTED-GEO-ecf5dcc649a4,NC-PKU-12-qia,NC-PKU-12,NC,PKU,qia,plasma,miRNA-Seq,1,female,37,False
+REDACTED-GEO-d6091fa23517,NC-PKU-13-qia,NC-PKU-13,NC,PKU,qia,plasma,miRNA-Seq,1,female,54,False
+REDACTED-GEO-c3a9a1953e71,NC-PKU-14-qia,NC-PKU-14,NC,PKU,qia,plasma,miRNA-Seq,1,female,61,False
+REDACTED-GEO-0b491ee6ad9d,NC-PKU-9-qia,NC-PKU-9,NC,PKU,qia,plasma,miRNA-Seq,1,female,39,False
+REDACTED-GEO-7c4c00262476,NC-PKU-mix0-qia,NC-PKU-mix0,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,26,False
+REDACTED-GEO-dea495b3e8d9,NC-PKU-mix15-qia,NC-PKU-mix15,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),female,58,False
+REDACTED-GEO-1b2aa7b44e91,NC-PKU-mix19-qia,NC-PKU-mix19,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),female,57,False
+REDACTED-GEO-cf894589f496,NC-PKU-mix20-qia,NC-PKU-mix20,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,40,False
+REDACTED-GEO-d01fa2ba2da8,NC-PKU-mix21-qia,NC-PKU-mix21,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,46,False
+REDACTED-GEO-3b78f6868fe4,NC-PKU-mix22-qia,NC-PKU-mix22,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,48,False
+REDACTED-GEO-d0f4499a961f,NC-PKU-mix23-qia,NC-PKU-mix23,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-74fe3ff00994,NC-PKU-mix24-qia,NC-PKU-mix24,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-b3c41d5dc447,NC-PKU-mix25-qia,NC-PKU-mix25,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-f61564adcb58,NC-PKU-mix26-qia,NC-PKU-mix26,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,49,False
+REDACTED-GEO-286f821d21f5,NC-PKU-mix27-qia,NC-PKU-mix27,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-ef7e22076e5b,NC-PKU-mix28-qia,NC-PKU-mix28,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-1d912630d6bc,NC-PKU-mix29-qia,NC-PKU-mix29,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,50,False
+REDACTED-GEO-c30d4a1281ef,NC-PKU-mix30-qia,NC-PKU-mix30,NC,PKU,qia,plasma,miRNA-Seq,No stage (healthy donor),male,51,False
+REDACTED-GEO-63c712606b03,STAD-PKU-16-qia,STAD-PKU-16,STAD,PKU,qia,plasma,miRNA-Seq,3C,female,68,False
+REDACTED-GEO-9d88576c8973,STAD-PKU-18-qia,STAD-PKU-18,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,55,False
+REDACTED-GEO-794be2b2e164,STAD-PKU-35-qia,STAD-PKU-35,STAD,PKU,qia,plasma,miRNA-Seq,4,female,55,False
+REDACTED-GEO-423778d64c57,STAD-PKU-36-qia,STAD-PKU-36,STAD,PKU,qia,plasma,miRNA-Seq,4,female,62,False
+REDACTED-GEO-e1b4c8b52c3d,STAD-PKU-13-qia,STAD-PKU-13,STAD,PKU,qia,plasma,miRNA-Seq,3C,male,76,False
+REDACTED-GEO-4f18186c5a0f,STAD-PKU-15-qia,STAD-PKU-15,STAD,PKU,qia,plasma,miRNA-Seq,1A,female,64,False
+REDACTED-GEO-a4dd1d104bfd,STAD-PKU-17-qia,STAD-PKU-17,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,66,False
+REDACTED-GEO-fb17373abb46,STAD-PKU-19-qia,STAD-PKU-19,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,58,False
+REDACTED-GEO-57131bfe369f,STAD-PKU-21-qia,STAD-PKU-21,STAD,PKU,qia,plasma,miRNA-Seq,2B,male,56,False
+REDACTED-GEO-994ef9e97dd5,STAD-PKU-22-qia,STAD-PKU-22,STAD,PKU,qia,plasma,miRNA-Seq,1A,male,63,False
+REDACTED-GEO-ed8c626b417d,STAD-PKU-23-qia,STAD-PKU-23,STAD,PKU,qia,plasma,miRNA-Seq,1A,female,63,False
+REDACTED-GEO-cc0d982d3e40,STAD-PKU-25-qia,STAD-PKU-25,STAD,PKU,qia,plasma,miRNA-Seq,3B,male,54,False
+REDACTED-GEO-c898c5421706,STAD-PKU-33-qia,STAD-PKU-33,STAD,PKU,qia,plasma,miRNA-Seq,1A,male,70,False
+REDACTED-GEO-b34906ea7c9a,REDACTED-PLASMA-df60a514520e-T,REDACTED-PLASMA-df60a514520e,CRC,2384058,T,Tumor,RNA-Seq,3B,male,61,True
+REDACTED-GEO-a241737de208,REDACTED-PLASMA-98aee42067d1-T,REDACTED-PLASMA-98aee42067d1,CRC,2399129,T,Tumor,RNA-Seq,1,male,68,True
+REDACTED-GEO-ab494a5160c2,CRC-PKU-27-T,CRC-PKU-27,CRC,PKU,T,Tumor,RNA-Seq,3A,male,53,False
+REDACTED-GEO-499cf8d7caf9,CRC-PKU-28-T,CRC-PKU-28,CRC,PKU,T,Tumor,RNA-Seq,2A,male,56,False
+REDACTED-GEO-681fe82893d9,CRC-PKU-29-T,CRC-PKU-29,CRC,PKU,T,Tumor,RNA-Seq,3,female,61,False
+REDACTED-GEO-ac1cd9cd4be6,CRC-PKU-30-T,CRC-PKU-30,CRC,PKU,T,Tumor,RNA-Seq,3,female,67,False
+REDACTED-GEO-759788c770ff,CRC-PKU-32-T,CRC-PKU-32,CRC,PKU,T,Tumor,RNA-Seq,1,female,49,False
+REDACTED-GEO-94b15f3112da,CRC-PKU-34-T,CRC-PKU-34,CRC,PKU,T,Tumor,RNA-Seq,1,male,61,False
+REDACTED-GEO-251ceddec9ea,CRC-PKU-35-T,CRC-PKU-35,CRC,PKU,T,Tumor,RNA-Seq,2C,female,68,False
+REDACTED-GEO-01c57379a6e6,CRC-PKU-36-T,CRC-PKU-36,CRC,PKU,T,Tumor,RNA-Seq,2A,male,65,False
+REDACTED-GEO-dfd696955bd5,CRC-PKU-37-T,CRC-PKU-37,CRC,PKU,T,Tumor,RNA-Seq,2A,male,63,False
+REDACTED-GEO-d967f897e11f,CRC-PKU-38-T,CRC-PKU-38,CRC,PKU,T,Tumor,RNA-Seq,3B,female,65,False
+REDACTED-GEO-f6ad98b2187e,CRC-PKU-39-T,CRC-PKU-39,CRC,PKU,T,Tumor,RNA-Seq,3B,female,63,False
+REDACTED-GEO-5cc60b9432e5,CRC-PKU-40-T,CRC-PKU-40,CRC,PKU,T,Tumor,RNA-Seq,3C,male,82,False
+REDACTED-GEO-bacbeb63e8c3,CRC-PKU-41-T,CRC-PKU-41,CRC,PKU,T,Tumor,RNA-Seq,2A,male,76,False
+REDACTED-GEO-f3b736c2deea,REDACTED-PLASMA-df60a514520e-N,REDACTED-PLASMA-df60a514520e,CRC,2384058,N,Normal adjacent tumor tissue,RNA-Seq,3B,male,61,True
+REDACTED-GEO-eb5ae3970f0f,REDACTED-PLASMA-98aee42067d1-N,REDACTED-PLASMA-98aee42067d1,CRC,2399129,N,Normal adjacent tumor tissue,RNA-Seq,1,male,68,True
+REDACTED-GEO-e1c0b46c1901,CRC-PKU-27-N,CRC-PKU-27,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3A,male,53,False
+REDACTED-GEO-6bd0e60a664b,CRC-PKU-28-N,CRC-PKU-28,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,56,False
+REDACTED-GEO-c7c509154252,CRC-PKU-29-N,CRC-PKU-29,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3,female,61,False
+REDACTED-GEO-c62ee1076e85,CRC-PKU-30-N,CRC-PKU-30,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3,female,67,False
+REDACTED-GEO-67541836fc3e,CRC-PKU-32-N,CRC-PKU-32,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,1,female,49,False
+REDACTED-GEO-bfa07e477808,CRC-PKU-34-N,CRC-PKU-34,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,1,male,61,False
+REDACTED-GEO-e6e56ff95134,CRC-PKU-35-N,CRC-PKU-35,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2C,female,68,False
+REDACTED-GEO-5b51de8bd01b,CRC-PKU-36-N,CRC-PKU-36,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,65,False
+REDACTED-GEO-28905688c637,CRC-PKU-37-N,CRC-PKU-37,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,63,False
+REDACTED-GEO-d7a7b51dac33,CRC-PKU-38-N,CRC-PKU-38,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3B,female,65,False
+REDACTED-GEO-8a4329c74163,CRC-PKU-39-N,CRC-PKU-39,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3B,female,63,False
+REDACTED-GEO-7d4f77fa4ede,CRC-PKU-40-N,CRC-PKU-40,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,3C,male,82,False
+REDACTED-GEO-de84f1e05bc9,CRC-PKU-41-N,CRC-PKU-41,CRC,PKU,N,Normal adjacent tumor tissue,RNA-Seq,2A,male,76,False
+REDACTED-GEO-105939adbef4,REDACTED-PLASMA-6e82c2ec7e99-PBMC,REDACTED-PLASMA-6e82c2ec7e99,CRC,2415350,PBMC,PBMC,RNA-Seq,NA,missing,NA,False
+REDACTED-GEO-88600c13479a,REDACTED-PLASMA-e38a660178fa-PBMC,REDACTED-PLASMA-e38a660178fa,CRC,2415420,PBMC,PBMC,RNA-Seq,NA,missing,NA,False
+REDACTED-GEO-a80e0446ca73,CRC-PKU-27-PBMC,CRC-PKU-27,CRC,PKU,PBMC,PBMC,RNA-Seq,3a,Male,53,False
+REDACTED-GEO-78c680518006,CRC-PKU-28-PBMC,CRC-PKU-28,CRC,PKU,PBMC,PBMC,RNA-Seq,2a,Male,56,False
+REDACTED-GEO-0a9e04c6646e,CRC-PKU-29-PBMC,CRC-PKU-29,CRC,PKU,PBMC,PBMC,RNA-Seq,3,Female,61,False
+REDACTED-GEO-450df7347706,CRC-PKU-30-PBMC,CRC-PKU-30,CRC,PKU,PBMC,PBMC,RNA-Seq,3,Female,67,False
+REDACTED-GEO-12db05772134,CRC-PKU-31-PBMC,CRC-PKU-31,CRC,PKU,PBMC,PBMC,RNA-Seq,1,Male,46,False
+REDACTED-GEO-7a08bfa1c5b5,CRC-PKU-32-PBMC,CRC-PKU-32,CRC,PKU,PBMC,PBMC,RNA-Seq,1,Female,49,False
+REDACTED-GEO-ed2189e5712f,NC-PKU-10-PBMC,NC-PKU-10,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,82,False
+REDACTED-GEO-4bf82252662c,NC-PKU-11-PBMC,NC-PKU-11,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,28,False
+REDACTED-GEO-a2983719f9b3,NC-PKU-12-PBMC,NC-PKU-12,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,37,False
+REDACTED-GEO-936df986fcc5,NC-PKU-13-PBMC,NC-PKU-13,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,54,False
+REDACTED-GEO-619f47a56194,NC-PKU-14-PBMC,NC-PKU-14,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,61,False
+REDACTED-GEO-79f24c8d7df2,NC-PKU-9-PBMC,NC-PKU-9,NC,PKU,PBMC,PBMC,RNA-Seq,NA,Female,39,False

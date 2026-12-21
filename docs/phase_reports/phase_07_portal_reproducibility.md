@@ -1,44 +1,29 @@
-# Phase 07 Portal Privacy, Audit Integrity and Reproducibility
+# Phase 07 Final Remediation — Distributed Artifact Privacy and Audit Reliability
 
-## Summary
+## Scope and branch
 
-Targeted remediation was completed on branch
-`remediation/phase-07-privacy-audit`, based on commit
-`9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e`. The portal remains a
-report-exploration interface. This work did not retrain models, reselect
-features, change model metrics, remove historical reports, or claim
-independent clinical validation.
+This final remediation is on the separate branch
+`remediation/phase-07-distributed-privacy`, based on commit
+`e29e10aa1fa8376f00088841b19fcff0afe95051`. No models were retrained,
+features reselected, metrics changed, reports removed, or clinical claims
+added. The portal remains report-only.
 
-## Privacy remediation
+## Distributed structured-report privacy
 
-The report privacy audit parsed **129 JSON and CSV files** recursively under
-`reports/`. It inspected structured keys and values using patterns for:
+The scanner considered **129 JSON/CSV paths** recursively under `reports/`;
+128 were parsed and identifier-scanned. It inspected structured JSON keys and
+values and CSV headers and cells for exact known forms of:
 
-- TCGA participant/sample barcode forms (`TCGA-XX-XXXX`, with optional
-  sample/vial/portion suffixes);
-- GEO sample accessions (`GSM` plus at least five digits);
-- BioSample accessions (`SAMN` plus at least five digits);
-- SRA accessions (`SRR` plus at least five digits);
-- project sample keys `CRC-`, `NC-`, and `STAD-` followed by at least six
-  digits.
+- TCGA participant/sample barcodes;
+- GEO `GSM` sample accessions;
+- BioSample `SAMN` accessions;
+- SRA `SRR` accessions; and
+- project-specific `CRC-<digits>`, `NC-<digits>`, and `STAD-<digits>` keys.
 
-No known identifier remains in the designated presentation JSON/CSV files:
+All **13 previously identified historical reports** were pseudonymized:
 
-- `reports/shap_patient_examples.json`
-- `reports/liquid_biopsy/explainability/gse174302_patient_explanations.json`
-- `reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv`
-
-Their sample labels are stable redactions. The tissue true labels,
-probabilities, baseline values, selected features and SHAP contributions were
-preserved. The plasma patient explanation, predictions, uncertainty values and
-gene contributions were preserved. The known patient-level plasma driver plot
-was regenerated from the redacted explanation data; future plot generation
-uses the redacted labels as well. The Streamlit sample selector reads these
-same redacted keys rather than exposing source identifiers.
-
-The scan also found **13 historical structured reports outside the portal
-presentation set** with values matching the identifier patterns:
-
+- `reports/tissue/audit/oof_predictions.csv`
+- `reports/tissue/audit/sample_alignment_audit.json`
 - `reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv`
 - `reports/liquid_biopsy/cfrna/audit/metadata_audit.json`
 - `reports/liquid_biopsy/cfrna/audit/sample_metadata.csv`
@@ -50,101 +35,103 @@ presentation set** with values matching the identifier patterns:
 - `reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json`
 - `reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv`
 - `reports/liquid_biopsy/multiomics/cohort_alignment_audit.json`
-- `reports/tissue/audit/oof_predictions.csv`
-- `reports/tissue/audit/sample_alignment_audit.json`
 
-These are retained historical audit and analysis artifacts, not the
-presentation files listed above. They were not rewritten; the audit records
-them as a warning rather than suggesting that all distributed reports are
-identifier-free. `reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv`
-is empty and could not be parsed, so its identifier scan is recorded as
-`not_run`.
+Identifiers are replaced only when they match a known pattern. Deterministic
+SHA-256-derived pseudonyms use a versioned namespace; the same identifier
+therefore receives the same pseudonym in related files. Dataset accessions
+such as `GSE186587` and non-identifier scientific content were preserved.
+The redaction tests compare each report with the `HEAD` version after applying
+only those exact substitutions. Row counts, column names, labels, predictions,
+probabilities, fold assignments, metrics, and JSON aggregates are unchanged.
+The previous tissue and plasma presentation artifacts retain their own stable
+redacted labels and unchanged scientific values.
 
-The scan does not inspect raw/intermediate files under `data/`, OCR images, or
-inspect Git history. Binary plots are not text-scanned. The known patient-level
-plasma driver plot was regenerated, but the absence of OCR is a broader
-limitation. See `reports/final_audit/portal_data_validation.json` for the
-machine-readable scan details and exclusions.
+The resulting scan reports **zero known identifiers** in parseable structured
+reports, including portal-facing outputs. One historical file,
+`reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv`, is
+empty and cannot be parsed; its identifier check is `not_run`, not passed.
+Original raw/intermediate files under `data/` were not rewritten and are
+excluded from version control by `.gitignore`. Binary reports are not OCR
+scanned, and Git history is not inspected. The known patient-level plasma
+driver plot is regenerated from redacted source data.
 
-## Audit integrity
+The machine-readable privacy report is
+`reports/final_audit/portal_data_validation.json`. It records the scan
+coverage, the 13-report redaction scope, known patterns, exclusions, and
+file-level status.
 
-The final audit checks actual installed distributions against declared runtime
-dependencies, validates required report JSON/CSV shapes and fields, checks
-referenced artifacts, and verifies SHA-256 checksums against current files.
-Git commit resolution and working-tree state are recorded explicitly. Failed
-checks produce `remaining_failures`; warning and unavailable checks remain
-separately visible with explicit statuses.
+## Audit status and evidence
 
-The generated final status is **warning**, with **zero failed checks**. The
-warnings are:
+Audit status precedence is `failed` > `warning` > `not_run` > `passed` >
+`not_applicable`. Empty check sets and checks without evidence are not treated
+as passed. `not_applicable` is not a failure. The generated audit records
+checks in distinct verified, warning, not-run, and not-applicable lists.
 
-1. Thirteen historical structured reports retain known identifiers outside
-   the portal presentation set.
-2. The current working tree is uncommitted; the recorded commit is the last
-   committed `HEAD`, not a snapshot of these uncommitted changes.
-3. No serialized model artifact was found in the repository search locations.
+The current final status is **warning**:
 
-The empty historical CSV identifier scan is reported as `not_run`, not as a
-pass. No model artifact path is invented. The prediction interface remains
-omitted because no verified serializable model and complete preprocessing
-contract are available.
+- **Verified: 39 checks.** Required artifact schemas and fields, actual
+  dependency versions, referenced artifact availability, current SHA-256
+  values, and structured identifier scans of parseable reports.
+- **Warnings: 3.** One empty CSV could not be scanned; the worktree is
+  uncommitted; no serialized model artifact is available.
+- **Not run: 8.** The empty CSV identifier check, raw-data provenance refresh,
+  data alignment, preprocessing, feature selection, evaluation, explainability
+  recomputation, and biomarker-evidence recomputation.
+- **Not applicable: 1.** Model training was outside this remediation.
+- **Failed: 0.** No required artifact, dependency, or provenance check failed.
 
-## Reproducibility
+The model-artifact manifest reports `unavailable` and invents no artifact
+paths. It records Git commit and worktree state, Python and dependency
+versions, configuration hashes, dataset accessions, discovered random seeds,
+available model hashes, preprocessing/report references and checksums, and
+execution timestamp in separate deterministic and execution-specific
+sections. It contains no raw sample identifiers.
 
-`reports/final_audit/reproducibility_audit.json` separates deterministic
-provenance from execution metadata. It records the current commit and
-working-tree state, Python version, dependency versions, configuration
-hashes, dataset accessions, discovered random seeds, available model artifact
-paths and SHA-256 hashes, selected preprocessing artifact references and
-checksums, and report references with checksums. The execution-specific
-section records the generation timestamp, executable and platform.
+The audit command is explicit:
 
-No raw patient identifiers are included in the manifest. The audit references
-existing reports and artifacts; it does not rerun raw-data downloads,
-preprocessing, training, or analysis. Provenance therefore does not establish
-independent reproduction or clinical validity.
+```bash
+uv run python -m oncoomics.portal.audit
+```
 
-## Test results
+Streamlit reads the latest audit reports. It does not generate or rewrite
+reports on app startup, tab changes, or widget interaction. The
+Reproducibility page displays the stored audit status and generation
+timestamp.
 
-The complete suite was run in the project `uv` environment:
+## Scientific and functional limits
+
+No prediction interface, new dataset, or clinical decision-support workflow
+was added. No independent clinical validation or independent plasma
+validation is claimed. Historical analyses were not rerun. GSE174302 remains
+centre-confounded; GSE124600 remains technically confounded and not
+patient-independent; GSE263030 remains blocked on unavailable labels.
+Pseudonymization is not a claim of irreversible anonymization.
+
+## Tests
+
+The complete suite was run in the locked project environment:
 
 ```text
 uv run pytest
-229 passed
+239 passed in 28.61s
 ```
 
-The Streamlit `AppTest` smoke test rendered all seven tabs without exceptions.
-Streamlit emitted non-fatal deprecation and dataframe conversion warnings; no
-environment-related test failures occurred. Portal/privacy tests cover
-identifier detection and redaction preservation, missing and malformed
-artifacts, installed dependency checks, actual model-file discovery and
-hashing, checksum mismatches, failed-check propagation, missing Git metadata,
-portal report loading, and unchanged historical metric artifacts.
+Regression coverage includes all structured report scans, zero recognized
+identifiers in distributed structured reports, cross-file pseudonym
+consistency, scientific-value preservation, all audit status-precedence
+combinations, passed-check evidence enforcement, portal loading without audit
+regeneration, seven-tab Streamlit rendering, and byte-identical historical
+metric files. No environment-related failures prevented execution.
 
-## Limitations and intentionally omitted functionality
+## Review state
 
-- No model retraining, feature selection, metric changes, or scientific
-  conclusion changes were made.
-- No prediction interface, arbitrary patient-data upload, or clinical
-  decision-support flow was added.
-- No independent clinical validation is claimed.
-- Historical sample-level reports outside the presentation scope still match
-  known identifier patterns and remain a distribution limitation.
-- Raw/intermediate data, binary images and Git history are outside the
-  structured privacy scan; the empty CSV could not be scanned.
-- Existing cohort limitations remain: GSE174302 is centre-confounded,
-  GSE124600 is technically confounded and not patient-independent, and
-  GSE263030 remains blocked on unavailable labels.
+Branch: `remediation/phase-07-distributed-privacy`
 
-## Git and review
-
-Branch: `remediation/phase-07-privacy-audit`
-
-The work is uncommitted on that branch. No merge, push, tag, or commit was
-performed.
+The worktree is intentionally uncommitted for review. No commit, merge, push,
+or tag was created.
 
 Recommended commit message:
 
 ```text
-fix: redact portal sample IDs and make audits evidence-driven
+fix: pseudonymize distributed reports and gate audit generation
 ```

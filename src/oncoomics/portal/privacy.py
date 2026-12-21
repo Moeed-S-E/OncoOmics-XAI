@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -33,6 +34,116 @@ PRESENTATION_FILES = (
 PATIENT_FIGURE = Path(
     "reports/liquid_biopsy/explainability/gse174302_patient_examples_drivers.png"
 )
+REDACTED_HISTORICAL_REPORTS = (
+    Path("reports/tissue/audit/oof_predictions.csv"),
+    Path("reports/tissue/audit/sample_alignment_audit.json"),
+    Path("reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv"),
+    Path("reports/liquid_biopsy/cfrna/audit/metadata_audit.json"),
+    Path("reports/liquid_biopsy/cfrna/audit/sample_metadata.csv"),
+    Path("reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json"),
+    Path("reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv"),
+    Path("reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv"),
+    Path("reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv"),
+    Path("reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv"),
+    Path("reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json"),
+    Path("reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv"),
+    Path("reports/liquid_biopsy/multiomics/cohort_alignment_audit.json"),
+)
+PSEUDONYM_PREFIXES = {
+    "tcga_sample_barcode": "TCGA",
+    "geo_sample_accession": "GEO",
+    "biosample_accession": "BIOSAMPLE",
+    "sra_accession": "SRA",
+    "plasma_sample_key": "PLASMA",
+}
+
+
+def pseudonym_for(identifier: str) -> str:
+    """Return a stable, opaque label for one recognized sample identifier."""
+    for kind, pattern in PATTERNS.items():
+        if pattern.fullmatch(identifier):
+            canonical = identifier.upper()
+            digest = hashlib.sha256(
+                f"oncoomics-phase07-pseudonym-v1\0{canonical}".encode("utf-8")
+            ).hexdigest()[:12]
+            return f"REDACTED-{PSEUDONYM_PREFIXES[kind]}-{digest}"
+    raise ValueError("value does not match a known sample-identifier pattern")
+
+
+def redact_text(value: str) -> str:
+    """Replace only exact recognized identifiers embedded in a text value."""
+    for pattern in PATTERNS.values():
+        value = pattern.sub(lambda match: pseudonym_for(match.group(0)), value)
+    return value
+
+
+def redact_json_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        redacted = {}
+        for key, child in value.items():
+            redacted_key = redact_text(str(key))
+            if redacted_key in redacted:
+                raise ValueError("identifier redaction produced a duplicate JSON key")
+            redacted[redacted_key] = redact_json_value(child)
+        return redacted
+    if isinstance(value, list):
+        return [redact_json_value(child) for child in value]
+    if isinstance(value, str):
+        return redact_text(value)
+    return value
+
+
+def redact_structured_reports(reports_dir: Path = Path("reports")) -> dict[str, Any]:
+    """Pseudonymize recognized IDs consistently across all structured reports."""
+    redacted_files = []
+    unscannable_files = []
+    replacements = {name: 0 for name in PATTERNS}
+    files = sorted(
+        path for path in reports_dir.rglob("*")
+        if path.is_file() and path.suffix.lower() in {".json", ".csv"}
+    )
+    for path in files:
+        if path.suffix.lower() == ".json":
+            original_text = path.read_text()
+            original = json.loads(original_text)
+            redacted = redact_json_value(original)
+            if redacted != original:
+                _count_replacements(_strings(original), replacements)
+                path.write_text(json.dumps(redacted, indent=2, ensure_ascii=False) + "\n")
+                redacted_files.append(str(path))
+            continue
+        try:
+            frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+        except pd.errors.EmptyDataError:
+            unscannable_files.append(str(path))
+            continue
+        original_columns = list(frame.columns)
+        original_values = frame.to_numpy(copy=True)
+        frame.columns = [redact_text(str(column)) for column in frame.columns]
+        frame = frame.apply(lambda column: column.map(redact_text))
+        if original_columns != list(frame.columns) or not np.array_equal(
+            frame.to_numpy(), original_values
+        ):
+            _count_replacements(
+                [str(value) for value in original_columns]
+                + [str(value) for value in original_values.ravel()],
+                replacements,
+            )
+            frame.to_csv(path, index=False, lineterminator="\n")
+            redacted_files.append(str(path))
+    return {
+        "status": "warning" if unscannable_files else "passed",
+        "redacted_files": redacted_files,
+        "unscannable_files": unscannable_files,
+        "replacement_counts": replacements,
+        "pseudonym_policy": "sha256-derived labels with a versioned namespace; identical identifiers map identically across all reports",
+    }
+
+
+def _count_replacements(values, counts: dict[str, int]) -> None:
+    for value in values:
+        for name, pattern in PATTERNS.items():
+            counts[name] += len(pattern.findall(value))
 
 
 def _strings(value: Any):
@@ -133,6 +244,12 @@ def scan_report_tree(reports_dir: Path = Path("reports")) -> dict[str, Any]:
         "coverage": "All JSON and CSV files recursively under reports/; exact identifier patterns documented in docs/reproducibility.md.",
         "patterns": {name: pattern.pattern for name, pattern in PATTERNS.items()},
         "presentation_files": sorted(presentation),
+        "redaction_scope": {
+            "historical_reports": [str(path) for path in REDACTED_HISTORICAL_REPORTS],
+            "method": "Exact recognized identifier strings in JSON keys/values and CSV headers/cells are replaced with deterministic SHA-256-derived pseudonyms under a versioned namespace.",
+            "dataset_accessions_preserved": True,
+            "scientific_fields_preserved": True,
+        },
         "presentation_failures": presentation_failures,
         "retained_identifiers_outside_presentation": retained_outside_presentation,
         "unscannable_outside_presentation": unscannable_outside_presentation,

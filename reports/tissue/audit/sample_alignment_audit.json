@@ -31,29 +31,29 @@
     "n_unique_donors": 281,
     "n_paired_tumor_normal_donors": 16,
     "paired_donor_ids": [
-      "TCGA-A6-2675",
-      "TCGA-A6-2682",
-      "TCGA-A6-2684",
-      "TCGA-A6-2685",
-      "TCGA-A6-2686",
-      "TCGA-A6-5667",
-      "TCGA-AA-3655",
-      "TCGA-AA-3660",
-      "TCGA-AA-3663",
-      "TCGA-AA-3697",
-      "TCGA-AA-3712",
-      "TCGA-AA-3713",
-      "TCGA-AZ-6598",
-      "TCGA-AZ-6599",
-      "TCGA-AZ-6600",
-      "TCGA-AZ-6601"
+      "REDACTED-TCGA-2296913621a5",
+      "REDACTED-TCGA-2484233f0d16",
+      "REDACTED-TCGA-13df37eca660",
+      "REDACTED-TCGA-dd2dd7fb9977",
+      "REDACTED-TCGA-42da51f7f036",
+      "REDACTED-TCGA-787446e32afe",
+      "REDACTED-TCGA-5a2ae4090385",
+      "REDACTED-TCGA-b273600e85e7",
+      "REDACTED-TCGA-4ab8062176ee",
+      "REDACTED-TCGA-7cfd9ab53e89",
+      "REDACTED-TCGA-246ee60c791b",
+      "REDACTED-TCGA-29872c60fa75",
+      "REDACTED-TCGA-4f69f58f541f",
+      "REDACTED-TCGA-ca10fc5c4f5f",
+      "REDACTED-TCGA-057c8e843852",
+      "REDACTED-TCGA-71e783849f83"
     ],
     "n_donors_with_multiple_samples_same_label": 0,
     "n_rows_without_bcr_patient_barcode": 3,
     "sample_ids_without_bcr_patient_barcode": [
-      "TCGA-5M-AAT5-01",
-      "TCGA-5M-AATA-01",
-      "TCGA-F4-6857-01"
+      "REDACTED-TCGA-9fafe49ac6bc",
+      "REDACTED-TCGA-e0c07839c390",
+      "REDACTED-TCGA-01152e4c198d"
     ],
     "n_barcode_vs_sampleid_prefix_mismatches": 0,
     "n_prefixes_mapped_to_multiple_groups": 0,
@@ -70,7 +70,7 @@
     "sample_id_lengths": {
       "15": 297
     },
-    "note": "Xena sample IDs are sample-level (e.g. TCGA-AA-3517-01). Vial/portion/analyte (A/B, -01A-11D) information is already collapsed, so duplicate aliquots can not be distinguished further from these files."
+    "note": "Xena sample IDs are sample-level (e.g. REDACTED-TCGA-25dcb1789fff). Vial/portion/analyte (A/B, -01A-11D) information is already collapsed, so duplicate aliquots can not be distinguished further from these files."
   },
   "cv_partition_integrity": {
     "folds": [

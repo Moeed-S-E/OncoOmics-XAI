@@ -114,7 +114,7 @@
     "reading": "Pool keys share a mix number but are formed from several donors. Each pool sample has its own metadata and assay run. The underlying individuals cannot be matched."
   },
   "gse174302_vs_gse186607": {
-    "question": "Do the previously noted donors CRC-2384058 and CRC-2399129 appear in the plasma subseries of GSE186607?",
+    "question": "Do the previously noted donors REDACTED-PLASMA-df60a514520e and REDACTED-PLASMA-98aee42067d1 appear in the plasma subseries of GSE186607?",
     "answer": "No. Both appear in GSE211831 (tissue RNA-seq, subseries of GSE186607) only. Neither has a -pico, -me or -wgs record.",
     "confirmed_overlap_between_gse174302_and_plasma_subseries": 0,
     "7digit_keys_in_plasma_subseries": []

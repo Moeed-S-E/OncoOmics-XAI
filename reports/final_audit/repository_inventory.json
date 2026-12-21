@@ -8,7 +8,7 @@
     "GSE218999"
   ],
   "git": {
-    "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+    "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
     "detail": "Git commit resolved; working tree has uncommitted changes.",
     "status": "warning",
     "working_tree": "dirty"

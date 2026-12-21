@@ -12,7 +12,6 @@ from oncoomics.liquid_biopsy_ui import (
     render_cross_compartment_tab,
     render_liquid_biopsy_tab,
 )
-from oncoomics.portal.audit import generate_all
 from oncoomics.portal.pages import (
     render_about,
     render_biomarker_intelligence,
@@ -384,7 +383,6 @@ def render_pathways() -> None:
 
 
 def main() -> None:
-    generate_all()
     st.set_page_config(page_title="OncoOmics XAI: TCGA-COAD", layout="centered")
     sns.set_theme(style="ticks")
     st.markdown(CSS, unsafe_allow_html=True)

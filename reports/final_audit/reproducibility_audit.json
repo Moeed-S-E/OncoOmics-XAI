@@ -555,7 +555,7 @@
       },
       {
         "path": "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv",
-        "sha256": "932b3dfd38c8c3026f6680dea6838c7ff12b5900b5768d945c4e898456683faa",
+        "sha256": "01e50091d81612f4f83161bfb5ea7210436f6a592480ad8697674daee78f2f7b",
         "status": "passed"
       },
       {
@@ -630,12 +630,12 @@
       },
       {
         "path": "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
-        "sha256": "eb15ba87747e58ef354a4422baed796cd3e28b9851a5445587fa120f6cbf57b3",
+        "sha256": "e11bac3881c77f840ad17460dadd30aa6674c16ee07e4c70e51aa0d41487ebb7",
         "status": "passed"
       },
       {
         "path": "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv",
-        "sha256": "bc7aca7560b6d0e17fc6d8ca48e7ad7c677ce2a61fc7eea4c23038c83193d687",
+        "sha256": "da056f816aa0743d91432d7f52947f5333b9bdf8093c23ccf6a4a4e688ec55c8",
         "status": "passed"
       },
       {
@@ -645,7 +645,7 @@
       },
       {
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
-        "sha256": "7c44e749f7f756bc75c26cb362b071f810000b912a0d8a343f2a338921082ded",
+        "sha256": "58a5f3ad1c4b1f6a8911f21a87666abc25ee5140439637208727107de0bb1f63",
         "status": "passed"
       },
       {
@@ -660,7 +660,7 @@
       },
       {
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv",
-        "sha256": "b7d76b42ad5a6906fa3b5ac11d3d96187e9053084d381f4886baa1b8079c0443",
+        "sha256": "ea13d3645bd5a05b1eed45ec128cbd8a609411149b00fb99f18db125bd4ee17c",
         "status": "passed"
       },
       {
@@ -685,12 +685,12 @@
       },
       {
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv",
-        "sha256": "79ca48c46d9407093e1e0af3a778f60aed068e0326782b6576fc9900187f5018",
+        "sha256": "f5ae6311d1e3a9643690b4d215d163338c49beea4f4a227645c776ca4a6684f0",
         "status": "passed"
       },
       {
         "path": "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv",
-        "sha256": "1a02eed1f674d5ec61c1496792a08ccaab07a52a68ff2e56aaf7784d9d066000",
+        "sha256": "4c8b518bd4ad0a295837f869d0de265a7d920170b67905045b5ab70df0fbb7bf",
         "status": "passed"
       },
       {
@@ -765,17 +765,17 @@
       },
       {
         "path": "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv",
-        "sha256": "6f3d24d4a926df94ac82ad3e05e59234afe31a9dffadff4ac1a9cd1392861690",
+        "sha256": "2052ae565e125fc6ad9c710f26664bd78cb6218e961f5e076f239b7e8809fd82",
         "status": "passed"
       },
       {
         "path": "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
-        "sha256": "a06f8fbde6c11f92feb295983650a223b1a8deca8a451e603fa516d573893fbb",
+        "sha256": "11155ed9cba0bf0a81879f5b8cbccace9dcf79ba804625c1eac009f9bfb23d02",
         "status": "passed"
       },
       {
         "path": "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv",
-        "sha256": "9a8a73b3dd7a3f773dca086466eed18f3a1d944e0c1195e75ff1f03ed855ae3e",
+        "sha256": "f3ce50846deeced639786fca5b205c348ecfd15b76fcd3053a148461271304a5",
         "status": "passed"
       },
       {
@@ -785,7 +785,7 @@
       },
       {
         "path": "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
-        "sha256": "f3f29141b2e9a641258fe65a733e799158421c6be2579fb766a25e5ecb667fda",
+        "sha256": "0a8f48c2717e83bc78569616732046991175e9a6be974735632a8d597c44836f",
         "status": "passed"
       },
       {
@@ -950,7 +950,7 @@
       },
       {
         "path": "reports/tissue/audit/oof_predictions.csv",
-        "sha256": "83df5cfd1864b07b283fb274e9f838c478dac09a02282a962dddfc9f4c85c242",
+        "sha256": "42aad591ac6db99741456b2455020f2141501cf4511dba46516708564fe04aba",
         "status": "passed"
       },
       {
@@ -970,7 +970,7 @@
       },
       {
         "path": "reports/tissue/audit/sample_alignment_audit.json",
-        "sha256": "3f9598b4f5b61522861da4ca2ef470ea87a4d9fec4e9fd455b0112a938660ef1",
+        "sha256": "e64476d96dbce1b86622ed17f22b908d62e0e7869a065c82b9f08a18724b6262",
         "status": "passed"
       },
       {
@@ -1065,7 +1065,7 @@
       }
     ],
     "repository": {
-      "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+      "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
       "python_version": "3.12.12",
       "status": "warning",
       "working_tree": "dirty"
@@ -1073,7 +1073,7 @@
     "schema_version": "1.1"
   },
   "execution_metadata": {
-    "generated_at_utc": "2026-12-21T13:07:22.715886+00:00",
+    "generated_at_utc": "2026-12-21T14:15:00.909059+00:00",
     "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
     "python_executable": "/home/moeed/Projects/bravo/.venv/bin/python3"
   }

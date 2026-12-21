@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from oncoomics.portal import audit
 from oncoomics.portal.audit import (
@@ -23,7 +24,31 @@ from oncoomics.portal.audit import (
     verify_provenance_checksums,
 )
 from oncoomics.portal.pages import read_csv, read_json
-from oncoomics.portal.privacy import PRESENTATION_FILES, scan_report_tree
+from oncoomics.portal.privacy import (
+    PRESENTATION_FILES,
+    REDACTED_HISTORICAL_REPORTS,
+    pseudonym_for,
+    redact_json_value,
+    redact_structured_reports,
+    redact_text,
+    scan_report_tree,
+)
+
+HISTORICAL_ID_REPORTS = (
+    "reports/tissue/audit/oof_predictions.csv",
+    "reports/tissue/audit/sample_alignment_audit.json",
+    "reports/liquid_biopsy/cfdna/audit/gse124600_sample_table.csv",
+    "reports/liquid_biopsy/cfrna/audit/metadata_audit.json",
+    "reports/liquid_biopsy/cfrna/audit/sample_metadata.csv",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/cohort_independence_audit.json",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/external_predictions.csv",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/overlap_by_sample.csv",
+    "reports/liquid_biopsy/cfrna/external_validation/gse186587/sample_metadata.csv",
+    "reports/liquid_biopsy/gse186607/gse186607_donor_modality_matrix.csv",
+    "reports/liquid_biopsy/gse186607/gse186607_feasibility_summary.json",
+    "reports/liquid_biopsy/gse186607/gse186607_sample_matching.csv",
+    "reports/liquid_biopsy/multiomics/cohort_alignment_audit.json",
+)
 
 
 def test_portal_missing_artifact_loading_is_safe():
@@ -53,11 +78,18 @@ def test_privacy_scan_covers_presentation_artifacts():
     report = scan_report_tree()
     assert len(report["scanned_files"]) >= 100
     assert report["presentation_failures"] == []
-    assert len(report["retained_identifiers_outside_presentation"]) == 13
+    assert report["retained_identifiers_outside_presentation"] == []
     assert len(report["unscannable_outside_presentation"]) == 1
-    assert not any(
-        item["path"] in {str(path) for path in PRESENTATION_FILES}
-        for item in report["retained_identifiers_outside_presentation"]
+    assert {
+        item["path"] for item in report["scanned_files"]
+    } >= {str(path) for path in REDACTED_HISTORICAL_REPORTS}
+    assert set(report["redaction_scope"]["historical_reports"]) == {
+        str(path) for path in HISTORICAL_ID_REPORTS
+    }
+    assert all(
+        not any(item["identifier_counts"].values())
+        for item in report["scanned_files"]
+        if item["identifier_counts"] is not None
     )
     validation = portal_data_validation()
     assert any(item["status"] == "not_run" for item in validation["checks"])
@@ -118,6 +150,53 @@ def test_redaction_preserves_scientific_example_values():
         "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv"
     )
     pd.testing.assert_frame_equal(current_csv, baseline_csv)
+
+
+def test_redacted_historical_reports_preserve_all_non_identifier_values():
+    for path in HISTORICAL_ID_REPORTS:
+        original = subprocess.run(
+            ["git", "show", f"HEAD:{path}"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        if path.endswith(".json"):
+            expected = redact_json_value(json.loads(original))
+            actual = json.loads(Path(path).read_text())
+            assert actual == expected, path
+        else:
+            expected = pd.read_csv(StringIO(original), dtype=str, keep_default_na=False)
+            expected.columns = [redact_text(str(column)) for column in expected.columns]
+            expected = expected.apply(lambda column: column.map(redact_text))
+            actual = pd.read_csv(path, dtype=str, keep_default_na=False)
+            pd.testing.assert_frame_equal(actual, expected, check_dtype=False, obj=path)
+
+
+def test_pseudonyms_are_stable_across_related_structured_reports(tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    sample = "GSM1234567"
+    (reports / "metadata.json").write_text(json.dumps({
+        "dataset": "GSE186587",
+        "sample_id": sample,
+        "probability": 0.75,
+    }))
+    pd.DataFrame([{
+        "gsm": sample,
+        "dataset": "GSE186587",
+        "prediction": 1,
+        "probability": 0.75,
+    }]).to_csv(reports / "predictions.csv", index=False)
+    result = redact_structured_reports(reports)
+    metadata = json.loads((reports / "metadata.json").read_text())
+    predictions = pd.read_csv(reports / "predictions.csv", dtype=str)
+    label = pseudonym_for(sample)
+    assert result["status"] == "passed"
+    assert metadata["sample_id"] == predictions.loc[0, "gsm"] == label
+    assert metadata["dataset"] == predictions.loc[0, "dataset"] == "GSE186587"
+    assert metadata["probability"] == 0.75
+    assert len(predictions) == 1
+    assert not scan_report_tree(reports)["retained_identifiers_outside_presentation"]
 
 
 def test_portal_validation_detects_missing_artifacts(tmp_path):
@@ -199,6 +278,57 @@ def test_failed_checks_are_reflected_in_final_status():
     assert status["remaining_failures"] == report["remaining_failures"]
 
 
+@pytest.mark.parametrize(
+    ("statuses", "expected"),
+    [
+        ([], "not_run"),
+        (["passed"], "passed"),
+        (["not_applicable"], "not_applicable"),
+        (["passed", "not_applicable"], "passed"),
+        (["passed", "not_run", "not_applicable"], "not_run"),
+        (["passed", "warning", "not_run"], "warning"),
+        (["passed", "warning", "failed", "not_run"], "failed"),
+    ],
+)
+def test_audit_status_aggregation_precedence(statuses, expected):
+    checks = [
+        {
+            "name": f"check-{index}",
+            "status": status,
+            "detail": status,
+            **({"evidence": {"observed": True}} if status == "passed" else {}),
+        }
+        for index, status in enumerate(statuses)
+    ]
+    assert audit._overall_status(checks) == expected
+    assert audit._readiness(checks)["status"] == expected
+    end_to_end = end_to_end_audit(
+        {
+            "checks": checks,
+            "required_artifacts": [],
+            "privacy_scan": {"status": "passed"},
+        },
+        [],
+        [],
+    )
+    expected_end_to_end = (
+        "failed" if "failed" in statuses
+        else "warning" if "warning" in statuses
+        else "not_run"
+    )
+    assert end_to_end["status"] == expected_end_to_end
+
+
+def test_passed_checks_without_evidence_are_not_run():
+    unsupported_pass = {"name": "unsupported", "status": "passed", "detail": "No evidence"}
+    assert audit._overall_status([unsupported_pass]) == "not_run"
+    readiness = audit._readiness([unsupported_pass])
+    assert readiness["status"] == "not_run"
+    assert readiness["not_run"][0]["name"] == "unsupported"
+    with pytest.raises(ValueError, match="supporting evidence"):
+        audit.check("unsupported", "passed", "No evidence")
+
+
 def test_missing_git_metadata_is_reported_honestly(tmp_path, monkeypatch):
     def missing_git(*args, **kwargs):
         return subprocess.CompletedProcess(args[0], 128, stdout="", stderr="not a repository")
@@ -223,12 +353,25 @@ def test_existing_portal_pages_load_required_reports():
         assert loader(path) is not None, path
 
 
-def test_streamlit_portal_pages_render_without_exceptions():
+def test_streamlit_portal_pages_load_audit_without_regenerating_it():
     from streamlit.testing.v1 import AppTest
 
+    audit_paths = sorted(Path("reports/final_audit").glob("*.json"))
+    before = {
+        path: (path.stat().st_mtime_ns, path.read_bytes())
+        for path in audit_paths
+    }
     app = AppTest.from_file(Path(__file__).parent.parent / "app.py", default_timeout=120).run()
     assert not app.exception
     assert len(app.tabs) == 7
+    assert any(metric.label == "Audit status" for metric in app.metric)
+    assert any("Audit generated at " in caption.value for caption in app.caption)
+    after = {
+        path: (path.stat().st_mtime_ns, path.read_bytes())
+        for path in audit_paths
+    }
+    assert after == before
+    assert "generate_all" not in Path("app.py").read_text()
 
 
 def test_historical_research_metrics_are_unchanged():

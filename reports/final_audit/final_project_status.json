@@ -10,7 +10,7 @@
     "GSE218999"
   ],
   "git": {
-    "commit": "9954a3af899a4eb6be5bf06bbf0124cd1e95cb6e",
+    "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
     "detail": "Git commit resolved; working tree has uncommitted changes.",
     "status": "warning",
     "working_tree": "dirty"
@@ -28,10 +28,525 @@
     "detail": "No serialized model artifacts found in models/, artifacts/, reports/, data/processed/ or data/interim/.",
     "status": "warning"
   },
+  "not_applicable": [
+    {
+      "detail": "No model was retrained in this remediation.",
+      "name": "model training"
+    }
+  ],
   "not_run": [
     {
       "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
       "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    },
+    {
+      "detail": "Raw data were not re-downloaded or reprocessed.",
+      "name": "raw data and provenance"
+    },
+    {
+      "detail": "Existing alignment results were not recomputed in this remediation.",
+      "name": "data alignment"
+    },
+    {
+      "detail": "Historical preprocessing was not rerun.",
+      "name": "modality preprocessing"
+    },
+    {
+      "detail": "Historical feature selection was not rerun.",
+      "name": "feature selection"
+    },
+    {
+      "detail": "Historical metrics were not recomputed in this remediation.",
+      "name": "evaluation"
+    },
+    {
+      "detail": "Scientific attribution values were preserved; no explainability run was performed.",
+      "name": "explainability"
+    },
+    {
+      "detail": "Historical biomarker evidence was not recomputed.",
+      "name": "biomarker evidence"
+    }
+  ],
+  "passed_checks": [
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "sample_normal",
+          "sample_tumor"
+        ],
+        "kind": "json",
+        "path": "reports/shap_patient_examples.json",
+        "row_count": null
+      },
+      "name": "reports/shap_patient_examples.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "feature",
+          "folds_selected",
+          "mean_abs_shap",
+          "mean_signed_shap",
+          "modality"
+        ],
+        "kind": "csv",
+        "path": "reports/shap_biomarker_rankings.csv",
+        "row_count": 580
+      },
+      "name": "reports/shap_biomarker_rankings.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "model",
+          "oof_confusion_matrix",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "json",
+        "path": "reports/multimodal_pytorch_summary.json",
+        "row_count": null
+      },
+      "name": "reports/multimodal_pytorch_summary.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "mean_f1",
+          "mean_pr_auc",
+          "mean_roc_auc",
+          "mean_sens_at_95_spec",
+          "mean_specificity",
+          "modality",
+          "model",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "oof_specificity",
+          "std_roc_auc"
+        ],
+        "kind": "csv",
+        "path": "reports/tabular_benchmark_summary.csv",
+        "row_count": 9
+      },
+      "name": "reports/tabular_benchmark_summary.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "roc_auc",
+          "sensitivity",
+          "specificity",
+          "task",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/external_validation_gse39582.csv",
+        "row_count": 6
+      },
+      "name": "reports/external_validation_gse39582.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "model",
+          "n_neg",
+          "n_pos",
+          "oof_f1",
+          "oof_pr_auc",
+          "oof_roc_auc",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/clinical_stress_test.csv",
+        "row_count": 4
+      },
+      "name": "reports/clinical_stress_test.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "Adjusted P-value",
+          "Combined Score",
+          "Gene_set",
+          "Genes",
+          "Odds Ratio",
+          "Old Adjusted P-value",
+          "Old P-value",
+          "Overlap",
+          "P-value",
+          "Term",
+          "biomarker_source",
+          "gene_set_library"
+        ],
+        "kind": "csv",
+        "path": "reports/gseapy_pathways.csv",
+        "row_count": 2830
+      },
+      "name": "reports/gseapy_pathways.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "brier_score",
+          "feature_set",
+          "model",
+          "n_neg",
+          "n_pos",
+          "n_samples",
+          "pr_auc",
+          "roc_auc",
+          "roc_auc_ci_high",
+          "roc_auc_ci_low",
+          "sens_at_90_spec",
+          "sens_at_95_spec",
+          "task"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
+        "row_count": 24
+      },
+      "name": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "all_patients",
+          "calibration_summary",
+          "cohort_caveats",
+          "mean_entropy_correct",
+          "mean_entropy_incorrect",
+          "model",
+          "outcome_counts",
+          "patient_examples"
+        ],
+        "kind": "json",
+        "path": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+        "row_count": null
+      },
+      "name": "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "confidence_margin",
+          "disease",
+          "entropy_bits",
+          "oof_fold",
+          "outcome_group",
+          "pred_label",
+          "pred_prob",
+          "sample_id",
+          "y_true"
+        ],
+        "kind": "csv",
+        "path": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+        "row_count": 100
+      },
+      "name": "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "blocked_or_unavailable",
+          "candidate_counts_by_modality",
+          "candidate_counts_by_status",
+          "candidates",
+          "eligible_source_datasets",
+          "n_candidates",
+          "n_unique_biomarker_ids",
+          "schema_version"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/candidate_discovery_report.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/candidate_discovery_report.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "category_rules",
+          "method",
+          "rankings",
+          "schema_version",
+          "sensitivity_analysis"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/biomarker_ranking_report.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/biomarker_ranking_report.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "cohort_caveats",
+          "model",
+          "n_redacted_representative_examples",
+          "out_of_distribution_warning",
+          "outcome_counts",
+          "patient_level_capabilities",
+          "restrictions",
+          "sample_identifiers_exposed",
+          "schema_version",
+          "state"
+        ],
+        "kind": "json",
+        "path": "reports/biomarker_intelligence/patient_explanation_audit.json",
+        "row_count": null
+      },
+      "name": "reports/biomarker_intelligence/patient_explanation_audit.json"
+    },
+    {
+      "detail": "Required structure and fields are present.",
+      "evidence": {
+        "fields": [
+          "balanced_accuracy",
+          "brier",
+          "evaluation",
+          "f1",
+          "fn",
+          "fp",
+          "modality",
+          "model",
+          "n_neg",
+          "n_pos",
+          "pr_auc",
+          "precision",
+          "recall",
+          "roc_auc",
+          "seed",
+          "sensitivity",
+          "specificity",
+          "tn",
+          "tp"
+        ],
+        "kind": "csv",
+        "path": "reports/tissue/audit/model_evaluation_metrics.csv",
+        "row_count": 27
+      },
+      "name": "reports/tissue/audit/model_evaluation_metrics.csv"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "2026.11.0",
+        "requested": "fastparquet>=2026.11.0"
+      },
+      "name": "fastparquet"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "2.0.4",
+        "requested": "geoparse>=2.0.4"
+      },
+      "name": "geoparse"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "1.3.2",
+        "requested": "gseapy>=1.3.2"
+      },
+      "name": "gseapy"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "7.4.0",
+        "requested": "ipykernel>=7.4.0"
+      },
+      "name": "ipykernel"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "4.7.0",
+        "requested": "lightgbm>=4.7.0"
+      },
+      "name": "lightgbm"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "3.11.2",
+        "requested": "matplotlib>=3.11.2"
+      },
+      "name": "matplotlib"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "26.0.1",
+        "requested": "pyarrow>=26.0.1"
+      },
+      "name": "pyarrow"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "6.0.5",
+        "requested": "pyyaml>=6.0"
+      },
+      "name": "pyyaml"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "1.10.0",
+        "requested": "scikit-learn>=1.10.0"
+      },
+      "name": "scikit-learn"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "0.13.2",
+        "requested": "seaborn>=0.13.2"
+      },
+      "name": "seaborn"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "0.54.1",
+        "requested": "shap>=0.54.1"
+      },
+      "name": "shap"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "1.17.0",
+        "requested": "six>=1.17.0"
+      },
+      "name": "six"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "1.68.0",
+        "requested": "streamlit>=1.68.0"
+      },
+      "name": "streamlit"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "2.15.0+cpu",
+        "requested": "torch>=2.15.0"
+      },
+      "name": "torch"
+    },
+    {
+      "detail": "Installed distribution found.",
+      "evidence": {
+        "installed_version": "3.4.1",
+        "requested": "xgboost-cpu>=3.4.1"
+      },
+      "name": "xgboost-cpu"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "1d5c4dc4bbb49c36bb551b5870b8873471289ad7b96e2ec2acb7267d1b3458ee"
+      },
+      "name": "tissue_shap"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "5698689c8a1e718c001317e65d9b960f181e90f5de4d8ec4b7ba9af0976e1c91"
+      },
+      "name": "tissue_patient_examples"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "0f4f2ab974e0f71bee4c8f5e23ae0ddb514f130f1ae0ec63bc303a364b176abb"
+      },
+      "name": "tissue_model_metrics"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "bace447f4af5b3855d39c546ee5e44f5ff44d8d245ae4aca475cc91da1c81620"
+      },
+      "name": "plasma_benchmark"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "3c9f326684c34989a9534711cc35fdb72eaec05d48f253fc4b0ad4c8645a3b4a"
+      },
+      "name": "plasma_patient_explanations"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "5df989abed3a43c3c472001abb81f1edef7b5174e3c034673973cdc9c80d62f7"
+      },
+      "name": "plasma_uncertainty"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "7ea9a896c5b9d4e9e9aaba77695ec906d591161c4b781b2f5a8190110bc1d914"
+      },
+      "name": "cfdna_5mc_audit"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "7be2b4968125039bc656822c18293fdf389c2631c8a4b9bcdb5b1e4d5e278eee"
+      },
+      "name": "cfdna_5hmc_blocker"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "f94f37d637bafaf2517348657b666b57852f0ee93a437778f09b3d781538c278"
+      },
+      "name": "biomarker_intelligence"
+    },
+    {
+      "detail": "Recorded SHA-256 matches the current file.",
+      "evidence": {
+        "sha256": "e49d7645a01ea85b0837f740d8366ebf5941c6c69da88a4f9faa730a9da4c545"
+      },
+      "name": "plasma_multiomics"
     }
   ],
   "portal_status": "report_exploration",
@@ -42,7 +557,7 @@
   "schema_version": "1.1",
   "warnings": [
     {
-      "detail": "13 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
+      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
       "name": "presentation privacy scan"
     },
     {
