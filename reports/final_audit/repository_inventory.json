@@ -8,8 +8,21 @@
     "GSE218999"
   ],
   "git": {
-    "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
-    "detail": "Git commit resolved; working tree has uncommitted changes.",
+    "branch": "cleanup/phase-07-post-merge",
+    "commit": "045ff0879daff68254074a38f382fe0cfdef03c9",
+    "detail": "Git commit resolved; 8 path(s) differ from that commit. This is not a clean-checkout result. Commit or stash, then regenerate.",
+    "dirty_paths": [
+      "docs/limitations.md",
+      "docs/phase_reports/phase_07_portal_reproducibility.md",
+      "docs/reproducibility.md",
+      "docs/status.md",
+      "src/oncoomics/portal/audit.py",
+      "src/oncoomics/portal/privacy.py",
+      "tests/test_portal.py",
+      "docs/phase_reports/phase_07_post_merge_cleanup.md"
+    ],
+    "excluded_from_dirty_check": "reports/final_audit",
+    "reproducible_from_clean_checkout": false,
     "status": "warning",
     "working_tree": "dirty"
   },

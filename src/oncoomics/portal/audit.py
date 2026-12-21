@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 from packaging.requirements import Requirement
 
-from .privacy import scan_report_tree
+from .privacy import scan_report_tree, scan_text_tree
 
 OUT = Path("reports/final_audit")
 ROOT = Path(".")
@@ -134,56 +134,66 @@ def sha256(path: Path) -> str | None:
     return digest.hexdigest()
 
 
-def git_metadata(root: Path = ROOT) -> dict[str, Any]:
+def _git(root: Path, *args: str) -> str | None:
     try:
         result = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-    except OSError as exc:
-        return {
-            "status": "warning",
-            "commit": None,
-            "working_tree": "unavailable",
-            "detail": f"Git metadata unavailable: {type(exc).__name__}",
-        }
-    if result.returncode != 0 or not result.stdout.strip():
-        return {
-            "status": "warning",
-            "commit": None,
-            "working_tree": "unavailable",
-            "detail": "Git commit could not be resolved from this working directory.",
-        }
-    try:
-        working_tree_result = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
+            ["git", *args], cwd=root, check=False, capture_output=True, text=True
         )
     except OSError:
-        working_tree_result = None
-    if working_tree_result is None or working_tree_result.returncode != 0:
-        working_tree = "unavailable"
-        status = "warning"
-        detail = "Git commit resolved, but working-tree state could not be checked."
-    else:
-        working_tree = "dirty" if working_tree_result.stdout.strip() else "clean"
-        status = "warning" if working_tree == "dirty" else "passed"
-        detail = (
-            "Git commit resolved; working tree has uncommitted changes."
-            if working_tree == "dirty"
-            else "Git commit resolved; working tree is clean."
-        )
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def git_metadata(root: Path = ROOT, output_dir: Path = OUT) -> dict[str, Any]:
+    """Resolve the commit, branch and working-tree state the audit runs against.
+
+    The audit output directory is excluded from the dirty check, because
+    regenerating the audit always rewrites it. The exclusion is recorded.
+    """
+    commit = (_git(root, "rev-parse", "HEAD") or "").strip()
+    try:
+        output_dir = (root / output_dir).resolve().relative_to(root.resolve())
+    except ValueError:
+        pass  # output outside the repository cannot dirty it
+    if not commit:
+        return {
+            "status": "warning",
+            "commit": None,
+            "branch": None,
+            "working_tree": "unavailable",
+            "dirty_paths": None,
+            "excluded_from_dirty_check": str(output_dir),
+            "reproducible_from_clean_checkout": False,
+            "detail": "Git commit could not be resolved from this working directory.",
+        }
+    branch = (_git(root, "rev-parse", "--abbrev-ref", "HEAD") or "").strip() or None
+    pathspec = ["."] if output_dir.is_absolute() else [".", f":(exclude){output_dir.as_posix()}"]
+    porcelain = _git(root, "status", "--porcelain", "--", *pathspec)
+    base = {
+        "commit": commit,
+        "branch": branch,
+        "excluded_from_dirty_check": str(output_dir),
+    }
+    if porcelain is None:
+        return {
+            **base, "status": "warning", "working_tree": "unavailable",
+            "dirty_paths": None, "reproducible_from_clean_checkout": False,
+            "detail": "Git commit resolved, but working-tree state could not be checked.",
+        }
+    dirty = [line[3:] for line in porcelain.splitlines() if line.strip()]
+    if dirty:
+        return {
+            **base, "status": "warning", "working_tree": "dirty",
+            "dirty_paths": dirty, "reproducible_from_clean_checkout": False,
+            "detail": (
+                f"Git commit resolved; {len(dirty)} path(s) differ from that commit. "
+                "This is not a clean-checkout result. Commit or stash, then regenerate."
+            ),
+        }
     return {
-        "status": status,
-        "commit": result.stdout.strip(),
-        "working_tree": working_tree,
-        "detail": detail,
+        **base, "status": "passed", "working_tree": "clean", "dirty_paths": [],
+        "reproducible_from_clean_checkout": True,
+        "detail": "Git commit resolved; working tree is clean (audit output directory excluded).",
     }
 
 
@@ -509,8 +519,10 @@ def reproducibility_manifest(root: Path = ROOT) -> dict[str, Any]:
         "repository": {
             "status": git["status"],
             "commit": git["commit"],
+            "branch": git["branch"],
             "working_tree": git["working_tree"],
-            "python_version": platform.python_version(),
+            "dirty_paths": git["dirty_paths"],
+            "reproducible_from_clean_checkout": git["reproducible_from_clean_checkout"],
         },
         "dependencies": deps,
         "configuration_hashes": config_hashes,
@@ -522,12 +534,13 @@ def reproducibility_manifest(root: Path = ROOT) -> dict[str, Any]:
         "available_model_artifacts": model_info,
         "preprocessing_artifacts": preprocessing,
         "report_references": reports,
-        "privacy": "No raw patient-level identifiers or personal metadata are included.",
+        "privacy": "See reports/final_audit/portal_data_validation.json (privacy_scan) for the derived scan result.",
     }
     return {
         "deterministic_provenance": deterministic,
         "execution_metadata": {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "python_version": platform.python_version(),
             "python_executable": sys.executable,
             "platform": platform.platform(),
         },
@@ -645,6 +658,7 @@ def _readiness(checks: list[dict[str, Any]]) -> dict[str, Any]:
 def portal_data_validation(
     root: Path = ROOT,
     privacy: dict[str, Any] | None = None,
+    text_scan: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     artifact_checks = artifact_validation_checks(root)
     privacy = privacy if privacy is not None else scan_report_tree(root / "reports")
@@ -674,15 +688,42 @@ def portal_data_validation(
         check(
             f"identifier scan: {item['path']}",
             "not_run",
-            f"Structured artifact could not be parsed: {item['error']}",
+            f"Structured artifact could not be parsed (not_scanned): {item['error']}",
         )
         for item in privacy["unscannable_outside_presentation"]
     )
+    for item in privacy.get("empty_files", []):
+        if item["expected_empty_verified"]:
+            checks.append(check(
+                f"empty artifact: {item['path']}",
+                "passed",
+                "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+                evidence={"bytes": item["bytes"], **item["expected_empty_evidence"]},
+            ))
+        else:
+            checks.append(check(
+                f"empty artifact: {item['path']}",
+                "warning",
+                "File is empty and no upstream summary confirms that an empty result is expected.",
+            ))
+    text_scan = text_scan if text_scan is not None else scan_text_tree(root)
+    if text_scan["status"] == "passed":
+        checks.append(check(
+            "documentation and portal source identifier scan", "passed",
+            "No known identifiers found in scanned text.",
+            evidence={"scanned_files": text_scan["scanned_files"]},
+        ))
+    else:
+        checks.append(check(
+            "documentation and portal source identifier scan", "warning",
+            f"{len(text_scan['files_with_identifiers'])} text file(s) cite known public identifiers; {len(text_scan['not_scanned'])} could not be read. Not rendered by the portal.",
+        ))
     return {
         **_readiness(checks),
         "checks": checks,
         "required_artifacts": artifact_checks,
         "privacy_scan": privacy,
+        "text_scan": text_scan,
         "metric_provenance": {
             "tissue_model_metrics": "reports/tissue/audit/model_evaluation_metrics.csv",
             "liquid_biopsy_benchmark": "reports/liquid_biopsy/benchmarks/gse174302_cfrna_benchmark.csv",
@@ -785,7 +826,7 @@ def write_json(name: str, value: dict[str, Any], out: Path = OUT) -> None:
 def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
     out = OUT if out is None else out
     deps = declared_dependencies(root / "pyproject.toml")
-    git = git_metadata(root)
+    git = git_metadata(root, out)
     inventory = repository_inventory(deps, root)
     manifest = reproducibility_manifest(root)
     provenance = artifact_provenance(root)
@@ -810,7 +851,7 @@ def generate_all(root: Path = ROOT, out: Path | None = None) -> dict[str, Any]:
         "git metadata",
         git["status"],
         git["detail"],
-        evidence={"commit": git["commit"], "working_tree": git["working_tree"]} if git["status"] == "passed" else None,
+        evidence={"commit": git["commit"], "branch": git["branch"], "working_tree": git["working_tree"]} if git["status"] == "passed" else None,
         commit=git["commit"],
     )
     model_info = model_artifacts(root)

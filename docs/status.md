@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-21 (separate portal branch).
+Last updated: 2026-12-21 (Phase 07 post-merge cleanup, branch `cleanup/phase-07-post-merge`).
 
 OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset detail is in [`dataset_registry.md`](dataset_registry.md). `configs/datasets.yaml` and `configs/liquid_biopsy.yaml` carry the same status values.
 
@@ -20,7 +20,11 @@ OncoOmics XAI is a research prototype, not a clinical diagnostic device. Dataset
 
 ## 1. Current milestone
 
-The biomarker intelligence and portal work is present on its separate branch. Phase 05 plasma multiomics integration is tagged `v0.6.0-phase-05`; Phase 06 biomarker intelligence is tagged `v0.8.0-phase-06`. Phase 04 (`GSE124600` 5mC and `GSE263030` 5hmC) is tagged `v0.6.0-phase-04`; earlier phases retain their historical tags.
+Phase 07 (report-only portal, privacy audit and reproducibility audit) is **merged into `main`**. `main` contains `9954a3a` (portal), `e29e10a` and `045ff08` (privacy and audit remediation) as a linear fast-forward history with no merge commit. Branches `phase-07/portal-reproducibility`, `remediation/phase-07-privacy-audit` and `remediation/phase-07-distributed-privacy` are all ancestors of `main`.
+
+Tags follow the phase order except for one duplicate and one gap: Phase 04 is `v0.6.0-phase-04`, Phase 05 is also `v0.6.0-phase-05` (no `v0.7.0` exists), Phase 06 is `v0.8.0-phase-06`. `v0.9.0-phase-07` points at `9954a3a`, which is two commits *before* the Phase 07 remediation (`e29e10a`, `045ff08`), so that tag does not contain the final privacy and audit work. `pyproject.toml` still says `0.1.0`. No tag was changed. See [`phase_reports/phase_07_post_merge_cleanup.md`](phase_reports/phase_07_post_merge_cleanup.md) for the correction plan.
+
+Terms used in this project, which are not interchangeable: *implemented* (code exists), *audited* (reviewed against stated checks), *tested* (a pytest test passes), *reproduced* (a result was regenerated and matched), *externally validated* (independent cohort under a stated protocol), *blocked*, *deferred*, and *not yet verified*. Phase 07 is implemented, audited and tested. Historical scientific results were not reproduced by Phase 07, and nothing in this project is clinically validated.
 
 ## 2. Tissue engine
 
@@ -97,17 +101,18 @@ Tissue pipeline, benchmarks, SHAP and enrichment; Phase 01 tissue audit; Phase 0
 
 Review of Phase 03, then a cfRNA cohort with CRC and controls from several hospitals and a documented patient identifier. Without one, `GSE174302` cannot move beyond `internally_evaluated`.
 
-Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) not in `main`. It is outside Phase 0 scope and was not merged here.
+Open point: branch `feat/v2-phase7-portal-reproducibility` holds one commit (`75417d4`) that is still not in `main` (verified 2026-12-21). It is superseded by `phase-07/portal-reproducibility` and was not merged.
 
 ## 10. Portal privacy and reproducibility remediation
 
-The final remediation is on branch `remediation/phase-07-distributed-privacy`.
+The final remediation (`remediation/phase-07-distributed-privacy`, commit `045ff08`) is merged into `main`.
 All 13 historical JSON/CSV reports previously identified with sample
 identifiers have been pseudonymized using deterministic labels, consistently
 across files. Row counts, labels, predictions, probabilities, fold assignments,
 metrics and other scientific values were preserved. A recursive scan of 129
-parseable structured reports now finds zero known identifiers. One empty CSV
-cannot be parsed; its check is `not_run`, not passed. Scan exclusions and file
+structured reports finds zero known identifiers in the 128 non-empty files. One
+CSV is empty; the post-merge cleanup now classifies it as `empty` and confirms
+it against its upstream summary (see below). It is not counted as a clean parse. Scan exclusions and file
 coverage are documented in [`reproducibility.md`](reproducibility.md).
 
 Audit status uses evidence-based precedence: `failed`, `warning`, `not_run`,
@@ -124,3 +129,7 @@ interface. The portal and this remediation make no independent clinical or
 plasma validation claim and do not change historical scientific metrics. See
 [`phase_reports/phase_07_portal_reproducibility.md`](phase_reports/phase_07_portal_reproducibility.md)
 for exact checks, test results and limitations.
+
+## 11. Phase 07 post-merge cleanup
+
+Branch `cleanup/phase-07-post-merge`, based on `main` at `045ff08`. The audit now records the branch, commit, dirty paths and a `reproducible_from_clean_checkout` flag, and keeps the Python version and timestamp in execution metadata. The privacy scan separates `passed`, `empty`, `not_scanned` and `failed`. `tissue_plasma_shared_pathways.csv` is an intentionally empty result (`shared_sig_pathways_count = 0`), confirmed from `pathway_convergence_summary.json` instead of assumed. Documentation and portal source are scanned separately and report public cohort identifiers as warnings. Details: [`phase_reports/phase_07_post_merge_cleanup.md`](phase_reports/phase_07_post_merge_cleanup.md).

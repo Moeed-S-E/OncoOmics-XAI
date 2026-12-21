@@ -2,7 +2,15 @@
 
 ## Scope and branch
 
-This final remediation is on the separate branch
+> **Post-merge note (2026-12-21).** This remediation was merged into `main`
+> as `045ff08` (fast-forward). The statements below describe the state at
+> remediation time. Where later verification changed a claim, see
+> [`phase_07_post_merge_cleanup.md`](phase_07_post_merge_cleanup.md). In
+> particular, the "empty CSV is `not_run`" result is superseded: it is now
+> classified `empty` and confirmed against its summary, and `v0.9.0-phase-07`
+> predates this remediation.
+
+This final remediation was developed on branch
 `remediation/phase-07-distributed-privacy`, based on commit
 `e29e10aa1fa8376f00088841b19fcff0afe95051`. No models were retrained,
 features reselected, metrics changed, reports removed, or clinical claims
@@ -125,13 +133,14 @@ metric files. No environment-related failures prevented execution.
 
 ## Review state
 
-Branch: `remediation/phase-07-distributed-privacy`
+At remediation time the worktree was uncommitted. It was later committed as
+`045ff08` and merged into `main`. The 239-test result above is historical
+reported evidence. It was independently re-run during the post-merge cleanup
+and reproduced (239 passed on `045ff08`). See the cleanup report.
 
-The worktree is intentionally uncommitted for review. No commit, merge, push,
-or tag was created.
+## Release readiness (post-merge assessment)
 
-Recommended commit message:
-
-```text
-fix: pseudonymize distributed reports and gate audit generation
-```
+Phase 07 is **implemented, audited and tested**. It is not externally
+validated and makes no clinical claim. Release readiness is
+`READY_WITH_WARNINGS`; the reasons, remaining warnings and tag problems are in
+[`phase_07_post_merge_cleanup.md`](phase_07_post_merge_cleanup.md).

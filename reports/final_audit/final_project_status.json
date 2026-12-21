@@ -10,8 +10,21 @@
     "GSE218999"
   ],
   "git": {
-    "commit": "e29e10aa1fa8376f00088841b19fcff0afe95051",
-    "detail": "Git commit resolved; working tree has uncommitted changes.",
+    "branch": "cleanup/phase-07-post-merge",
+    "commit": "045ff0879daff68254074a38f382fe0cfdef03c9",
+    "detail": "Git commit resolved; 8 path(s) differ from that commit. This is not a clean-checkout result. Commit or stash, then regenerate.",
+    "dirty_paths": [
+      "docs/limitations.md",
+      "docs/phase_reports/phase_07_portal_reproducibility.md",
+      "docs/reproducibility.md",
+      "docs/status.md",
+      "src/oncoomics/portal/audit.py",
+      "src/oncoomics/portal/privacy.py",
+      "tests/test_portal.py",
+      "docs/phase_reports/phase_07_post_merge_cleanup.md"
+    ],
+    "excluded_from_dirty_check": "reports/final_audit",
+    "reproducible_from_clean_checkout": false,
     "status": "warning",
     "working_tree": "dirty"
   },
@@ -35,10 +48,6 @@
     }
   ],
   "not_run": [
-    {
-      "detail": "Structured artifact could not be parsed: EmptyDataError: No columns to parse from file",
-      "name": "identifier scan: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
-    },
     {
       "detail": "Raw data were not re-downloaded or reprocessed.",
       "name": "raw data and provenance"
@@ -359,6 +368,35 @@
       "name": "reports/tissue/audit/model_evaluation_metrics.csv"
     },
     {
+      "detail": "No known identifiers found in presentation artifacts.",
+      "evidence": {
+        "patterns": [
+          "biosample_accession",
+          "geo_sample_accession",
+          "plasma_sample_key",
+          "sra_accession",
+          "tcga_sample_barcode"
+        ],
+        "presentation_files": [
+          "reports/liquid_biopsy/explainability/gse174302_patient_explanations.json",
+          "reports/liquid_biopsy/explainability/gse174302_uncertainty_summary.csv",
+          "reports/shap_patient_examples.json"
+        ],
+        "scanned_files": 129
+      },
+      "name": "presentation privacy scan"
+    },
+    {
+      "detail": "File is empty and the upstream summary confirms an empty result. No identifiers can be present.",
+      "evidence": {
+        "bytes": 1,
+        "key": "shared_sig_pathways_count",
+        "summary": "reports/integration/pathway_analysis/pathway_convergence_summary.json",
+        "value": 0
+      },
+      "name": "empty artifact: reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv"
+    },
+    {
       "detail": "Installed distribution found.",
       "evidence": {
         "installed_version": "2026.11.0",
@@ -557,11 +595,11 @@
   "schema_version": "1.1",
   "warnings": [
     {
-      "detail": "0 historical structured artifact(s) outside the portal presentation set retain known identifiers; 1 artifact(s) could not be scanned.",
-      "name": "presentation privacy scan"
+      "detail": "9 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "name": "documentation and portal source identifier scan"
     },
     {
-      "detail": "Git commit resolved; working tree has uncommitted changes.",
+      "detail": "Git commit resolved; 8 path(s) differ from that commit. This is not a clean-checkout result. Commit or stash, then regenerate.",
       "name": "git metadata"
     },
     {
