@@ -39,32 +39,42 @@ was taken before regeneration.
 
 ## Audit Results
 
-Regenerated at `045ff08` on a dirty tree (the uncommitted cleanup), so the Git
-check is `warning` and `reproducible_from_clean_checkout` is `false`. This is
-deliberate and not a clean-checkout result.
+Stage 1 (done): regenerated at `045ff08` on a dirty tree (the then-uncommitted
+cleanup, later committed with these reports as `fc385db`). The Git check is `warning` and `reproducible_from_clean_checkout` is
+`false`. This is not a clean-checkout result.
 
-* Overall `warning`; failed 0, warnings 3, not_run 7, passed 41, not_applicable 1.
-* Warnings: dirty working tree; no serialized model artifacts; 9 docs/source files cite public identifiers.
+Stage 2 (pending approval): after the code and docs commit, regenerate from
+the clean checkout and commit `reports/final_audit/` separately. Only then may
+clean provenance be claimed, after verifying the recorded commit and
+`working_tree`. Until it is done, the figures below describe the dirty-tree run.
+
+* Dirty-tree run: overall `warning`; failed 0, warnings 3, not_run 7, passed 41, not_applicable 1.
+* Warnings: dirty working tree (expected to drop out in the clean run, leaving 2); no serialized model artifacts; 9 docs/source files cite public identifiers.
 * Privacy: 129 structured reports, 128 `passed`, 1 `empty` (confirmed), 0 `not_scanned`, 0 `failed`. Portal-facing files: 0 identifiers.
 * Artifacts: model availability `unavailable`, no invented paths.
 * `not_run`: raw data/provenance, data alignment, preprocessing, feature selection, evaluation, explainability, biomarker evidence.
 
-**To obtain a clean-checkout audit:** commit this cleanup, confirm
+**Stage 2 procedure:** commit this cleanup, confirm
 `git status --short` is empty, rerun `uv run python -m oncoomics.portal.audit`,
-and commit the regenerated `reports/final_audit/`. The dirty check ignores
-that directory, so the recorded commit is the code commit. I did not do this
-because it requires a commit.
+and commit the regenerated `reports/final_audit/` as a separate commit. The
+dirty check ignores that directory, so the recorded commit is the code commit
+(the second commit is not the audited commit). Not done yet; it needs approval.
 
 ## Test Results
 
 Environment: `uv run --frozen` (uses `uv.lock`), Python 3.12, no missing dependencies, no network needed.
 
-| Command | Result |
-| :--- | :--- |
-| `uv run --frozen pytest -q` on unchanged `045ff08` | exit 0, 239 passed (reproduces the Phase 07 claim) |
-| `python3 -m compileall -q src app.py tests` | exit 0 |
-| `uv run --frozen pytest -q tests/test_portal.py` (privacy, audit, portal) | passed after changes |
-| `uv run --frozen pytest -q` after changes | exit 0, 247 passed, 0 failed, 0 skipped, 0 collection errors |
+All results below were executed in this session on branch `cleanup/phase-07-post-merge`. Counts are copied from the pytest output, not estimated.
+
+| # | Command | Tree | Exit | Output (last line) |
+| :--- | :--- | :--- | :---: | :--- |
+| 1 | `uv run --frozen pytest -q` | unchanged `045ff08` (before edits) | 0 | `239 passed in 28.20s` |
+| 2 | `uv run --frozen pytest -q` | `fc385db` + uncommitted doc corrections | 0 | `247 passed in 23.75s` |
+| 3 | `uv run --frozen pytest -q tests/test_portal.py` | `fc385db` + uncommitted doc corrections | 0 | `36 passed in 10.81s` |
+| 4 | `python3 -m compileall -q src app.py tests` | `fc385db` + uncommitted doc corrections | 0 | no output |
+| 5 | `git diff --check` | `fc385db` + uncommitted doc corrections | 0 | no output |
+
+Run 2 used `-rs` and listed no skips, so skipped is 0. There were 0 failures and 0 collection errors. 247 = 239 + 8 new tests. Runs 2 to 5 were executed after the final documentation edits. The tests will be rerun once more on the committed checkout before stage 2.
 
 Tests were not weakened to pass. The two modified assertions encode the new,
 requested behavior.
@@ -95,7 +105,7 @@ The prediction interface remains disabled and no model artifacts exist.
 
 ## Remaining Warnings
 
-* Dirty tree at audit generation (resolved by the clean regeneration above).
+* Dirty tree at audit generation. Pending the stage 2 clean regeneration; not yet resolved.
 * No serialized model artifacts. Prediction interface stays disabled.
 * 9 docs cite public identifiers. Decide whether to redact (for example `README.md` and `docs/cfrna_audit.md` donor keys).
 * Seven `not_run` stages: historical analyses were not recomputed. Historical results are *not reproduced* by this audit.
@@ -106,4 +116,4 @@ The prediction interface remains disabled and no model artifacts exist.
 
 ## Release Readiness
 
-**`READY_WITH_WARNINGS`.** Evidence: 247 tests pass, no failed audit checks, privacy scan has zero identifiers in portal-facing and structured reports, limitations are intact. It is not `READY_FOR_RELEASE` because the clean-checkout audit has not been produced, the Phase 07 tag excludes the remediation commits, the Phase 05 tag number is duplicated, and docs still cite identifiers. Do not tag until the cleanup is committed, the audit is regenerated on a clean tree, and the tag plan is decided.
+**`READY_WITH_WARNINGS`.** Evidence: 247 tests pass (run 2 above), no failed audit checks, privacy scan has zero identifiers in portal-facing and structured reports, limitations are intact. It is not `READY_FOR_RELEASE` because the clean-checkout audit has not been produced, the Phase 07 tag excludes the remediation commits, the Phase 05 tag number is duplicated, and docs still cite identifiers. Do not tag until the cleanup is committed, the audit is regenerated on a clean tree, and the tag plan is decided.

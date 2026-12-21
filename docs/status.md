@@ -117,8 +117,10 @@ coverage are documented in [`reproducibility.md`](reproducibility.md).
 
 Audit status uses evidence-based precedence: `failed`, `warning`, `not_run`,
 `passed`, then `not_applicable`. Passed checks require supporting evidence.
-Current warnings reflect the uncommitted working tree, unavailable serialized
-model artifacts, and the unscannable empty CSV; there are no failed checks.
+At remediation time the warnings were the uncommitted working tree, unavailable
+serialized model artifacts, and one empty CSV that could not be parsed. The
+empty CSV is now classified `empty` and verified (section 11), so it is no
+longer a warning or `not_run`. There were no failed checks.
 Analysis stages not rerun by this remediation remain `not_run`, and retraining
 is `not_applicable`.
 

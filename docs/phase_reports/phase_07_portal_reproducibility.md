@@ -57,7 +57,9 @@ redacted labels and unchanged scientific values.
 The resulting scan reports **zero known identifiers** in parseable structured
 reports, including portal-facing outputs. One historical file,
 `reports/integration/pathway_analysis/tissue_plasma_shared_pathways.csv`, is
-empty and cannot be parsed; its identifier check is `not_run`, not passed.
+empty and could not be parsed at that time; its identifier check was `not_run`,
+not passed. (Superseded: it is now `empty`, confirmed by
+`pathway_convergence_summary.json`.)
 Original raw/intermediate files under `data/` were not rewritten and are
 excluded from version control by `.gitignore`. Binary reports are not OCR
 scanned, and Git history is not inspected. The known patient-level plasma
@@ -75,7 +77,8 @@ Audit status precedence is `failed` > `warning` > `not_run` > `passed` >
 as passed. `not_applicable` is not a failure. The generated audit records
 checks in distinct verified, warning, not-run, and not-applicable lists.
 
-The current final status is **warning**:
+The final status at remediation time was **warning** (historical; the
+cleanup report has the current figures):
 
 - **Verified: 39 checks.** Required artifact schemas and fields, actual
   dependency versions, referenced artifact availability, current SHA-256

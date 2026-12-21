@@ -53,13 +53,17 @@ does not invent a path. No raw sample identifiers are included in the
 manifest. The recorded Git commit is `HEAD`; when the working tree is dirty,
 the commit alone does not identify all source changes.
 
-The audit shipped with the cleanup is `warning` with zero failed checks. It
-was generated on a dirty tree (the cleanup was uncommitted), so its Git check
-is `warning`. After the cleanup is committed, regenerate it to obtain a clean
-result. It reports:
+The audit is `warning` with zero failed checks. Whether the Git check is
+`passed` or `warning` depends on the tree it was generated from, and the
+recorded `git` block in `final_project_status.json` is authoritative. Reports
+generated while the cleanup was uncommitted record `dirty`, are not
+clean-checkout provenance, and show 3 warnings. Reports regenerated from the
+committed checkout show a clean tree and 2 warnings. A clean result is
+claimed only after that regeneration has been run and the JSON verified. It
+reports:
 
-- **Warnings:** the working tree is dirty at generation time; no serialized
-  model artifact is available; documentation and source text cite public
+- **Warnings:** the working tree is dirty (only when generated from a dirty
+  tree); no serialized model artifact is available; documentation and source text cite public
   cohort identifiers (9 files, see below).
 - **Not run:** raw-data download/alignment, preprocessing, feature selection,
   model evaluation, explainability runs, and biomarker-evidence recomputation.
