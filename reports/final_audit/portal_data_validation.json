@@ -540,7 +540,7 @@
       "status": "passed"
     },
     {
-      "detail": "9 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
       "name": "documentation and portal source identifier scan",
       "status": "warning"
     }
@@ -3419,7 +3419,7 @@
   ],
   "status": "warning",
   "text_scan": {
-    "coverage": "Text files under docs, README.md, app.py, src/oncoomics/portal, src/oncoomics/liquid_biopsy_ui.py with suffixes ['.md', '.py', '.txt', '.yaml', '.yml'].",
+    "coverage": "Text files under docs, README.md, app.py, src with suffixes ['.md', '.py', '.txt', '.yaml', '.yml'].",
     "files_with_identifiers": [
       {
         "identifier_counts": {
@@ -3474,16 +3474,58 @@
           "tcga_sample_barcode": 3
         },
         "path": "docs/tissue_audit.md"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/evaluation/cfrna_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 4
+        },
+        "path": "src/oncoomics/evaluation/cfrna_audit_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 3
+        },
+        "path": "src/oncoomics/evaluation/cfrna_external_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 2
+        },
+        "path": "src/oncoomics/evaluation/multiomics_run.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/evaluation/site_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "tcga_sample_barcode": 2
+        },
+        "path": "src/oncoomics/evaluation/tissue_sample_audit.py"
+      },
+      {
+        "identifier_counts": {
+          "plasma_sample_key": 1
+        },
+        "path": "src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfrna.py"
       }
     ],
     "not_scanned": [],
     "note": "Documentation and source cite public cohort identifiers as audit evidence. They are not rendered by the portal. Matches are not redacted automatically.",
-    "scanned_files": 40,
+    "scanned_files": 161,
     "status": "warning"
   },
   "warnings": [
     {
-      "detail": "9 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
+      "detail": "16 text file(s) cite known public identifiers; 0 could not be read. Not rendered by the portal.",
       "name": "documentation and portal source identifier scan"
     }
   ]

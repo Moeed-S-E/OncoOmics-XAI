@@ -1,50 +1,414 @@
 {
+  "automatically_verified": {
+    "inventory_reference_checks": [
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/pipelines/tissue",
+            "tests/test_patient_groups.py",
+            "tests/test_manifest.py",
+            "docs/status.md"
+          ]
+        },
+        "name": "inventory references: TCGA-COAD tissue pipeline",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/evaluation/tissue_audit.py",
+            "tests/test_tissue_audit.py",
+            "docs/tissue_audit.md"
+          ]
+        },
+        "name": "inventory references: tissue patient-grouped evaluation",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/evaluation/external_cohort_audit.py",
+            "tests/test_tissue_audit.py",
+            "docs/status.md"
+          ]
+        },
+        "name": "inventory references: five external tissue GEO evaluations",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/evaluation/cfrna_audit.py",
+            "tests/test_cfrna_audit.py",
+            "tests/test_cfrna_external.py",
+            "docs/cfrna_audit.md"
+          ]
+        },
+        "name": "inventory references: GSE174302 cfRNA audit and internal evaluation",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/evaluation/cfdna_audit.py",
+            "tests/test_cfdna_audit.py",
+            "docs/cfdna_methylation_audit.md"
+          ]
+        },
+        "name": "inventory references: GSE124600 5mC audit",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "src/oncoomics/integration/plasma_multiomics",
+            "tests/test_plasma_multiomics.py",
+            "docs/plasma_multiomics_integration.md"
+          ]
+        },
+        "name": "inventory references: GSE186607 plasma evidence integration",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "tests/test_biomarker_intelligence.py",
+            "docs/biomarker_intelligence.md"
+          ]
+        },
+        "name": "inventory references: biomarker intelligence evidence schema",
+        "status": "passed"
+      },
+      {
+        "detail": "All referenced source, test and document paths exist. Tests were not executed by this check.",
+        "evidence": {
+          "verified_paths": [
+            "app.py",
+            "src/oncoomics/portal/pages.py",
+            "tests/test_portal.py",
+            "docs/portal_guide.md"
+          ]
+        },
+        "name": "inventory references: Streamlit report exploration",
+        "status": "passed"
+      }
+    ],
+    "missing_runtime_dependencies": [],
+    "placeholders": [
+      "src/oncoomics/data/loaders/ega.py",
+      "src/oncoomics/data/manifests/sample_mapping.py",
+      "src/oncoomics/data/validation/metadata_qc.py",
+      "src/oncoomics/data/validation/sample_qc.py",
+      "src/oncoomics/data/validation/schema.py",
+      "src/oncoomics/pipelines/liquid_biopsy/evaluation/cross_validation.py",
+      "src/oncoomics/pipelines/liquid_biopsy/evaluation/external_validation.py",
+      "src/oncoomics/pipelines/liquid_biopsy/features/fragment_features.py",
+      "src/oncoomics/pipelines/liquid_biopsy/features/hydroxymethylation_features.py",
+      "src/oncoomics/pipelines/liquid_biopsy/features/methylation_features.py",
+      "src/oncoomics/pipelines/liquid_biopsy/features/rna_features.py",
+      "src/oncoomics/pipelines/liquid_biopsy/models/fragmentomics_model.py",
+      "src/oncoomics/pipelines/liquid_biopsy/models/hydroxymethylation_model.py",
+      "src/oncoomics/pipelines/liquid_biopsy/models/methylation_model.py",
+      "src/oncoomics/pipelines/liquid_biopsy/models/multimodal_fusion.py",
+      "src/oncoomics/pipelines/liquid_biopsy/preprocessing/cfdna_5hmc.py",
+      "src/oncoomics/pipelines/liquid_biopsy/preprocessing/fragmentomics.py",
+      "src/oncoomics/pipelines/tissue/evaluation/external_validation.py",
+      "src/oncoomics/pipelines/tissue/features/selection.py",
+      "src/oncoomics/pipelines/tissue/features/transformation.py",
+      "src/oncoomics/reporting/figures.py",
+      "src/oncoomics/reporting/report_builder.py",
+      "src/oncoomics/reporting/tables.py"
+    ],
+    "runtime_dependencies": [
+      {
+        "detail": "Installed distribution found.",
+        "name": "fastparquet",
+        "requested": "fastparquet>=2026.11.0",
+        "status": "passed",
+        "version": "2026.11.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "geoparse",
+        "requested": "geoparse>=2.0.4",
+        "status": "passed",
+        "version": "2.0.4"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "gseapy",
+        "requested": "gseapy>=1.3.2",
+        "status": "passed",
+        "version": "1.3.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "ipykernel",
+        "requested": "ipykernel>=7.4.0",
+        "status": "passed",
+        "version": "7.4.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "lightgbm",
+        "requested": "lightgbm>=4.7.0",
+        "status": "passed",
+        "version": "4.7.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "matplotlib",
+        "requested": "matplotlib>=3.11.2",
+        "status": "passed",
+        "version": "3.11.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "pyarrow",
+        "requested": "pyarrow>=26.0.1",
+        "status": "passed",
+        "version": "26.0.1"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "pyyaml",
+        "requested": "pyyaml>=6.0",
+        "status": "passed",
+        "version": "6.0.5"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "scikit-learn",
+        "requested": "scikit-learn>=1.10.0",
+        "status": "passed",
+        "version": "1.10.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "seaborn",
+        "requested": "seaborn>=0.13.2",
+        "status": "passed",
+        "version": "0.13.2"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "shap",
+        "requested": "shap>=0.54.1",
+        "status": "passed",
+        "version": "0.54.1"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "six",
+        "requested": "six>=1.17.0",
+        "status": "passed",
+        "version": "1.17.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "streamlit",
+        "requested": "streamlit>=1.68.0",
+        "status": "passed",
+        "version": "1.68.0"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "torch",
+        "requested": "torch>=2.15.0",
+        "status": "passed",
+        "version": "2.15.0+cpu"
+      },
+      {
+        "detail": "Installed distribution found.",
+        "name": "xgboost-cpu",
+        "requested": "xgboost-cpu>=3.4.1",
+        "status": "passed",
+        "version": "3.4.1"
+      }
+    ]
+  },
   "blocked": [
     "GSE263030"
   ],
+  "classification_note": "'automatically_verified' entries come from checks run by this audit. 'manually_assessed' entries are recorded judgements with a source document. The audit does not execute pytest, so test execution is 'not_run' here; see the phase report for executed test commands.",
   "deferred": [
     "GSE186595",
     "GSE211831",
     "GSE218999"
   ],
   "git": {
+    "audit_artifact_commit": null,
+    "audit_artifact_commit_note": "Not knowable at generation time. The source commit is the code and documentation commit the audit ran on. Reports committed later do not change it.",
+    "audit_artifacts_committed": false,
+    "audit_artifacts_generated_after_source_commit": true,
     "branch": "cleanup/phase-07-post-merge",
-    "commit": "045ff0879daff68254074a38f382fe0cfdef03c9",
-    "detail": "Git commit resolved; 8 path(s) differ from that commit. This is not a clean-checkout result. Commit or stash, then regenerate.",
-    "dirty_paths": [
-      "docs/limitations.md",
-      "docs/phase_reports/phase_07_portal_reproducibility.md",
-      "docs/reproducibility.md",
-      "docs/status.md",
-      "src/oncoomics/portal/audit.py",
-      "src/oncoomics/portal/privacy.py",
-      "tests/test_portal.py",
-      "docs/phase_reports/phase_07_post_merge_cleanup.md"
-    ],
+    "commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+    "detail": "Git commit resolved; working tree is clean (audit output directory excluded).",
+    "dirty_paths": [],
     "excluded_from_dirty_check": "reports/final_audit",
-    "reproducible_from_clean_checkout": false,
-    "status": "warning",
-    "working_tree": "dirty"
+    "reproducible_from_clean_checkout": true,
+    "source_commit": "534d20b3073eb0a1fdae39a1b1bd7b31cb52d24c",
+    "source_working_tree_clean": true,
+    "status": "passed",
+    "working_tree": "clean"
   },
-  "implemented": [
-    "TCGA-COAD tissue pipeline",
-    "tissue patient-grouped evaluation",
-    "five external tissue GEO evaluations",
-    "GSE174302 cfRNA audit and internal evaluation",
-    "GSE124600 5mC audit",
-    "GSE186607 plasma evidence integration",
-    "biomarker intelligence evidence schema",
-    "Streamlit report exploration"
-  ],
-  "independently_externally_validated": [
-    "No plasma model is independently externally validated."
-  ],
-  "internally_evaluated": [
-    "GSE174302",
-    "GSE124600",
-    "TCGA-COAD"
-  ],
+  "manually_assessed": {
+    "components": [
+      {
+        "assessed_status": "implemented",
+        "name": "TCGA-COAD tissue pipeline",
+        "referenced_paths": [
+          "src/oncoomics/pipelines/tissue"
+        ],
+        "referenced_tests": [
+          "tests/test_patient_groups.py",
+          "tests/test_manifest.py"
+        ],
+        "source_document": "docs/status.md#2-tissue-engine",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "implemented",
+        "name": "tissue patient-grouped evaluation",
+        "referenced_paths": [
+          "src/oncoomics/evaluation/tissue_audit.py"
+        ],
+        "referenced_tests": [
+          "tests/test_tissue_audit.py"
+        ],
+        "source_document": "docs/tissue_audit.md",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "implemented",
+        "name": "five external tissue GEO evaluations",
+        "referenced_paths": [
+          "src/oncoomics/evaluation/external_cohort_audit.py"
+        ],
+        "referenced_tests": [
+          "tests/test_tissue_audit.py"
+        ],
+        "source_document": "docs/status.md#2-tissue-engine",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "internally_evaluated",
+        "name": "GSE174302 cfRNA audit and internal evaluation",
+        "referenced_paths": [
+          "src/oncoomics/evaluation/cfrna_audit.py"
+        ],
+        "referenced_tests": [
+          "tests/test_cfrna_audit.py",
+          "tests/test_cfrna_external.py"
+        ],
+        "source_document": "docs/cfrna_audit.md",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "internally_evaluated",
+        "name": "GSE124600 5mC audit",
+        "referenced_paths": [
+          "src/oncoomics/evaluation/cfdna_audit.py"
+        ],
+        "referenced_tests": [
+          "tests/test_cfdna_audit.py"
+        ],
+        "source_document": "docs/cfdna_methylation_audit.md",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "implemented",
+        "name": "GSE186607 plasma evidence integration",
+        "referenced_paths": [
+          "src/oncoomics/integration/plasma_multiomics"
+        ],
+        "referenced_tests": [
+          "tests/test_plasma_multiomics.py"
+        ],
+        "source_document": "docs/plasma_multiomics_integration.md",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "implemented",
+        "name": "biomarker intelligence evidence schema",
+        "referenced_paths": [],
+        "referenced_tests": [
+          "tests/test_biomarker_intelligence.py"
+        ],
+        "source_document": "docs/biomarker_intelligence.md",
+        "status": "manually_assessed"
+      },
+      {
+        "assessed_status": "implemented",
+        "name": "Streamlit report exploration",
+        "referenced_paths": [
+          "app.py",
+          "src/oncoomics/portal/pages.py"
+        ],
+        "referenced_tests": [
+          "tests/test_portal.py"
+        ],
+        "source_document": "docs/portal_guide.md",
+        "status": "manually_assessed"
+      }
+    ],
+    "dataset_states": [
+      {
+        "datasets": [
+          "GSE174302",
+          "GSE124600",
+          "TCGA-COAD"
+        ],
+        "source_document": "docs/status.md",
+        "state": "internally_evaluated",
+        "status": "manually_assessed"
+      },
+      {
+        "datasets": [
+          "GSE263030"
+        ],
+        "source_document": "docs/status.md",
+        "state": "blocked",
+        "status": "manually_assessed"
+      },
+      {
+        "datasets": [
+          "GSE186595",
+          "GSE211831",
+          "GSE218999"
+        ],
+        "source_document": "docs/status.md",
+        "state": "deferred",
+        "status": "manually_assessed"
+      }
+    ],
+    "independently_externally_validated": {
+      "assessed_status": "none",
+      "source_document": "docs/limitations.md",
+      "status": "manually_assessed",
+      "value": "No plasma model is independently externally validated."
+    },
+    "scientific_status": {
+      "assessed_status": "research_prototype_not_clinically_validated",
+      "source_document": "docs/limitations.md",
+      "status": "manually_assessed",
+      "value": "research prototype; not clinically validated"
+    }
+  },
   "missing_runtime_dependencies": [],
+  "not_run": [
+    {
+      "detail": "The audit generator does not run pytest. Executed results are recorded in docs/phase_reports/phase_07_post_merge_cleanup.md.",
+      "name": "test execution"
+    }
+  ],
   "placeholders": [
     "src/oncoomics/data/loaders/ega.py",
     "src/oncoomics/data/manifests/sample_mapping.py",
@@ -177,16 +541,5 @@
       "version": "3.4.1"
     }
   ],
-  "scientific_status": "research prototype; not clinically validated",
-  "tested": [
-    "configuration",
-    "dataset manifests",
-    "patient grouping",
-    "tissue audit",
-    "cfRNA external validation",
-    "cfDNA audit",
-    "plasma multiomics",
-    "biomarker intelligence",
-    "portal and reproducibility audit"
-  ]
+  "scientific_status": "research prototype; not clinically validated"
 }
