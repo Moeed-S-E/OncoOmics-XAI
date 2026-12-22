@@ -11,15 +11,21 @@ import streamlit as st
 from oncoomics.portal import theme
 from oncoomics.liquid_biopsy_ui import (
     render_cross_compartment_tab,
-    render_liquid_biopsy_tab,
+    render_liquid_biopsy_page,
 )
 from oncoomics.portal.pages import (
+    disclaimer,
     render_about,
     render_biomarker_intelligence,
     render_dataset_explorer,
-    render_explainability,
+    render_explainability_notice,
+    render_findings_summary,
+    render_model_primer,
     render_overview,
+    render_plasma_explanation_status,
+    render_reliability_primer,
     render_reproducibility,
+    render_shap_stability_table,
 )
 REPORTS_DIR = Path("reports")
 CLASS_NAMES = {1: "Primary tumor", 0: "Solid tissue normal"}
@@ -97,7 +103,7 @@ EXT_COHORTS = {
         "script": "src/external_validation_rna.py",
         "note": (
             "246 samples (98 Stage II tumors, 98 adjacent normals, 50 healthy). "
-            "Per-sample z-scored across 18,851 shared genes; RF achieved 0.9999 AUC "
+            "Per-sample z-scored across the genes shared with TCGA; RF achieved 0.9999 AUC "
             "with 0 false positives across all 148 normals."
         ),
         "figures": {
@@ -111,7 +117,7 @@ EXT_COHORTS = {
         "script": "src/external_validation_gse39582.py",
         "note": (
             "585 samples (566 tumors incl. 297 Stage I–II, 19 normals). "
-            "Per-sample z-scored across 16,262 shared genes; RF hit 0.9996 AUC with 100% specificity."
+            "Per-sample z-scored across the genes shared with TCGA; RF hit 0.9996 AUC with 100% specificity."
         ),
         "figures": {
             "Metrics": "external_validation_gse39582_metrics.png",
@@ -119,6 +125,30 @@ EXT_COHORTS = {
             "Confusion matrices": "external_validation_gse39582_confusion_matrices.png",
         },
     },
+}
+
+# Display-only names for model and data labels. Values are unchanged.
+MODEL_NAMES = {
+    "PyTorch_DualEncoder": "Neural network (PyTorch dual encoder)",
+    "RandomForest": "Random forest",
+    "XGBoost": "XGBoost",
+    "LightGBM": "LightGBM",
+}
+MODALITY_NAMES = {
+    "Multiomic_LateFusion": "both data types, late fusion",
+    "Multiomic_Fusion": "both data types",
+    "RNA_only": "gene activity only",
+    "Meth_only": "DNA methylation only",
+}
+TASK_NAMES = {
+    "Adenoma_vs_Normal": "adenoma vs. normal",
+    "CRC_vs_Normal": "cancer vs. normal",
+    "Tumor_vs_AdjacentNormal": "stage II vs. adjacent normal",
+    "Tumor_vs_Healthy": "stage II vs. healthy",
+    "Tumor_vs_AllNormal": "stage II vs. all normal",
+    "Early_Stage_I_II_vs_Normal": "stage I–II vs. normal",
+    "All_Tumors_vs_Normal": "all tumors vs. normal",
+    "Early_Stage_vs_Normal": "early stage vs. normal",
 }
 
 # Loading
@@ -138,7 +168,7 @@ def load_report(name: str) -> pd.DataFrame | dict | None:
 
 
 def missing(filename: str, script: str) -> None:
-    st.info("This result is not available yet.")
+    theme.empty_state("This result is not available yet.")
 
 
 def choose(label: str, options: list, **kwargs):
@@ -163,29 +193,39 @@ def show_figures(figures: dict[str, str], script: str) -> None:
 def render_normals(summary: dict) -> None:
     """The scarce class decides specificity, so show every normal sample."""
     (tn, fp), (fn, tp) = summary["oof_confusion_matrix"]
-    st.subheader(f"{tn} of {tn + fp} normal samples identified correctly")
+    theme.section(
+        f"{tn} of {tn + fp} normal samples identified correctly",
+        "Each circle is one normal tissue sample that the model had not seen during training.",
+    )
     marks = '<span class="hit"></span>' * tn + "<span></span>" * fp
     st.markdown(
         f'<div class="ox-normals" role="img" aria-label="{tn} correct, {fp} missed">{marks}</div>',
         unsafe_allow_html=True,
     )
     st.caption(
-        f"PyTorch fusion model, out-of-fold. Filled navy: correct. Coral outline: called tumor. "
+        f"Neural-network model, scored only on samples it had not seen. Filled navy: correctly called normal. Coral outline with ×: wrongly called tumor. "
         f"Tumor samples: {tp} of {tp + fn} identified."
     )
 
 
 def plot_comparison(table: pd.DataFrame, metric: str) -> plt.Figure:  # type: ignore
     data = table.sort_values(metric, ascending=False)
-    labels = data["model"] + ", " + data["modality"].str.replace("_", " ")
+    labels = (
+        data["model"].map(MODEL_NAMES).fillna(data["model"])
+        + " · "
+        + data["modality"].map(MODALITY_NAMES).fillna(data["modality"].str.replace("_", " "))
+    )
     colors = [ACCENT if m == "PyTorch_DualEncoder" else MUTED for m in data["model"]]
-    fig, ax = plt.subplots(figsize=(9, 0.45 * len(data) + 1))
+    fig, ax = plt.subplots(figsize=(9, 0.38 * len(data) + 1))
     sns.barplot(x=data[metric].to_numpy(), y=labels.to_numpy(), ax=ax)
     for bar, color in zip(ax.patches, colors):
         bar.set_color(color)
-    ax.bar_label(ax.containers[0], labels=[f"{v:.3f}" for v in data[metric]], padding=4)  # type: ignore
-    ax.set_xlim(0, 1.08)
-    ax.set_xlabel(f"{METRICS[metric]}, mean of 5 folds")
+    ax.bar_label(ax.containers[0], labels=[f"{v:.3f}" for v in data[metric]], padding=4, fontsize=8)  # type: ignore
+    if metric in ("mean_roc_auc",):
+        ax.axvline(0.5, color=theme.MUTED, linestyle="--", linewidth=1)
+        ax.text(0.5, -0.7, " chance (0.5)", color=theme.MUTED, fontsize=8, va="bottom")
+    ax.set_xlim(0, 1.1)
+    ax.set_xlabel(f"{METRICS[metric]}, mean of 5 data splits (1.0 = perfect)")
     sns.despine(ax=ax)
     fig.tight_layout()
     return fig
@@ -208,19 +248,29 @@ def render_performance() -> None:
         )
 
     if table is None:
-        st.info("The model comparison is not available yet.")
+        theme.empty_state("The model comparison is not available yet.")
         return
 
-    theme.section("Model comparison", "Internal 5-fold patient-grouped cross-validation on TCGA-COAD.")
-    metric = st.selectbox("Metric", list(METRICS), format_func=METRICS.get)  # type: ignore
+    theme.section("How well each model performed",
+                  "Internal testing on TCGA-COAD across 5 patient-grouped data splits. Not external validation.")
+    metric = st.selectbox("Measure", list(METRICS), format_func=METRICS.get)  # type: ignore
+    theme.chart_heading(
+        f"{METRICS[metric]} for each model and data type",
+        "Each bar is a score from 0 to 1 (1 = tumor and normal always told apart; 0.5 = a coin flip), averaged over 5 rounds of testing on samples the model had not seen.",
+    )
     fig = plot_comparison(table, metric)  # type: ignore
     st.pyplot(fig)
     plt.close(fig)
-    st.caption("Navy: PyTorch dual-encoder fusion. Grey: tabular models. Bars show the mean over 5 folds.")
+    st.caption("Navy: neural network fusion model. Grey: tree-based models.")
+    theme.what_why(
+        "Every model, trained on gene activity, DNA methylation or both, scored on samples it did not see.",
+        "Almost every bar is at or near the maximum. The test is too easy to tell the models apart.",
+        "With only 19 normal samples, a near-perfect score here is expected and is not proof of real-world accuracy.",
+    )
     if metric == "mean_pr_auc":
         st.caption("About 94% of samples are tumors, so a random ranking already scores near 0.94.")
 
-    with st.expander("All metrics"):
+    with st.expander("Technical details: all metrics"):
         st.dataframe(
             table,
             hide_index=True,
@@ -234,26 +284,87 @@ def render_performance() -> None:
         )
     folds = load_report("multimodal_pytorch_folds.csv")
     if folds is not None:
-        with st.expander("PyTorch results by fold"):
+        with st.expander("Technical details: PyTorch results by fold"):
             theme.show_table(folds)
 
 
 # External validation
 
+def external_rows() -> pd.DataFrame:
+    """Stack the saved per-cohort CSVs for display. No value is recomputed."""
+    frames = []
+    for cfg in EXT_COHORTS.values():
+        df = load_report(cfg["csv"])
+        if df is None:
+            continue
+        df = df.copy()
+        task = df["task"].map(TASK_NAMES).fillna(df["task"]) if "task" in df else "cancer vs. normal"
+        if "task" not in df and df["cohort"].iloc[0] == "GSE193535":
+            task = "cancer vs. adjacent normal"
+        df["label"] = df["cohort"] + " · " + task
+        frames.append(df[["label", "model", "roc_auc", "specificity"]])
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def plot_external(rows: pd.DataFrame) -> plt.Figure:  # type: ignore
+    order = rows.groupby("label")["roc_auc"].min().sort_values().index.tolist()
+    markers = {"RandomForest": "o", "XGBoost": "s", "LightGBM": "D"}
+    colors = {"RandomForest": theme.NAVY, "XGBoost": theme.CORAL, "LightGBM": theme.PERIWINKLE}
+    fig, ax = plt.subplots(figsize=(9, 0.42 * len(order) + 1.2))
+    for i, label in enumerate(order):
+        part = rows[rows["label"] == label]
+        ax.hlines(i, part["roc_auc"].min(), part["roc_auc"].max(), color=theme.BASELINE, linewidth=2, zorder=1)
+    for model, part in rows.groupby("model"):
+        ax.scatter(part["roc_auc"], [order.index(l) for l in part["label"]], marker=markers.get(model, "o"),
+                   color=colors.get(model, theme.MUTED), s=42, zorder=2,
+                   label=MODEL_NAMES.get(model, model))
+    ax.set_yticks(range(len(order)), order)
+    ax.set_xlabel("Ability to distinguish the two groups (ROC-AUC, 1.0 = perfect)")
+    ax.set_xlim(max(0.0, rows["roc_auc"].min() - 0.03), 1.005)
+    ax.legend(frameon=False, loc="lower right", fontsize=8)
+    ax.grid(axis="x", color=theme.BORDER)
+    fig.tight_layout()
+    return fig
+
+
 def render_external_validation() -> None:
-    theme.section("External cohorts", "Models trained on TCGA-COAD only, evaluated without cohort-level retraining.")
-    st.caption(
-        "Zero-shot transfer from TCGA-COAD to 5 independent GEO cohorts (1,149 unseen samples)."
+    theme.section(
+        "Testing on new groups of samples",
+        "Models trained on TCGA-COAD only, then tested on 5 external GEO cohorts (1,149 samples) without retraining.",
     )
+    rows = external_rows()
+    if not rows.empty:
+        theme.chart_heading(
+            "Results on each external group, for all three models",
+            "Each marker is one model. The grey line spans the worst to the best model on that group.",
+        )
+        fig = plot_external(rows)
+        st.pyplot(fig)
+        plt.close(fig)
+        theme.what_why(
+            "How well models trained only on TCGA separate tumor from normal in other hospitals' data.",
+            "Most groups stay near 1.0. The hardest comparison is GSE193535, where normal tissue comes from "
+            "next to each patient's tumor.",
+            "Holding up on new data is stronger evidence than internal testing, but these are still "
+            "retrospective tissue samples.",
+        )
+    theme.notice(
+        "The model shown as best per cohort is chosen by external ROC-AUC, so those figures carry selection "
+        "optimism. The decision threshold is fixed at 0.5 with no tuning. Intervals are sample-level, and "
+        "participant-level independence from TCGA cannot be proven from identifiers.",
+        lead="Read with caution.", kind="caution",
+    )
+    theme.section("Look at one group in detail")
     cohort_name = st.selectbox("Cohort", list(EXT_COHORTS))
     cfg = EXT_COHORTS[cohort_name]
-    st.info(cfg["note"])
+    theme.notice(cfg["note"], lead="Cohort.", kind="info")
 
     df = load_report(cfg["csv"])
     if df is None:
         missing(cfg["csv"], cfg["script"])
     else:
-        theme.show_table(df)
+        with st.expander("Technical details: results table"):
+            theme.show_table(df)
 
     if cfg["figures"]:
         show_figures(cfg["figures"], cfg["script"])
@@ -262,19 +373,22 @@ def render_external_validation() -> None:
 # Clinical stress test & audit
 
 def render_stress_and_audit() -> None:
-    theme.section("Clinical stage stress test")
-    st.caption(
-        "Early-stage (I–II) vs. Normal holds at 1.0000 ROC-AUC; "
-        "Late (III–IV) vs. Early (I–II) drops to 0.7226."
+    theme.section("Harder questions: cancer stage", "Clinical stage stress test: can the model tell early cancers from normal, and late cancers from early ones?")
+    theme.what_why(
+        "Two harder tests: early-stage tumors vs. normal, and late-stage vs. early-stage tumors.",
+        "Early-stage tumors are still told apart from normal tissue (ROC-AUC 1.0000 of 1). Late vs. early drops to 0.7226.",
+        "Detecting a tumor is not the same as judging how advanced it is.",
     )
+    show_figures(STRESS_FIGURES, "src/clinical_stress_test.py")
     stress_df = load_report("clinical_stress_test.csv")
     if stress_df is None:
         missing("clinical_stress_test.csv", "src/clinical_stress_test.py")
     else:
-        theme.show_table(stress_df)
-    show_figures(STRESS_FIGURES, "src/clinical_stress_test.py")
+        with st.expander("Technical details: stress test table"):
+            theme.show_table(stress_df)
 
-    theme.section("Patient-grouped cross-validation audit")
+    theme.section("Patient-grouped cross-validation audit",
+                  "Checks that no person's samples were used for both training and testing.")
     st.caption(
         "297 samples across 281 unique patients (16 paired donors), "
         "0 patient overlap across all 5 folds."
@@ -282,7 +396,7 @@ def render_stress_and_audit() -> None:
     show_figures(AUDIT_FIGURES, "src/scientific_audit.py")
     fold_df = load_report("fold_audit.csv")
     if fold_df is not None:
-        with st.expander("Fold-by-fold audit table"):
+        with st.expander("Technical details: fold-by-fold audit table"):
             theme.show_table(fold_df)
 
 
@@ -299,7 +413,7 @@ def plot_patient(features: pd.DataFrame) -> plt.Figure:  # type: ignore
         palette=DIRECTION_PALETTE, dodge=False, saturation=1, ax=ax,
     )
     ax.axvline(0, color=theme.CHARCOAL, linewidth=1)
-    ax.set_xlabel("SHAP contribution to tumor log-odds")
+    ax.set_xlabel("Push on the tumor score (SHAP contribution, log-odds units)")
     ax.set_ylabel("")
     ax.legend(title="Pushes toward", frameon=False)
     sns.despine(ax=ax)
@@ -309,8 +423,8 @@ def plot_patient(features: pd.DataFrame) -> plt.Figure:  # type: ignore
 
 def render_patient() -> None:
     theme.section(
-        "Patient-level explanation",
-        "Redacted examples. SHAP bars show how features moved this model's output, not why the tissue is diseased.",
+        "One sample at a time",
+        "Redacted examples. Bars show how each signal moved this model's output, not why the tissue is diseased.",
     )
     examples = load_report("shap_patient_examples.json")
     if not examples:  # type: ignore
@@ -330,38 +444,42 @@ def render_patient() -> None:
     st.write(f"This {verdict} the tissue label: {CLASS_NAMES[patient['true_label']].lower()}.")
 
     features = pd.DataFrame(patient["top_features"])
+    theme.chart_heading("Signals that moved this sample's tumor score",
+                        "Navy bars push toward tumor, coral bars toward normal.")
     fig = plot_patient(features)
     st.pyplot(fig)
     plt.close(fig)
+    theme.what_why(
+        "The signals with the largest effect on the model's output for this one sample.",
+        "The output is the sum of these pushes. Longer bars had more effect.",
+        "It shows why the model scored this sample as it did. It does not show what is biologically wrong.",
+    )
 
-    with st.expander("Feature values"):
+    with st.expander("Technical details: feature values"):
         theme.show_table(features)
 
 
 # Biomarkers and pathways
 
 def render_biomarkers() -> None:
-    st.caption("Ranked by XGBoost out-of-fold SHAP. Check how many folds selected each feature.")
-    show_figures(SHAP_FIGURES, SHAP_SCRIPT)
-    rankings = load_report("shap_biomarker_rankings.csv")
-    if rankings is not None:
-        with st.expander("Ranking table"):
-            query = st.text_input("Find a gene or CpG", placeholder="Name or part of a name")
-            if query:
-                rows = rankings[rankings["feature"].str.contains(query, case=False, regex=False)]
-            else:
-                rows = rankings.head(25)  # type: ignore
-            theme.show_table(rows)
+    with st.expander("Technical details: original SHAP figures (top 20, by fold, stability)"):
+        show_figures(SHAP_FIGURES, SHAP_SCRIPT)
+        st.caption("Saved by the analysis pipeline. The chart above redraws the top 20 from the same ranking table.")
 
 
 def render_pathways() -> None:
-    theme.section("Pathway enrichment")
-    st.caption("Enrichment shows association between gene lists and pathways, not validation.")
+    theme.what_why(
+        "Biological processes that appear more often than expected among the genes the models selected.",
+        "In tissue, 3 processes passed the significance bar, led by neuroactive ligand-receptor interaction.",
+        "It points to where to look next. It is an association with a gene list, not a mechanism or validation.",
+    )
+    theme.chart_heading("Biological processes associated with the selected genes",
+                        "Pathways are known groups of genes that work together (pathway enrichment: GSEApy with KEGG 2021 and GO Biological Process 2023). Adjusted p below 0.05 means the overlap is unlikely to be chance.")
     show_figures(PATHWAY_FIGURES, PATHWAY_SCRIPT)
 
     pathways = load_report("gseapy_pathways.csv")
     if pathways is not None:
-        with st.expander("Pathway table"):
+        with st.expander("Technical details: pathway table"):
             sources = sorted(pathways["biomarker_source"].unique())
             source = st.selectbox("Gene list", ["All", *sources])
             only_significant = st.toggle("Only adjusted p below 0.05")
@@ -377,7 +495,7 @@ def render_pathways() -> None:
 
     mapping = load_report("cpg_to_gene_mapping.csv")
     if mapping is not None:
-        with st.expander("CpG to gene mapping (GPL16304)"):
+        with st.expander("Technical details: CpG to gene mapping (GPL16304)"):
             theme.show_table(mapping)
 
 
@@ -387,7 +505,7 @@ METRIC_GLOSSARY = [
     ("F1", "Harmonic mean of precision and recall for the tumor class at the fixed 0.5 cutoff."),
     ("Specificity", "Share of normal samples called normal. With 19 normals, one error moves it by 5.3 points."),
     ("Sensitivity at 95% specificity", "Share of tumors detected when the cutoff is set to keep 95% of normals correct."),
-    ("Mean / pooled", "Mean averages the 5 fold scores. Pooled (out-of-fold) scores all held-out predictions together."),
+    ("Mean / pooled", "Mean: the average of the 5 test rounds. Pooled (out-of-fold): all test predictions scored together as one set."),
 ]
 
 
@@ -395,66 +513,115 @@ def render_sidebar() -> None:
     with st.sidebar:
         theme.html(
             '<p class="ox-side-brand">OncoOmics XAI</p>'
-            '<p class="ox-side-sub">Multiomic colorectal cancer research portal</p>'
+            '<p class="ox-side-sub">Colorectal cancer research portal. New here? Read the pages in order.</p>'
         )
-        theme.notice("Not a diagnostic tool. Do not use for medical decisions.", lead="Research prototype.")
-        theme.html('<p class="ox-side-h">Evidence vocabulary</p>')
         theme.html(
-            f'<p class="ox-side-row">{theme.badge("Evaluated", "evaluated")} retrospective, with stated limits</p>'
-            f'<p class="ox-side-row">{theme.badge("Exploratory", "exploratory")} internal evaluation, confounding documented</p>'
-            f'<p class="ox-side-row">{theme.badge("Unavailable", "unavailable")} blocked, deferred or absent</p>'
-            f'<p class="ox-side-row">{theme.badge("Not run", "not-run")} check not executed</p>'
+            f'<p class="ox-side-row">{theme.badge("Research prototype", "exploratory")} '
+            f'{theme.badge("Not diagnostic", "critical")}</p>'
         )
-        theme.html('<p class="ox-side-h">Scope</p>')
-        st.caption(
-            "This portal only displays saved results. It does not train models or make predictions."
-        )
+        theme.html('<p class="ox-side-h">Evidence labels</p>')
+        theme.evidence_legend()
+        st.caption("This portal only displays saved results. It does not train models or make predictions.")
 
 
 def main() -> None:
     st.set_page_config(
-        page_title="OncoOmics XAI: TCGA-COAD", layout="wide", initial_sidebar_state="expanded"
+        page_title="OncoOmics XAI", layout="wide", initial_sidebar_state="auto"
     )
     theme.apply_plot_theme()
     theme.inject_theme()
+
+    def tissue_engine() -> None:
+        theme.research_flow([
+            ("Samples", "Tissue samples", "Tumor and normal colon tissue from TCGA-COAD."),
+            ("Measurements", "Gene activity and DNA tags", "RNA expression and 450K DNA methylation."),
+            ("Analysis", "Train and test models", "Tested on data splits and new cohorts they never saw."),
+            ("Result", "Biological patterns", "Signals that separate tumor from normal."),
+        ])
+        internal, external, stress = st.tabs(
+            ["Inside TCGA", "New groups", "Harder questions"]
+        )
+        with internal:
+            with st.expander("New to these scores? Plain-language guide to the measures", expanded=True):
+                theme.definitions(METRIC_GLOSSARY, ("Measure", "Meaning"))
+            render_performance()
+        with external:
+            render_external_validation()
+        with stress:
+            render_stress_and_audit()
+
+    def findings() -> None:
+        summary, ranking, pathways, integration = st.tabs(
+            ["Findings", "Candidates", "Processes", "Tissue vs. blood"]
+        )
+        with summary:
+            render_findings_summary()
+        with ranking:
+            render_biomarker_intelligence()
+        with pathways:
+            render_pathways()
+        with integration:
+            render_cross_compartment_tab()
+
+    def explainability() -> None:
+        render_explainability_notice()
+        global_tab, patient_tab, plasma_tab = st.tabs(
+            ["What the model relied on", "One sample at a time", "Blood model"]
+        )
+        with global_tab:
+            render_model_primer()
+            render_shap_stability_table()
+            render_biomarkers()
+        with patient_tab:
+            render_patient()
+        with plasma_tab:
+            render_plasma_explanation_status()
+
+    def reliability() -> None:
+        render_reliability_primer()
+        render_reproducibility()
+
+    spec = [
+        ("Start Here", "", None, render_overview),
+        ("Explore the Data", "datasets",
+         "Which groups of samples the research uses, what was measured, and the limits of each.",
+         render_dataset_explorer),
+        ("Tissue Research", "tissue",
+         "How gene activity and chemical tags on DNA separate tumor from normal tissue, tested internally and on new groups.",
+         tissue_engine),
+        ("Blood-Based Research", "liquid-biopsy",
+         "Whether signals in blood plasma can tell colorectal cancer apart, and why current results are exploratory.",
+         render_liquid_biopsy_page),
+        ("What Have We Discovered?", "findings",
+         "Each finding in plain words, with its data, evidence strength and what not to conclude.", findings),
+        ("Understanding the AI", "explainability",
+         "What the models learn and which biological signals influenced their output.", explainability),
+        ("How Reliable Are the Results?", "reliability",
+         "How the results were tested, what could bias them, and what remains unverified.", reliability),
+        ("About & Limitations", "about",
+         "Scope, intended use, limitations and a plain-language glossary.", render_about),
+    ]
+    pages: list = []
+
+    def make(index: int, title: str, lede: str | None, body):
+        def run() -> None:
+            if lede is not None:
+                theme.page_header(title, lede, eyebrow=f"OncoOmics XAI · {index} of {len(spec) - 1}")
+                if title != "About & Limitations":
+                    disclaimer()
+            body()
+            if index + 1 < len(pages):
+                theme.divider()
+                st.page_link(pages[index + 1], label=f"Next: {spec[index + 1][0]} →")
+        run.__name__ = f"page_{spec[index][1].replace('-', '_') or 'start'}"
+        return run
+
+    for index, (title, path, lede, body) in enumerate(spec):
+        pages.append(st.Page(make(index, title, lede, body), title=title, url_path=path, default=index == 0))
+
+    navigation = st.navigation(pages, position="sidebar")
     render_sidebar()
-
-    theme.page_header(
-        "OncoOmics XAI",
-        "Colon tumor versus normal tissue from RNA expression and DNA methylation. "
-        "TCGA-COAD: 278 tumor and 19 normal samples, 5-fold patient-grouped cross-validation.",
-        eyebrow="Research portal",
-    )
-    theme.notice("Not a diagnostic tool; do not use it for medical decisions.")
-
-    def render_model_evaluation() -> None:
-        st.header("Model Evaluation")
-        with st.expander("What the metrics mean"):
-            theme.definitions(METRIC_GLOSSARY, ("Metric", "Meaning"))
-        render_performance()
-        render_external_validation()
-        render_stress_and_audit()
-
-    def render_explainability_and_liquid_biopsy() -> None:
-        render_explainability()
-        render_patient()
-        render_pathways()
-        render_liquid_biopsy_tab()
-        render_cross_compartment_tab()
-
-    pages = {
-        "Overview": render_overview,
-        "Dataset Explorer": render_dataset_explorer,
-        "Model Evaluation": render_model_evaluation,
-        "Biomarker Intelligence": render_biomarker_intelligence,
-        "Explainability": render_explainability_and_liquid_biopsy,
-        "Reproducibility": render_reproducibility,
-        "About & Limitations": render_about,
-    }
-
-    for tab, render in zip(st.tabs(list(pages)), pages.values()):
-        with tab:
-            render()
+    navigation.run()
 
 
 if __name__ == "__main__":

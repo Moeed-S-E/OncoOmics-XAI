@@ -372,9 +372,19 @@ def test_streamlit_portal_pages_load_audit_without_regenerating_it():
     }
     app = AppTest.from_file(Path(__file__).parent.parent / "app.py", default_timeout=120).run()
     assert not app.exception
-    assert len(app.tabs) == 7
-    assert any(metric.label == "Audit status" for metric in app.metric)
-    assert any("Audit generated at " in caption.value for caption in app.caption)
+    # The portal uses st.navigation. AppTest.switch_page only supports file-based pages, so a
+    # registered callable page is selected through AppTest's page registry.
+    urls = [info.get("url_pathname") for info in app._registered_pages.values()]
+    assert urls == ["", "datasets", "tissue", "liquid-biopsy", "findings",
+                    "explainability", "reliability", "about"]
+    for url in urls[1:]:
+        page = next(h for h, info in app._registered_pages.items() if info.get("url_pathname") == url)
+        app._page_hash = page
+        app.run()
+        assert not app.exception, url
+        if url == "reliability":
+            assert any(metric.label == "Audit status" for metric in app.metric)
+            assert any("Audit generated at " in caption.value for caption in app.caption)
     after = {
         path: (path.stat().st_mtime_ns, path.read_bytes())
         for path in audit_paths
