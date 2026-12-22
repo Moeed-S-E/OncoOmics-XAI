@@ -376,7 +376,7 @@ def test_streamlit_portal_pages_load_audit_without_regenerating_it():
     # registered callable page is selected through AppTest's page registry.
     urls = [info.get("url_pathname") for info in app._registered_pages.values()]
     assert urls == ["", "datasets", "tissue", "liquid-biopsy", "findings",
-                    "explainability", "reliability", "about"]
+                    "explainability", "prediction-lab", "reliability", "about"]
     for url in urls[1:]:
         page = next(h for h, info in app._registered_pages.items() if info.get("url_pathname") == url)
         app._page_hash = page

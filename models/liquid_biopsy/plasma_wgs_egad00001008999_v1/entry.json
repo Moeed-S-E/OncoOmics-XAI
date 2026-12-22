@@ -1,0 +1,62 @@
+{
+  "model_id": "plasma_wgs_egad00001008999_v1",
+  "name": "Plasma cfDNA WGS (EGAD00001008999)",
+  "engine": "liquid_biopsy",
+  "target": "Colorectal cancer vs control (fragmentomics)",
+  "class_labels": {
+    "0": "Healthy individual (plasma)",
+    "1": "Colorectal cancer (plasma)"
+  },
+  "positive_class": 1,
+  "training_dataset": "EGAD00001008999 (controlled access, ~109.9 GB)",
+  "feature_schema": {
+    "n_features": null,
+    "features_file": null,
+    "features_sha256": null,
+    "feature_type": null,
+    "value_scale": null
+  },
+  "preprocessing": {
+    "version": "none",
+    "description": "No pipeline artifact exists.",
+    "steps": []
+  },
+  "artifact": {
+    "pipeline_file": null,
+    "sha256": null,
+    "format": "joblib",
+    "library_versions": {}
+  },
+  "model_version": "0.0.0",
+  "eligibility": "unavailable",
+  "eligibility_reason": "Dropped: controlled-access EGA dataset, stage IV CRC only, a WGS dataset rather than a 5mC/5hmC set; fragmentomics is not implemented (docs/dataset_registry.md, docs/status.md).",
+  "score_type": "model_score",
+  "threshold": null,
+  "metrics": {
+    "internal_cv": null,
+    "held_out": null,
+    "external": [],
+    "calibration": null,
+    "entry_written_utc": "2026-12-22T16:56:18+00:00"
+  },
+  "validation": {
+    "methodology": "none",
+    "grouping": "none",
+    "external_validation": "none",
+    "reproduced": false
+  },
+  "limitations": [
+    "Stage IV only; not usable for early detection.",
+    "No pipeline exists.",
+    "Research prototype. Not a diagnostic device and not for medical decisions."
+  ],
+  "training_date": null,
+  "training_sample_ids_file": null,
+  "explanation": {
+    "supported": false,
+    "method": null,
+    "note": "No loadable pipeline."
+  },
+  "sample_sources": [],
+  "schema_version": 1
+}

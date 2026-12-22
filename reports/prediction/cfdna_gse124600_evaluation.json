@@ -1,0 +1,389 @@
+{
+  "model_id": "cfdna_gse124600_logreg_v1",
+  "created_utc": "2026-12-22T16:27:16+00:00",
+  "seed": 42,
+  "git_commit": "30bb2a12988bf4ff925cf26c354f2d390b3c9f50",
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "python": "3.12.12"
+  },
+  "input_files_sha256": {
+    "data/interim/liquid_biopsy/gse124600_log1p_umepm.parquet": "ed6f3e7f7caca4977a7d4f1d4e86d55d8b05f885f3d084ccb1c0b0ef84a518fc",
+    "data/interim/liquid_biopsy/gse124600_manifest.parquet": "326b8802a4a6dd5b4a9280ea7376bda60c561fa17b50c5913e23b823180fc532"
+  },
+  "artifact_sha256": {
+    "pipeline.joblib": "5859afe5f29f061724ec6f5e4d007e6f7464b59a7b2498f51bf6b1c569d9f252",
+    "features.json": "23dfe4ce82204a0675259c6a479a1e4f86981898635dcac1b46ad2654065d92a"
+  },
+  "n_selected_loci_final_fit": 200,
+  "pipeline_steps": [
+    "imputer",
+    "variance",
+    "select",
+    "scaler",
+    "clf"
+  ],
+  "evaluation": {
+    "cv": "5-fold sample-level StratifiedKFold(shuffle, seed=42); the full pipeline is refit per fold (imputer, variance filter, SelectKBest, scaler and classifier all fit on training rows only)",
+    "crc_vs_normal": {
+      "n_pos": 139,
+      "n_neg": 129,
+      "tn": 103,
+      "fp": 26,
+      "fn": 37,
+      "tp": 102,
+      "roc_auc": 0.8294573643410853,
+      "pr_auc": 0.870492162559902,
+      "sensitivity": 0.7338129496402878,
+      "specificity": 0.7984496124031008,
+      "balanced_accuracy": 0.7661312810216943,
+      "brier": 0.17213281989097595,
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.7768550392776341,
+          0.8774822537710737
+        ],
+        "pr_auc": [
+          0.8245564120537733,
+          0.9108723140594197
+        ],
+        "sensitivity": [
+          0.6618622025456558,
+          0.8064627363737485
+        ],
+        "specificity": [
+          0.7243319994836711,
+          0.8636363636363636
+        ],
+        "brier": [
+          0.14038535431027413,
+          0.207379737123847
+        ]
+      },
+      "specificity_wilson_ci": [
+        0.7210577281210392,
+        0.8585805917496613
+      ],
+      "sensitivity_wilson_ci": [
+        0.6547745787953644,
+        0.8002753803456516
+      ]
+    },
+    "crc_vs_normal_auc_over_seeds": {
+      "by_seed": {
+        "42": 0.8294573643410853,
+        "0": 0.805922703697507,
+        "1": 0.8255535106798283,
+        "2": 0.8389939211421559,
+        "3": 0.8229323517929842,
+        "4": 0.8320227538899113
+      },
+      "mean": 0.8258137675905787,
+      "sd": 0.011221127120260582
+    },
+    "early_stage_I_II_vs_normal": {
+      "n_pos": 93,
+      "n_neg": 129,
+      "tn": 96,
+      "fp": 33,
+      "fn": 26,
+      "tp": 67,
+      "roc_auc": 0.8351254480286738,
+      "pr_auc": 0.8342852512782919,
+      "sensitivity": 0.7204301075268817,
+      "specificity": 0.7441860465116279,
+      "balanced_accuracy": 0.7323080770192548,
+      "brier": 0.17201030254364014,
+      "ci95_sample_level": {
+        "roc_auc": [
+          0.778369640757407,
+          0.8898716396280734
+        ],
+        "pr_auc": [
+          0.7732873343546476,
+          0.8929086423858165
+        ],
+        "sensitivity": [
+          0.6310650716597319,
+          0.8061306780776827
+        ],
+        "specificity": [
+          0.6608293075684379,
+          0.8130219098801157
+        ],
+        "brier": [
+          0.1377324365079403,
+          0.20830467119812965
+        ]
+      }
+    },
+    "calibration": {
+      "brier": 0.17213281989097595,
+      "ece_10bin": 0.08455197335179171,
+      "recalibration_slope": 0.45617157220840454,
+      "recalibration_intercept": -0.18283793330192566,
+      "mean_score": 0.519485354423523,
+      "observed_positive_rate": 0.5186567164179104,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 52,
+          "mean_score": 0.05689333379268646,
+          "observed_positive_rate": 0.25
+        },
+        {
+          "bin": 1,
+          "n": 26,
+          "mean_score": 0.15262071788311005,
+          "observed_positive_rate": 0.15384615384615385
+        },
+        {
+          "bin": 2,
+          "n": 29,
+          "mean_score": 0.23701658844947815,
+          "observed_positive_rate": 0.20689655172413793
+        },
+        {
+          "bin": 3,
+          "n": 17,
+          "mean_score": 0.34438151121139526,
+          "observed_positive_rate": 0.4117647058823529
+        },
+        {
+          "bin": 4,
+          "n": 16,
+          "mean_score": 0.4404778480529785,
+          "observed_positive_rate": 0.4375
+        },
+        {
+          "bin": 5,
+          "n": 11,
+          "mean_score": 0.5438807606697083,
+          "observed_positive_rate": 0.45454545454545453
+        },
+        {
+          "bin": 6,
+          "n": 11,
+          "mean_score": 0.6477044224739075,
+          "observed_positive_rate": 0.6363636363636364
+        },
+        {
+          "bin": 7,
+          "n": 11,
+          "mean_score": 0.7472863793373108,
+          "observed_positive_rate": 0.6363636363636364
+        },
+        {
+          "bin": 8,
+          "n": 17,
+          "mean_score": 0.8379377722740173,
+          "observed_positive_rate": 0.6470588235294118
+        },
+        {
+          "bin": 9,
+          "n": 78,
+          "mean_score": 0.9865044951438904,
+          "observed_positive_rate": 0.9230769230769231
+        }
+      ],
+      "note": "class_weight='balanced' shifts scores away from outcome frequency; scores are not probabilities."
+    },
+    "class_balance": {
+      "crc": 139,
+      "normal": 129,
+      "stage_counts": {
+        "Normal": 129,
+        "Stage_II": 63,
+        "Stage_III": 41,
+        "Stage_I": 30,
+        "Stage_IV": 5
+      }
+    },
+    "technical_negative_controls": {
+      "T1_historical_tech_summary_4": {
+        "n_features": 4,
+        "roc_auc": 0.7600245385087279,
+        "ci95_sample_level": [
+          0.7043279210080149,
+          0.8133965482652638
+        ],
+        "brier": 0.20036467415258755,
+        "sensitivity": 0.6330935251798561,
+        "specificity": 0.751937984496124
+      },
+      "T2_detected_loci_only": {
+        "n_features": 1,
+        "roc_auc": 0.7552841447772015,
+        "ci95_sample_level": [
+          0.700048004667472,
+          0.8085399834340851
+        ],
+        "brier": 0.20284287338777646,
+        "sensitivity": 0.6330935251798561,
+        "specificity": 0.7674418604651163
+      },
+      "T3_total_umepm_only": {
+        "n_features": 1,
+        "roc_auc": 0.5881434387373822,
+        "ci95_sample_level": [
+          0.5197902925092374,
+          0.6557043174837478
+        ],
+        "brier": 0.24406554878738115,
+        "sensitivity": 0.5323741007194245,
+        "specificity": 0.5348837209302325
+      },
+      "T4_serial_number_only": {
+        "n_features": 1,
+        "roc_auc": 0.7120907924822932,
+        "ci95_sample_level": [
+          0.6527860778324416,
+          0.7660171461402462
+        ],
+        "brier": 0.21448057731364187,
+        "sensitivity": 0.5899280575539568,
+        "specificity": 0.6589147286821705
+      },
+      "T5_m_tag_only": {
+        "n_features": 1,
+        "roc_auc": 0.494729797557303,
+        "ci95_sample_level": [
+          0.43408486270114294,
+          0.5568421644909125
+        ],
+        "brier": 0.25007213882941975,
+        "sensitivity": 0.26618705035971224,
+        "specificity": 0.7286821705426356
+      },
+      "T6_all_technical_7": {
+        "n_features": 7,
+        "roc_auc": 0.8270592828063131,
+        "ci95_sample_level": [
+          0.7804086677910224,
+          0.8730673056139758
+        ],
+        "brier": 0.170387339096911,
+        "sensitivity": 0.7050359712230215,
+        "specificity": 0.751937984496124
+      },
+      "paired_primary_minus_T6": {
+        "difference": 0.0023980815347721673,
+        "ci95": [
+          -0.05297209437320778,
+          0.05467621113447512
+        ]
+      },
+      "paired_primary_minus_T1": {
+        "difference": 0.06943282583235744,
+        "ci95": [
+          0.02118182401701879,
+          0.12201217554883664
+        ]
+      },
+      "detected_loci_median_by_class": {
+        "CRC": 19647.0,
+        "Normal": 15346.0
+      },
+      "detected_loci_vs_label_pearson": 0.4326541670150513
+    },
+    "donor_independence": {
+      "donor_identifier_in_metadata": false,
+      "metadata_columns": [
+        "gsm",
+        "title",
+        "disease state",
+        "crc grade",
+        "tissue",
+        "label",
+        "has_m_tag",
+        "stage"
+      ],
+      "n_samples": 268,
+      "n_unique_base_ids_after_stripping_suffixes": 268,
+      "n_m_tagged": 21,
+      "conclusion": "Serial-number titles only; repeated patients cannot be excluded. CV is sample-level, not donor-grouped."
+    }
+  },
+  "historic_code_rerun": {
+    "crc_vs_normal": {
+      "task": "CRC_vs_Normal",
+      "n_pos": 139,
+      "n_neg": 129,
+      "roc_auc": 0.8295,
+      "roc_auc_95_ci": [
+        0.7766,
+        0.8827
+      ],
+      "sensitivity": 0.7338,
+      "specificity": 0.7984,
+      "specificity_tn_over_n": "103/129",
+      "specificity_wilson_95_ci": [
+        0.7211,
+        0.8586
+      ],
+      "brier_score": 0.1721
+    },
+    "early_stage": {
+      "task": "Early",
+      "n_pos": 93,
+      "n_neg": 129,
+      "roc_auc": 0.8351,
+      "roc_auc_95_ci": [
+        0.7787,
+        0.8897
+      ],
+      "sensitivity": 0.7204,
+      "specificity": 0.7442,
+      "specificity_tn_over_n": "96/129",
+      "specificity_wilson_95_ci": [
+        0.6626,
+        0.8117
+      ],
+      "brier_score": 0.172
+    },
+    "tech_summary_auc": 0.76,
+    "has_m_tag_auc": 0.4947
+  },
+  "historic_claims": {
+    "crc_vs_normal_auc": 0.8295,
+    "early_stage_auc": 0.8351,
+    "sensitivity": 0.7338,
+    "specificity": 0.7984,
+    "brier": 0.1721,
+    "tech_summary_auc_audit_doc": 0.76,
+    "tech_all_variables_auc_audit_doc": 0.827
+  },
+  "reproduction": {
+    "crc_auc": {
+      "claimed": 0.8295,
+      "historic_code": 0.8295,
+      "new_pipeline": 0.8295
+    },
+    "early_auc": {
+      "claimed": 0.8351,
+      "historic_code": 0.8351,
+      "new_pipeline": 0.8351
+    },
+    "sensitivity": {
+      "claimed": 0.7338,
+      "historic_code": 0.7338,
+      "new_pipeline": 0.7338
+    },
+    "specificity": {
+      "claimed": 0.7984,
+      "historic_code": 0.7984,
+      "new_pipeline": 0.7984
+    },
+    "brier": {
+      "claimed": 0.1721,
+      "historic_code": 0.1721,
+      "new_pipeline": 0.1721
+    },
+    "technical_control_discrepancy": "0.7600 is the 4-feature technical summary (T1); 0.827 is all 7 technical variables together (T6). Both are measured here: T1=0.7600, T6=0.8271. They are different controls, not a conflict; T6 is the stronger one."
+  },
+  "leakage_review": "Imputer, VarianceThreshold, SelectKBest and StandardScaler are pipeline steps refit inside every CV fold. No label-dependent step precedes the pipeline. Locus de-duplication ('keep first') upstream uses no labels."
+}

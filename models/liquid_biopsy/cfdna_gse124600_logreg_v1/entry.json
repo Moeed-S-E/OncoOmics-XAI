@@ -1,0 +1,110 @@
+{
+  "model_id": "cfdna_gse124600_logreg_v1",
+  "name": "Plasma cfDNA 5mC (MCTA-Seq, GSE124600) logistic regression",
+  "engine": "liquid_biopsy",
+  "target": "Colorectal cancer plasma vs healthy-individual plasma",
+  "class_labels": {
+    "0": "Healthy individual (plasma)",
+    "1": "Colorectal cancer (plasma)"
+  },
+  "positive_class": 1,
+  "training_dataset": "GSE124600 (268 plasma samples: 139 CRC, 129 normal; 200,680 loci; log1p uMePM)",
+  "feature_schema": {
+    "n_features": 200680,
+    "features_file": "features.json",
+    "features_sha256": "23dfe4ce82204a0675259c6a479a1e4f86981898635dcac1b46ad2654065d92a",
+    "feature_type": "cfDNA 5mC MCTA-Seq locus (chr:start-end:strand), log1p(uMePM)",
+    "value_scale": "log1p of uMePM (UMI-deduplicated methylated reads per million mapped reads); float32"
+  },
+  "preprocessing": {
+    "version": "1",
+    "description": "Full 200,680-locus input; all selection and scaling are inside the pipeline.",
+    "steps": [
+      "SimpleImputer(median)",
+      "VarianceThreshold(1e-4)",
+      "SelectKBest(f_classif, k=200)",
+      "StandardScaler",
+      "LogisticRegression(alpha=10.0, class_weight=balanced)"
+    ]
+  },
+  "artifact": {
+    "pipeline_file": "pipeline.joblib",
+    "sha256": "5859afe5f29f061724ec6f5e4d007e6f7464b59a7b2498f51bf6b1c569d9f252",
+    "format": "joblib",
+    "library_versions": {
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "python": "3.12.12"
+    }
+  },
+  "model_version": "1.0.0",
+  "eligibility": "requires_validation",
+  "eligibility_reason": "Internal sample-level 5-fold CV only (OOF AUC 0.829); no external plasma 5mC cohort exists; the metadata has no donor identifier so donor independence is unproven; a logistic model built only from technical variables (detected loci, depth summaries, serial number, tag) reaches AUC 0.827 (0.7585 for the six technical variables without the sample serial number, as measured by audit_cfdna; the four-summary-feature control alone gives 0.760), equal to the locus model, and the stable loci track the number of detected loci. The result is not evidence of disease-specific methylation. See docs/cfdna_methylation_audit.md.",
+  "score_type": "model_score",
+  "threshold": 0.5,
+  "metrics": {
+    "internal_cv": {
+      "roc_auc": 0.8294573643410853,
+      "roc_auc_ci95": [
+        0.7768550392776341,
+        0.8774822537710737
+      ],
+      "sensitivity": 0.7338129496402878,
+      "specificity": 0.7984496124031008,
+      "brier": 0.17213281989097595,
+      "early_stage_I_II_roc_auc": 0.8351254480286738,
+      "n": 268,
+      "validation": "sample-level 5-fold stratified, seed 42"
+    },
+    "held_out": null,
+    "external": [],
+    "calibration": {
+      "brier": 0.17213281989097595,
+      "ece_10bin": 0.08455197335179171,
+      "calibrated": false,
+      "note": "class_weight='balanced' shifts scores away from outcome frequency; scores are not probabilities."
+    },
+    "technical_negative_control": {
+      "all_technical_roc_auc": 0.8270592828063131,
+      "historical_4_feature_roc_auc": 0.7600245385087279,
+      "detected_loci_only_roc_auc": 0.7552841447772015
+    },
+    "evaluation_file": "reports/prediction/cfdna_gse124600_evaluation.json"
+  },
+  "validation": {
+    "methodology": "Sample-level 5-fold StratifiedKFold, full pipeline refit per fold, threshold 0.5 fixed, no tuning.",
+    "grouping": "none (no donor identifier available)",
+    "external_validation": "none",
+    "reproduced": true
+  },
+  "limitations": [
+    "Technical negative control (audit-measured, same sample-level 5-fold CV, no loci): detected-locus count alone ROC-AUC 0.755; the 4-feature summary (detected loci, zero fraction, mean and SD of log1p uMePM) 0.760; the same plus total uMePM and m-tag but without the sample serial number about 0.76 (0.7585); all 7 variables including the sample serial number parsed from the sample title 0.827. The loci model scores 0.829 (paired difference to the 7-variable control +0.002, 95% CI -0.053 to +0.055). The 0.76 quoted in earlier briefs is the 4-feature control and 0.827 the 7-variable control; both are correct for what each contains. The serial number is a sample-naming/processing-order artefact (AUC 0.71 alone; CRC titles number 1-183, normal 40-207), not biology. Most of the accuracy is available without any locus information.",
+    "No donor identifier: repeated patients cannot be excluded; cross-validation is sample-level, not patient-independent.",
+    "Single cohort (GSE124600), no external plasma 5mC validation; the control group is only described as 'Healthy individual'.",
+    "CRC samples have more detected loci than normals (median 19,647 vs 15,346 on the 200,680-locus model matrix; the earlier audit tables give 20,110 vs 15,717 because they count before locus de-duplication); this can be depth/input amount or tumour DNA and the data cannot separate them.",
+    "Scores are model scores, not probabilities: class_weight='balanced' and no calibration step. Do not read them as risk.",
+    "Input must be log1p(uMePM) for all 200,680 loci (same MCTA-Seq processing); other assays (5hmC, MeDIP-seq, bisulfite arrays) are not equivalent.",
+    "Research prototype. Not a diagnostic device and not for medical decisions."
+  ],
+  "training_date": "2026-12-22T16:27:16+00:00",
+  "training_sample_ids_file": "training_samples.json",
+  "explanation": {
+    "supported": true,
+    "method": "logistic_regression_coefficient_contribution",
+    "note": "Per-feature log-odds contribution = coefficient x standardized value for the selected loci. Contributions describe the model, not biology; selected loci track detected-locus count."
+  },
+  "sample_sources": [
+    {
+      "dataset": "GSE124600",
+      "tissue": "plasma",
+      "description": "GSE124600 plasma cfDNA 5mC (MCTA-Seq)",
+      "matrix_file": "data/interim/liquid_biopsy/gse124600_log1p_umepm.parquet",
+      "manifest_file": "data/interim/liquid_biopsy/gse124600_manifest.parquet",
+      "in_training": true
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,83 @@
+{
+  "model_id": "cfrna_gse174302_logreg_v1",
+  "name": "Plasma cfRNA (GSE174302) logistic regression, frozen coefficients only",
+  "engine": "liquid_biopsy",
+  "target": "Colorectal cancer plasma vs healthy plasma (cfRNA)",
+  "class_labels": {
+    "0": "Healthy individual (plasma)",
+    "1": "Colorectal cancer (plasma)"
+  },
+  "positive_class": 1,
+  "training_dataset": "GSE174302 (54 CRC, 46 healthy, 130 other cancers; intron-spanning cfRNA)",
+  "feature_schema": {
+    "n_features": null,
+    "features_file": null,
+    "features_sha256": null,
+    "feature_type": null,
+    "value_scale": null
+  },
+  "preprocessing": {
+    "version": "none",
+    "description": "No pipeline artifact exists.",
+    "steps": []
+  },
+  "artifact": {
+    "pipeline_file": null,
+    "sha256": null,
+    "format": "joblib",
+    "library_versions": {}
+  },
+  "model_version": "0.0.0",
+  "eligibility": "blocked",
+  "eligibility_reason": "No loadable pipeline exists: models/liquid_biopsy/cfrna/gse174302_frozen_models.json holds plain coefficients looked up by feature identifier (docs/cfrna_external_validation.md, section 4). The task is also blocked on evidence: all 54 CRC samples come from one hospital (PKU1H); the all-centre AUC 0.951 is mostly a centre effect (same-hospital healthy 0.883; trained within PKU1H 0.809, CI 0.672-0.932, only 19 healthy); healthy-only expression predicts centre with AUC 1.0; age is not adjusted; leave-one-centre-out is impossible; no donor identifier (docs/cfrna_audit.md). The only external evaluation (GSE186587, same hospital) gave AUC 0.748 and does not clearly exceed age alone (0.699). A pipeline was not rebuilt in this phase. The frozen model's input rule (log1p CPM with library size summed over the shared mRNA genes of each sample, no cohort statistic; docs/cfrna_external_validation.md section 3) is a stateless per-sample transform that a custom transformer could implement, so this is a scope decision and not a technical impossibility. It would only repackage a centre-confounded model and add no new validation.",
+  "score_type": "model_score",
+  "threshold": null,
+  "metrics": {
+    "internal_cv": {
+      "roc_auc_all_centre": 0.951,
+      "roc_auc_same_centre_healthy": 0.883,
+      "roc_auc_within_PKU1H": 0.809,
+      "within_PKU1H_ci95": [
+        0.672,
+        0.932
+      ]
+    },
+    "held_out": null,
+    "external": [
+      {
+        "dataset": "GSE186587",
+        "roc_auc": 0.748,
+        "ci95": [
+          0.645,
+          0.844
+        ],
+        "note": "same hospital; age alone 0.699; not independent validation"
+      }
+    ],
+    "calibration": null,
+    "source": "docs/cfrna_audit.md; docs/cfrna_external_validation.md",
+    "entry_written_utc": "2026-12-22T16:56:18+00:00"
+  },
+  "validation": {
+    "methodology": "5-fold sample-level CV; within-centre CV; one frozen-model evaluation",
+    "grouping": "none (no donor identifier)",
+    "external_validation": "partial (same hospital)",
+    "reproduced": true
+  },
+  "limitations": [
+    "All CRC samples are from one centre (PKU1H); centre and disease overlap heavily.",
+    "Sample-level folds; no donor identifier (donor independence unresolved).",
+    "Within-centre CRC vs healthy has only 19 healthy controls; age (CRC ~10 years older) not adjusted.",
+    "Status per docs/status.md: internally_evaluated, not externally validated.",
+    "Research prototype. Not a diagnostic device and not for medical decisions."
+  ],
+  "training_date": null,
+  "training_sample_ids_file": null,
+  "explanation": {
+    "supported": false,
+    "method": null,
+    "note": "No loadable pipeline."
+  },
+  "sample_sources": [],
+  "schema_version": 1
+}

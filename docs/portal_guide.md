@@ -35,9 +35,12 @@ tooltips, tables, downloads or logs. The corresponding presentation JSON/CSV
 artifacts are also redacted; hiding an identifier in the UI alone would not
 sanitize those files.
 
-The portal does not expose a prediction interface or accept arbitrary patient
-data. No verified serializable model plus complete preprocessing contract is
-available. It also omits clinical decision support, patient-upload workflows,
+The Prediction Lab page runs saved research models on existing research samples
+or an uploaded CSV that matches a model's feature list. Nothing is trained. Models
+that are blocked or unavailable show the reason and cannot be run, and research
+preview models need an explicit acknowledgement. Output is an experimental
+research classification, not a diagnosis (see [`prediction_lab.md`](prediction_lab.md)).
+The portal otherwise displays saved reports. It also omits clinical decision support, patient-data handling,
 and any claim of independent clinical or plasma validation. The audit checks
 the presence, structure and checksums of required reports; it does not
 reproduce the underlying analyses, independently validate models, or OCR

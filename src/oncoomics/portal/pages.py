@@ -261,7 +261,7 @@ def render_overview() -> None:
         "- **No blood result is independently validated.** The cfRNA result is confounded by hospital.\n"
         "- Tissue findings come from retrospective public data with **only 19 normal TCGA samples**.\n"
         "- Model explanations show what a model used, **not what causes cancer**.\n"
-        "- There is **no prediction tool**: no verified saved model and input contract exists."
+        "- The Prediction Lab runs **saved research models only**. Its output is an experimental model score, not a diagnosis, and blocked models cannot be run."
     )
 
 
@@ -858,7 +858,7 @@ def render_about() -> None:
     st.markdown("**Clinical and software scope**")
     st.markdown(
         "- No clinical diagnostic or treatment use is supported.\n"
-        "- No prediction interface is enabled because no complete verified serializable model contract is present."
+        "- Predictions are research-only. The Prediction Lab runs saved models with a recorded input contract. Blocked or unavailable models are shown with the reason and cannot be run."
     )
     status = read_json("reports/final_audit/final_project_status.json") or {}
     if status.get("limitations"):

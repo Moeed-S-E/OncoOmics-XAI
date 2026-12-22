@@ -1,0 +1,268 @@
+{
+  "target_definition": {
+    "pass": true,
+    "sample_type_counts": {
+      "Primary Tumor": 278,
+      "Solid Tissue Normal": 19
+    },
+    "n": 297,
+    "n_pos": 278,
+    "n_neg": 19,
+    "n_patients": 281,
+    "paired_donors": 16,
+    "patients_with_two_tumours": 0,
+    "sample_id_suffixes": [
+      "01",
+      "11"
+    ]
+  },
+  "counts_297_278_19_281": {
+    "pass": true
+  },
+  "outer_split_zero_patient_overlap": {
+    "pass": true,
+    "n_folds": 5,
+    "test_sizes": [
+      59,
+      59,
+      59,
+      61,
+      59
+    ],
+    "normals_per_test_fold": [
+      3,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "inner_split_zero_patient_overlap": {
+    "pass": true,
+    "n_inner_splits": 15,
+    "min_val_normals": 5
+  },
+  "spy_hyperparameter_search_never_sees_test_fold": {
+    "pass": true,
+    "n_spy_events": 38,
+    "n_fit_events": 13,
+    "max_fit_rows": 238,
+    "n_train": 238,
+    "refit_rows": null
+  },
+  "spy_test_fold_only_transformed_never_fitted": {
+    "pass": true,
+    "events": [
+      [
+        "transform",
+        59
+      ]
+    ]
+  },
+  "fold_fit_statistics_use_train_rows_only": {
+    "pass": true,
+    "selected_gene_overlap_with_all_data_selection": 46,
+    "k": 50,
+    "max_abs_scaler_mean_diff_vs_train": 2.238930774112191e-07,
+    "max_abs_scaler_mean_diff_vs_all_rows": 0.030099472481005973,
+    "variance_step_n_kept": 15850
+  },
+  "rowzscore_is_stateless_per_row": {
+    "pass": true,
+    "note": "row z-score of a sample is identical whether computed alone or in a batch (no dataset statistics used)"
+  },
+  "final_refit_and_serialized_pipeline_fidelity": {
+    "pass": true,
+    "models": {
+      "tissue_rna_logreg_shared_v1": {
+        "sha256_matches_entry": true,
+        "features_sha_matches_entry": true,
+        "n_features_in": 15850,
+        "n_features_json": 15850,
+        "training_samples_equal_manifest_order": true,
+        "fitted_on_all_297_rows (scaler mean == mean over all 297, variance == all-row variance)": true,
+        "params": {
+          "k": 50,
+          "C": 1.0
+        },
+        "params_match_report": true,
+        "in_sample_auc": 1.0,
+        "class_weight": "balanced",
+        "steps": [
+          "zscore",
+          "variance",
+          "select",
+          "scaler",
+          "clf"
+        ],
+        "stored_features_are_subset_of_manifest_genes": true,
+        "entry_internal_cv_vs_evaluation_json_mismatches": []
+      },
+      "tissue_rna_logreg_v1": {
+        "sha256_matches_entry": true,
+        "features_sha_matches_entry": true,
+        "n_features_in": 20530,
+        "n_features_json": 20530,
+        "training_samples_equal_manifest_order": true,
+        "fitted_on_all_297_rows (scaler mean == mean over all 297, variance == all-row variance)": true,
+        "params": {
+          "k": 50,
+          "C": 1.0
+        },
+        "params_match_report": true,
+        "in_sample_auc": 1.0,
+        "class_weight": "balanced",
+        "steps": [
+          "zscore",
+          "variance",
+          "select",
+          "scaler",
+          "clf"
+        ],
+        "stored_features_are_subset_of_manifest_genes": true,
+        "entry_internal_cv_vs_evaluation_json_mismatches": []
+      }
+    }
+  },
+  "external_entry_equals_json_and_recomputed": {
+    "pass": true,
+    "entry_vs_json_mismatches": [],
+    "recomputed": [
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_Healthy",
+        "n_pos": 98,
+        "n_neg": 50,
+        "auc": 1.0,
+        "sens": 0.0102,
+        "spec": 1.0,
+        "tp": 1,
+        "fn": 97,
+        "match_json": true
+      },
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_AdjacentNormal",
+        "n_pos": 98,
+        "n_neg": 98,
+        "auc": 1.0,
+        "sens": 0.0102,
+        "spec": 1.0,
+        "tp": 1,
+        "fn": 97,
+        "match_json": true
+      },
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_AllNormal",
+        "n_pos": 98,
+        "n_neg": 148,
+        "auc": 1.0,
+        "sens": 0.0102,
+        "spec": 1.0,
+        "tp": 1,
+        "fn": 97,
+        "match_json": true
+      },
+      {
+        "cohort": "GSE39582",
+        "task": "All_Tumors_vs_Normal",
+        "n_pos": 566,
+        "n_neg": 19,
+        "auc": 0.9986,
+        "sens": 0.9011,
+        "spec": 1.0,
+        "tp": 510,
+        "fn": 56,
+        "match_json": true
+      },
+      {
+        "cohort": "GSE39582",
+        "task": "Early_Stage_I_II_vs_Normal",
+        "n_pos": 297,
+        "n_neg": 19,
+        "auc": 0.9991,
+        "sens": 0.8923,
+        "spec": 1.0,
+        "tp": 265,
+        "fn": 32,
+        "match_json": true
+      }
+    ],
+    "tumour_median_score": {
+      "GSE44076": 0.25133073329925537,
+      "GSE39582": 0.8245790600776672
+    }
+  },
+  "gse44076_threshold_failure_diagnosis": {
+    "pass": true,
+    "min_tumour_score": 0.001786497188732028,
+    "max_normal_score": 0.00031311751808971167,
+    "n_tumours_ge_0_5": 1,
+    "n_tumours_gt_max_normal": 98,
+    "note": "perfectly rank-separable but every tumour but one scores below 0.5: an intercept/platform offset, not a ranking failure"
+  },
+  "rerun_nested_oof_shared": {
+    "pass": true,
+    "auc": 1.0,
+    "max_abs_diff_vs_stored_oof": 4.960021973143824e-07,
+    "rerun_metrics": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.9964028776978417,
+      "specificity": 1.0,
+      "brier": 0.001150994546015538,
+      "tn": 19,
+      "fp": 0,
+      "fn": 1,
+      "tp": 277
+    },
+    "ece_10bin": 0.0026,
+    "ci95": {
+      "roc_auc": [
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        1.0,
+        1.0
+      ],
+      "sensitivity": [
+        0.9891,
+        1.0
+      ],
+      "specificity": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        0.9945,
+        1.0
+      ],
+      "brier": [
+        0.0,
+        0.0035
+      ]
+    },
+    "ci_matches_json": true,
+    "rerun_params_equal_stored": true
+  },
+  "rerun_nested_oof_full": {
+    "pass": true,
+    "auc": 1.0,
+    "rerun_metrics": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.9964028776978417,
+      "specificity": 1.0,
+      "brier": 0.0018490108966161675,
+      "tn": 19,
+      "fp": 0,
+      "fn": 1,
+      "tp": 277
+    },
+    "ece_10bin": 0.0033,
+    "brier_matches": true,
+    "params_equal_stored": true
+  }
+}

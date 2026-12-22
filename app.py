@@ -13,6 +13,7 @@ from oncoomics.liquid_biopsy_ui import (
     render_cross_compartment_tab,
     render_liquid_biopsy_page,
 )
+from oncoomics.portal.prediction_page import render_prediction_lab
 from oncoomics.portal.pages import (
     disclaimer,
     render_about,
@@ -521,7 +522,7 @@ def render_sidebar() -> None:
         )
         theme.html('<p class="ox-side-h">Evidence labels</p>')
         theme.evidence_legend()
-        st.caption("This portal only displays saved results. It does not train models or make predictions.")
+        st.caption("Nothing is trained here. Results are saved reports, and the Prediction Lab runs saved research models on selected or uploaded data.")
 
 
 def main() -> None:
@@ -596,6 +597,9 @@ def main() -> None:
          "Each finding in plain words, with its data, evidence strength and what not to conclude.", findings),
         ("Understanding the AI", "explainability",
          "What the models learn and which biological signals influenced their output.", explainability),
+        ("Prediction Lab", "prediction-lab",
+         "Run saved research models on selected or uploaded data and see why they produced their output.",
+         render_prediction_lab),
         ("How Reliable Are the Results?", "reliability",
          "How the results were tested, what could bias them, and what remains unverified.", reliability),
         ("About & Limitations", "about",

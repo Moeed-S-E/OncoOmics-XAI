@@ -1,0 +1,161 @@
+{
+  "class_balance_and_labels": {
+    "pass": true,
+    "n_crc": 139,
+    "n_normal": 129,
+    "prevalence": 0.5187,
+    "stage_counts": {
+      "Normal": 129,
+      "Stage_II": 63,
+      "Stage_III": 41,
+      "Stage_I": 30,
+      "Stage_IV": 5
+    },
+    "disease_state_counts": {
+      "Colorectal cancer patient": 139,
+      "Healthy individual": 129
+    },
+    "title_prefix_vs_label": {
+      "0": {
+        "Pcrc": 0,
+        "Pn": 129
+      },
+      "1": {
+        "Pcrc": 139,
+        "Pn": 0
+      }
+    },
+    "matrix_nan": 0,
+    "n_unique_gsm": 268,
+    "n_loci": 200680
+  },
+  "donor_identifier_absent": {
+    "pass": true,
+    "metadata_columns": [
+      "gsm",
+      "title",
+      "disease state",
+      "crc grade",
+      "tissue",
+      "label",
+      "has_m_tag",
+      "stage"
+    ],
+    "unique_base_ids": 268,
+    "duplicate_serials_within_prefix": {
+      "Pcrc": 0,
+      "Pn": 0
+    },
+    "serial_range_by_prefix": {
+      "Pcrc": [
+        1.0,
+        183.0
+      ],
+      "Pn": [
+        40.0,
+        207.0
+      ]
+    },
+    "conclusion": "No donor/patient/subject column. Unique titles only; repeat donors cannot be excluded -> sample-level CV."
+  },
+  "fold_fit_statistics_use_train_rows_only": {
+    "pass": true,
+    "n_nan_in_matrix": 0,
+    "note": "matrix has no NaN, so the imputer is inert; steps are pipeline-internal and verified against independent train-row statistics"
+  },
+  "cv_has_no_inner_tuning": {
+    "pass": true,
+    "note": "alpha=10 (C=0.1) and k=200 are fixed constants copied from the historical script, not tuned on this data in this run (their original choice history is unknown); there is no inner CV. No hyperparameter selection leak is possible here, but the constants may have been chosen on these same data by earlier authors."
+  },
+  "primary_oof_reproduced": {
+    "pass": true,
+    "auc": 0.8294573643410853,
+    "brier": 0.17213281989097595,
+    "stored_auc": 0.8294573643410853,
+    "stored_brier": 0.17213281989097595,
+    "entry_internal_cv_equals_json": {
+      "roc_auc": true,
+      "sensitivity": true,
+      "specificity": true,
+      "brier": true
+    },
+    "base_rate_brier_for_constant_prediction": 0.24965192693250168
+  },
+  "serialized_pipeline_equals_fresh_full_fit": {
+    "pass": true,
+    "max_abs_prob_diff": 0.0,
+    "in_sample_auc": 0.9860576654955105,
+    "n_selected": 200
+  },
+  "technical_control_measured": {
+    "pass": true,
+    "independent_auc": {
+      "T1_4_summary": 0.7606,
+      "T2_detected_only": 0.7553,
+      "T6_all_7": 0.8271,
+      "T7_6_no_serial": 0.7585
+    },
+    "auc_seeds_0_to_4": {
+      "T1_4_summary": [
+        0.7599,
+        0.7625,
+        0.7567,
+        0.7565,
+        0.7577
+      ],
+      "T2_detected_only": [
+        0.758,
+        0.7589,
+        0.7587,
+        0.7575,
+        0.7567
+      ],
+      "T6_all_7": [
+        0.8287,
+        0.8246,
+        0.8253,
+        0.8226,
+        0.8223
+      ],
+      "T7_6_no_serial": [
+        0.7542,
+        0.746,
+        0.7489,
+        0.744,
+        0.7532
+      ]
+    },
+    "stored": {
+      "T1_historical_tech_summary_4": 0.76,
+      "T2_detected_loci_only": 0.7553,
+      "T3_total_umepm_only": 0.5881,
+      "T4_serial_number_only": 0.7121,
+      "T5_m_tag_only": 0.4947,
+      "T6_all_technical_7": 0.8271
+    },
+    "median_detected_loci": {
+      "CRC": 19647.0,
+      "Normal": 15346.0
+    },
+    "mean_detected_loci": {
+      "CRC": 20396.237410071943,
+      "Normal": 15179.68992248062
+    },
+    "interpretation": "0.7600 = 4-feature summary (detected loci, zero fraction, mean, sd); 0.827 = those four + total uMePM + serial number + m-tag. Both correct, different controls. Detected loci alone: 0.755."
+  },
+  "entry_limitation_median_detected_loci": {
+    "pass": true,
+    "entry_states": "measured medians and both technical figures present",
+    "measured": {
+      "CRC": 19647.0,
+      "Normal": 15346.0
+    },
+    "note": "FAIL means the entry cites numbers that the data do not reproduce"
+  },
+  "serial_number_vs_label": {
+    "pass": true,
+    "serial_auc_alone": 0.2862,
+    "pearson_detected_label": 0.43265416701505166,
+    "spearman_detected_total": -0.31592605263099827
+  }
+}

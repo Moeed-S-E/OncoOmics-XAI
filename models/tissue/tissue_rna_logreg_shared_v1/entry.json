@@ -1,0 +1,423 @@
+{
+  "model_id": "tissue_rna_logreg_shared_v1",
+  "name": "TCGA-COAD RNA-only tumour vs normal tissue, logistic regression (shared-gene schema)",
+  "engine": "tissue",
+  "target": "Primary Tumor vs Solid Tissue Normal",
+  "class_labels": {
+    "0": "Solid Tissue Normal",
+    "1": "Primary Tumor"
+  },
+  "positive_class": 1,
+  "training_dataset": "TCGA-COAD HiSeqV2 RNA-seq (297 samples, 281 patients: 278 Primary Tumor, 19 Solid Tissue Normal); 15850 genes shared with GSE44076 and GSE39582",
+  "feature_schema": {
+    "n_features": 15850,
+    "features_file": "features.json",
+    "features_sha256": "ab3f5c7c5fa6fcefffaf03b5371b6789f1572bf9d5df97598c3567ce7bbf7a2b",
+    "feature_type": "gene symbol (HGNC) expression, gene-level",
+    "value_scale": "log2-normalized expression (TCGA HiSeqV2 RSEM log2(x+1) or microarray log2 intensity); the pipeline z-scores each sample across its genes"
+  },
+  "preprocessing": {
+    "version": "1",
+    "description": "All steps inside the pipeline; fitted on training rows only.",
+    "steps": [
+      "RowZScore (per-sample z-score across genes, ddof=0, min_std 1e-6; matches external_validation code)",
+      "VarianceThreshold(0.0001)",
+      "SelectKBest(f_classif, k=50)",
+      "StandardScaler",
+      "LogisticRegression(penalty=l2, C=1.0, class_weight=balanced)"
+    ]
+  },
+  "artifact": {
+    "pipeline_file": "pipeline.joblib",
+    "sha256": "c953422d39108caea3f16d2014df6cb7f1449b72bf00658085f877cd3f342a8f",
+    "format": "joblib",
+    "library_versions": {
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "python": "3.12.12"
+    }
+  },
+  "model_version": "1.0.0",
+  "eligibility": "requires_validation",
+  "eligibility_reason": "Internal nested patient-grouped CV is reproducible (OOF ROC-AUC 1.0, rerun max OOF difference 0.0e+00) and a zero-shot external evaluation was performed, but the fixed 0.5 threshold does not transfer: ranking is excellent, class calls are not. GSE44076 Tumor_vs_Healthy AUC 1.0, sensitivity 0.0102, specificity 1.0; GSE44076 Tumor_vs_AdjacentNormal AUC 1.0, sensitivity 0.0102, specificity 1.0; GSE44076 Tumor_vs_AllNormal AUC 1.0, sensitivity 0.0102, specificity 1.0; GSE39582 All_Tumors_vs_Normal AUC 0.9986, sensitivity 0.9011, specificity 1.0; GSE39582 Early_Stage_I_II_vs_Normal AUC 0.9991, sensitivity 0.8923, specificity 1.0. Scores are ranking scores only; a cohort-specific threshold or recalibration needs labelled data from that platform and has not been validated.",
+  "score_type": "model_score",
+  "threshold": 0.5,
+  "metrics": {
+    "internal_cv": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.9964,
+      "specificity": 1.0,
+      "f1": 0.9982,
+      "brier": 0.0012,
+      "ece_10bin": 0.0026,
+      "tn": 19,
+      "fp": 0,
+      "fn": 1,
+      "tp": 277,
+      "n_pos": 278,
+      "n_neg": 19,
+      "ci95_donor_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.9891,
+          1.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9945,
+          1.0
+        ],
+        "brier": [
+          0.0,
+          0.0035
+        ]
+      },
+      "n": 297,
+      "n_patients": 281,
+      "validation": "nested patient-grouped 5-fold StratifiedGroupKFold OOF, seed 42, threshold 0.5",
+      "n_input_genes": 15850
+    },
+    "held_out": null,
+    "external": [
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_Healthy",
+        "n_pos": 98,
+        "n_neg": 50,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 0.0102,
+        "specificity": 1.0,
+        "f1": 0.0202,
+        "brier": 0.3935,
+        "tn": 50,
+        "fp": 0,
+        "fn": 97,
+        "tp": 1,
+        "ci95_sample_bootstrap": {
+          "roc_auc": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": [
+            1.0,
+            1.0
+          ],
+          "sensitivity": [
+            0.0,
+            0.0326
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.0632
+          ],
+          "brier": [
+            0.3413,
+            0.445
+          ]
+        }
+      },
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_AdjacentNormal",
+        "n_pos": 98,
+        "n_neg": 98,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 0.0102,
+        "specificity": 1.0,
+        "f1": 0.0202,
+        "brier": 0.2971,
+        "tn": 98,
+        "fp": 0,
+        "fn": 97,
+        "tp": 1,
+        "ci95_sample_bootstrap": {
+          "roc_auc": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": [
+            1.0,
+            1.0
+          ],
+          "sensitivity": [
+            0.0,
+            0.0316
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.0612
+          ],
+          "brier": [
+            0.2515,
+            0.3421
+          ]
+        }
+      },
+      {
+        "cohort": "GSE44076",
+        "task": "Tumor_vs_AllNormal",
+        "n_pos": 98,
+        "n_neg": 148,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 0.0102,
+        "specificity": 1.0,
+        "f1": 0.0202,
+        "brier": 0.2367,
+        "tn": 148,
+        "fp": 0,
+        "fn": 97,
+        "tp": 1,
+        "ci95_sample_bootstrap": {
+          "roc_auc": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": [
+            1.0,
+            1.0
+          ],
+          "sensitivity": [
+            0.0,
+            0.0319
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.0619
+          ],
+          "brier": [
+            0.1977,
+            0.2773
+          ]
+        }
+      },
+      {
+        "cohort": "GSE39582",
+        "task": "All_Tumors_vs_Normal",
+        "n_pos": 566,
+        "n_neg": 19,
+        "roc_auc": 0.9986,
+        "pr_auc": 1.0,
+        "sensitivity": 0.9011,
+        "specificity": 1.0,
+        "f1": 0.948,
+        "brier": 0.102,
+        "tn": 19,
+        "fp": 0,
+        "fn": 56,
+        "tp": 510,
+        "ci95_sample_bootstrap": {
+          "roc_auc": [
+            0.996,
+            1.0
+          ],
+          "pr_auc": [
+            0.9999,
+            1.0
+          ],
+          "sensitivity": [
+            0.8745,
+            0.9238
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.9331,
+            0.9604
+          ],
+          "brier": [
+            0.0877,
+            0.1186
+          ]
+        }
+      },
+      {
+        "cohort": "GSE39582",
+        "task": "Early_Stage_I_II_vs_Normal",
+        "n_pos": 297,
+        "n_neg": 19,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9999,
+        "sensitivity": 0.8923,
+        "specificity": 1.0,
+        "f1": 0.9431,
+        "brier": 0.1005,
+        "tn": 19,
+        "fp": 0,
+        "fn": 32,
+        "tp": 265,
+        "ci95_sample_bootstrap": {
+          "roc_auc": [
+            0.9966,
+            1.0
+          ],
+          "pr_auc": [
+            0.9998,
+            1.0
+          ],
+          "sensitivity": [
+            0.8557,
+            0.9273
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.9223,
+            0.9623
+          ],
+          "brier": [
+            0.0804,
+            0.1227
+          ]
+        }
+      }
+    ],
+    "calibration": {
+      "brier": 0.0012,
+      "ece_10bin": 0.0026,
+      "calibrated": false,
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "n": 19,
+          "mean_pred": 0.0008,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 1,
+          "mean_pred": 0.4187,
+          "frac_pos": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 277,
+          "mean_pred": 0.9994,
+          "frac_pos": 1.0
+        }
+      ],
+      "note": "class_weight='balanced' re-weights the 19 normals to equal the 278 tumours, so scores are not prevalence-calibrated probabilities. No recalibration step was fitted (only 19 normals)."
+    },
+    "candidate_comparison": {
+      "logreg_l2": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 0.9964,
+        "specificity": 1.0,
+        "f1": 0.9982,
+        "brier": 0.0012,
+        "ece_10bin": 0.0026
+      },
+      "random_forest": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "brier": 0.0025,
+        "ece_10bin": 0.019
+      },
+      "linear_svm_platt": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.9474,
+        "f1": 0.9982,
+        "brier": 0.0035,
+        "ece_10bin": 0.0228
+      }
+    },
+    "evaluation_file": "reports/prediction/tissue_rna_logreg_evaluation.json"
+  },
+  "validation": {
+    "methodology": "Nested cross-validation. Outer: 5-fold StratifiedGroupKFold (shuffle, seed 42), groups = 12-character TCGA patient barcode, zero patient overlap asserted per fold. Inner: 3-fold StratifiedGroupKFold GridSearchCV on training folds only (neg log-loss). Z-score, variance filter, SelectKBest and scaler are inside the pipeline and refit per fold. Threshold fixed at 0.5. Bootstrap CIs resample donors (2000 draws).",
+    "grouping": "bcr_patient_barcode (281 patients; 16 donors with both tumour and normal; no patient in more than one fold)",
+    "external_validation": "performed",
+    "reproduced": true
+  },
+  "limitations": [
+    "Only 19 Solid Tissue Normal samples (16 from donors who also contribute a tumour sample): one misclassified normal moves specificity by 5.3 points and every normal-class estimate has wide uncertainty.",
+    "Internal ROC-AUC is saturated (about 1.0) with only 19 normals, so the benchmark cannot rank models and says little about performance on harder or more heterogeneous samples.",
+    "Per-sample z-scoring is applied across the model's genes. It makes RNA-seq (log2 RSEM) and microarray inputs comparable only approximately; external microarray cohorts were scored zero-shot after the same z-scoring and remain a different measurement technology, with probe-to-gene median collapse.",
+    "GSE39582: all 19 normals were extracted with a method that no tumour in that cohort used, so tumour-vs-normal separation there is confounded with RNA extraction. GSE44076 contains only stage II MSS tumours and healthy/adjacent mucosa; its samples are paired, so sample-level CIs understate uncertainty.",
+    "Bulk solid tissue (fresh-frozen/FFPE biopsies) only. The model is not valid for blood, plasma, stool, organoids or single cells.",
+    "TCGA-COAD only (Primary Tumor vs Solid Tissue Normal); recurrent and metastatic samples were excluded and polyps/adenomas, other cancers and inflammatory colon disease were never seen.",
+    "Scores are class-weighted model scores, not calibrated probabilities. Do not read them as risk.",
+    "The fixed 0.5 threshold does not transfer across platforms: on microarray GSE44076 the frozen model ranks perfectly (AUC about 1.0) but calls only 1 of 98 tumours positive; on GSE39582 sensitivity is about 0.90 at specificity 1.0. Use scores as rankings, not calls, on non-RNA-seq data.",
+    "The selected C=1.0 is the upper edge of the tuned grid and k=50 the smallest k tried; the classes are near-separable, so the model is over-confident.",
+    "Early-vs-late stage and prognosis are not modelled.",
+    "No clinical validity: retrospective research prototype, not a diagnostic device, not for medical decisions."
+  ],
+  "training_date": "2026-12-22T16:24:15+00:00",
+  "training_sample_ids_file": "training_samples.json",
+  "explanation": {
+    "supported": true,
+    "method": "linear_contributions",
+    "note": "Per-gene log-odds contribution = coefficient x standardized (z-scored, then column-standardized) value for the selected genes (equivalent to SHAP LinearExplainer with the training mean as background). It describes the model, not biology."
+  },
+  "sample_sources": [
+    {
+      "dataset": "TCGA-COAD",
+      "tissue": "colon (bulk)",
+      "description": "TCGA-COAD HiSeqV2 RNA-seq, 278 Primary Tumor + 19 Solid Tissue Normal (all used for the final fit; predictions here are in-sample)",
+      "matrix_file": "data/interim/tissue/rna_expression.parquet",
+      "manifest_file": "data/interim/tissue/sample_manifest.parquet",
+      "id_column": "sampleID",
+      "label_column": "label",
+      "in_training": true
+    },
+    {
+      "dataset": "GSE44076",
+      "tissue": "colon (bulk)",
+      "description": "GSE44076 gene-level microarray expression (probe median per gene), not used in training",
+      "matrix_file": "data/interim/external_rna/gse44076_gene_expression.parquet",
+      "manifest_file": "data/interim/external_rna/gse44076_manifest.parquet",
+      "id_column": "sampleID",
+      "label_column": "label",
+      "in_training": false
+    },
+    {
+      "dataset": "GSE39582",
+      "tissue": "colon (bulk)",
+      "description": "GSE39582 gene-level microarray expression (probe median per gene), not used in training",
+      "matrix_file": "data/interim/external_rna/gse39582_gene_expression.parquet",
+      "manifest_file": "data/interim/external_rna/gse39582_manifest.parquet",
+      "id_column": "sampleID",
+      "label_column": "label",
+      "in_training": false
+    }
+  ],
+  "schema_version": 1
+}

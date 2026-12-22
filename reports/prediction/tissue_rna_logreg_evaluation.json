@@ -1,0 +1,1042 @@
+{
+  "model_ids": [
+    "tissue_rna_logreg_shared_v1",
+    "tissue_rna_logreg_v1"
+  ],
+  "created_utc": "2026-12-22T16:24:15+00:00",
+  "seed": 42,
+  "git_commit": "30bb2a12988bf4ff925cf26c354f2d390b3c9f50",
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "python": "3.12.12"
+  },
+  "input_files_sha256": {
+    "data/interim/tissue/sample_manifest.parquet": "af6f0005582bfb841e585e835f3544a8bef780e670bff182fd81554bfd5c93b8",
+    "data/interim/tissue/rna_expression.parquet": "dc3293f8fd8247a16bda5215f8a03c5d6fb70bda58c4d6ec0e6f6ef54c90f358",
+    "data/external/GSE44076/GSE44076_series_matrix.txt.gz": "096db6c83516d01e39a8c1e3b84b2b3759d9edb133e0ce40807251a69b2671bb",
+    "data/external/GSE39582/GSE39582_series_matrix.txt.gz": "5b88fa71c5268fa1a6ac52b062ee6e676def6c997ab4a09c36ea7acd90ef3968"
+  },
+  "external_gene_matrices_sha256": {
+    "data/interim/external_rna/gse39582_gene_expression.parquet": "8b64801aaa4535c5321fddb8cbeb3f5e5516771f15c4f8c1246ddb7636a5ccef",
+    "data/interim/external_rna/gse39582_manifest.parquet": "3e0fd3be9b2580bb328f5181f62f04281f5129890c8bf0f2a729784d2567474d",
+    "data/interim/external_rna/gse44076_gene_expression.parquet": "43367f2c9241faa077f60bc714cc1d6b26a615f1eac6309d94e30fead56e69a8",
+    "data/interim/external_rna/gse44076_manifest.parquet": "ccb76fe42d7b6127b1bc5f3e35521c649fc272387b371f9604a172c35ba3f088"
+  },
+  "data": {
+    "n_samples": 297,
+    "n_patients": 281,
+    "n_primary_tumor": 278,
+    "n_solid_tissue_normal": 19,
+    "paired_donors_tumor_and_normal": 16,
+    "excluded_sample_types": "Recurrent/Metastatic and any other type: none present in the aligned manifest (only 2 sample types)",
+    "n_genes_full": 20530,
+    "n_genes_shared_schema": 15850,
+    "gene_overlap": {
+      "GSE44076": {
+        "external_genes": 19468,
+        "tcga_genes": 20530,
+        "shared": 18851,
+        "tcga_genes_missing_in_external": 1679,
+        "full_schema_scoreable": false
+      },
+      "GSE39582": {
+        "external_genes": 21755,
+        "tcga_genes": 20530,
+        "shared": 16262,
+        "tcga_genes_missing_in_external": 4268,
+        "full_schema_scoreable": false
+      },
+      "both_external_cohorts": {
+        "shared": 15850
+      }
+    },
+    "caveat": "TCGA has only 19 normals; every normal-class metric rests on 19 samples."
+  },
+  "protocol": {
+    "methodology": "Nested cross-validation. Outer: 5-fold StratifiedGroupKFold (shuffle, seed 42), groups = 12-character TCGA patient barcode, zero patient overlap asserted per fold. Inner: 3-fold StratifiedGroupKFold GridSearchCV on training folds only (neg log-loss). Z-score, variance filter, SelectKBest and scaler are inside the pipeline and refit per fold. Threshold fixed at 0.5. Bootstrap CIs resample donors (2000 draws).",
+    "grouping": "bcr_patient_barcode (281 patients; 16 donors with both tumour and normal; no patient in more than one fold)"
+  },
+  "inner_grids": {
+    "logreg_l2": {
+      "select__k": [
+        50,
+        200,
+        1000
+      ],
+      "clf__C": [
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "random_forest": {
+      "select__k": [
+        200,
+        1000
+      ],
+      "clf__max_depth": [
+        4,
+        8
+      ]
+    },
+    "linear_svm_platt": {
+      "select__k": [
+        200,
+        1000
+      ],
+      "clf__estimator__C": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    }
+  },
+  "candidate_comparison_shared_schema": {
+    "logreg_l2": {
+      "outer_folds": [
+        {
+          "fold": 0,
+          "params": {
+            "clf__C": 1.0,
+            "select__k": 50
+          },
+          "inner_neg_log_loss": -0.0012,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 3
+        },
+        {
+          "fold": 1,
+          "params": {
+            "clf__C": 1.0,
+            "select__k": 50
+          },
+          "inner_neg_log_loss": -0.0018,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 2,
+          "params": {
+            "clf__C": 1.0,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.0005,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 3,
+          "params": {
+            "clf__C": 1.0,
+            "select__k": 50
+          },
+          "inner_neg_log_loss": -0.0031,
+          "n_train": 236,
+          "n_test": 61,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 4,
+          "params": {
+            "clf__C": 1.0,
+            "select__k": 50
+          },
+          "inner_neg_log_loss": -0.0012,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        }
+      ],
+      "n_pos": 278,
+      "n_neg": 19,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.9964,
+      "specificity": 1.0,
+      "f1": 0.9982,
+      "brier": 0.0012,
+      "tn": 19,
+      "fp": 0,
+      "fn": 1,
+      "tp": 277,
+      "threshold": 0.5,
+      "ece_10bin": 0.0026,
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "n": 19,
+          "mean_pred": 0.0008,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 1,
+          "mean_pred": 0.4187,
+          "frac_pos": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 277,
+          "mean_pred": 0.9994,
+          "frac_pos": 1.0
+        }
+      ],
+      "ci95_donor_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.9891,
+          1.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9945,
+          1.0
+        ],
+        "brier": [
+          0.0,
+          0.0035
+        ]
+      },
+      "n_bootstrap": 2000
+    },
+    "random_forest": {
+      "outer_folds": [
+        {
+          "fold": 0,
+          "params": {
+            "clf__max_depth": 4,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.03,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 3
+        },
+        {
+          "fold": 1,
+          "params": {
+            "clf__max_depth": 4,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.0272,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 2,
+          "params": {
+            "clf__max_depth": 4,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.0249,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 3,
+          "params": {
+            "clf__max_depth": 4,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.0261,
+          "n_train": 236,
+          "n_test": 61,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 4,
+          "params": {
+            "clf__max_depth": 4,
+            "select__k": 200
+          },
+          "inner_neg_log_loss": -0.0248,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        }
+      ],
+      "n_pos": 278,
+      "n_neg": 19,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "brier": 0.0025,
+      "tn": 19,
+      "fp": 0,
+      "fn": 0,
+      "tp": 278,
+      "threshold": 0.5,
+      "ece_10bin": 0.019,
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "n": 12,
+          "mean_pred": 0.0428,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 5,
+          "mean_pred": 0.1407,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 1,
+          "mean_pred": 0.27,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 1,
+          "mean_pred": 0.3133,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 1,
+          "mean_pred": 0.5767,
+          "frac_pos": 1.0
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 2,
+          "mean_pred": 0.7767,
+          "frac_pos": 1.0
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 5,
+          "mean_pred": 0.8793,
+          "frac_pos": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 270,
+          "mean_pred": 0.9912,
+          "frac_pos": 1.0
+        }
+      ],
+      "ci95_donor_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "brier": [
+          0.0012,
+          0.0043
+        ]
+      },
+      "n_bootstrap": 2000
+    },
+    "linear_svm_platt": {
+      "outer_folds": [
+        {
+          "fold": 0,
+          "params": {
+            "clf__estimator__C": 0.01,
+            "select__k": 1000
+          },
+          "inner_neg_log_loss": -0.0352,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 3
+        },
+        {
+          "fold": 1,
+          "params": {
+            "clf__estimator__C": 0.01,
+            "select__k": 1000
+          },
+          "inner_neg_log_loss": -0.0357,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 2,
+          "params": {
+            "clf__estimator__C": 0.1,
+            "select__k": 1000
+          },
+          "inner_neg_log_loss": -0.033,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 3,
+          "params": {
+            "clf__estimator__C": 0.1,
+            "select__k": 1000
+          },
+          "inner_neg_log_loss": -0.0338,
+          "n_train": 236,
+          "n_test": 61,
+          "n_test_normal": 4
+        },
+        {
+          "fold": 4,
+          "params": {
+            "clf__estimator__C": 0.1,
+            "select__k": 1000
+          },
+          "inner_neg_log_loss": -0.0332,
+          "n_train": 238,
+          "n_test": 59,
+          "n_test_normal": 4
+        }
+      ],
+      "n_pos": 278,
+      "n_neg": 19,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 0.9474,
+      "f1": 0.9982,
+      "brier": 0.0035,
+      "tn": 18,
+      "fp": 1,
+      "fn": 0,
+      "tp": 278,
+      "threshold": 0.5,
+      "ece_10bin": 0.0228,
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "n": 1,
+          "mean_pred": 0.0998,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 10,
+          "mean_pred": 0.1377,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 6,
+          "mean_pred": 0.2514,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 1,
+          "mean_pred": 0.3484,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 1,
+          "mean_pred": 0.5227,
+          "frac_pos": 0.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 278,
+          "mean_pred": 0.9896,
+          "frac_pos": 1.0
+        }
+      ],
+      "ci95_donor_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          0.8333,
+          1.0
+        ],
+        "f1": [
+          0.9946,
+          1.0
+        ],
+        "brier": [
+          0.0016,
+          0.0059
+        ]
+      },
+      "n_bootstrap": 2000
+    }
+  },
+  "paired_donor_bootstrap_differences_vs_logreg": {
+    "random_forest": {
+      "roc_auc": {
+        "mean_diff_vs_logreg": -0.0,
+        "ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "pr_auc": {
+        "mean_diff_vs_logreg": 0.0,
+        "ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "sensitivity": {
+        "mean_diff_vs_logreg": 0.0036,
+        "ci95": [
+          0.0,
+          0.0109
+        ]
+      },
+      "specificity": {
+        "mean_diff_vs_logreg": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "f1": {
+        "mean_diff_vs_logreg": 0.0018,
+        "ci95": [
+          0.0,
+          0.0055
+        ]
+      },
+      "brier": {
+        "mean_diff_vs_logreg": 0.0014,
+        "ci95": [
+          -0.0002,
+          0.0027
+        ]
+      }
+    },
+    "linear_svm_platt": {
+      "roc_auc": {
+        "mean_diff_vs_logreg": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pr_auc": {
+        "mean_diff_vs_logreg": 0.0,
+        "ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "sensitivity": {
+        "mean_diff_vs_logreg": 0.0036,
+        "ci95": [
+          0.0,
+          0.0109
+        ]
+      },
+      "specificity": {
+        "mean_diff_vs_logreg": -0.0503,
+        "ci95": [
+          -0.1667,
+          0.0
+        ]
+      },
+      "f1": {
+        "mean_diff_vs_logreg": 0.0001,
+        "ci95": [
+          -0.0053,
+          0.0054
+        ]
+      },
+      "brier": {
+        "mean_diff_vs_logreg": 0.0023,
+        "ci95": [
+          -0.0011,
+          0.0053
+        ]
+      }
+    }
+  },
+  "model_selection": {
+    "rule": "Rank by OOF ROC-AUC; candidates whose donor-bootstrap AUC CI overlaps the leader are treated as tied; ties are broken by lower OOF Brier, then by simplicity/interpretability (LogReg < linear SVM < RF). Accuracy is not used.",
+    "leader_by_auc": "logreg_l2",
+    "tied_with_leader": [
+      "logreg_l2",
+      "random_forest",
+      "linear_svm_platt"
+    ],
+    "selected_by_rule": "logreg_l2",
+    "shipped": "logreg_l2",
+    "note": "Logistic regression is shipped as the interpretable linear model; see paired differences."
+  },
+  "full_schema_logreg_nested_cv": {
+    "outer_folds": [
+      {
+        "fold": 0,
+        "params": {
+          "clf__C": 1.0,
+          "select__k": 50
+        },
+        "inner_neg_log_loss": -0.0014,
+        "n_train": 238,
+        "n_test": 59,
+        "n_test_normal": 3
+      },
+      {
+        "fold": 1,
+        "params": {
+          "clf__C": 1.0,
+          "select__k": 200
+        },
+        "inner_neg_log_loss": -0.0021,
+        "n_train": 238,
+        "n_test": 59,
+        "n_test_normal": 4
+      },
+      {
+        "fold": 2,
+        "params": {
+          "clf__C": 1.0,
+          "select__k": 1000
+        },
+        "inner_neg_log_loss": -0.0005,
+        "n_train": 238,
+        "n_test": 59,
+        "n_test_normal": 4
+      },
+      {
+        "fold": 3,
+        "params": {
+          "clf__C": 1.0,
+          "select__k": 50
+        },
+        "inner_neg_log_loss": -0.0036,
+        "n_train": 236,
+        "n_test": 61,
+        "n_test_normal": 4
+      },
+      {
+        "fold": 4,
+        "params": {
+          "clf__C": 1.0,
+          "select__k": 50
+        },
+        "inner_neg_log_loss": -0.0017,
+        "n_train": 238,
+        "n_test": 59,
+        "n_test_normal": 4
+      }
+    ],
+    "n_pos": 278,
+    "n_neg": 19,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "sensitivity": 0.9964,
+    "specificity": 1.0,
+    "f1": 0.9982,
+    "brier": 0.0018,
+    "tn": 19,
+    "fp": 0,
+    "fn": 1,
+    "tp": 277,
+    "threshold": 0.5,
+    "ece_10bin": 0.0033,
+    "reliability_bins": [
+      {
+        "bin": "0.0-0.1",
+        "n": 19,
+        "mean_pred": 0.0008,
+        "frac_pos": 0.0
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 1,
+        "mean_pred": 0.268,
+        "frac_pos": 1.0
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 1,
+        "mean_pred": 0.8882,
+        "frac_pos": 1.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 276,
+        "mean_pred": 0.9996,
+        "frac_pos": 1.0
+      }
+    ],
+    "ci95_donor_bootstrap": {
+      "roc_auc": [
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        1.0,
+        1.0
+      ],
+      "sensitivity": [
+        0.9891,
+        1.0
+      ],
+      "specificity": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        0.9945,
+        1.0
+      ],
+      "brier": [
+        0.0,
+        0.0056
+      ]
+    },
+    "n_bootstrap": 2000
+  },
+  "reproducibility": {
+    "rerun_max_abs_oof_difference": 0.0,
+    "reproduced": true
+  },
+  "final_models": {
+    "tissue_rna_logreg_shared_v1": {
+      "selected_hyperparameters_all_297": {
+        "clf__C": 1.0,
+        "select__k": 50
+      },
+      "n_selected_genes": 50,
+      "n_input_genes": 15850
+    },
+    "tissue_rna_logreg_v1": {
+      "selected_hyperparameters_all_297": {
+        "clf__C": 1.0,
+        "select__k": 50
+      },
+      "n_selected_genes": 50,
+      "n_input_genes": 20530
+    }
+  },
+  "external_zero_shot_shared_schema_model": [
+    {
+      "n_pos": 98,
+      "n_neg": 50,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.0102,
+      "specificity": 1.0,
+      "f1": 0.0202,
+      "brier": 0.3935,
+      "tn": 50,
+      "fp": 0,
+      "fn": 97,
+      "tp": 1,
+      "threshold": 0.5,
+      "ci95_sample_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          0.0326
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.0,
+          0.0632
+        ],
+        "brier": [
+          0.3413,
+          0.445
+        ]
+      },
+      "cohort": "GSE44076",
+      "task": "Tumor_vs_Healthy",
+      "n_genes_used": 15850,
+      "score_summary": {
+        "tumour_median": 0.2513,
+        "normal_median": 0.0,
+        "normal_max": 0.0001
+      }
+    },
+    {
+      "n_pos": 98,
+      "n_neg": 98,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.0102,
+      "specificity": 1.0,
+      "f1": 0.0202,
+      "brier": 0.2971,
+      "tn": 98,
+      "fp": 0,
+      "fn": 97,
+      "tp": 1,
+      "threshold": 0.5,
+      "ci95_sample_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          0.0316
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.0,
+          0.0612
+        ],
+        "brier": [
+          0.2515,
+          0.3421
+        ]
+      },
+      "cohort": "GSE44076",
+      "task": "Tumor_vs_AdjacentNormal",
+      "n_genes_used": 15850,
+      "score_summary": {
+        "tumour_median": 0.2513,
+        "normal_median": 0.0,
+        "normal_max": 0.0003
+      }
+    },
+    {
+      "n_pos": 98,
+      "n_neg": 148,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "sensitivity": 0.0102,
+      "specificity": 1.0,
+      "f1": 0.0202,
+      "brier": 0.2367,
+      "tn": 148,
+      "fp": 0,
+      "fn": 97,
+      "tp": 1,
+      "threshold": 0.5,
+      "ci95_sample_bootstrap": {
+        "roc_auc": [
+          1.0,
+          1.0
+        ],
+        "pr_auc": [
+          1.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          0.0319
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.0,
+          0.0619
+        ],
+        "brier": [
+          0.1977,
+          0.2773
+        ]
+      },
+      "cohort": "GSE44076",
+      "task": "Tumor_vs_AllNormal",
+      "n_genes_used": 15850,
+      "score_summary": {
+        "tumour_median": 0.2513,
+        "normal_median": 0.0,
+        "normal_max": 0.0003
+      }
+    },
+    {
+      "n_pos": 566,
+      "n_neg": 19,
+      "roc_auc": 0.9986,
+      "pr_auc": 1.0,
+      "sensitivity": 0.9011,
+      "specificity": 1.0,
+      "f1": 0.948,
+      "brier": 0.102,
+      "tn": 19,
+      "fp": 0,
+      "fn": 56,
+      "tp": 510,
+      "threshold": 0.5,
+      "ci95_sample_bootstrap": {
+        "roc_auc": [
+          0.996,
+          1.0
+        ],
+        "pr_auc": [
+          0.9999,
+          1.0
+        ],
+        "sensitivity": [
+          0.8745,
+          0.9238
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9331,
+          0.9604
+        ],
+        "brier": [
+          0.0877,
+          0.1186
+        ]
+      },
+      "cohort": "GSE39582",
+      "task": "All_Tumors_vs_Normal",
+      "n_genes_used": 15850,
+      "score_summary": {
+        "tumour_median": 0.8246,
+        "normal_median": 0.0007,
+        "normal_max": 0.0013
+      }
+    },
+    {
+      "n_pos": 297,
+      "n_neg": 19,
+      "roc_auc": 0.9991,
+      "pr_auc": 0.9999,
+      "sensitivity": 0.8923,
+      "specificity": 1.0,
+      "f1": 0.9431,
+      "brier": 0.1005,
+      "tn": 19,
+      "fp": 0,
+      "fn": 32,
+      "tp": 265,
+      "threshold": 0.5,
+      "ci95_sample_bootstrap": {
+        "roc_auc": [
+          0.9966,
+          1.0
+        ],
+        "pr_auc": [
+          0.9998,
+          1.0
+        ],
+        "sensitivity": [
+          0.8557,
+          0.9273
+        ],
+        "specificity": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9223,
+          0.9623
+        ],
+        "brier": [
+          0.0804,
+          0.1227
+        ]
+      },
+      "cohort": "GSE39582",
+      "task": "Early_Stage_I_II_vs_Normal",
+      "n_genes_used": 15850,
+      "score_summary": {
+        "tumour_median": 0.8341,
+        "normal_median": 0.0007,
+        "normal_max": 0.0013
+      }
+    }
+  ],
+  "grid_boundary_note": "Chosen C=1.0 is the largest value in the grid and chosen k=50 the smallest; the grid was not extended after seeing results.",
+  "external_note": "Frozen final pipeline (fit on all 297 TCGA samples), threshold 0.5, no retraining or recalibration on external data. Gene schema is the intersection of gene symbols across TCGA and both platforms (names only, no labels or expression used). CIs are sample-level; GSE44076 and GSE39582 have no donor identifiers in the series matrices, and GSE44076 is paired.",
+  "final_model_in_sample_metrics_reference_only": {
+    "n_pos": 278,
+    "n_neg": 19,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "brier": 0.0,
+    "tn": 19,
+    "fp": 0,
+    "fn": 0,
+    "tp": 278,
+    "threshold": 0.5
+  },
+  "artifact_sha256": {
+    "tissue_rna_logreg_shared_v1": {
+      "pipeline.joblib": "c953422d39108caea3f16d2014df6cb7f1449b72bf00658085f877cd3f342a8f",
+      "features.json": "ab3f5c7c5fa6fcefffaf03b5371b6789f1572bf9d5df97598c3567ce7bbf7a2b"
+    },
+    "tissue_rna_logreg_v1": {
+      "pipeline.joblib": "1425660c6b919a179d07973bc5f23bb5614a70e8f4479b4510c416d5e4709ca0",
+      "features.json": "441436ec80a5506f8f0ad2053eae55ab3be60199409252e004f8efafa5e6d436"
+    }
+  },
+  "per_sample_scores": {
+    "file": "models/tissue/tissue_rna_logreg_sample_scores.json",
+    "sha256": "b46d1604224fc22fcbf300a6683b17707b5fba90380f287b7e6ceaa5ec39c889",
+    "keys": [
+      "oof_scores",
+      "external_scores_shared_model"
+    ],
+    "note": "Kept outside reports/ because it is keyed by sample identifiers."
+  }
+}

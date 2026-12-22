@@ -1,0 +1,63 @@
+{
+  "model_id": "cfdna_5hmc_gse263030_v1",
+  "name": "Plasma cfDNA 5hmC-Seal (GSE263030, PLCO)",
+  "engine": "liquid_biopsy",
+  "target": "Cancer case vs control (5hmC)",
+  "class_labels": {
+    "0": "Control",
+    "1": "Case"
+  },
+  "positive_class": 1,
+  "training_dataset": "GSE263030 (602 plasma samples, 19,100 genes)",
+  "feature_schema": {
+    "n_features": null,
+    "features_file": null,
+    "features_sha256": null,
+    "feature_type": null,
+    "value_scale": null
+  },
+  "preprocessing": {
+    "version": "none",
+    "description": "No pipeline artifact exists.",
+    "steps": []
+  },
+  "artifact": {
+    "pipeline_file": null,
+    "sha256": null,
+    "format": "joblib",
+    "library_versions": {}
+  },
+  "model_version": "0.0.0",
+  "eligibility": "blocked",
+  "eligibility_reason": "GEO contains no case/control, timing, age, sex or race fields; NCI CDAS withholds them. No labels were inferred and no model was trained (docs/cfdna_methylation_audit.md, section 9; docs/status.md). Unblocking needs an approved CDAS request.",
+  "score_type": "model_score",
+  "threshold": null,
+  "metrics": {
+    "internal_cv": null,
+    "held_out": null,
+    "external": [],
+    "calibration": null,
+    "entry_written_utc": "2026-12-22T16:56:18+00:00"
+  },
+  "validation": {
+    "methodology": "none",
+    "grouping": "none",
+    "external_validation": "none",
+    "reproduced": false
+  },
+  "limitations": [
+    "No verified labels.",
+    "Counts look raw despite the 'normalised' description.",
+    "5hmC gene-body counts are a different quantity from MCTA-Seq 5mC.",
+    "Research prototype. Not a diagnostic device and not for medical decisions."
+  ],
+  "training_date": null,
+  "training_sample_ids_file": null,
+  "explanation": {
+    "supported": false,
+    "method": null,
+    "note": "No loadable pipeline."
+  },
+  "sample_sources": [],
+  "schema_version": 1
+}
