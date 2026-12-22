@@ -121,7 +121,10 @@ def runnable_models(entries: dict[str, ModelEntry], models_dir: str | None) -> l
         pipeline_file = entry.artifact.get("pipeline_file")
         if pipeline_file and (registry.model_dir(entry, models_dir) / pipeline_file).is_file():
             out.append(entry)
-    return sorted(out, key=lambda e: (e.eligibility != Eligibility.READY.value, e.engine, e.name))
+    # Order: ready first, then models with a recorded external evaluation, then the rest. This is
+    # the evidence already in each entry; it changes no status.
+    return sorted(out, key=lambda e: (e.eligibility != Eligibility.READY.value,
+                                      (e.validation or {}).get("external_validation") != "performed", e.name))
 
 
 # Layout --------------------------------------------------------------------
@@ -129,7 +132,8 @@ def runnable_models(entries: dict[str, ModelEntry], models_dir: str | None) -> l
 def _page_css() -> None:
     theme.html(
         f"""<style>
-[data-testid="stMainBlockContainer"] {{ max-width: 1440px; }}
+[data-testid="stMainBlockContainer"] {{ max-width: 1440px; padding-left: 2.5rem; padding-right: 2.5rem; }}
+@media (max-width: 900px) {{ [data-testid="stMainBlockContainer"] {{ padding-left: 1rem; padding-right: 1rem; }} }}
 .ox-step {{ display: flex; align-items: center; gap: 0.6rem; margin: 0.2rem 0 0.5rem; }}
 .ox-step .n {{ flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: {theme.NAVY};
   color: {theme.WHITE}; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }}
@@ -146,8 +150,10 @@ def step(number: int, title: str, detail: str = "") -> None:
 
 
 def render_intro() -> None:
-    theme.html(f'<p class="ox-lab-lede"><b>{escape(INTRO_TITLE)}.</b> {escape(INTRO_TEXT)}</p>')
-    theme.notice(DISCLAIMER, lead=RESEARCH_LEAD, kind="caution")
+    """One line of orientation. The page header above already carries the platform disclaimer, and the
+    full research-output disclaimer is shown on every result and at the end of the page."""
+    theme.html(f'<p class="ox-lab-lede"><b>{escape(INTRO_TITLE)}.</b> {escape(INTRO_TEXT)} '
+               f'<b>{escape(RESEARCH_LEAD)}</b></p>')
 
 
 def input_requirements(entry: ModelEntry, features: list[str]) -> str:
@@ -168,8 +174,7 @@ def render_model_choice(models: list[ModelEntry]) -> ModelEntry:
                                 help="Only models with a saved, runnable pipeline are listed.")]
     theme.html(f"{prediction_result.eligibility_badge(entry)} {theme.badge(entry.engine.replace('_', ' '), 'neutral')} "
                f"{theme.badge('v' + entry.model_version, 'neutral')}")
-    st.markdown(prediction_result.plain_summary(entry))
-    st.caption(f"Predicts {entry.target}. Trained on {entry.training_dataset}.")
+    st.caption(f"{prediction_result.plain_summary(entry)} Predicts {entry.target}.")
     return entry
 
 
@@ -186,9 +191,13 @@ def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
     acknowledged = True
     if _preview_flag(entry):
         st.warning(prediction_result.PREVIEW_WARNING)
-        acknowledged = st.checkbox(PREVIEW_ACK_LABEL, key=f"ack_{entry.model_id}")
+    ack_col, run_col = st.columns([3, 1], vertical_alignment="center")
+    if _preview_flag(entry):
+        with ack_col:
+            acknowledged = st.checkbox(PREVIEW_ACK_LABEL, key=f"ack_{entry.model_id}")
     disabled = not (acknowledged and ready_input)
-    clicked = st.button(RUN_LABEL, key=key, type="primary", disabled=disabled)
+    with run_col:
+        clicked = st.button(RUN_LABEL, key=key, type="primary", disabled=disabled, width="stretch")
     if not acknowledged:
         st.caption("Tick the acknowledgement above to enable the run button.")
     elif not ready_input:
@@ -198,29 +207,32 @@ def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
 
 # Existing sample -------------------------------------------------------------
 
-def render_sample_input(entry: ModelEntry, models_dir: str | None) -> None:
+def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
+    """Dataset and pseudonymised sample selectors. Returns (dataset, sample_id, row) or None."""
     try:
         samples = cached_samples(entry, entry.model_id, str(entry.artifact.get("sha256")))
     except Exception as error:
         st.error(f"Existing samples could not be listed for this model: {error}")
-        return
+        return None
     if samples.empty:
         st.info("This model has no existing research samples available here. Use CSV upload instead.")
-        return
+        return None
     datasets = sorted(samples["dataset"].dropna().astype(str).unique())
-    left, right = st.columns(2)
-    with left:
-        dataset = st.selectbox("Dataset", datasets, key=f"dataset_{entry.model_id}")
+    dataset = st.selectbox("Dataset", datasets, key=f"dataset_{entry.model_id}")
     pool = samples[samples["dataset"].astype(str) == dataset]
-    with right:
-        sample_id = st.selectbox(
-            "Sample ID", pool["sample_id"].tolist(), key=f"sample_{entry.model_id}_{dataset}",
-            format_func=redact_text, help="Repository sample identifiers are shown as stable pseudonyms.",
-        )
-    row_info = pool[pool["sample_id"] == sample_id].iloc[0]
-    st.caption(f"Recorded research label: {row_info['label'] if pd.notna(row_info['label']) else 'not recorded'}. "
-               "The label is shown for context only; the model sees feature values, never labels.")
+    sample_id = st.selectbox(
+        "Sample ID", pool["sample_id"].tolist(), key=f"sample_{entry.model_id}_{dataset}",
+        format_func=redact_text, help="Repository sample identifiers are shown as stable pseudonyms.",
+    )
+    return dataset, sample_id, pool[pool["sample_id"] == sample_id].iloc[0]
+
+
+def render_sample_input(entry: ModelEntry, models_dir: str | None, picked: tuple[str, str, Any] | None) -> None:
+    if picked is None:
+        return
+    dataset, sample_id, row_info = picked
     membership = row_info["in_training_data"]
+    label = row_info["label"] if pd.notna(row_info["label"]) else "not recorded"
     if pd.isna(membership):
         st.warning("Training membership could not be confirmed for this sample, so treat the result as "
                    "possibly in-sample, not an independent test.")
@@ -228,6 +240,7 @@ def render_sample_input(entry: ModelEntry, models_dir: str | None) -> None:
         st.warning("This sample was part of training data; not an independent test.")
     else:
         st.info("This sample was not in the training data recorded for this model.")
+    st.caption(f"Recorded research label: {label}. Shown for context only; the model sees feature values, never labels.")
 
     step(4, "Run", "The input is checked against the model's feature list before scoring.")
     state_key = f"single_{entry.model_id}"
@@ -458,7 +471,9 @@ def render_prediction_lab(models_dir: str | Path | None = None) -> None:
         return
     models = runnable_models(entries, models_dir)
 
-    theme.section("Run a research prediction", "Four steps. Nothing is trained here and no input is stored.")
+    theme.section("Run a research prediction",
+                  "Four steps: choose a model, choose an input method, provide the input, run. "
+                  "Nothing is trained here and no input is stored.")
     with st.container(border=True):
         if not models:
             theme.empty_state("No runnable model.", "No registered model has a saved pipeline that may be run. "
@@ -471,13 +486,17 @@ def render_prediction_lab(models_dir: str | Path | None = None) -> None:
             with right:
                 step(2, "Choose an input method")
                 mode = render_input_choice(entry)
-                with st.expander("Model details and reliability"):
-                    prediction_result.render_reliability(entry)
-            step(3, "Provide the input", "Select a repository sample or upload a CSV file.")
+                picked = None
+                if mode == MODE_SAMPLE:
+                    step(3, "Pick a sample")
+                    picked = render_sample_picker(entry)
+            with st.expander("Model details and reliability: what was measured, on which data, and the limitations"):
+                prediction_result.render_reliability(entry)
             if mode == MODE_SAMPLE:
-                render_sample_input(entry, models_dir)
+                render_sample_input(entry, models_dir, picked)
             else:
+                step(3, "Provide the input", "Upload a CSV file with the model's feature columns.")
                 render_upload_input(entry, models_dir)
 
     render_registry(entries, errors, {e.model_id for e in models})
-    st.caption(DISCLAIMER)
+    theme.notice(DISCLAIMER, lead="Research output.", kind="caution")
