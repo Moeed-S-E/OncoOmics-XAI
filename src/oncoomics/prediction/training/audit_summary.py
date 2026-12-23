@@ -208,11 +208,21 @@ def build_summary() -> dict[str, Any]:
     tracked = None if tracked_out is None else set(tracked_out.split())
     head = _git("rev-parse", "HEAD")
     untracked_hashed = None if tracked is None else sorted(p for p in hashes if p not in tracked and not p.startswith("data/"))
+    recorded = _recorded_provenance()
     return {
         "audit": "prediction_model_audit",
         "generator": "oncoomics.prediction.training.audit_summary",
         "commands": COMMANDS,
-        "deterministic": "No wall-clock time is written; identical inputs and git index give identical output.",
+        "deterministic": (
+            "No wall-clock time is written. Everything except `generation_context` is a pure function of the hashed "
+            "files and the recorded provenance; `generation_context` describes the checkout this file was written "
+            "from, is informational, and is ignored by --check."
+        ),
+        # 1. Historical training provenance: copied from the evaluation reports written at training time.
+        "training_provenance": _training_provenance(recorded),
+        "recorded_provenance": recorded,
+        "historical_reference": _historical(hashes),
+        # 2. Current source-file verification.
         "current_verified": {
             "file_sha256": hashes,
             "checks": {"tissue": _checks(TISSUE_CHECKS), "cfdna": _checks(CFDNA_CHECKS)},
@@ -220,21 +230,72 @@ def build_summary() -> dict[str, Any]:
             "eligibility": eligibility,
             "any_ready": any(v == "ready" for v in eligibility.values()),
         },
-        "recorded_provenance": _recorded_provenance(),
-        "historical_reference": _historical(hashes),
         "unreproducible_or_missing": {
             "missing_files": missing,
-            "git_head": None if head is None else head.strip(),
-            "untracked_hashed_files": untracked_hashed,
             "notes": [
-                "The hashed code, models and reports are untracked, so no commit contains them; git_head does not identify the code state.",
-                "The evaluation reports record commit 30bb2a1 (see recorded_provenance); that commit does not contain the prediction code, so the training code state is identified only by the sha256 values here.",
+                "The evaluation reports record the training commit (see training_provenance). The training code state is "
+                "identified by that commit together with the sha256 values in current_verified, not by the commit the "
+                "summary was regenerated on.",
+                "The recorded training commit does not contain the prediction code, models or reports that are hashed here "
+                "(none of the hashed non-data files exist in it). The training code state is therefore identified only by the "
+                "sha256 values in current_verified, not by any commit. generation_context lists which hashed files were "
+                "untracked when this summary was written.",
                 "The audit check files carry no timestamp, commit or library versions; when they were produced cannot be verified from the files.",
                 "data/ is git-ignored; its hashes can be checked only where the data are present.",
                 "The historical summary's created_utc, git_commit and discrepancy lists were written by hand and cannot be regenerated.",
             ],
         },
+        # 3. Report generation metadata. Not provenance of the models; excluded from the freshness comparison.
+        "generation_context": {
+            "meaning": "Checkout this file was written from. It is not the training revision and is not compared by --check.",
+            "git_head_at_generation": None if head is None else head.strip(),
+            "untracked_hashed_files": untracked_hashed,
+        },
     }
+
+
+def _training_provenance(recorded: dict[str, Any]) -> dict[str, Any]:
+    """The training revision, taken only from what the evaluation reports recorded at training time."""
+    per_report = {str(p): recorded[str(p)].get("git_commit") for p in EVALUATIONS}
+    commits = sorted({c for c in per_report.values() if c})
+    return {
+        "source": "git_commit field of each evaluation report, written when the models were trained",
+        "git_commit_per_report": per_report,
+        "git_commit": commits[0] if len(commits) == 1 else None,
+        "consistent": len(commits) == 1 and all(per_report.values()),
+        "note": "Never replaced by the HEAD of a later checkout.",
+    }
+
+
+# Sections that describe the checkout rather than the models; they may differ between a fresh build and the file.
+NON_COMPARED = ("generation_context",)
+
+
+def comparable(summary: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in summary.items() if k not in NON_COMPARED}
+
+
+def differences(committed: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
+    """Human-readable reasons the committed summary is stale. Empty means up to date."""
+    a, b = comparable(committed), comparable(fresh)
+    out = []
+    for key in sorted(set(a) | set(b)):
+        if a.get(key) == b.get(key):
+            continue
+        if key == "current_verified":
+            ha, hb = a[key]["file_sha256"], b[key]["file_sha256"]
+            for rel in sorted(set(ha) | set(hb)):
+                if rel not in hb:
+                    out.append(f"file no longer present: {rel}")
+                elif rel not in ha:
+                    out.append(f"file not in recorded summary: {rel}")
+                elif ha[rel] != hb[rel]:
+                    out.append(f"file changed: {rel}")
+            if {k: v for k, v in a[key].items() if k != "file_sha256"} != {k: v for k, v in b[key].items() if k != "file_sha256"}:
+                out.append("current_verified: checks, measurements or eligibility changed")
+        else:
+            out.append(f"section changed: {key}")
+    return out
 
 
 def render(summary: dict[str, Any]) -> str:
@@ -245,9 +306,20 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     text = render(build_summary())
     if "--check" in argv:
-        same = (ROOT / OUT).is_file() and (ROOT / OUT).read_text() == text
-        print("audit_summary.json is up to date" if same else "audit_summary.json is stale")
-        return 0 if same else 1
+        if not (ROOT / OUT).is_file():
+            print("audit_summary.json is missing")
+            return 1
+        try:
+            committed = json.loads((ROOT / OUT).read_text())
+        except json.JSONDecodeError:
+            print("audit_summary.json is not valid JSON")
+            return 1
+        problems = differences(committed, json.loads(text))
+        if problems:
+            print("audit_summary.json is stale:\n  " + "\n  ".join(problems))
+            return 1
+        print("audit_summary.json is up to date (generation_context is not compared)")
+        return 0
     (ROOT / OUT).write_text(text)
     print("wrote", OUT)
     return 0

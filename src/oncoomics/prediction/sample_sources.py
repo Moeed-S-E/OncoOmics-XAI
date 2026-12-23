@@ -38,7 +38,22 @@ def _path(p: str, base_dir: Path | None) -> Path:
 
     path = Path(p)
     path = path if path.is_absolute() else (base_dir or REPO_ROOT) / path
-    return locate(path) or path
+    return locate(path, base_dir or REPO_ROOT) or path
+
+
+def _manifest_path(rel: str, base_dir: Path | None) -> Path:
+    """Manifest to read: the original research manifest when present, else its privacy-minimised deployment copy."""
+    from oncoomics.data.remote import deployment_manifest_for, locate
+
+    original = _path(rel, base_dir)
+    if original.exists():
+        return original
+    alt = deployment_manifest_for(Path(rel).as_posix())
+    if alt:
+        found = locate(_full(alt, base_dir), base_dir or REPO_ROOT)
+        if found:
+            return found
+    return original
 
 
 def _id_col(schema_names: list[str], pandas_index: list, wanted: str | None) -> str | None:
@@ -104,7 +119,7 @@ def _labels(entry: Any, src: dict, base_dir: Path | None) -> pd.Series:
     mf = _src_value(src, "manifest_file", "manifest")
     if not mf:
         return empty
-    pf = pq.ParquetFile(_path(mf, base_dir))
+    pf = pq.ParquetFile(_manifest_path(mf, base_dir))
     names = pf.schema_arrow.names
     pmeta = pf.schema_arrow.pandas_metadata or {}
     idc = _id_col(names, pmeta.get("index_columns", []), src.get("id_column"))
@@ -144,11 +159,11 @@ def list_samples(entry: Any, dataset: str | None = None, base_dir: Path | None =
     training = _training(entry, models_dir)
     sources = [_find_source(entry, dataset)] if dataset else [
         src for src in (_get(entry, "sample_sources") or [])
-        if all(_path(f, base_dir).exists() for f in _files_of(src))   # skip cohorts whose files are absent
+        if not _gaps(src, base_dir)   # skip cohorts whose files are absent
     ]
     if not sources and _get(entry, "sample_sources"):
         raise FileNotFoundError("None of this model's sample data files are present: "
-                                + ", ".join(Path(f).name for src in _get(entry, "sample_sources") for f in _files_of(src)))
+                                + ", ".join(Path(f).name for src in _get(entry, "sample_sources") for f in _gaps(src, base_dir)))
     frames = []
     for src in sources:
         ids = _read_ids(_path(_src_value(src, "matrix_file", "path", "file"), base_dir), src.get("id_column"))
@@ -231,14 +246,32 @@ class SampleAvailability:
     missing_datasets: list[str] = field(default_factory=list)
 
 
-def _files_of(src: dict) -> list[str]:
-    return [v for v in (_src_value(src, "matrix_file", "path", "file"),
-                        _src_value(src, "manifest_file", "manifest")) if v]
+def _matrix_of(src: dict) -> str | None:
+    return _src_value(src, "matrix_file", "path", "file")
 
 
 def _full(rel: str, base_dir: Path | None) -> Path:
     raw = Path(rel)
     return raw if raw.is_absolute() else (base_dir or REPO_ROOT) / raw
+
+
+def _gaps(src: dict, base_dir: Path | None) -> list[str]:
+    """Repo-relative files this source still needs. A manifest is satisfied by the original or its deployment copy;
+    when neither exists the deployment copy is the one to fetch (the original is never published)."""
+    from oncoomics.data.remote import deployment_manifest_for, locate
+
+    gaps = []
+    matrix = _matrix_of(src)
+    root = base_dir or REPO_ROOT
+    if matrix and not locate(_full(matrix, base_dir), root):
+        gaps.append(matrix)
+    manifest = _src_value(src, "manifest_file", "manifest")
+    if manifest:
+        alt = deployment_manifest_for(Path(manifest).as_posix())
+        have = locate(_full(manifest, base_dir), root) or (alt and locate(_full(alt, base_dir), root))
+        if not have:
+            gaps.append(alt or manifest)
+    return gaps
 
 
 def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvailability:
@@ -251,13 +284,13 @@ def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvaila
     present, absent, missing, size, downloadable = [], [], [], 0, False
     for src in sources:
         name = str(src.get("dataset") or "dataset")
-        gaps = [f for f in _files_of(src) if not locate(_full(f, base_dir))]
+        gaps = _gaps(src, base_dir)
         if not gaps:
             present.append(name)
             continue
         absent.append(name)
         missing.extend(f for f in gaps if f not in missing)
-        items = [remote_item(_full(f, base_dir)) for f in gaps]
+        items = [remote_item(_full(f, base_dir), base_dir or REPO_ROOT) for f in gaps]
         if all(items):
             downloadable = True
             size += sum(int(i.get("bytes") or 0) for i in items)
@@ -281,7 +314,7 @@ def fetch_missing(entry: Any, base_dir: Path | None = None) -> None:
     from oncoomics.data.remote import download, locate, remote_item
 
     for src in _get(entry, "sample_sources") or []:
-        for rel in _files_of(src):
+        for rel in _gaps(src, base_dir):
             full = _full(rel, base_dir)
-            if not locate(full) and remote_item(full):
-                download(full)
+            if remote_item(full, base_dir or REPO_ROOT):
+                download(full, base_dir or REPO_ROOT)

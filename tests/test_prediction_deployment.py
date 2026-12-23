@@ -93,15 +93,17 @@ def test_listing_samples_without_data_raises_not_substitutes(no_data):
 def test_data_dir_env_is_honoured(monkeypatch, no_data, tmp_path):
     data = tmp_path / "external"
     (data / "interim" / "tissue").mkdir(parents=True)
-    for name in ("rna_expression.parquet", "sample_manifest.parquet"):
-        (data / "interim" / "tissue" / name).write_bytes(b"x")
+    (data / "deploy").mkdir()
+    (data / "interim" / "tissue" / "rna_expression.parquet").write_bytes(b"x")
+    (data / "deploy" / "tissue_sample_manifest_deploy.parquet").write_bytes(b"x")
     monkeypatch.setenv(remote.ENV_DATA_DIR, str(data))
     assert sample_sources.check_availability(_tissue()).status == sample_sources.AVAILABLE
 
 
 def test_downloadable_state_and_failed_download_is_reported(monkeypatch, no_data, tmp_path):
-    manifest = {f"data/interim/tissue/{n}": {"url": (tmp_path / "nope").as_uri(), "sha256": "0" * 64, "bytes": 5}
-                for n in ("rna_expression.parquet", "sample_manifest.parquet")}
+    manifest = {rel: {"url": (tmp_path / "nope").as_uri(), "sha256": "0" * 64, "bytes": 5}
+                for rel in ("data/interim/tissue/rna_expression.parquet",
+                            "data/deploy/tissue_sample_manifest_deploy.parquet")}
     path = tmp_path / "m.json"
     path.write_text(json.dumps(manifest))
     monkeypatch.setattr(remote, "MANIFEST", path)
