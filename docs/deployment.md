@@ -1,39 +1,29 @@
 # Deploying the Prediction Lab (Streamlit Cloud)
 
-`data/` is Git-ignored, so a hosted app starts without the research matrices. Everything the
-Prediction Lab needs to **score uploaded CSV files** is in Git (`models/`, `configs/`). Only the
-**existing research sample** option needs data files.
+`data/` is Git-ignored, and the Prediction Lab does not read it. The app accepts user-uploaded CSV files only;
+existing research samples cannot be selected or downloaded from the UI. Everything needed to score uploaded CSVs
+is in Git (`models/`, `configs/`). No research matrix, original manifest, deployment manifest, or `data-v1` release
+is required for CSV prediction.
 
-## How existing samples are resolved
-
-For each model source the app looks, in order, at `$ONCOOMICS_DATA_DIR/<path under data/>`, the repo
-`data/` folder, and the download cache in the system temp folder. Status is judged per cohort.
-
-| State | What the user sees |
-| :--- | :--- |
-| Data found | Normal sample picker. Cohorts whose files are missing are named and not listed. |
-| Not found, listed in `configs/remote_data.json` and verified at its release URL | A notice with the download size and a **Download sample data** button. Nothing is downloaded until the user clicks; the download is checksum-verified (SHA-256). |
-| Not found, but the configured release asset is unavailable or cannot be verified | The existing-sample option is disabled with the reason. CSV upload keeps working. A URL in the manifest alone does not make data downloadable. |
-| Not found, no source | The option is shown disabled with the reason. CSV upload keeps working. |
-
-Nothing is ever substituted for missing data.
+The sample-data release tooling remains in the repository for controlled maintenance and governance, but it is
+separate from the Prediction Lab and does not change the app's CSV-only behavior.
 
 ## Settings (environment variables)
 
 | Variable | Effect |
 | :--- | :--- |
-| `ONCOOMICS_DATA_DIR` | Folder that replaces the repo `data/` folder (for example a mounted volume). |
-| `ONCOOMICS_REMOTE_DATA` | `off` disables the download option. |
-| `ONCOOMICS_DATA_BASE_URL` | Replaces the release URL prefix in the manifest (for a mirror). |
+| `ONCOOMICS_DATA_DIR` | Data directory override for the retained remote-data helper; not used by the Prediction Lab. |
+| `ONCOOMICS_REMOTE_DATA` | `off` disables downloads in the retained helper; it does not affect the CSV-only app. |
+| `ONCOOMICS_DATA_BASE_URL` | Release URL override for the retained helper; it does not affect the app. |
 | `ONCOOMICS_BUILD_ID` | Optional revision displayed in the Prediction Lab when the deployment does not expose its Git checkout. |
 
 ## Deployment manifests (privacy minimisation)
 
-Original sample manifests are never uploaded. `oncoomics.data.remote` writes reduced copies to
-`data/deploy/` (Git-ignored, like all of `data/`) and only those are published. Row order, index and the
+Original sample manifests are never uploaded. The optional `oncoomics.data.remote` tooling writes reduced copies to
+`data/deploy/` (Git-ignored, like all of `data/`) and only those are allowlisted for release. Row order, index and the
 values of retained columns are identical to the originals, and the originals in `data/interim/` are only read.
-The portal's picker reads just the sample id and `label`; the other retained columns are kept because they hold
-sample types, stages and groups that are part of the research labelling.
+These manifests are not consumed by the Prediction Lab; retained columns include sample types, stages and groups
+from the research labelling.
 
 | Original (kept local) | Deployment copy (published) | Columns kept (id in brackets) |
 | :--- | :--- | :--- |
@@ -48,15 +38,16 @@ the patient barcode; GSM accessions for GSE44076/GSE39582; GSE124600 sample name
 training-sample list use the same ids, so removing them would mean re-keying all three. See "Identifiers are
 linkable, not anonymous" below.
 
-At run time a source's manifest is the original when it exists locally, otherwise the deployment copy. When a
-manifest has to be downloaded, only the deployment copy is fetched.
+When used by the retained data helper, a source's manifest is the original when it exists locally, otherwise the
+deployment copy. If the helper downloads a manifest, it fetches only the deployment copy.
 
 ## Download integrity
 
 Each manifest entry needs `url` (https, or file for mirrors and tests), a lowercase 64-hex `sha256` and a
 positive integer `bytes`. A download streams into a temporary file, aborts if more than the declared bytes
 arrive, and is moved into place only if size and SHA-256 both match. The temporary file is removed on every
-failure. A malformed entry raises `ManifestError` and the picker shows the option as unavailable.
+failure. A malformed entry raises `ManifestError`. The Prediction Lab does not invoke this helper or offer a
+download action.
 
 ## CI and Streamlit deployment
 
@@ -123,8 +114,8 @@ assets and manifest as a separate, versioned change.
 4. From the `main` branch, manually dispatch **Publish data-v1** and approve the `data-release` environment only
    after reviewing the run and its scope.
 5. Confirm the workflow validated all assets, created a draft, verified all eight uploaded names/sizes, and
-   published the release. Then verify the public release page and Prediction Lab's explicit **Download sample data**
-   action. The app must not silently fetch files.
+   published the release. Verify the release's asset list and manifest hashes independently. The app remains
+   CSV-only and will not expose a sample-data download action.
 
 ### Recovery
 

@@ -1,4 +1,4 @@
-"""Deployment-style checks for the Prediction Lab: dataset present or missing, upload, class gating, reliability.
+"""Deployment-style checks for the Prediction Lab: CSV upload, class gating, reliability.
 
 Uses the real registry and real saved models. Nothing is trained and no result is invented.
 """
@@ -57,33 +57,25 @@ def _tissue():
     return ENTRIES[TISSUE_ID]
 
 
-# A. dataset present ----------------------------------------------------------------------------
+# A. CSV-only deployment -------------------------------------------------------------------------
 
-def test_present_dataset_enables_existing_samples():
-    if sample_sources.check_availability(_tissue()).status != sample_sources.AVAILABLE:
-        pytest.skip("real data not present")
-    app = _open()
-    assert not app.exception
-    radio = next(r for r in app.radio if r.label == "Input method")
-    assert not radio.disabled and "Existing research sample" in radio.options
-
-
-# B / D. dataset missing ------------------------------------------------------------------------
-
-def test_missing_dataset_reports_unavailable_with_reason(no_data):
+def test_backend_detects_missing_research_dataset(no_data):
     availability = sample_sources.check_availability(_tissue())
     assert availability.status == sample_sources.UNAVAILABLE
     assert "rna_expression.parquet" in availability.reason and availability.missing
 
 
-def test_missing_dataset_disables_option_and_keeps_upload(no_data):
+def test_prediction_lab_is_csv_only_without_research_data(no_data, monkeypatch):
+    calls = []
+    monkeypatch.setattr(sample_sources, "check_availability", lambda *a, **k: calls.append("availability"))
+    monkeypatch.setattr(sample_sources, "list_samples", lambda *a, **k: calls.append("listing"))
+    monkeypatch.setattr(sample_sources, "fetch_missing", lambda *a, **k: calls.append("download"))
     app = _open()
     assert not app.exception
-    radio = next(r for r in app.radio if r.label == "Input method")
-    assert radio.disabled and radio.value == "Upload CSV"
-    assert "Existing research samples are unavailable here" in _text(app)
-    assert any("Provide the input" in m.value for m in app.markdown)   # upload step still rendered
-    assert len(app.get("file_uploader")) >= 1
+    assert calls == []
+    assert not any(r.label == "Input method" for r in app.radio)
+    assert len(app.get("file_uploader")) == 1
+    assert not any(b.label == "Download sample data" for b in app.button)
 
 
 def test_listing_samples_without_data_raises_not_substitutes(no_data):
@@ -99,28 +91,6 @@ def test_data_dir_env_is_honoured(monkeypatch, no_data, tmp_path):
     (data / "deploy" / "tissue_sample_manifest_deploy.parquet").write_bytes(b"x")
     monkeypatch.setenv(remote.ENV_DATA_DIR, str(data))
     assert sample_sources.check_availability(_tissue()).status == sample_sources.AVAILABLE
-
-
-def test_downloadable_state_and_failed_download_is_reported(monkeypatch, no_data, tmp_path):
-    """A published asset (right size) whose content fails the checksum: offered, then reported accurately on click."""
-    manifest = {}
-    for rel in remote.PUBLISHED:
-        asset = tmp_path / Path(rel).name
-        asset.write_bytes(b"12345")
-        manifest[rel] = {"url": asset.as_uri(), "sha256": "0" * 64, "bytes": 5}
-    path = tmp_path / "m.json"
-    path.write_text(json.dumps(manifest))
-    monkeypatch.setattr(remote, "MANIFEST", path)
-    monkeypatch.setenv(remote.ENV_REMOTE, "on")
-    remote.clear_probe_cache()
-    assert sample_sources.check_availability(_tissue()).status == sample_sources.DOWNLOADABLE
-    assert sample_sources.check_availability(_tissue(), verify_remote=True).download_verified is True
-    app = _open()
-    assert not app.exception
-    next(b for b in app.button if b.label == "Download sample data").click()
-    app.run()
-    assert not app.exception
-    assert any("could not be downloaded" in e.value and "checksum mismatch" in e.value for e in app.error)
 
 
 def test_download_verifies_checksum(monkeypatch, no_data, tmp_path):

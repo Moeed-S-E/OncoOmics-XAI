@@ -1,4 +1,4 @@
-"""Prediction Lab: run saved research models on existing samples or uploaded CSV files.
+"""Prediction Lab: run saved research models on uploaded CSV files.
 
 The page only calls the prediction services (`oncoomics.prediction`). It trains nothing,
 fills in no missing values and invents no data. Every result carries the research
@@ -17,17 +17,15 @@ import pandas as pd
 import streamlit as st
 
 from oncoomics.portal import theme
-from oncoomics.portal.privacy import redact_text
 from oncoomics.portal.components import prediction_explanation, prediction_result, prediction_upload
 from oncoomics.prediction.schemas import DISCLAIMER, BatchResult, Eligibility, ModelEntry
 
 INTRO_TITLE = "Explore Research Predictions"
 INTRO_TEXT = (
     "Investigate how trained machine-learning models interpret biological data and "
-    "distinguish research groups. Choose a model, give it a sample, and see its score and why."
+    "distinguish research groups. Choose a model, upload a CSV, and review its scores and explanations."
 )
 RESEARCH_LEAD = "Research tool, not a diagnostic one."
-MODE_SAMPLE, MODE_UPLOAD = "Existing research sample", "Upload CSV"
 RUN_LABEL = "Run research prediction"
 PREVIEW_ACK_LABEL = (
     "I understand this is an unvalidated research preview and its output must not be relied on."
@@ -69,13 +67,6 @@ def load_model(entry: ModelEntry, models_dir: str | None, preview: bool):
     return cached_pipeline(
         entry, entry.model_id, str(entry.artifact.get("sha256")), str(models_dir or ""), preview
     )
-
-
-@st.cache_data(show_spinner=False)
-def cached_samples(_entry: ModelEntry, model_id: str, artifact_sha256: str) -> pd.DataFrame:
-    from oncoomics.prediction import sample_sources
-
-    return sample_sources.list_samples(_entry)
 
 
 def _registry(models_dir: str | None) -> tuple[dict[str, ModelEntry], dict[str, list[str]]]:
@@ -178,38 +169,6 @@ def render_model_choice(models: list[ModelEntry]) -> ModelEntry:
     return entry
 
 
-def sample_availability(entry: ModelEntry):
-    """Availability of existing-sample mode. Never raises: any failure means 'unavailable' with the reason."""
-    from oncoomics.prediction import sample_sources
-
-    try:
-        return sample_sources.check_availability(entry, verify_remote=True)
-    except Exception as error:   # a broken source definition must not take the page down
-        return sample_sources.SampleAvailability(sample_sources.UNAVAILABLE,
-                                                 f"The sample sources could not be checked: {error}")
-
-
-def render_input_choice(entry: ModelEntry) -> str:
-    """Input method. CSV upload is always offered; the existing-sample option is disabled, with the
-    reason shown, when its data cannot be reached (it is never replaced by other data)."""
-    from oncoomics.prediction import sample_sources
-
-    key = f"mode_{entry.model_id}"
-    if not entry.sample_sources:
-        st.radio("Input method", [MODE_UPLOAD], horizontal=True, key=key)
-        st.caption("No repository samples are configured for this model, so it takes uploaded CSV files only.")
-        return MODE_UPLOAD
-    availability = sample_availability(entry)
-    if availability.status == sample_sources.UNAVAILABLE:
-        st.session_state[key] = MODE_UPLOAD
-        st.radio("Input method", [MODE_SAMPLE, MODE_UPLOAD], horizontal=True, key=key, disabled=True,
-                 format_func=lambda m: f"{m} (unavailable)" if m == MODE_SAMPLE else m)
-        st.warning("**Existing research samples are unavailable here.** " + availability.reason +
-                   " CSV upload still works.")
-        return MODE_UPLOAD
-    return st.radio("Input method", [MODE_SAMPLE, MODE_UPLOAD], horizontal=True, key=key)
-
-
 def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
     """Acknowledgement for previews, then the primary action. Returns True when clicked."""
     acknowledged = True
@@ -227,93 +186,6 @@ def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
     elif not ready_input:
         st.caption("Provide an input that passes the check to enable the run button.")
     return clicked and not disabled
-
-
-# Existing sample -------------------------------------------------------------
-
-def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
-    """Dataset and pseudonymised sample selectors. Returns (dataset, sample_id, row) or None."""
-    from oncoomics.prediction import sample_sources
-
-    availability = sample_availability(entry)
-    if availability.status == sample_sources.DOWNLOADABLE:
-        size = f" (about {availability.download_bytes / 1e6:.0f} MB)" if availability.download_bytes else ""
-        st.info(availability.reason + size + " Nothing is downloaded until you press the button.")
-        if not st.button("Download sample data", key=f"fetch_{entry.model_id}"):
-            return None
-        try:
-            with st.spinner("Downloading and verifying sample data"):
-                sample_sources.fetch_missing(entry)
-            cached_samples.clear()
-        except Exception as error:
-            from oncoomics.data import remote
-
-            remote.clear_probe_cache()      # the next run re-checks the release instead of trusting an old answer
-            st.error(f"Sample data could not be downloaded: {error}. Use CSV upload instead.")
-            return None
-    elif availability.status == sample_sources.UNAVAILABLE:
-        st.warning(availability.reason)
-        return None
-    try:
-        samples = cached_samples(entry, entry.model_id, str(entry.artifact.get("sha256")))
-    except FileNotFoundError as error:
-        st.warning(f"The sample data for this model is not available: {error}. Use CSV upload instead.")
-        return None
-    except Exception as error:
-        st.error(f"Existing samples could not be listed for this model: {error}")
-        return None
-    if availability.missing_datasets:
-        st.caption("Not available in this deployment, so not listed: " + ", ".join(availability.missing_datasets) + ".")
-    if samples.empty:
-        st.info("This model has no existing research samples available here. Use CSV upload instead.")
-        return None
-    datasets = sorted(samples["dataset"].dropna().astype(str).unique())
-    dataset = st.selectbox("Dataset", datasets, key=f"dataset_{entry.model_id}")
-    pool = samples[samples["dataset"].astype(str) == dataset]
-    sample_id = st.selectbox(
-        "Sample ID", pool["sample_id"].tolist(), key=f"sample_{entry.model_id}_{dataset}",
-        format_func=redact_text, help="Repository sample identifiers are shown as stable pseudonyms.",
-    )
-    return dataset, sample_id, pool[pool["sample_id"] == sample_id].iloc[0]
-
-
-def render_sample_input(entry: ModelEntry, models_dir: str | None, picked: tuple[str, str, Any] | None) -> None:
-    if picked is None:
-        return
-    dataset, sample_id, row_info = picked
-    membership = row_info["in_training_data"]
-    label = row_info["label"] if pd.notna(row_info["label"]) else "not recorded"
-    if pd.isna(membership):
-        st.warning("Training membership could not be confirmed for this sample, so treat the result as "
-                   "possibly in-sample, not an independent test.")
-    elif bool(membership):
-        st.warning("This sample was part of training data; not an independent test.")
-    else:
-        st.info("This sample was not in the training data recorded for this model.")
-    st.caption(f"Recorded research label: {label}. Shown for context only; the model sees feature values, never labels.")
-
-    step(4, "Run", "The input is checked against the model's feature list before scoring.")
-    state_key = f"single_{entry.model_id}"
-    if render_run_control(entry, True, f"run_sample_{entry.model_id}"):
-        from oncoomics.prediction import sample_sources
-
-        try:
-            _, features = load_model(entry, models_dir, _preview_flag(entry))
-            with st.spinner("Scoring sample"):
-                frame = _call(sample_sources.load_sample_frame, entry, [sample_id], dataset=dataset, features=features)
-                batch = _predict(entry, frame, "existing_sample", models_dir)
-                explanation = None
-                if entry.explanation.get("supported") and batch.n_succeeded:
-                    explanation = _explain(entry, frame.iloc[[0]], models_dir)
-            st.session_state[state_key] = (batch, explanation, sample_id, dataset)
-        except Exception as error:
-            st.session_state.pop(state_key, None)
-            st.error(f"Prediction could not be generated: {error}")
-
-    saved = st.session_state.get(state_key)
-    if saved and saved[2] == sample_id and saved[3] == dataset:
-        batch, explanation, _, _ = saved
-        render_single_result(entry, batch, explanation, redact_text(sample_id), id_formatter=redact_text)
 
 
 # Upload ----------------------------------------------------------------------
@@ -344,9 +216,12 @@ def render_upload_input(entry: ModelEntry, models_dir: str | None) -> None:
         aligned, report = validation.validate_frame(frame, features, id_column)
         prediction_upload.render_validation_report(report)
 
-    step(4, "Run", "Every row is scored separately; rejected rows are listed with the reason.")
+    step(3, "Run", "Every row is scored separately; rejected rows are listed with the reason.")
     state_key = f"batch_{entry.model_id}"
     if render_run_control(entry, bool(report and report.ok), f"run_upload_{entry.model_id}"):
+        if frame is None:
+            st.error("A validated CSV file is required before running a prediction.")
+            return
         try:
             with st.spinner("Scoring uploaded samples"):
                 batch = _predict(entry, frame, "upload", models_dir, id_column)
@@ -360,25 +235,6 @@ def render_upload_input(entry: ModelEntry, models_dir: str | None) -> None:
 
 
 # Results ---------------------------------------------------------------------
-
-def _downloads(entry: ModelEntry, batch: BatchResult, explanation, sample_label: str, key: str,
-               id_formatter: Callable[[str], str] | None) -> None:
-    from oncoomics.prediction import batch as batch_io
-    from oncoomics.prediction.explanation import explanation_to_csv
-
-    left, right, _ = st.columns([1, 1, 2])
-    left.download_button(
-        "Download results (CSV)", batch_io.results_to_csv(batch, id_formatter),
-        file_name=f"prediction_{entry.model_id}_{sample_label}.csv", mime="text/csv", key=f"dl_{key}",
-        help="Begins with the research disclaimer; includes provenance, never feature values.",
-    )
-    if explanation is not None and explanation.supported and explanation.features:
-        right.download_button(
-            "Download explanation (CSV)", explanation_to_csv(explanation, entry, sample_label),
-            file_name=f"explanation_{entry.model_id}_{sample_label}.csv", mime="text/csv", key=f"dlx_{key}",
-            help="Begins with the research disclaimer and provenance. Feature values are not included.",
-        )
-
 
 def render_explanation_block(entry: ModelEntry, explanation) -> None:
     theme.section("Why the model gave this score", "Feature contributions to this single output.")
@@ -394,17 +250,6 @@ def render_explanation_block(entry: ModelEntry, explanation) -> None:
 def render_limitations(entry: ModelEntry) -> None:
     with st.expander("Scientific limitations of this model"):
         prediction_result.render_limitation_list(entry)
-
-
-def render_single_result(entry: ModelEntry, batch: BatchResult, explanation, sample_label: str,
-                         id_formatter: Callable[[str], str] | None = None) -> None:
-    theme.section("Result", f"{entry.name}, version {entry.model_version}.")
-    result = batch.results[0]
-    prediction_result.render_prediction(result, entry, batch.validation)
-    if result.status == "ok":
-        render_explanation_block(entry, explanation)
-        render_limitations(entry)
-    _downloads(entry, batch, explanation, sample_label, f"single_{entry.model_id}", id_formatter)
 
 
 def render_batch(entry: ModelEntry, batch: BatchResult, aligned: pd.DataFrame, key: str, models_dir: str | None) -> None:
@@ -521,37 +366,22 @@ def render_prediction_lab(models_dir: str | Path | None = None) -> None:
     models = runnable_models(entries, models_dir)
 
     theme.section("Run a research prediction",
-                  "Four steps: choose a model, choose an input method, provide the input, run. "
+                  "Three steps: choose a model, upload a CSV, run the prediction. "
                   "Nothing is trained here and no input is stored.")
     with st.container(border=True):
         if not models:
             theme.empty_state("No runnable model.", "No registered model has a saved pipeline that may be run. "
                               "See the registry below for the reasons.")
         else:
-            left, right = st.columns([3, 2], gap="large")
-            with left:
-                step(1, "Choose a model")
-                entry = render_model_choice(models)
-            with right:
-                step(2, "Choose an input method")
-                mode = render_input_choice(entry)
-                picked = None
-                if mode == MODE_SAMPLE:
-                    step(3, "Pick a sample")
-                    try:
-                        picked = render_sample_picker(entry)
-                    except Exception as error:
-                        st.error(f"Existing samples are unavailable: {error}. Use CSV upload instead.")
+            step(1, "Choose a model")
+            entry = render_model_choice(models)
             with st.expander("Model details and reliability: what was measured, on which data, and the limitations"):
                 try:
                     prediction_result.render_reliability(entry)
                 except Exception as error:   # a bad entry must not take the rest of the page down
                     st.error(f"Model details could not be displayed: {error}")
-            if mode == MODE_SAMPLE:
-                render_sample_input(entry, models_dir, picked)
-            else:
-                step(3, "Provide the input", "Upload a CSV file with the model's feature columns.")
-                render_upload_input(entry, models_dir)
+            step(2, "Upload a CSV", "Provide a file with the model's feature columns.")
+            render_upload_input(entry, models_dir)
 
     render_registry(entries, errors, {e.model_id for e in models})
     theme.notice(DISCLAIMER, lead="Research output.", kind="caution")

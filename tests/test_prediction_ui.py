@@ -68,21 +68,15 @@ def _entry(model_id, engine, eligibility, directory, **overrides):
     return X
 
 
-def _add_sample_source(root: Path, tmp_path: Path, directory: Path, X: pd.DataFrame) -> None:
-    """Give a model real existing-sample data (a parquet matrix and label manifest)."""
-    X = X.copy()
-    X.index = [f"S{i}" for i in range(len(X))]
-    matrix_file = tmp_path / f"{directory.name}_matrix.parquet"
-    X.rename_axis("sampleID").to_parquet(matrix_file)
-    manifest_file = tmp_path / f"{directory.name}_manifest.parquet"
-    pd.DataFrame({"sampleID": X.index, "label": [i % 2 for i in range(len(X))]}).to_parquet(manifest_file)
-    ids_file = tmp_path / f"{directory.name}_train_ids.json"
-    ids_file.write_text(json.dumps(["S0", "S1"]))
+def _configure_sample_source(directory: Path) -> None:
+    """Keep sample metadata in the synthetic registry to prove the page does not consume it."""
     path = directory / "entry.json"
     data = json.loads(path.read_text())
-    data["sample_sources"] = [{"dataset": "Synthetic cohort", "matrix_file": str(matrix_file),
-                               "manifest_file": str(manifest_file), "id_column": "sampleID"}]
-    data["training_sample_ids_file"] = str(ids_file)
+    data["sample_sources"] = [{
+        "dataset": "Synthetic cohort",
+        "matrix_file": "missing-matrix.parquet",
+        "manifest_file": "missing-manifest.parquet",
+    }]
     path.write_text(json.dumps(data))
 
 
@@ -91,11 +85,10 @@ def models_dir(tmp_path):
     root = tmp_path / "models"
     ready_dir = root / "tissue" / "ready_model"
     preview_dir = root / "tissue" / "preview_model"
-    _add_sample_source(root, tmp_path, ready_dir, _entry("ready_model", "tissue", "ready", ready_dir))
-    _add_sample_source(
-        root, tmp_path, preview_dir,
-        _entry("preview_model", "tissue", "requires_validation", preview_dir),
-    )
+    _entry("ready_model", "tissue", "ready", ready_dir)
+    _configure_sample_source(ready_dir)
+    _entry("preview_model", "tissue", "requires_validation", preview_dir)
+    _configure_sample_source(preview_dir)
     _entry("blocked_model", "liquid_biopsy", "blocked", root / "liquid_biopsy" / "blocked_model")
     _entry("missing_model", "liquid_biopsy", "unavailable", root / "liquid_biopsy" / "missing_model")
     return root
@@ -117,6 +110,12 @@ def _select_model(app: AppTest, model_id: str) -> AppTest:
     box = next(s for s in app.selectbox if s.label == "Model")
     option = next(o for o in box.options if f"({model_id})" in o)
     box.select(option)
+    return app.run()
+
+
+def _upload_csv(app: AppTest) -> AppTest:
+    uploader = next(f for f in app.file_uploader if f.label == "CSV file")
+    uploader.set_value(("upload.csv", b"sample_id,g1,g2,g3,g4\nS1,0.1,0.2,0.3,0.4\n", "text/csv"))
     return app.run()
 
 
@@ -175,6 +174,7 @@ def test_unavailable_models_listed_in_registry_with_reason(models_dir, model_id)
 
 def test_preview_model_requires_acknowledgement(models_dir):
     app = _select_model(_app(models_dir), "preview_model")
+    app = _upload_csv(app)
     assert any("Research preview" in w.value for w in app.warning)
     assert RUN in _buttons(app) and RUN not in _enabled_buttons(app)
     ack = next(c for c in app.checkbox if "unvalidated research preview" in c.label)
@@ -185,39 +185,47 @@ def test_preview_model_requires_acknowledgement(models_dir):
 
 def test_preview_prediction_withholds_class_and_shows_score(models_dir):
     app = _select_model(_app(models_dir), "preview_model")
+    app = _upload_csv(app)
     next(c for c in app.checkbox if "unvalidated research preview" in c.label).check()
     app = _run(app.run())
     assert not app.exception
     text = " ".join(m.value for m in app.markdown)
-    assert "Withheld" in text and "Model score" in text and "Group B</div>" not in text
+    batch = app.session_state["batch_preview_model"][0]
+    result = batch.results[0]
+    assert DISCLAIMER in text and batch.n_succeeded == 1
+    assert result.score is not None and result.predicted_label is None
     assert any("Class call withheld" in i.value for i in app.info)
 
 
-def test_existing_sample_prediction_and_in_training_banner(models_dir):
+def test_existing_sample_metadata_does_not_add_prediction_controls(models_dir, monkeypatch):
+    from oncoomics.prediction import sample_sources
+
+    calls = []
+    monkeypatch.setattr(sample_sources, "check_availability", lambda *a, **k: calls.append("availability"))
+    monkeypatch.setattr(sample_sources, "list_samples", lambda *a, **k: calls.append("listing"))
+    monkeypatch.setattr(sample_sources, "fetch_missing", lambda *a, **k: calls.append("download"))
     app = _select_model(_app(models_dir), "ready_model")
+    assert not app.exception
+    assert calls == []
+    assert not any(r.label == "Input method" for r in app.radio)
+    assert not any(s.label in {"Dataset", "Sample ID"} for s in app.selectbox)
+    assert any(f.label == "CSV file" for f in app.file_uploader)
+    labels = {b.label for b in app.button}
+    assert "Download sample data" not in labels
+
+
+def test_csv_upload_runs_even_when_sample_files_are_missing(models_dir):
+    app = _select_model(_app(models_dir), "ready_model")
+    app = _upload_csv(app)
+    assert not app.exception
     assert RUN in _enabled_buttons(app)
-    next(s for s in app.selectbox if s.label == "Sample ID").select("S0")
-    app.run()
-    assert any("part of training data; not an independent test" in w.value for w in app.warning)
     app = _run(app)
     assert not app.exception
-    assert not [e.value for e in app.error if "could not" in e.value]
-    page_text = " ".join(m.value for m in app.markdown)
-    assert DISCLAIMER in page_text
-    assert "Model score" in page_text and "Validation status" in page_text
-    assert "Prediction ID" in " ".join(str(df.value) for df in app.dataframe)
-    # The explanation is produced with the result, without a second click.
-    assert any("Method: " in c.value for c in app.caption)
-    labels = {d.proto.label for d in app.get("download_button")}
-    assert {"Download results (CSV)", "Download explanation (CSV)"} <= labels
-
-
-def test_sample_outside_training_is_not_flagged(models_dir):
-    app = _select_model(_app(models_dir), "ready_model")
-    next(s for s in app.selectbox if s.label == "Sample ID").select("S5")
-    app.run()
-    assert not any("part of training data" in w.value for w in app.warning)
-    assert any("not in the training data" in i.value for i in app.info)
+    text = " ".join(m.value for m in app.markdown)
+    batch = app.session_state["batch_ready_model"][0]
+    assert DISCLAIMER in text and batch.n_succeeded == 1
+    assert batch.results[0].prediction_id
+    assert any(b.label == "Download results (CSV)" for b in app.get("download_button"))
 
 
 def test_reliability_separates_evidence_types(models_dir):
@@ -304,7 +312,7 @@ def test_app_has_prediction_lab_page():
     assert not app.exception
     text = " ".join(m.value for m in app.markdown)
     assert "Prediction Lab" in text
-    assert "Run saved research models on selected or uploaded data" in text
+    assert "Run saved research models on uploaded CSV data" in text
     # The app-level disclaimer and the prediction disclaimer are both visible.
     assert "This platform is a research prototype" in text
     assert DISCLAIMER in text
@@ -317,33 +325,6 @@ def test_no_contradictory_no_prediction_text_in_app():
     assert "no prediction tool" not in text
 
 
-def test_real_lab_existing_sample_prediction_end_to_end():
-    from oncoomics.prediction import registry
-
-    entries = registry.load_registry()
-    preview = [e for e in entries.values() if e.engine == "tissue" and e.eligibility in {"ready", "requires_validation"}]
-    if not preview:
-        pytest.skip("no usable tissue model in the real registry")
-    entry = preview[0]
-    from oncoomics.prediction import sample_sources
-
-    if sample_sources.check_availability(entry).status != sample_sources.AVAILABLE:
-        pytest.skip("existing-sample data is not present in this environment")
-    app = _open_lab(_main_app())
-    app = _select_model(app, entry.model_id)
-    if entry.eligibility == "requires_validation":
-        next(c for c in app.checkbox if "unvalidated research preview" in c.label).check()
-        app.run()
-    app = _run(app)
-    assert not app.exception
-    assert not [e.value for e in app.error if "could not" in e.value]
-    text = " ".join(m.value for m in app.markdown)
-    assert DISCLAIMER in text and "Model score" in text
-    if entry.eligibility != "ready":
-        assert "Withheld" in text
-    assert "Prediction ID" in " ".join(str(df.value) for df in app.dataframe)
-
-
 def test_real_registry_page_renders():
     from oncoomics.prediction import registry
 
@@ -354,6 +335,7 @@ def test_real_registry_page_renders():
     if not entries:
         assert any("No prediction models are registered" in i.value for i in app.info)
     else:
+        assert any(f.label == "CSV file" for f in app.file_uploader)
         text = " ".join(m.value for m in app.markdown)
         assert all(e.name in text for e in entries.values())
         options = next(s for s in app.selectbox if s.label == "Model").options

@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from streamlit.testing.v1 import AppTest
 
 from oncoomics.data import remote
 from oncoomics.prediction import sample_sources as ss
@@ -163,15 +164,19 @@ def test_invalid_manifest_file_fails_clearly(repo):
         remote.remote_item(repo / REL)
 
 
-def test_invalid_manifest_marks_samples_unavailable_not_crashing_page(repo, monkeypatch):
+def test_invalid_remote_manifest_does_not_affect_csv_only_page(repo):
     remote.MANIFEST.write_text(json.dumps({REL: {"url": "https://x/y"}}))
-    from oncoomics.portal import prediction_page
-    from oncoomics.prediction import registry
 
-    entry = registry.load_registry()["tissue_rna_logreg_shared_v1"]
-    monkeypatch.setattr(ss, "REPO_ROOT", repo)
-    availability = prediction_page.sample_availability(entry)
-    assert availability.status == ss.UNAVAILABLE and "missing" in availability.reason
+    def render_lab():
+        from oncoomics.portal import theme
+        from oncoomics.portal.prediction_page import render_prediction_lab
+
+        theme.inject_theme()
+        render_prediction_lab()
+
+    app = AppTest.from_function(render_lab, default_timeout=180).run()
+    assert not app.exception
+    assert len(app.get("file_uploader")) == 1
 
 
 # C. release readiness -------------------------------------------------------------------------------

@@ -316,9 +316,9 @@ def plot_external(rows: pd.DataFrame) -> plt.Figure:  # type: ignore
         part = rows[rows["label"] == label]
         ax.hlines(i, part["roc_auc"].min(), part["roc_auc"].max(), color=theme.BASELINE, linewidth=2, zorder=1)
     for model, part in rows.groupby("model"):
-        ax.scatter(part["roc_auc"], [order.index(l) for l in part["label"]], marker=markers.get(model, "o"),
-                   color=colors.get(model, theme.MUTED), s=42, zorder=2,
-                   label=MODEL_NAMES.get(model, model))
+        ax.scatter(part["roc_auc"], [order.index(l) for l in part["label"]], marker=markers.get(model, "o"), # type: ignore
+                   color=colors.get(model, theme.MUTED), s=42, zorder=2, # type: ignore
+                   label=MODEL_NAMES.get(model, model)) # type: ignore
     ax.set_yticks(range(len(order)), order)
     ax.set_xlabel("Ability to distinguish the two groups (ROC-AUC, 1.0 = perfect)")
     ax.set_xlim(max(0.0, rows["roc_auc"].min() - 0.03), 1.005)
@@ -522,7 +522,7 @@ def render_sidebar() -> None:
         )
         theme.html('<p class="ox-side-h">Evidence labels</p>')
         theme.evidence_legend()
-        st.caption("Nothing is trained here. Results are saved reports, and the Prediction Lab runs saved research models on selected or uploaded data.")
+        st.caption("Nothing is trained here. Results are saved reports, and the Prediction Lab runs saved research models on uploaded CSV data.")
 
 
 def main() -> None:
@@ -598,7 +598,7 @@ def main() -> None:
         ("Understanding the AI", "explainability",
          "What the models learn and which biological signals influenced their output.", explainability),
         ("Prediction Lab", "prediction-lab",
-         "Run saved research models on selected or uploaded data and see why they produced their output.",
+         "Run saved research models on uploaded CSV data and see why they produced their output.",
          render_prediction_lab),
         ("How Reliable Are the Results?", "reliability",
          "How the results were tested, what could bias them, and what remains unverified.", reliability),

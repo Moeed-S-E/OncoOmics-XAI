@@ -1,7 +1,6 @@
-"""Production regression: existing-sample mode when research data and the data-v1 release are both unavailable.
+"""Remote-data safeguards and the Prediction Lab's CSV-only behavior.
 
-Reproduces the deployed failure ("Existing samples could not be listed ... Failed to open local file") and the
-follow-up defect where the page offered a download that the unpublished release could not serve.
+Verifies that no sample-data files or release downloads are accessed by the Prediction Lab.
 """
 from __future__ import annotations
 
@@ -29,9 +28,6 @@ PRODUCTION_TEXT = ("Existing samples could not be listed", "Failed to open local
 def deployed(monkeypatch, tmp_path):
     """A deployment: tracked files only. No research matrices, no original or deployment manifests, no
     ONCOOMICS_* variables, an empty download cache, and the real configs/remote_data.json (release unpublished)."""
-    from oncoomics.portal.prediction_page import cached_samples
-
-    cached_samples.clear()
     root = tmp_path / "mount"
     root.mkdir()
     for module in (remote, ss):
@@ -41,7 +37,6 @@ def deployed(monkeypatch, tmp_path):
         monkeypatch.delenv(name, raising=False)
     remote.clear_probe_cache()
     yield root
-    cached_samples.clear()
     remote.clear_probe_cache()
 
 
@@ -52,7 +47,7 @@ def _http_404(monkeypatch):
     def fake(request, *a, **k):
         url = request if isinstance(request, str) else request.full_url
         calls.append(url)
-        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None) # type: ignore
 
     monkeypatch.setattr(remote.urllib.request, "urlopen", fake)
     return calls
@@ -100,46 +95,31 @@ class ParquetSpy:
 
     def __init__(self, monkeypatch):
         self.real = pq.ParquetFile
+        self.opened = []
         self.opened_missing = []
         monkeypatch.setattr(ss.pq, "ParquetFile", self)
 
     def __call__(self, source, *a, **k):
+        self.opened.append(str(source))
         if not Path(str(source)).exists():
             self.opened_missing.append(str(source))
         return self.real(source, *a, **k)
 
 
-# The exact production failure ------------------------------------------------------------------------------
+# Production regression -------------------------------------------------------------------------------------
 
 def test_production_scenario_never_opens_missing_parquet_and_keeps_upload(deployed, monkeypatch):
-    calls = _http_404(monkeypatch)                        # data-v1 is not published
+    calls = _http_404(monkeypatch)
     spy = ParquetSpy(monkeypatch)
     app = _open()
     assert not app.exception
     text = _all_text(app)
     assert not any(t in text for t in PRODUCTION_TEXT), "production error text reappeared"
-    assert spy.opened_missing == []                       # no pq.ParquetFile() on a nonexistent path
-    radio = next(r for r in app.radio if r.label == "Input method")
-    assert radio.disabled and radio.value == "Upload CSV"
-    assert "Existing research sample (unavailable)" in radio.options
-    assert any("Existing research samples are unavailable here" in w.value and "not available" in w.value for w in app.warning)
-    assert any("Provide the input" in m.value for m in app.markdown) and len(app.get("file_uploader")) == 1
+    assert spy.opened == []
+    assert not any(r.label == "Input method" for r in app.radio)
+    assert len(app.get("file_uploader")) == 1
     assert not any(b.label == "Download sample data" for b in app.button)
-    assert calls and all(u.endswith(".parquet") for u in calls)   # only probes were made, nothing downloaded
-
-
-def test_inconsistent_availability_cannot_surface_the_raw_pyarrow_error(deployed, monkeypatch):
-    """Even if the availability check wrongly said 'available', a missing file gives our message, not pyarrow's."""
-    _http_404(monkeypatch)
-    spy = ParquetSpy(monkeypatch)
-    monkeypatch.setattr(ss, "check_availability",
-                        lambda entry, base_dir=None, verify_remote=False: ss.SampleAvailability(ss.AVAILABLE, "forced"))
-    app = _open()
-    assert not app.exception
-    text = _all_text(app)
-    assert not any(t in text for t in PRODUCTION_TEXT)
-    assert spy.opened_missing == []
-    assert any("not available" in w.value for w in app.warning)
+    assert calls == []
 
 
 def test_sample_readers_refuse_missing_files_before_pyarrow(deployed, monkeypatch):
@@ -204,8 +184,8 @@ def test_probe_sends_one_byte_range_no_credentials_and_reads_no_body(monkeypatch
 
 
 @pytest.mark.parametrize("raiser, expect", [
-    (lambda u: urllib.error.HTTPError(u, 404, "Not Found", {}, None), "HTTP 404"),
-    (lambda u: urllib.error.HTTPError(u, 403, "Forbidden", {}, None), "HTTP 403"),
+    (lambda u: urllib.error.HTTPError(u, 404, "Not Found", {}, None), "HTTP 404"), # type: ignore
+    (lambda u: urllib.error.HTTPError(u, 403, "Forbidden", {}, None), "HTTP 403"), # type: ignore
     (lambda u: urllib.error.URLError("name resolution failed"), "could not be reached"),
     (lambda u: TimeoutError("timed out"), "could not be reached"),
     (lambda u: ConnectionResetError("reset"), "could not be reached"),
@@ -250,12 +230,12 @@ def test_probe_results_are_cached_and_can_be_cleared(monkeypatch):
 
     def fake(request, *a, **k):
         calls.append(1)
-        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None) # type: ignore
 
     monkeypatch.setattr(remote.urllib.request, "urlopen", fake)
     remote.clear_probe_cache()
     item = {"url": "https://example.test/a.parquet", "bytes": 10, "sha256": "a" * 64}
-    remote.probe_cached(item), remote.probe_cached(item)
+    remote.probe_cached(item), remote.probe_cached(item) # type: ignore
     assert len(calls) == 1
     remote.clear_probe_cache()
     remote.probe_cached(item)
@@ -264,20 +244,17 @@ def test_probe_results_are_cached_and_can_be_cleared(monkeypatch):
 
 # A release that does exist ----------------------------------------------------------------------------------
 
-def test_published_release_is_offered_but_nothing_downloads_until_the_click(deployed, monkeypatch, tmp_path):
+def test_verified_release_is_not_consumed_by_prediction_lab(deployed, monkeypatch, tmp_path):
     _publish_locally(tmp_path, monkeypatch)
     availability = ss.check_availability(_entry(), verify_remote=True)
     assert availability.status == ss.DOWNLOADABLE and availability.download_verified is True
     assert "verified as published" in availability.reason
     app = _open()
     assert not app.exception
-    assert any(b.label == "Download sample data" for b in app.button)
-    assert any("Nothing is downloaded until you press the button" in i.value for i in app.info)
-    assert not (deployed / "data").exists()                                     # nothing was downloaded yet
+    assert not any(b.label == "Download sample data" for b in app.button)
+    assert len(app.get("file_uploader")) == 1
+    assert not (deployed / "data").exists()
     assert not list((tmp_path / "tmp").rglob("*.parquet"))
-    assert len(app.get("file_uploader")) == 0                                   # sample mode selected; upload is one click away
-    radio = next(r for r in app.radio if r.label == "Input method")
-    assert not radio.disabled and "Upload CSV" in radio.options
 
 
 def test_published_asset_with_wrong_size_is_not_offered(deployed, monkeypatch, tmp_path):
@@ -298,7 +275,7 @@ def test_missing_individual_asset_does_not_make_its_cohort_downloadable(deployed
     def partial_release(request, *args, **kwargs):
         url = request if isinstance(request, str) else request.full_url
         if url == missing_url:
-            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None) # type: ignore
         return real_urlopen(request, *args, **kwargs)
 
     monkeypatch.setattr(remote.urllib.request, "urlopen", partial_release)
@@ -316,13 +293,10 @@ def test_missing_individual_asset_does_not_make_its_cohort_downloadable(deployed
     assert "TCGA-COAD" in availability.missing_datasets
 
 
-def test_failed_download_after_probe_is_reported_accurately_and_leaves_no_files(deployed, monkeypatch, tmp_path):
+def test_failed_backend_download_is_rejected_and_leaves_no_files(deployed, monkeypatch, tmp_path):
     _publish_locally(tmp_path, monkeypatch, sha_ok=False)
-    app = _open()
-    next(b for b in app.button if b.label == "Download sample data").click()
-    app.run()
-    assert not app.exception
-    assert any("could not be downloaded" in e.value and "checksum mismatch" in e.value for e in app.error)
+    with pytest.raises(FileNotFoundError, match="checksum mismatch"):
+        ss.fetch_missing(_entry())
     assert not list(deployed.rglob("*.part")) and not list((tmp_path / "tmp").rglob("*.part"))
     assert not list(deployed.rglob("*.parquet"))
 
