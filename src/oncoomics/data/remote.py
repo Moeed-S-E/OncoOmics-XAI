@@ -21,8 +21,11 @@ import os
 import re
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
@@ -230,6 +233,69 @@ def download(path: Path, root: Path | None = None) -> Path:
             if tmp and os.path.exists(tmp):
                 os.remove(tmp)
     raise FileNotFoundError(f"{path} could not be downloaded: {last}")
+
+
+# Release probe -------------------------------------------------------------------------------------------
+
+PROBE_TIMEOUT_S = 8
+PROBE_TTL_S = 120
+
+
+@dataclass(frozen=True)
+class ProbeResult:
+    ok: bool
+    detail: str
+    status: int | None = None
+
+
+def probe_item(item: dict) -> ProbeResult:
+    """Check that a manifest asset is actually published and has the declared size, without downloading it.
+
+    Sends one request for the first byte (``Range: bytes=0-0``) and closes the connection without reading the body.
+    No credentials are sent, so a private asset reports as not found. ``ok`` is False for HTTP errors, unreachable
+    hosts and a size that differs from the manifest. Never raises.
+    """
+    try:
+        request = urllib.request.Request(item["url"], headers={"Range": "bytes=0-0"})
+        with urllib.request.urlopen(request, timeout=PROBE_TIMEOUT_S) as resp:   # noqa: S310
+            status = getattr(resp, "status", None) or 200
+            content_range = resp.headers.get("Content-Range") or ""
+            length = resp.headers.get("Content-Length") or ""
+        total = None
+        if status == 206:
+            if "/" in content_range and content_range.rsplit("/", 1)[1].isdigit():
+                total = int(content_range.rsplit("/", 1)[1])
+        elif length.isdigit():
+            total = int(length)
+    except urllib.error.HTTPError as error:
+        return ProbeResult(False, f"HTTP {error.code}", error.code)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        reason = getattr(error, "reason", error)
+        return ProbeResult(False, f"could not be reached ({reason})")
+    if total is None:
+        return ProbeResult(False, "response did not confirm the asset size", status)
+    if total != item["bytes"]:
+        return ProbeResult(False, f"published size {total} differs from the manifest ({item['bytes']})", status)
+    return ProbeResult(True, "published", status)
+
+
+_PROBE_CACHE: dict[str, tuple[float, ProbeResult]] = {}
+
+
+def probe_cached(item: dict) -> ProbeResult:
+    """``probe_item`` with a short in-process cache so page reruns do not repeat network requests."""
+    key = f"{item['url']}|{item['bytes']}"
+    hit = _PROBE_CACHE.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < PROBE_TTL_S:
+        return hit[1]
+    result = probe_item(item)
+    _PROBE_CACHE[key] = (now, result)
+    return result
+
+
+def clear_probe_cache() -> None:
+    _PROBE_CACHE.clear()
 
 
 # Maintainer tooling --------------------------------------------------------------------------------------

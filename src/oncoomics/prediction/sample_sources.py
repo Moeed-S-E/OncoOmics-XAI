@@ -68,8 +68,18 @@ def _id_col(schema_names: list[str], pandas_index: list, wanted: str | None) -> 
     return None
 
 
+class SampleDataUnavailable(FileNotFoundError):
+    """A sample data file is not present. Raised before any Parquet reader is opened, so the message is ours."""
+
+
+def _require_file(path: Path) -> Path:
+    if not Path(path).is_file():
+        raise SampleDataUnavailable(f"sample data file is not present in this deployment: {Path(path).name}")
+    return path
+
+
 def _read_ids(file: Path, wanted: str | None) -> list[str]:
-    pf = pq.ParquetFile(file)
+    pf = pq.ParquetFile(_require_file(file))
     names = pf.schema_arrow.names
     pmeta = pf.schema_arrow.pandas_metadata or {}
     col = _id_col(names, pmeta.get("index_columns", []), wanted)
@@ -79,7 +89,7 @@ def _read_ids(file: Path, wanted: str | None) -> list[str]:
 
 
 def _read_rows(file: Path, ids: list[str], columns: list[str] | None, wanted: str | None) -> pd.DataFrame:
-    pf = pq.ParquetFile(file)
+    pf = pq.ParquetFile(_require_file(file))
     names = pf.schema_arrow.names
     pmeta = pf.schema_arrow.pandas_metadata or {}
     col = _id_col(names, pmeta.get("index_columns", []), wanted)
@@ -119,7 +129,7 @@ def _labels(entry: Any, src: dict, base_dir: Path | None) -> pd.Series:
     mf = _src_value(src, "manifest_file", "manifest")
     if not mf:
         return empty
-    pf = pq.ParquetFile(_manifest_path(mf, base_dir))
+    pf = pq.ParquetFile(_require_file(_manifest_path(mf, base_dir)))
     names = pf.schema_arrow.names
     pmeta = pf.schema_arrow.pandas_metadata or {}
     idc = _id_col(names, pmeta.get("index_columns", []), src.get("id_column"))
@@ -244,6 +254,8 @@ class SampleAvailability:
     download_bytes: int | None = None
     available_datasets: list[str] = field(default_factory=list)
     missing_datasets: list[str] = field(default_factory=list)
+    download_verified: bool = False                              # True only when the release assets were probed and exist
+    probe_failures: list[str] = field(default_factory=list)      # "file: reason" for each asset that failed the probe
 
 
 def _matrix_of(src: dict) -> str | None:
@@ -274,14 +286,19 @@ def _gaps(src: dict, base_dir: Path | None) -> list[str]:
     return gaps
 
 
-def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvailability:
-    """Can existing-sample mode run for this model right now? Touches no network and reads no data."""
-    from oncoomics.data.remote import locate, remote_item
+def check_availability(entry: Any, base_dir: Path | None = None, verify_remote: bool = False) -> SampleAvailability:
+    """Can existing-sample mode run for this model right now?
+
+    Reads no data. With ``verify_remote=False`` it touches no network and a missing file with a manifest entry is
+    reported as DOWNLOADABLE *by configuration only*. With ``verify_remote=True`` each such asset is probed (one byte,
+    size compared to the manifest); a source counts as downloadable only if every asset it needs exists.
+    """
+    from oncoomics.data.remote import locate, probe_cached, remote_item
 
     sources = _get(entry, "sample_sources") or []
     if not sources:
         return SampleAvailability(UNAVAILABLE, "No repository samples are configured for this model.")
-    present, absent, missing, size, downloadable = [], [], [], 0, False
+    present, absent, missing, size, downloadable, failures = [], [], [], 0, False, []
     for src in sources:
         name = str(src.get("dataset") or "dataset")
         gaps = _gaps(src, base_dir)
@@ -291,17 +308,32 @@ def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvaila
         absent.append(name)
         missing.extend(f for f in gaps if f not in missing)
         items = [remote_item(_full(f, base_dir), base_dir or REPO_ROOT) for f in gaps]
-        if all(items):
-            downloadable = True
-            size += sum(int(i.get("bytes") or 0) for i in items)
+        if not all(items):
+            continue
+        if verify_remote:
+            probes = [(f, probe_cached(i)) for f, i in zip(gaps, items)]
+            bad = [f"{Path(f).name}: {r.detail}" for f, r in probes if not r.ok]
+            if bad:
+                failures.extend(b for b in bad if b not in failures)
+                continue
+        downloadable = True
+        size += sum(int(i.get("bytes") or 0) for i in items)
     if present:
         note = "" if not absent else f" Not available here: {', '.join(absent)}."
         return SampleAvailability(AVAILABLE, "Sample data found." + note, missing, None, present, absent)
     if downloadable:
+        how = "verified as published" if verify_remote else "configured but not yet verified"
         return SampleAvailability(
             DOWNLOADABLE,
-            "The sample data is not stored in this deployment but can be downloaded once from the project's "
-            "GitHub release (checksum verified).", missing, size or None, [], absent)
+            f"The sample data is not stored in this deployment. It can be downloaded once from the project's GitHub "
+            f"release ({how}; checksum verified after download).", missing, size or None, [], absent,
+            download_verified=verify_remote, probe_failures=failures)
+    if failures:
+        return SampleAvailability(
+            UNAVAILABLE,
+            "The research data behind this option is not part of this deployment. A download is configured, but the "
+            f"release is not available ({'; '.join(failures)}), so nothing can be downloaded. Set ONCOOMICS_DATA_DIR "
+            "to a folder that holds the data, or use CSV upload.", missing, None, [], absent, probe_failures=failures)
     return SampleAvailability(
         UNAVAILABLE,
         "The research data behind this option is not part of this deployment and no download source is configured "
@@ -309,12 +341,22 @@ def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvaila
         "data, or use CSV upload.", missing, None, [], absent)
 
 
-def fetch_missing(entry: Any, base_dir: Path | None = None) -> None:
-    """Download every missing sample file that the remote manifest lists. Raises FileNotFoundError on failure."""
-    from oncoomics.data.remote import download, locate, remote_item
+def fetch_missing(entry: Any, base_dir: Path | None = None, verify_remote: bool = True) -> None:
+    """Download the missing sample files of every source whose release assets exist. Raises FileNotFoundError on failure.
 
+    Sources whose assets fail the probe are skipped (they would only fail), so a half-published release never
+    downloads part of a source. Nothing is downloaded unless this function is called, which the page does only on
+    the user's click.
+    """
+    from oncoomics.data.remote import download, probe_cached, remote_item
+
+    root = base_dir or REPO_ROOT
     for src in _get(entry, "sample_sources") or []:
-        for rel in _gaps(src, base_dir):
-            full = _full(rel, base_dir)
-            if remote_item(full, base_dir or REPO_ROOT):
-                download(full, base_dir or REPO_ROOT)
+        gaps = _gaps(src, base_dir)
+        items = [remote_item(_full(f, base_dir), root) for f in gaps]
+        if not gaps or not all(items):
+            continue
+        if verify_remote and not all(probe_cached(i).ok for i in items):
+            continue
+        for rel in gaps:
+            download(_full(rel, base_dir), root)
