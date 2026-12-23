@@ -32,8 +32,10 @@ def _src_value(src: dict, *keys: str, default: Any = None) -> Any:
 
 
 def _path(p: str, base_dir: Path | None) -> Path:
+    from oncoomics.data.remote import ensure_local
+
     path = Path(p)
-    return path if path.is_absolute() else (base_dir or REPO_ROOT) / path
+    return ensure_local(path if path.is_absolute() else (base_dir or REPO_ROOT) / path)
 
 
 def _id_col(schema_names: list[str], pandas_index: list, wanted: str | None) -> str | None:

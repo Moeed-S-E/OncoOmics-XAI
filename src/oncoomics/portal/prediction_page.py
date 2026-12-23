@@ -211,6 +211,10 @@ def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
     """Dataset and pseudonymised sample selectors. Returns (dataset, sample_id, row) or None."""
     try:
         samples = cached_samples(entry, entry.model_id, str(entry.artifact.get("sha256")))
+    except FileNotFoundError:
+        st.info("The sample data for this model is not bundled with this deployment (it is too large for "
+                "GitHub). Use CSV upload instead.")
+        return None
     except Exception as error:
         st.error(f"Existing samples could not be listed for this model: {error}")
         return None

@@ -1,0 +1,22 @@
+{
+  "data/interim/tissue/rna_expression.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/rna_expression.parquet",
+    "sha256": "dc3293f8fd8247a16bda5215f8a03c5d6fb70bda58c4d6ec0e6f6ef54c90f358",
+    "bytes": 37574158
+  },
+  "data/interim/tissue/sample_manifest.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/sample_manifest.parquet",
+    "sha256": "af6f0005582bfb841e585e835f3544a8bef780e670bff182fd81554bfd5c93b8",
+    "bytes": 8807
+  },
+  "data/interim/liquid_biopsy/gse124600_log1p_umepm.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse124600_log1p_umepm.parquet",
+    "sha256": "ed6f3e7f7caca4977a7d4f1d4e86d55d8b05f885f3d084ccb1c0b0ef84a518fc",
+    "bytes": 162214990
+  },
+  "data/interim/liquid_biopsy/gse124600_manifest.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse124600_manifest.parquet",
+    "sha256": "326b8802a4a6dd5b4a9280ea7376bda60c561fa17b50c5913e23b823180fc532",
+    "bytes": 10521
+  }
+}
