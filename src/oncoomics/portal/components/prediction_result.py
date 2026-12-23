@@ -58,16 +58,23 @@ def render_model_card(entry: ModelEntry) -> None:
         )
         st.markdown(plain_summary(entry))
         classes = " vs ".join(entry.class_labels[k] for k in sorted(entry.class_labels))
-        external = entry.validation.get("external_validation", "none")
+        facts = dict(evidence_summary(entry))
         st.markdown(
             f"**Predicts:** {entry.target} ({classes})  \n"
-            f"**Training dataset:** {entry.training_dataset}  \n"
+            f"**Training dataset:** {facts['Training dataset']}  \n"
             f"**Features:** {entry.feature_schema.get('n_features', 'unknown')} "
             f"({entry.feature_schema.get('feature_type', 'unspecified type')})  \n"
-            f"**Validation:** {entry.validation.get('methodology', 'not recorded')}. "
-            f"External validation: {external}.  \n"
-            f"**Eligibility:** {entry.eligibility_reason}"
+            f"**Evaluation:** {facts['Evaluation methodology']}  \n"
+            f"**Validation status:** {facts['Validation status']}  \n"
+            f"**Class calls:** {facts['Class calls']}  \n"
+            f"**Eligibility:** {facts['Why this status']}  \n"
+            "**Evidence recorded:** " + "; ".join(f"{k.lower()} {v}" for k, v in metrics_availability(entry))
         )
+        items = clean_items(entry.limitations)
+        if items:
+            st.markdown("**Known limitations**\n\n" + "\n".join(f"- {i}" for i in items))
+        else:
+            st.markdown("**Known limitations:** none recorded for this model.")
         cv = (entry.metrics or {}).get("internal_cv") or {}
         auc = cv.get("roc_auc", cv.get("oof_roc_auc"))
         if isinstance(auc, (int, float)):
@@ -151,6 +158,72 @@ def render_prediction(result: PredictionResult, entry: ModelEntry, validation: A
         st.caption("Input sha256 is a hash of the scored values; the values themselves are not stored.")
 
 
+NOT_RECORDED = "Not recorded in this model's registry entry."
+
+
+def _clean_text(value: Any) -> str | None:
+    """A non-empty string, or None. Lists, dicts, blanks and placeholders never reach the page as text."""
+    if isinstance(value, str) and value.strip() and value.strip().lower() not in {"none", "nan", "null", "-"}:
+        return value.strip()
+    return None
+
+
+def clean_items(items: Any) -> list[str]:
+    """Non-blank strings from a list-like field, in order. A bare string counts as one item."""
+    if isinstance(items, str):
+        items = [items]
+    if not isinstance(items, (list, tuple)):
+        return []
+    return [text for text in (_clean_text(i) for i in items) if text]
+
+
+def class_call_explanation(entry: ModelEntry) -> str:
+    """Why this model does or does not return a class, from its eligibility and threshold only."""
+    if entry.eligibility == Eligibility.READY.value and entry.threshold is not None:
+        return f"Class calls are made at the registered threshold of {entry.threshold:g}."
+    if entry.eligibility == Eligibility.REQUIRES_VALIDATION.value:
+        base = ("Class calls are withheld because this is a research preview: its decision threshold has not been "
+                "validated outside the training cohort, so only the score is shown.")
+        return f"{base} {entry.eligibility_reason}" if _clean_text(entry.eligibility_reason) else base
+    if entry.eligibility == Eligibility.READY.value:
+        return "No decision threshold is registered for this model, so only the score is shown."
+    return ("This model makes no predictions on this page. "
+            + (_clean_text(entry.eligibility_reason) or NOT_RECORDED))
+
+
+def metrics_availability(entry: ModelEntry) -> list[tuple[str, str]]:
+    """Which evaluation results exist for the entry, stated plainly (never implies a missing one)."""
+    m = entry.metrics or {}
+    ext = m.get("external") or []
+    return [
+        ("Internal cross-validation", "recorded" if m.get("internal_cv") else "not recorded"),
+        ("Held-out evaluation", "recorded" if m.get("held_out") else "not performed or not recorded"),
+        ("External validation", f"{len(ext)} result row(s) recorded" if ext else "none recorded"),
+        ("Calibration", "recorded" if m.get("calibration") else "not recorded"),
+    ]
+
+
+def evidence_summary(entry: ModelEntry) -> list[tuple[str, str]]:
+    """Labelled facts every model card must state. Missing information is said to be missing."""
+    v = entry.validation or {}
+    status_label, _ = ELIGIBILITY_BADGE.get(entry.eligibility, (str(entry.eligibility), ""))
+    external = _clean_text(v.get("external_validation"))
+    reproduced = v.get("reproduced")
+    rows = [
+        ("Training dataset", _clean_text(entry.training_dataset) or NOT_RECORDED),
+        ("Evaluation methodology",
+         (_clean_text(v.get("methodology")) if _clean_text(v.get("methodology")) != "none" else None)
+         or "No evaluation methodology was recorded; no evaluation was run for this model."),
+        ("Sample grouping in validation", _clean_text(v.get("grouping")) or NOT_RECORDED),
+        ("Validation status",
+         f"{status_label}. External validation: {external or 'not recorded'}. "
+         f"Reproduced by re-running: {'yes' if reproduced is True else 'no' if reproduced is False else 'not recorded'}."),
+        ("Why this status", _clean_text(entry.eligibility_reason) or NOT_RECORDED),
+        ("Class calls", class_call_explanation(entry)),
+    ]
+    return rows
+
+
 def render_reliability(entry: ModelEntry) -> None:
     """Internal CV, held-out and external results, kept apart, with limits and scope."""
     metrics = entry.metrics or {}
@@ -160,8 +233,12 @@ def render_reliability(entry: ModelEntry) -> None:
         "They are not clinical validation and say nothing about use in patients."
     )
 
+    theme.chart_heading("At a glance")
+    theme.show_table(pd.DataFrame(evidence_summary(entry), columns=["Item", "Recorded information"]))
+    theme.show_table(pd.DataFrame(metrics_availability(entry), columns=["Evaluation", "Status"]))
+
     theme.chart_heading("Internal cross-validation")
-    st.caption(f"Training data resampled within {entry.training_dataset}. Optimistic by construction.")
+    st.caption(f"Training data resampled within {entry.training_dataset or 'the training cohort'}. Optimistic by construction.")
     _metric_block(metrics.get("internal_cv"), "No internal cross-validation was recorded.")
 
     theme.chart_heading("Held-out evaluation")
@@ -184,18 +261,27 @@ def render_reliability(entry: ModelEntry) -> None:
         st.info("No calibration result was recorded. Treat the output as a model score, not a probability.")
 
     theme.chart_heading("Validation design")
-    _metric_block(entry.validation, "No validation design was recorded.")
+    design = {k: v for k, v in (entry.validation or {}).items() if v not in (None, "", [], {})}
+    _metric_block(design, "No validation design was recorded.")
 
     theme.chart_heading("Limitations")
-    for item in entry.limitations or ["No limitations were recorded for this model."]:
-        st.markdown(f"- {item}")
+    render_limitation_list(entry)
 
     theme.chart_heading("Intended scope")
     st.markdown(
         f"Research exploration of **{entry.target}** using **{entry.engine.replace('_', ' ')}** data "
         f"resembling {entry.training_dataset}. Not for diagnosis, screening, risk estimation or any medical decision."
     )
-    st.caption(f"Preprocessing: {entry.preprocessing.get('description', 'not recorded')}")
+    st.caption(f"Preprocessing: {_clean_text((entry.preprocessing or {}).get('description')) or 'not recorded'}")
+
+
+def render_limitation_list(entry: ModelEntry) -> None:
+    """One markdown block of non-blank limitations; an explicit sentence when none were recorded."""
+    items = clean_items(entry.limitations)
+    if items:
+        st.markdown("\n".join(f"- {item}" for item in items))
+    else:
+        st.info("No limitations were recorded for this model. That does not mean it has none.")
 
 
 def _metric_block(block: Any, empty_message: str) -> None:

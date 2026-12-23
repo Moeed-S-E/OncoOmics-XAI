@@ -13,6 +13,7 @@ group at a time, and rows are filtered right after reading, so peak memory stays
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -32,8 +33,27 @@ def _src_value(src: dict, *keys: str, default: Any = None) -> Any:
 
 
 def _path(p: str, base_dir: Path | None) -> Path:
+    """Resolve a source file. Honours ONCOOMICS_DATA_DIR and a previously downloaded copy; never downloads."""
+    from oncoomics.data.remote import locate
+
     path = Path(p)
-    return path if path.is_absolute() else (base_dir or REPO_ROOT) / path
+    path = path if path.is_absolute() else (base_dir or REPO_ROOT) / path
+    return locate(path, base_dir or REPO_ROOT) or path
+
+
+def _manifest_path(rel: str, base_dir: Path | None) -> Path:
+    """Manifest to read: the original research manifest when present, else its privacy-minimised deployment copy."""
+    from oncoomics.data.remote import deployment_manifest_for, locate
+
+    original = _path(rel, base_dir)
+    if original.exists():
+        return original
+    alt = deployment_manifest_for(Path(rel).as_posix())
+    if alt:
+        found = locate(_full(alt, base_dir), base_dir or REPO_ROOT)
+        if found:
+            return found
+    return original
 
 
 def _id_col(schema_names: list[str], pandas_index: list, wanted: str | None) -> str | None:
@@ -99,7 +119,7 @@ def _labels(entry: Any, src: dict, base_dir: Path | None) -> pd.Series:
     mf = _src_value(src, "manifest_file", "manifest")
     if not mf:
         return empty
-    pf = pq.ParquetFile(_path(mf, base_dir))
+    pf = pq.ParquetFile(_manifest_path(mf, base_dir))
     names = pf.schema_arrow.names
     pmeta = pf.schema_arrow.pandas_metadata or {}
     idc = _id_col(names, pmeta.get("index_columns", []), src.get("id_column"))
@@ -137,7 +157,13 @@ def list_samples(entry: Any, dataset: str | None = None, base_dir: Path | None =
                  models_dir: Path | None = None) -> pd.DataFrame:
     """Samples for existing-sample mode: sample_id, label (display only), dataset, in_training_data."""
     training = _training(entry, models_dir)
-    sources = [_find_source(entry, dataset)] if dataset else (_get(entry, "sample_sources") or [])
+    sources = [_find_source(entry, dataset)] if dataset else [
+        src for src in (_get(entry, "sample_sources") or [])
+        if not _gaps(src, base_dir)   # skip cohorts whose files are absent
+    ]
+    if not sources and _get(entry, "sample_sources"):
+        raise FileNotFoundError("None of this model's sample data files are present: "
+                                + ", ".join(Path(f).name for src in _get(entry, "sample_sources") for f in _gaps(src, base_dir)))
     frames = []
     for src in sources:
         ids = _read_ids(_path(_src_value(src, "matrix_file", "path", "file"), base_dir), src.get("id_column"))
@@ -202,3 +228,93 @@ def load_sample_frame(
     )
     df.attrs["sample_info"] = info
     return df
+
+
+# Availability ---------------------------------------------------------------------------------------
+
+AVAILABLE, DOWNLOADABLE, UNAVAILABLE = "available", "downloadable", "unavailable"
+
+
+@dataclass
+class SampleAvailability:
+    """Existing-sample status for one model. Judged per source (cohort) so one missing file does not hide the rest."""
+    status: str                       # AVAILABLE (some source usable now) | DOWNLOADABLE | UNAVAILABLE
+    reason: str                       # plain-language explanation for the UI
+    missing: list[str] = field(default_factory=list)          # repo-relative files not present locally
+    download_bytes: int | None = None
+    available_datasets: list[str] = field(default_factory=list)
+    missing_datasets: list[str] = field(default_factory=list)
+
+
+def _matrix_of(src: dict) -> str | None:
+    return _src_value(src, "matrix_file", "path", "file")
+
+
+def _full(rel: str, base_dir: Path | None) -> Path:
+    raw = Path(rel)
+    return raw if raw.is_absolute() else (base_dir or REPO_ROOT) / raw
+
+
+def _gaps(src: dict, base_dir: Path | None) -> list[str]:
+    """Repo-relative files this source still needs. A manifest is satisfied by the original or its deployment copy;
+    when neither exists the deployment copy is the one to fetch (the original is never published)."""
+    from oncoomics.data.remote import deployment_manifest_for, locate
+
+    gaps = []
+    matrix = _matrix_of(src)
+    root = base_dir or REPO_ROOT
+    if matrix and not locate(_full(matrix, base_dir), root):
+        gaps.append(matrix)
+    manifest = _src_value(src, "manifest_file", "manifest")
+    if manifest:
+        alt = deployment_manifest_for(Path(manifest).as_posix())
+        have = locate(_full(manifest, base_dir), root) or (alt and locate(_full(alt, base_dir), root))
+        if not have:
+            gaps.append(alt or manifest)
+    return gaps
+
+
+def check_availability(entry: Any, base_dir: Path | None = None) -> SampleAvailability:
+    """Can existing-sample mode run for this model right now? Touches no network and reads no data."""
+    from oncoomics.data.remote import locate, remote_item
+
+    sources = _get(entry, "sample_sources") or []
+    if not sources:
+        return SampleAvailability(UNAVAILABLE, "No repository samples are configured for this model.")
+    present, absent, missing, size, downloadable = [], [], [], 0, False
+    for src in sources:
+        name = str(src.get("dataset") or "dataset")
+        gaps = _gaps(src, base_dir)
+        if not gaps:
+            present.append(name)
+            continue
+        absent.append(name)
+        missing.extend(f for f in gaps if f not in missing)
+        items = [remote_item(_full(f, base_dir), base_dir or REPO_ROOT) for f in gaps]
+        if all(items):
+            downloadable = True
+            size += sum(int(i.get("bytes") or 0) for i in items)
+    if present:
+        note = "" if not absent else f" Not available here: {', '.join(absent)}."
+        return SampleAvailability(AVAILABLE, "Sample data found." + note, missing, None, present, absent)
+    if downloadable:
+        return SampleAvailability(
+            DOWNLOADABLE,
+            "The sample data is not stored in this deployment but can be downloaded once from the project's "
+            "GitHub release (checksum verified).", missing, size or None, [], absent)
+    return SampleAvailability(
+        UNAVAILABLE,
+        "The research data behind this option is not part of this deployment and no download source is configured "
+        f"for it ({', '.join(Path(m).name for m in missing)}). Set ONCOOMICS_DATA_DIR to a folder that holds the "
+        "data, or use CSV upload.", missing, None, [], absent)
+
+
+def fetch_missing(entry: Any, base_dir: Path | None = None) -> None:
+    """Download every missing sample file that the remote manifest lists. Raises FileNotFoundError on failure."""
+    from oncoomics.data.remote import download, locate, remote_item
+
+    for src in _get(entry, "sample_sources") or []:
+        for rel in _gaps(src, base_dir):
+            full = _full(rel, base_dir)
+            if remote_item(full, base_dir or REPO_ROOT):
+                download(full, base_dir or REPO_ROOT)

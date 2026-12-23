@@ -178,12 +178,36 @@ def render_model_choice(models: list[ModelEntry]) -> ModelEntry:
     return entry
 
 
+def sample_availability(entry: ModelEntry):
+    """Availability of existing-sample mode. Never raises: any failure means 'unavailable' with the reason."""
+    from oncoomics.prediction import sample_sources
+
+    try:
+        return sample_sources.check_availability(entry)
+    except Exception as error:   # a broken source definition must not take the page down
+        return sample_sources.SampleAvailability(sample_sources.UNAVAILABLE,
+                                                 f"The sample sources could not be checked: {error}")
+
+
 def render_input_choice(entry: ModelEntry) -> str:
-    modes = [MODE_SAMPLE, MODE_UPLOAD] if entry.sample_sources else [MODE_UPLOAD]
-    mode = st.radio("Input method", modes, horizontal=True, key=f"mode_{entry.model_id}")
+    """Input method. CSV upload is always offered; the existing-sample option is disabled, with the
+    reason shown, when its data cannot be reached (it is never replaced by other data)."""
+    from oncoomics.prediction import sample_sources
+
+    key = f"mode_{entry.model_id}"
     if not entry.sample_sources:
+        st.radio("Input method", [MODE_UPLOAD], horizontal=True, key=key)
         st.caption("No repository samples are configured for this model, so it takes uploaded CSV files only.")
-    return mode
+        return MODE_UPLOAD
+    availability = sample_availability(entry)
+    if availability.status == sample_sources.UNAVAILABLE:
+        st.session_state[key] = MODE_UPLOAD
+        st.radio("Input method", [MODE_SAMPLE, MODE_UPLOAD], horizontal=True, key=key, disabled=True,
+                 format_func=lambda m: f"{m} (unavailable)" if m == MODE_SAMPLE else m)
+        st.warning("**Existing research samples are unavailable here.** " + availability.reason +
+                   " CSV upload still works.")
+        return MODE_UPLOAD
+    return st.radio("Input method", [MODE_SAMPLE, MODE_UPLOAD], horizontal=True, key=key)
 
 
 def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
@@ -209,11 +233,34 @@ def render_run_control(entry: ModelEntry, ready_input: bool, key: str) -> bool:
 
 def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
     """Dataset and pseudonymised sample selectors. Returns (dataset, sample_id, row) or None."""
+    from oncoomics.prediction import sample_sources
+
+    availability = sample_availability(entry)
+    if availability.status == sample_sources.DOWNLOADABLE:
+        size = f" (about {availability.download_bytes / 1e6:.0f} MB)" if availability.download_bytes else ""
+        st.info(availability.reason + size)
+        if not st.button("Download sample data", key=f"fetch_{entry.model_id}"):
+            return None
+        try:
+            with st.spinner("Downloading and verifying sample data"):
+                sample_sources.fetch_missing(entry)
+            cached_samples.clear()
+        except Exception as error:
+            st.error(f"Sample data could not be downloaded: {error}. Use CSV upload instead.")
+            return None
+    elif availability.status == sample_sources.UNAVAILABLE:
+        st.warning(availability.reason)
+        return None
     try:
         samples = cached_samples(entry, entry.model_id, str(entry.artifact.get("sha256")))
+    except FileNotFoundError as error:
+        st.warning(f"The sample data for this model is not available: {error}. Use CSV upload instead.")
+        return None
     except Exception as error:
         st.error(f"Existing samples could not be listed for this model: {error}")
         return None
+    if availability.missing_datasets:
+        st.caption("Not available in this deployment, so not listed: " + ", ".join(availability.missing_datasets) + ".")
     if samples.empty:
         st.info("This model has no existing research samples available here. Use CSV upload instead.")
         return None
@@ -343,8 +390,7 @@ def render_explanation_block(entry: ModelEntry, explanation) -> None:
 
 def render_limitations(entry: ModelEntry) -> None:
     with st.expander("Scientific limitations of this model"):
-        for item in entry.limitations or ["No limitations were recorded for this model."]:
-            st.markdown(f"- {item}")
+        prediction_result.render_limitation_list(entry)
 
 
 def render_single_result(entry: ModelEntry, batch: BatchResult, explanation, sample_label: str,
@@ -489,9 +535,15 @@ def render_prediction_lab(models_dir: str | Path | None = None) -> None:
                 picked = None
                 if mode == MODE_SAMPLE:
                     step(3, "Pick a sample")
-                    picked = render_sample_picker(entry)
+                    try:
+                        picked = render_sample_picker(entry)
+                    except Exception as error:
+                        st.error(f"Existing samples are unavailable: {error}. Use CSV upload instead.")
             with st.expander("Model details and reliability: what was measured, on which data, and the limitations"):
-                prediction_result.render_reliability(entry)
+                try:
+                    prediction_result.render_reliability(entry)
+                except Exception as error:   # a bad entry must not take the rest of the page down
+                    st.error(f"Model details could not be displayed: {error}")
             if mode == MODE_SAMPLE:
                 render_sample_input(entry, models_dir, picked)
             else:

@@ -1,0 +1,42 @@
+{
+  "data/interim/tissue/rna_expression.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/rna_expression.parquet",
+    "sha256": "dc3293f8fd8247a16bda5215f8a03c5d6fb70bda58c4d6ec0e6f6ef54c90f358",
+    "bytes": 37574158
+  },
+  "data/interim/liquid_biopsy/gse124600_log1p_umepm.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse124600_log1p_umepm.parquet",
+    "sha256": "ed6f3e7f7caca4977a7d4f1d4e86d55d8b05f885f3d084ccb1c0b0ef84a518fc",
+    "bytes": 162214990
+  },
+  "data/interim/external_rna/gse44076_gene_expression.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse44076_gene_expression.parquet",
+    "sha256": "43367f2c9241faa077f60bc714cc1d6b26a615f1eac6309d94e30fead56e69a8",
+    "bytes": 34008801
+  },
+  "data/interim/external_rna/gse39582_gene_expression.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse39582_gene_expression.parquet",
+    "sha256": "8b64801aaa4535c5321fddb8cbeb3f5e5516771f15c4f8c1246ddb7636a5ccef",
+    "bytes": 78538238
+  },
+  "data/deploy/tissue_sample_manifest_deploy.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/tissue_sample_manifest_deploy.parquet",
+    "sha256": "ddf648aa9cf3137ebbee1f1a51ca24e91d1a2546269b2970d304ef96041c91f7",
+    "bytes": 6655
+  },
+  "data/deploy/gse124600_manifest_deploy.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse124600_manifest_deploy.parquet",
+    "sha256": "f8ef79ca4ecd3ae960c5f80004c2da848e3edb54459771edc1f4a22bdfd25992",
+    "bytes": 6345
+  },
+  "data/deploy/gse44076_manifest_deploy.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse44076_manifest_deploy.parquet",
+    "sha256": "ccb76fe42d7b6127b1bc5f3e35521c649fc272387b371f9604a172c35ba3f088",
+    "bytes": 4096
+  },
+  "data/deploy/gse39582_manifest_deploy.parquet": {
+    "url": "https://github.com/Moeed-S-E/OncoOmics-XAI/releases/download/data-v1/gse39582_manifest_deploy.parquet",
+    "sha256": "3e0fd3be9b2580bb328f5181f62f04281f5129890c8bf0f2a729784d2567474d",
+    "bytes": 6976
+  }
+}
