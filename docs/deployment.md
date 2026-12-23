@@ -18,7 +18,7 @@ For each model source the app looks, in order, at `$ONCOOMICS_DATA_DIR/<path und
 
 Nothing is ever substituted for missing data.
 
-## Settings (environment variables or Streamlit secrets)
+## Settings (environment variables)
 
 | Variable | Effect |
 | :--- | :--- |
@@ -58,16 +58,85 @@ positive integer `bytes`. A download streams into a temporary file, aborts if mo
 arrive, and is moved into place only if size and SHA-256 both match. The temporary file is removed on every
 failure. A malformed entry raises `ManifestError` and the picker shows the option as unavailable.
 
-## Publishing the data (maintainer, manual)
+## CI and Streamlit deployment
+
+GitHub Actions runs `.github/workflows/ci.yml` for pull requests targeting `main` and pushes to `main`.
+It uses the Python version in `.python-version` and the locked `uv` environment, validates project configuration and
+the remote-data manifest, runs the focused deployment/data tests and the complete pytest suite, and checks the patch
+with `git diff --check`. This repository has no configured linter or formatter, so CI does not introduce one.
+
+The repository Homepage points to
+[`https://oncoomics-xai.streamlit.app/`](https://oncoomics-xai.streamlit.app/). The Community Cloud app's selected
+repository, branch and entry point are configured outside this repository, so they cannot be verified from code.
+Keep that app linked to this repository's `main` branch and `app.py`. No deployment action is added: if Community
+Cloud's GitHub integration is configured as intended, it deploys automatically. After successful CI on `main`,
+`.github/workflows/deployment-smoke.yml` opens the Prediction Lab and verifies its displayed `Build` ID against the
+commit SHA. It waits for the Community Cloud update and fails if the app is unavailable, reports an unknown build, or
+shows a different commit. The check is skipped when a newer `main` commit has superseded the workflow run.
+
+Keep the repository Homepage URL set to the deployed HTTPS app URL. If the hosted runtime cannot read its Git
+checkout, configure the process environment variable `ONCOOMICS_BUILD_ID` to the current full commit SHA; otherwise
+the smoke test will correctly fail rather than claim that an unidentified deployment is current. The value must be
+updated for each deployed commit. No GitHub Actions secrets are required for CI or the smoke test; the
+repository-scoped `GITHUB_TOKEN` is read-only there.
+
+## Publishing the data (maintainer, manual, approval-gated)
 
 ```bash
-uv run python -m oncoomics.data.remote publish   # builds data/deploy/*, writes configs/remote_data.json, prints the gh command
-uv run python -m oncoomics.data.remote check     # offline: unique names, URLs, sizes, hashes, no forbidden columns
+uv run python -m oncoomics.data.remote check
 ```
-`publish` uploads nothing. Review the printed `gh release create data-v1 ...` command, run it yourself, then
-commit `configs/remote_data.json`. Release assets do not count toward repository size. Upload only the files in
-`remote.PUBLISHED`. Rerun `publish` and use a new tag whenever a data file changes, because the manifest pins
-each file by SHA-256 and size.
+
+`check` is read-only: it validates the eight allowlisted local assets against `configs/remote_data.json`, including
+their names, positive sizes, SHA-256 hashes, release URLs and deployment-manifest privacy constraints. It does not
+rebuild manifests or modify research data. The automated release workflow also verifies each asset's Parquet
+metadata, then uploads only the four matrices and four deployment manifests listed by `remote.PUBLISHED`.
+
+Before enabling release publication, repository administrators must:
+
+1. Record explicit approval to redistribute the data. This remains unresolved; no release should be published
+   until approval is granted.
+2. Create a GitHub Environment named `data-release` and require designated reviewers.
+3. Configure an isolated Linux x64 self-hosted runner with the custom `data-release` label, Git, GitHub CLI (`gh`),
+   Python/uv setup support, and network access to GitHub. Place the already-approved eight assets at their exact
+   `data/` paths in the runner workspace. The runner must preserve those git-ignored files; the workflow checks out
+   with `clean: false` and does not regenerate or modify any data.
+4. Where available, enable GitHub immutable releases and protect the `data-v1` tag with a repository ruleset.
+
+No manually created PAT or other repository secret is needed. The workflow gets a short-lived `GITHUB_TOKEN` with
+`contents: write` only for the protected release job. It is manually dispatched from `main`, validates all local
+assets and the manifest, refuses any pre-existing `data-v1` tag or release, creates a draft, uploads the exact
+allowlist, verifies the uploaded asset names and sizes, and only then publishes the release. The approval gate is
+the GitHub Environment; configure required reviewers in repository settings, not in this file. No workflow in this
+change has been run to publish or tag `data-v1`.
+
+The workflow deliberately does not run `publish` or `build-deploy-manifests`: those maintainer commands write
+generated files and the manifest. If source data changes, do not overwrite `data-v1`; review and approve the new
+assets and manifest as a separate, versioned change.
+
+### Safe `data-v1` publication procedure
+
+1. Obtain and record redistribution approval before touching the publication workflow.
+2. Provision the protected environment and isolated runner as described above; independently verify the exact eight
+   files and their provenance on that runner.
+3. Run `uv run python -m oncoomics.data.remote check` locally and review the manifest diff, without running
+   `publish` unless intentionally preparing a separately reviewed manifest update.
+4. From the `main` branch, manually dispatch **Publish data-v1** and approve the `data-release` environment only
+   after reviewing the run and its scope.
+5. Confirm the workflow validated all assets, created a draft, verified all eight uploaded names/sizes, and
+   published the release. Then verify the public release page and Prediction Lab's explicit **Download sample data**
+   action. The app must not silently fetch files.
+
+### Recovery
+
+If CI fails, fix the failing check in a reviewed change; do not skip or weaken it. If the deployment smoke test
+fails, compare the app's `Build` caption with the expected SHA and inspect/redeploy from Streamlit Community Cloud
+before treating `main` as deployed. Do not mask an unknown or stale build ID.
+
+If data validation fails, the workflow stops before creating a tag or release; correct the runner's asset staging or
+manifest through the normal reviewed process, then validate again. If a failure occurs after the draft or tag is
+created, do not rerun or overwrite `data-v1`: keep the release unpublished, inspect its exact assets and logs, and
+have an authorized maintainer decide on a separately reviewed recovery. A partial draft is not proof of
+availability.
 
 ## Public downloads only (private releases are not supported)
 

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version-file: .python-version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Verify the lockfile
+        run: uv lock --check
+
+      - name: Install project and test dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Validate configuration and remote-data manifest
+        run: >-
+          uv run --locked pytest -q
+          tests/test_config.py
+          tests/test_remote_data.py::test_allowlist_has_unique_names_and_no_original_manifests
+          tests/test_remote_data.py::test_committed_manifest_matches_allowlist_and_asset_names
+
+      - name: Run focused deployment and data tests
+        run: >-
+          uv run --locked pytest -q
+          tests/test_prediction_deployment.py
+          tests/test_remote_data.py
+          tests/test_sample_data_availability.py
+
+      - name: Run complete test suite
+        run: uv run --locked pytest -q
+
+      - name: Check patch whitespace
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "$PR_BASE_SHA...$GITHUB_SHA"
+          elif [[ "$PUSH_BEFORE_SHA" =~ ^0+$ ]]; then
+            git diff --check "$GITHUB_SHA^" "$GITHUB_SHA"
+          else
+            git diff --check "$PUSH_BEFORE_SHA" "$GITHUB_SHA"
+          fi

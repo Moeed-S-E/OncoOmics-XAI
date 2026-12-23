@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import tempfile
+import urllib.error
 from pathlib import Path
 
 import numpy as np
@@ -154,6 +155,23 @@ def test_upload_prediction_works_without_sample_data(no_data):
     assert batch.n_succeeded == 3 and batch.n_rejected == 0
     for r in batch.results:
         assert r.score is not None and 0 <= r.score <= 1
+
+
+def test_upload_prediction_works_when_remote_release_is_unavailable(monkeypatch, no_data):
+    monkeypatch.setenv(remote.ENV_REMOTE, "on")
+    remote.clear_probe_cache()
+
+    def not_published(request, *args, **kwargs):
+        url = request if isinstance(request, str) else request.full_url
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(remote.urllib.request, "urlopen", not_published)
+    entry = _tissue()
+    availability = sample_sources.check_availability(entry, verify_remote=True)
+    assert availability.status == sample_sources.UNAVAILABLE
+
+    batch = inference.predict_frame(entry, _compatible_frame(entry), source="upload", allow_research_preview=True)
+    assert batch.n_succeeded == 3 and batch.n_rejected == 0
 
 
 def test_research_preview_withholds_class_calls():

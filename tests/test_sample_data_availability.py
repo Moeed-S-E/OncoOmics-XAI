@@ -287,6 +287,35 @@ def test_published_asset_with_wrong_size_is_not_offered(deployed, monkeypatch, t
     assert any("differs from the manifest" in f for f in availability.probe_failures)
 
 
+def test_missing_individual_asset_does_not_make_its_cohort_downloadable(deployed, monkeypatch, tmp_path):
+    manifest = _publish_locally(tmp_path, monkeypatch)
+    missing_rel = _entry().sample_sources[0]["matrix_file"]
+    missing_url = "https://example.test/missing-rna.parquet"
+    manifest[missing_rel]["url"] = missing_url
+    remote.MANIFEST.write_text(json.dumps(manifest))
+    real_urlopen = remote.urllib.request.urlopen
+
+    def partial_release(request, *args, **kwargs):
+        url = request if isinstance(request, str) else request.full_url
+        if url == missing_url:
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        return real_urlopen(request, *args, **kwargs)
+
+    monkeypatch.setattr(remote.urllib.request, "urlopen", partial_release)
+    remote.clear_probe_cache()
+    one_cohort = _entry()
+    one_cohort.sample_sources = one_cohort.sample_sources[:1]
+    incomplete = ss.check_availability(one_cohort, verify_remote=True)
+    availability = ss.check_availability(_entry(), verify_remote=True)
+
+    assert incomplete.status == ss.UNAVAILABLE
+    assert any("rna_expression.parquet: HTTP 404" in failure for failure in incomplete.probe_failures)
+    assert availability.status == ss.DOWNLOADABLE
+    assert availability.download_verified is True
+    assert any("rna_expression.parquet: HTTP 404" in failure for failure in availability.probe_failures)
+    assert "TCGA-COAD" in availability.missing_datasets
+
+
 def test_failed_download_after_probe_is_reported_accurately_and_leaves_no_files(deployed, monkeypatch, tmp_path):
     _publish_locally(tmp_path, monkeypatch, sha_ok=False)
     app = _open()

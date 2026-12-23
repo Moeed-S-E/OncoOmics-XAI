@@ -179,6 +179,9 @@ def test_invalid_manifest_marks_samples_unavailable_not_crashing_page(repo, monk
 def test_allowlist_has_unique_names_and_no_original_manifests():
     names = [Path(p).name for p in remote.PUBLISHED]
     assert len(names) == len(set(names))
+    assert len(remote.PUBLISHED_MATRICES) == 4
+    assert len(remote.DEPLOYMENT_MANIFESTS) == 4
+    assert len(remote.PUBLISHED) == 8
     assert not set(remote.DEPLOYMENT_MANIFESTS) & set(remote.PUBLISHED)
     assert all(spec["deploy"] in remote.PUBLISHED for spec in remote.DEPLOYMENT_MANIFESTS.values())
     assert not any("methylation_expression" in p for p in remote.PUBLISHED)
