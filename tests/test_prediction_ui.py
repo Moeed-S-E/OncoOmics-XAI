@@ -325,6 +325,10 @@ def test_real_lab_existing_sample_prediction_end_to_end():
     if not preview:
         pytest.skip("no usable tissue model in the real registry")
     entry = preview[0]
+    from oncoomics.prediction import sample_sources
+
+    if sample_sources.check_availability(entry).status != sample_sources.AVAILABLE:
+        pytest.skip("existing-sample data is not present in this environment")
     app = _open_lab(_main_app())
     app = _select_model(app, entry.model_id)
     if entry.eligibility == "requires_validation":

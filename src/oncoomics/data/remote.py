@@ -27,6 +27,10 @@ PUBLISHED = [
     "data/interim/tissue/sample_manifest.parquet",
     "data/interim/liquid_biopsy/gse124600_log1p_umepm.parquet",
     "data/interim/liquid_biopsy/gse124600_manifest.parquet",
+    "data/interim/external_rna/gse44076_gene_expression.parquet",
+    "data/interim/external_rna/gse44076_manifest.parquet",
+    "data/interim/external_rna/gse39582_gene_expression.parquet",
+    "data/interim/external_rna/gse39582_manifest.parquet",
 ]
 
 
@@ -44,37 +48,85 @@ def _load_manifest() -> dict:
     return json.loads(MANIFEST.read_text())
 
 
-def ensure_local(path: Path) -> Path:
-    """Return ``path``; download it first if it is missing and listed in the manifest.
+ENV_DATA_DIR = "ONCOOMICS_DATA_DIR"      # directory that replaces the repo's ``data/`` folder
+ENV_REMOTE = "ONCOOMICS_REMOTE_DATA"      # set to "off" to forbid downloads
+ENV_BASE_URL = "ONCOOMICS_DATA_BASE_URL"  # replaces the release URL prefix in the manifest
+DOWNLOAD_TIMEOUT_S = 60
 
-    Raises FileNotFoundError when the file is missing and cannot be fetched.
-    """
+
+def _rel(path: Path) -> str | None:
+    try:
+        return Path(path).resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return None
+
+
+def _candidates(rel: str) -> list[Path]:
+    """Places a repo-relative data file may live, most specific first."""
+    out = []
+    data_dir = os.environ.get(ENV_DATA_DIR)
+    if data_dir and rel.startswith("data/"):
+        out.append(Path(data_dir).expanduser() / rel[len("data/"):])
+    out.append(REPO_ROOT / rel)
+    out.append(Path(tempfile.gettempdir()) / "oncoomics-data" / rel)
+    return out
+
+
+def locate(path: Path) -> Path | None:
+    """Existing local copy of ``path`` (configured data dir, repo, then download cache), or None."""
     path = Path(path)
     if path.exists():
         return path
-    try:
-        rel = path.resolve().relative_to(REPO_ROOT).as_posix()
-    except ValueError:
-        raise FileNotFoundError(path)
-    item = _load_manifest().get(rel)
-    if not item:
-        raise FileNotFoundError(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".part")
-    os.close(fd)
-    try:
-        with urllib.request.urlopen(item["url"], timeout=120) as resp, open(tmp, "wb") as out:  # noqa: S310
-            while chunk := resp.read(1 << 20):
-                out.write(chunk)
-        if _sha256(Path(tmp)) != item["sha256"]:
-            raise OSError(f"Checksum mismatch for {rel}")
-        os.replace(tmp, path)
-    except Exception as error:
-        raise FileNotFoundError(f"{path} is missing and could not be downloaded: {error}") from error
-    finally:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-    return path
+    rel = _rel(path)
+    return next((c for c in _candidates(rel) if c.exists()), None) if rel else None
+
+
+def remote_item(path: Path) -> dict | None:
+    """Manifest entry for ``path`` if downloading is allowed and the file is listed."""
+    if os.environ.get(ENV_REMOTE, "on").lower() in {"off", "0", "false", "no"}:
+        return None
+    rel = _rel(path)
+    item = _load_manifest().get(rel) if rel else None
+    if item and os.environ.get(ENV_BASE_URL):
+        item = {**item, "url": os.environ[ENV_BASE_URL].rstrip("/") + "/" + Path(rel).name}
+    return item
+
+
+def download(path: Path) -> Path:
+    """Download ``path`` from the manifest (checksum verified). Raises FileNotFoundError on any failure.
+
+    Writes next to the configured data dir or the repo copy; falls back to the system temp directory
+    when that location is read-only.
+    """
+    existing = locate(path)
+    if existing:
+        return existing
+    item = remote_item(path)
+    rel = _rel(path)
+    if not item or not rel:
+        raise FileNotFoundError(f"{path} is missing and no download source is configured")
+    last: Exception | None = None
+    for target in _candidates(rel):
+        tmp = None
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(dir=target.parent, suffix=".part")
+            os.close(fd)
+            with urllib.request.urlopen(item["url"], timeout=DOWNLOAD_TIMEOUT_S) as resp, open(tmp, "wb") as out:  # noqa: S310
+                while chunk := resp.read(1 << 20):
+                    out.write(chunk)
+            if _sha256(Path(tmp)) != item["sha256"]:
+                raise OSError("checksum mismatch")
+            os.replace(tmp, target)
+            return target
+        except PermissionError as error:   # read-only location: try the next one
+            last = error
+        except Exception as error:
+            raise FileNotFoundError(f"{path} could not be downloaded: {error}") from error
+        finally:
+            if tmp and os.path.exists(tmp):
+                os.remove(tmp)
+    raise FileNotFoundError(f"{path} could not be downloaded: {last}")
 
 
 def publish() -> None:
