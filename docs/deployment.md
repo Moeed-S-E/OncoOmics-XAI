@@ -12,7 +12,8 @@ For each model source the app looks, in order, at `$ONCOOMICS_DATA_DIR/<path und
 | State | What the user sees |
 | :--- | :--- |
 | Data found | Normal sample picker. Cohorts whose files are missing are named and not listed. |
-| Not found, listed in `configs/remote_data.json` | A notice with the download size and a **Download sample data** button. The download is checksum-verified (SHA-256). |
+| Not found, listed in `configs/remote_data.json` and verified at its release URL | A notice with the download size and a **Download sample data** button. Nothing is downloaded until the user clicks; the download is checksum-verified (SHA-256). |
+| Not found, but the configured release asset is unavailable or cannot be verified | The existing-sample option is disabled with the reason. CSV upload keeps working. A URL in the manifest alone does not make data downloadable. |
 | Not found, no source | The option is shown disabled with the reason. CSV upload keeps working. |
 
 Nothing is ever substituted for missing data.
@@ -24,6 +25,7 @@ Nothing is ever substituted for missing data.
 | `ONCOOMICS_DATA_DIR` | Folder that replaces the repo `data/` folder (for example a mounted volume). |
 | `ONCOOMICS_REMOTE_DATA` | `off` disables the download option. |
 | `ONCOOMICS_DATA_BASE_URL` | Replaces the release URL prefix in the manifest (for a mirror). |
+| `ONCOOMICS_BUILD_ID` | Optional revision displayed in the Prediction Lab when the deployment does not expose its Git checkout. |
 
 ## Deployment manifests (privacy minimisation)
 

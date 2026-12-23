@@ -101,20 +101,25 @@ def test_data_dir_env_is_honoured(monkeypatch, no_data, tmp_path):
 
 
 def test_downloadable_state_and_failed_download_is_reported(monkeypatch, no_data, tmp_path):
-    manifest = {rel: {"url": (tmp_path / "nope").as_uri(), "sha256": "0" * 64, "bytes": 5}
-                for rel in ("data/interim/tissue/rna_expression.parquet",
-                            "data/deploy/tissue_sample_manifest_deploy.parquet")}
+    """A published asset (right size) whose content fails the checksum: offered, then reported accurately on click."""
+    manifest = {}
+    for rel in remote.PUBLISHED:
+        asset = tmp_path / Path(rel).name
+        asset.write_bytes(b"12345")
+        manifest[rel] = {"url": asset.as_uri(), "sha256": "0" * 64, "bytes": 5}
     path = tmp_path / "m.json"
     path.write_text(json.dumps(manifest))
     monkeypatch.setattr(remote, "MANIFEST", path)
     monkeypatch.setenv(remote.ENV_REMOTE, "on")
+    remote.clear_probe_cache()
     assert sample_sources.check_availability(_tissue()).status == sample_sources.DOWNLOADABLE
+    assert sample_sources.check_availability(_tissue(), verify_remote=True).download_verified is True
     app = _open()
     assert not app.exception
     next(b for b in app.button if b.label == "Download sample data").click()
     app.run()
     assert not app.exception
-    assert any("could not be downloaded" in e.value for e in app.error)
+    assert any("could not be downloaded" in e.value and "checksum mismatch" in e.value for e in app.error)
 
 
 def test_download_verifies_checksum(monkeypatch, no_data, tmp_path):

@@ -183,7 +183,7 @@ def sample_availability(entry: ModelEntry):
     from oncoomics.prediction import sample_sources
 
     try:
-        return sample_sources.check_availability(entry)
+        return sample_sources.check_availability(entry, verify_remote=True)
     except Exception as error:   # a broken source definition must not take the page down
         return sample_sources.SampleAvailability(sample_sources.UNAVAILABLE,
                                                  f"The sample sources could not be checked: {error}")
@@ -238,7 +238,7 @@ def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
     availability = sample_availability(entry)
     if availability.status == sample_sources.DOWNLOADABLE:
         size = f" (about {availability.download_bytes / 1e6:.0f} MB)" if availability.download_bytes else ""
-        st.info(availability.reason + size)
+        st.info(availability.reason + size + " Nothing is downloaded until you press the button.")
         if not st.button("Download sample data", key=f"fetch_{entry.model_id}"):
             return None
         try:
@@ -246,6 +246,9 @@ def render_sample_picker(entry: ModelEntry) -> tuple[str, str, Any] | None:
                 sample_sources.fetch_missing(entry)
             cached_samples.clear()
         except Exception as error:
+            from oncoomics.data import remote
+
+            remote.clear_probe_cache()      # the next run re-checks the release instead of trusting an old answer
             st.error(f"Sample data could not be downloaded: {error}. Use CSV upload instead.")
             return None
     elif availability.status == sample_sources.UNAVAILABLE:
@@ -552,3 +555,6 @@ def render_prediction_lab(models_dir: str | Path | None = None) -> None:
 
     render_registry(entries, errors, {e.model_id for e in models})
     theme.notice(DISCLAIMER, lead="Research output.", kind="caution")
+    from oncoomics.portal.build_info import build_id
+
+    st.caption(f"Build {build_id()}")
